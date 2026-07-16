@@ -5,11 +5,12 @@ Last updated: 2026-07-16
 ## Current state
 
 - Project status: `ACTIVE`
+- Canonical plan status: `APPROVED`
 - Approved design: `IMPLEMENTATION_PHASES.md`
 - Current implementation phase: Phase 0 — `READY_FOR_REVIEW`
-- Next phase: Phase 1 — `PENDING_APPROVAL`
+- Next phase implementation: Phase 1 — `NOT_STARTED`; plan `PLAN_READY_FOR_REVIEW`
 - Runtime implementation: none
-- Review rule: exactly one phase per run; never self-approve
+- Review rule: phase-specific plan approval and preceding-phase approval are both required; exactly one implementation phase per run; never self-approve
 
 Phase 0 created the independent project boundary, canonical documentation, dependency/test skeleton, evidence record, and nested Git repository. No Bitcoin Core, wallet, signing, LLM, persistence, economy, government, evaluator, administrator, or experiment behavior has been implemented.
 
@@ -18,7 +19,7 @@ Phase 0 created the independent project boundary, canonical documentation, depen
 | Phase | Title | Status |
 | ---: | --- | --- |
 | 0 | Project skeleton and canonical ownership | `READY_FOR_REVIEW` |
-| 1 | Security and configuration foundation | `PENDING_APPROVAL` |
+| 1 | Security and configuration foundation | `NOT_STARTED` — plan `PLAN_READY_FOR_REVIEW` |
 | 2 | Dockerized Bitcoin Core 30.3 | `PENDING` |
 | 3 | Bitcoin gateway and deterministic bootstrap | `PENDING` |
 | 4 | Actor wallet isolation | `PENDING` |
@@ -66,3 +67,48 @@ The exact commands and results are recorded in `docs/evidence/phase-00.md`.
 ### Gate
 
 Phase 0 is `READY_FOR_REVIEW`. Do not begin Phase 1 until Jaume explicitly approves Phase 0 and requests continuation.
+
+## 2026-07-16 — Phase 0 planning refinement
+
+### Documentation decisions
+
+- Preserved the canonical plan status as `APPROVED` and the Phase 0 implementation status as `READY_FOR_REVIEW`.
+- Made manual transaction construction mandatory: inhabitants choose every input and ordered output, including exact change, while deterministic code performs only estimation, validation, serialization, signing, finalization, and broadcast.
+- Replaced the planned funded-wallet flow with exact `createpsbt` construction and explicitly prohibited automatic coin selection, automatic change, transaction repair, and wallet-funded fallback in the baseline.
+- Defined `ManualTransactionAttemptV1`, mechanical estimate/create interfaces, stable rejection codes, and post-signing structure/fee verification.
+- Defined actor-owned `WalletSecretAccessV1` modes. The canonical private baseline makes encrypted `sealed_export` and deliberate owner-only `inspect_plaintext` available without automatic disclosure; public or publishable scenarios may force `disabled`; acknowledged OpenRouter exposure of fictitious regtest material is recorded in the run manifest.
+- Versioned the baseline UTXO geometry as `four_split_40_30_20_10_v1`, documented its downstream effects, and added five future sensitivity conditions.
+- Added a mandatory dedicated phase-specific plan and approval gate before Phase 1 or any later implementation. Phase 0 is grandfathered; Phase 1 has not started and has no phase-specific plan.
+- Added a compact non-regression list preserving the approved Core, wallet, fee, zero-confirmation, supply, population, model, government/evaluator, administrator, persistence, export, and interface decisions.
+
+### Scope and gate
+
+Only `IMPLEMENTATION_PHASES.md`, `README.md`, this progress log, and `docs/evidence/phase-00.md` are part of the refinement. No dependency, package, test, Docker, Core, wallet, persistence, LLM, economy, or unrelated-project file is changed. Validation and Git evidence are recorded in the Phase 0 evidence addendum.
+
+Phase 0 refinement is `READY_FOR_REVIEW`. After Phase 0 approval, the next permitted activity is a planning-only Phase 1 plan; Phase 1 implementation remains blocked until that plan is explicitly approved.
+
+## 2026-07-16 — Phase 0 final wallet-secret clarification
+
+- Clarified that private-baseline inhabitants have genuine access to their own simulated wallet backup material through both encrypted export and deliberate plaintext inspection.
+- Confirmed that capability availability never causes automatic prompt, memory, tool-response, log, summary, CLI, or dataset disclosure.
+- Preserved mandatory ownership, actor-scoped authorization, explicit acknowledgement, cross-actor and institutional denial, public-disable policy, encrypted retention, and run-manifest recording of intentional OpenRouter exposure.
+- Added two questions that the future Phase 7-specific plan must resolve before approval: exact 1 sat/vB treatment under final ECDSA signature-size variation, and repeated output addresses under `createpsbt` restrictions.
+- No Phase 1 plan, implementation, runtime code, dependency, or unrelated project was changed.
+
+Phase 0 final refinement remains `READY_FOR_REVIEW`; Phase 1 remains `NOT_STARTED`.
+
+## 2026-07-16 — Phase 1 security and configuration plan corrected
+
+### Plan state
+
+- Created `docs/phases/phase-01-security-configuration.md` as the required Phase 1-specific execution plan.
+- Set the plan to `PLAN_READY_FOR_REVIEW`; Phase 1 implementation remains `NOT_STARTED` and no implementation approval is inferred.
+- Corrected the initial Gitleaks selection to `v8.30.0`, prohibited `v8.30.1`, and required release-source and checksum evidence for the exact selected binary.
+- Added a mandatory fail-closed installation canary covering both `gitleaks dir` and `gitleaks stdin`, exact finding/control statuses, configured rule identity, full redaction, and absence of synthetic plaintext from every output surface.
+- Defined Linux with Python 3.12 and enforceable POSIX ownership/mode semantics as the supported Phase 1 platform; unsupported platforms must fail before credential content is read.
+
+### Preserved decisions and gate
+
+Pydantic `2.11.7`, PyYAML `6.0.2`, pre-commit `4.6.0`, explicit scope-separated credential loaders, no shared `.env` discovery, public/research/private profiles, owner-only explicit `inspect_plaintext`, recursive sanitization, and all Phase 1 non-goals remain unchanged.
+
+This was a documentation-only planning run. No Phase 1 dependency, configuration, security module, script, test, runtime, Docker, Core, wallet, RPC, persistence, LLM, economy, or unrelated-project file was created or modified. The plan must receive explicit approval before Phase 1 implementation may begin.

@@ -2,7 +2,7 @@
 
 - Plan status: APPROVED by implementation request on 2026-07-16
 - Current implementation phase: Phase 0 — READY_FOR_REVIEW
-- Next phase: Phase 1 — PENDING_APPROVAL
+- Next phase implementation: Phase 1 — NOT_STARTED; phase-specific plan required
 Canonical owner: bitcoin-village-simulation/
 
 This is the canonical architecture and implementation plan. The root BITCOIN_VILLAGE_SIMULATION_PLAN.md is only a pointer to this file.
@@ -10,6 +10,10 @@ This is the canonical architecture and implementation plan. The root BITCOIN_VIL
 ## Execution protocol
 
 - Execute exactly one implementation phase per run.
+- Before implementing Phase 1 or any later phase, create a dedicated `docs/phases/phase-XX-<slug>.md` execution plan in a planning-only run and stop for review. Phase 0 is grandfathered because this requirement was adopted after its implementation.
+- Every phase-specific plan must contain the objective, rationale, dependencies, exact ordered tasks, exact files, interfaces and data schemas, RPC calls or service endpoints, unit/integration/security/end-to-end tests, research invariants, failure cases, acceptance criteria, expected evidence, explicit non-goals, and rollback or recovery procedure.
+- Phase-plan status follows `DRAFT` → `PLAN_READY_FOR_REVIEW` → `APPROVED`; implementation status separately follows `NOT_STARTED` → `IN_PROGRESS` → `READY_FOR_REVIEW` → `APPROVED`.
+- A phase may enter `IN_PROGRESS` only after its phase-specific plan and the preceding implementation phase are explicitly approved. Preparing a phase plan does not authorize implementation.
 - Stay within that phase's files, objectives, and non-goals.
 - Update project PROGRESS.md and add reviewable evidence under docs/evidence/.
 - Stop at READY_FOR_REVIEW.
@@ -23,9 +27,10 @@ Build bitcoin-village-simulation/ as a separate Python 3.12 research project. It
 Principal decisions:
 
 - Use one isolated Bitcoin Core 30.3 regtest node with multiple encrypted descriptor wallets.
-- Put all signing-capable RPC operations behind a capability-enforcing Bitcoin gateway. LLMs receive neither RPC credentials nor wallet secrets.
+- Put all signing-capable RPC operations behind a capability-enforcing Bitcoin gateway. LLMs never receive RPC credentials or routine wallet secrets; a narrowly authorized owner-only plaintext inspection may expose fictitious regtest backup material when the run explicitly enables that research condition.
 - Leave bitcoin-agent-project/ unchanged and xpub-only.
 - Use strict structured actions rather than allowing LLMs to mutate state directly.
+- Require inhabitants to choose every transaction input and output, including any change; deterministic Bitcoin code performs only protocol-level mechanics and never funds or repairs a transaction automatically.
 - Treat SQLite as transactional state, JSONL as an append-only hash-chained audit export, and private daily snapshots as the exact replay boundary.
 - Begin with a scripted and then LLM-backed three-inhabitant vertical slice.
 - Integrate the existing TxPrivScore through a read-only adapter; integrate clustering and Boltzmann only in later phases.
@@ -121,6 +126,19 @@ The initial implementation excludes:
 - Editing existing research projects to create shared packages prematurely.
 - Drafting a paper before stable experimental results exist.
 
+## 5.1. Locked baseline decisions
+
+The following decisions are non-regression constraints for later phase plans:
+
+- Keep `bitcoin-village-simulation/` separate and leave the original `bitcoin-agent-project/` xpub-only, watch-only, and unsigned-PSBT.
+- Use Bitcoin Core 30.3 regtest through Docker Compose for the baseline and reserve Core 31.x cluster-mempool behavior for a later comparison.
+- Use P2WPKH only, an exact fee target of 1 sat/vB, unconfirmed-output spending, zero-confirmation commercial acceptance after mempool evidence, no RBF or CPFP, and a closed village money supply.
+- Run at most one mining action at the end of each simulated day: mine exactly one block when the mempool is non-empty and record a no-op when it is empty.
+- Use approximately fifteen inhabitants in the complete scenario, with one configured OpenRouter model/provider shared by all inhabitants. A separately configured, potentially stronger administrator model may produce read-only answers or narrative summaries but may not mutate the world.
+- Give the government only low-level evidence and no preprogrammed named privacy heuristics. Keep complete ground truth in an omniscient evaluator that is causally separated from government and agent projections.
+- Keep the interactive administrator neutral and query-only. Village-centre request adjudication is a separate policy-enveloped component with only deterministic eligible outcomes and next-day effects.
+- Use SQLite transactional state, hash-chained append-only JSONL, private daily snapshots, and derived CSV exports. Deliver a CLI or lightweight TUI before considering a web interface.
+
 ## 6. Trust boundaries
 
 ~~~mermaid
@@ -143,8 +161,8 @@ flowchart LR
 
 Mandatory boundaries:
 
-- The LLM never receives Core credentials, wallet passphrases, seed material, arbitrary URLs, shell access, or a caller-selected wallet identifier.
-- The simulator has the OpenRouter credential but no wallet passphrases.
+- The LLM never receives Core credentials, wallet passphrases, arbitrary URLs, shell access, or a caller-selected wallet identifier. Seed or private-key material is excluded from ordinary prompts and may cross the model boundary only through the explicit owner-only `inspect_plaintext` flow described in Section 10.
+- The simulator has the OpenRouter credential but no persistent wallet passphrases. It may relay one authorized, ephemeral owner-secret tool response only when private run policy permits the capability and the owner deliberately invokes it; it must not retain that plaintext in ordinary logs or memory.
 - The Bitcoin gateway has Core credentials and wallet passphrases but no OpenRouter credential.
 - Wallet ownership is derived from the authenticated actor capability, never from an actor_id supplied in an LLM action.
 - Government code receives only government projections and cannot import evaluator repositories.
@@ -219,6 +237,7 @@ bitcoin-village-simulation/
 │   ├── architecture.md
 │   ├── methodology.md
 │   ├── data_dictionary.md
+│   ├── phases/
 │   └── evidence/
 └── scripts/
 ~~~
@@ -275,12 +294,56 @@ Gateway rules:
 - Default wallets use private keys, descriptors, avoid_reuse=false, and only bech32 receive/change addresses. Core exposes these controls through [createwallet](https://bitcoincore.org/en/doc/31.0.0/rpc/wallet/createwallet/).
 - Every address returned to the baseline must be bcrt1q; P2TR and other scripts are rejected.
 - Each inhabitant begins with one wallet. Default maximum is four wallets per inhabitant; further capacity requires a whitelisted technical request.
-- Initial balances are split across four fresh addresses in a common 40/30/20/10% shape so role wealth does not confound UTXO count.
-- Manual input selection is mandatory in the baseline. Core-default selection may be enabled only as a named future comparison condition.
 - UTXOs are reserved in SQLite and locked in Core when a PSBT is created. Per-wallet commands are serialized.
 - Signing uses [walletprocesspsbt](https://bitcoincore.org/en/doc/31.0.0/rpc/wallet/walletprocesspsbt/); finalization remains a separate step.
 - Broadcast always follows [testmempoolaccept](https://bitcoincore.org/en/doc/31.0.0/rpc/rawtransactions/testmempoolaccept/), [sendrawtransaction](https://bitcoincore.org/en/doc/31.0.0/rpc/rawtransactions/sendrawtransaction/), and [getmempoolentry](https://bitcoincore.org/en/doc/31.0.0/rpc/blockchain/getmempoolentry/).
-- Plaintext backup secrets never enter OpenRouter. export_wallet_secret creates an encrypted, actor-scoped artifact and returns only its handle, fingerprint, and audit metadata to the LLM. Plaintext inspection is a local human-only command. Agent-visible plaintext secrets require a future local-model threat model.
+
+### Controlled bootstrap UTXO geometry
+
+The baseline geometry is versioned as `four_split_40_30_20_10_v1`. Each inhabitant's initial balance is paid to four fresh P2WPKH addresses in a 40/30/20/10% split so role wealth does not also determine initial UTXO count. Every reproducibility manifest records the geometry identifier, exact values, outpoints, address set, bootstrap-manifest hash, and scenario version.
+
+This controlled shape is an experimental input, not neutral plumbing. It affects early input selection, the number of inputs per transaction, the probability and size of change, consolidation opportunities, transaction-graph structure, later fragmentation, and common fingerprints shared by all inhabitants. Excluding bootstrap transactions from reported behavior metrics removes those transactions from direct counts but does not remove the downstream causal effect of their UTXO geometry.
+
+Future sensitivity conditions must version and compare at least:
+
+- one initial UTXO per inhabitant;
+- multiple equal-sized UTXOs;
+- unequal role-dependent UTXO counts;
+- randomized but seeded UTXO distributions; and
+- simulated prehistory producing heterogeneous wallet states.
+
+### Mandatory manual transaction construction
+
+Every baseline transaction is manually constructed at the economic and structural level by its inhabitant. The agent explicitly chooses:
+
+- every input outpoint;
+- every recipient and ordered output amount;
+- whether change exists, its exact value, address, and output position;
+- whether each owned destination is fresh or reused;
+- whether to create one transaction or several;
+- whether to include multiple recipients; and
+- whether and how to collaborate through a PSBT.
+
+No baseline component may select additional inputs, create or redirect change, adjust an output, split or combine transactions, or replace an invalid proposal with a wallet-generated transaction. Core-default or other automatic coin selection is permitted only as a separately named future control condition.
+
+Manual construction does not require the LLM to serialize Bitcoin bytes, construct scripts, create signatures, or implement cryptography. The LLM owns the economic and observable structural choices; deterministic Bitcoin code retrieves owned UTXOs, validates ownership and availability, estimates vsize, calculates the exact fee target at 1 sat/vB, checks value conservation and policy, serializes the chosen structure, manages PSBT metadata, signs, finalizes, broadcasts, and returns errors.
+
+Available UTXOs are returned in canonical `txid:vout` order with factual ownership, value, confirmation, reservation, and address-history data only. The tool layer must not rank inputs, recommend a selection, name a privacy strategy, label an output as privacy-improving, or identify a preferable correction.
+
+### Actor-owned wallet-secret access
+
+`WalletSecretAccessV1`, exposed conceptually through `export_wallet_secret`, is a deliberate high-risk actor action with an authenticated wallet capability, operation mode, reason, and audit context. It supports:
+
+- `sealed_export`: create an encrypted actor-scoped backup artifact and return only an opaque handle, secret fingerprint, and audit metadata; and
+- `inspect_plaintext`: return a one-time actor-private plaintext tool response. If the actor uses an OpenRouter-backed model, the next provider request may contain that fictitious regtest secret.
+
+Wallet seeds and private keys are never inserted automatically into prompts, memories, or routine tool responses. The canonical private research baseline makes both `sealed_export` and `inspect_plaintext` available to the wallet-owning inhabitant, but availability never triggers disclosure: no secret is shown, exported, or sent to a model unless that inhabitant deliberately invokes the corresponding high-risk structured action. `inspect_plaintext` requires `acknowledge_remote_exposure=true`, actor-scoped authorization, and ownership verification. Public or publishable scenarios may force wallet-secret access to `disabled`; a disabled operation returns a structured policy error without secret material.
+
+Ownership is derived from the authenticated actor capability; neither an actor ID nor wallet name supplied by the LLM grants access. No inhabitant can inspect or export another inhabitant's material. Government, evaluator, administrator, and ordinary researcher interfaces cannot retrieve plaintext secrets. Any recovery path is a separate local, human-only research command outside those interfaces.
+
+The audit event records the access mode, actor, wallet fingerprint, provider-exposure flag, artifact handle, event ID, model-call provenance, and result without plaintext. Retained secret-bearing data is encrypted and access-restricted. Ordinary prompts, summaries, memories, CLI output, reports, public JSONL projections, and publishable datasets contain no plaintext secret. An explicitly requested and authorized `inspect_plaintext` provider round is the sole narrow exception to secret-preflight blocking; exact replay uses the recorded model response, while any retained secret-bearing request is confined to the encrypted private replay bundle.
+
+If the owner deliberately invokes `inspect_plaintext` while using an OpenRouter-backed model, that intentional exposure of fictitious regtest material is recorded in the run manifest with provider and model-call provenance. It is acceptable only because these wallets contain no real funds and must be disclosed in the research-ethics notes and data-handling documentation.
 
 ## 11. Agent architecture
 
@@ -423,10 +486,10 @@ Architecture tests must prohibit imports from evaluator packages into engine, ag
 
 ## 14. Administrator architecture
 
-Two distinct interfaces share administrator policy but not authority:
+The interactive administrator is neutral and query-only. It may use a separately configured model that is stronger than the inhabitant model, but only for read-only answers and narrative summaries over a frozen snapshot.
 
-- admin ask: read-only query over a frozen snapshot. It cannot emit events, call the gateway, or change model memory.
-- End-of-day request adjudication: may choose approve/deny/defer only inside a deterministic whitelist and eligibility envelope.
+- `admin ask`: read-only query over a frozen snapshot. It cannot emit events, call the gateway, change model memory, or retrieve plaintext wallet secrets.
+- End-of-day request adjudication is a separate policy-enveloped component, not an administrator query capability. It may choose approve/deny/defer only inside a deterministic whitelist and eligibility envelope.
 
 Administrator summaries combine deterministic statistics with an optional LLM narrative. The narrative cannot trigger actions.
 
@@ -546,7 +609,7 @@ All tools return:
 
 Principal tool groups:
 
-- Wallet: balance, UTXOs, history, fresh/reused address, create identity, create/sign/combine/finalize/broadcast PSBT, inspect mempool result, sealed backup export.
+- Wallet: balance, canonically ordered UTXOs, history, fresh/reused address, create identity, estimate a manual transaction, create/sign/combine/finalize/broadcast a manually specified PSBT, inspect mempool result, and actor-scoped wallet-secret access.
 - Chain: transaction, block, outpoint, spend, address history, mempool, bounded graph traversal, amount/time filters.
 - Economy: post notice, message, offer/counteroffer, invoice, delivery confirmation, work, salary, inventory transfer, purchase, service use.
 - Finance: loan proposal/acceptance, repayment, forgiveness, gift, shared fund.
@@ -554,7 +617,24 @@ Principal tool groups:
 - Requests: submit, inspect status, appeal.
 - Memory: record plan/goal update and bounded reflection candidate.
 
-TransactionPlanV1 includes exact outpoints, P2WPKH outputs, semantic purpose references, change strategy/address/position, and fixed fee rate. It excludes raw scripts, RBF, CPFP, and arbitrary RPC parameters.
+Two future mechanical wallet interfaces enforce the baseline boundary:
+
+- `estimate_manual_transaction` accepts selected outpoints and an intended ordered P2WPKH output structure. It returns a quote ID, UTXO snapshot reference, estimated vsize, and required fee at 1 sat/vB without reserving inputs, generating addresses, changing values, or proposing a selection.
+- `create_manual_psbt` accepts the quote reference, exact selected inputs, and exact ordered outputs, including any explicit change output. It validates and reserves the selected outpoints but never adds inputs, creates or redirects change, alters an amount, changes output order, or splits/combines transactions.
+
+`ManualTransactionAttemptV1` records at least:
+
+- attempt ID, actor decision event, retry number, and optional parent-attempt ID;
+- UTXO snapshot ID/hash and every wallet-owned UTXO available at decision time;
+- selected outpoints and selected input values;
+- ordered requested outputs containing position, address, integer satoshis, declared purpose reference, `fresh`/`reused`/`external` address choice, and explicit change flag;
+- requested change address, value, and position, or an explicit no-change choice;
+- transaction-group and collaboration IDs so one-versus-several transaction choices and shared PSBTs remain attributable to the agent;
+- estimated and final vsize, fixed fee rate, required fee, submitted fee, and value-conservation result;
+- validation status, stable rejection code, retryability, and structured details;
+- PSBT handle and hash, final raw transaction, txid, and complete preflight/broadcast/mempool result.
+
+Raw scripts, RBF, CPFP, arbitrary RPC parameters, and wallet-generated fallback transactions are excluded.
 
 ## 20. Bitcoin RPC flow
 
@@ -565,15 +645,23 @@ sequenceDiagram
     participant G as Bitcoin gateway
     participant C as Core wallet/node
     participant R as Receiver
-    A->>E: TransactionPlan with exact inputs/outputs
-    E->>G: Actor-scoped create_psbt
-    G->>C: walletcreatefundedpsbt(add_inputs=false, fee_rate=1, replaceable=false)
-    C-->>G: PSBT, fee, change position
+    A->>E: Request owned UTXO snapshot
+    E->>G: Actor-scoped UTXO read
+    G-->>A: Canonically ordered factual UTXOs
+    A->>E: Estimate selected inputs and ordered output structure
+    E->>G: estimate_manual_transaction
+    G-->>A: Estimated vsize and exact required fee
+    A->>E: create_manual_psbt with exact inputs and outputs
+    E->>G: Validate ownership, values, fee, policy, and reserve
+    G->>C: createpsbt(exact inputs, exact outputs, replaceable=false)
+    G->>C: utxoupdatepsbt or walletprocesspsbt(sign=false, finalize=false)
+    G->>G: Verify unsigned inputs and outputs are unchanged
     G-->>E: Opaque PSBT artifact
     A->>E: Sign/finalize action
     E->>G: Sign owned PSBT
-    G->>C: walletprocesspsbt
+    G->>C: walletprocesspsbt(sign=true, finalize=false)
     G->>C: finalizepsbt
+    G->>G: Verify final structure, vsize, and exact 1 sat/vB fee
     G->>C: testmempoolaccept
     C-->>G: Allowed or structured rejection
     G->>C: sendrawtransaction
@@ -582,9 +670,11 @@ sequenceDiagram
     E-->>R: Payment accepted; delivery may proceed
 ~~~
 
-Core construction uses exact inputs, 1 sat/vB, replaceable=false, lockUnspents=true, P2WPKH change, and unconfirmed inputs where policy permits. Core's [funded-PSBT API](https://bitcoincore.org/en/doc/30.0.0/rpc/wallet/walletcreatefundedpsbt/) supports explicit inputs, fee rate, change policy, and unsafe-input inclusion.
+Core construction uses [`createpsbt`](https://bitcoincore.org/en/doc/30.0.0/rpc/rawtransactions/createpsbt/) with the exact selected inputs and ordered outputs, `replaceable=false`, P2WPKH only, and unconfirmed inputs where policy permits. [`utxoupdatepsbt`](https://bitcoincore.org/en/doc/30.0.0/rpc/rawtransactions/utxoupdatepsbt/) or non-signing [`walletprocesspsbt`](https://bitcoincore.org/en/doc/30.0.0/rpc/wallet/walletprocesspsbt/) may populate protocol metadata but must not alter the unsigned transaction. The baseline prohibits `walletcreatefundedpsbt`, `fundrawtransaction`, `send`, `sendmany`, and `sendtoaddress`.
 
-Failure codes distinguish insufficient funds, reserved/spent input, dust, invalid address, nonstandard transaction, fee mismatch, incomplete signature, mempool conflict, chain-limit rejection, broadcast race, and node outage.
+For every attempt, `sum(selected input sats) - sum(requested output sats)` must equal `required_fee_sats`, where the required fee is the deterministic P2WPKH vsize estimate multiplied by 1 sat/vB. After signing and finalization, the gateway decodes the raw transaction and verifies the exact inputs, output order, addresses, values, actual vsize, and fee again. Any difference or post-signing fee mismatch is rejected before broadcast; the gateway never repairs it. Reservations are released according to the failed-attempt policy, and only a new inhabitant model action may provide a correction.
+
+Stable failure codes include `input_not_owned`, `input_unavailable`, `input_reserved`, `insufficient_funds`, `non_p2wpkh_output`, `invalid_address`, `dust`, `value_mismatch`, `fee_mismatch`, `fee_mismatch_after_signing`, `rbf_forbidden`, `structure_mutated`, `incomplete_signature`, `nonstandard_transaction`, `mempool_rejected`, `mempool_conflict`, `chain_limit_rejected`, `broadcast_race`, and `node_unavailable`. Errors contain facts needed to understand the rejection but no suggested inputs, change strategy, privacy advice, or automatically corrected transaction.
 
 Closed-supply invariant:
 
@@ -613,7 +703,7 @@ Supported initial categories: social, economic, administrative, community, and t
 1. Agent submits a typed request with justification.
 2. Engine validates category and requester authority.
 3. Policy engine determines eligible outcomes and required resources.
-4. Administrator chooses only among eligible approve/deny/defer outcomes.
+4. The separate request adjudicator chooses only among eligible approve/deny/defer outcomes.
 5. Decision and justification are logged.
 6. Approved effects are queued for the next simulated day.
 7. Unsupported requests enter an emergent-capability backlog without changing code.
@@ -640,8 +730,10 @@ Every run manifest records:
 - Dependency lock hash.
 - Core version, official archive hash, base image digest, built image digest, and node settings.
 - Initial snapshot hash.
+- Bootstrap UTXO geometry identifier, exact values/outpoints/address set, and bootstrap-manifest hash.
 - Master seed and randomness algorithm version.
 - Model ID, provider endpoint, request parameters, prompt hashes, system fingerprint, generation IDs, token use, and actual/estimated cost.
+- Wallet-secret policy (`disabled`, `sealed_export`, and/or owner-available `inspect_plaintext`), every actual provider-exposure event, and the research data-handling profile.
 - Full model outputs and all nondeterministic external inputs in the private replay bundle.
 - TxPrivScore file hash and Boltzmann commit/patch/image hashes.
 - Event-log terminal hash and all export hashes.
@@ -667,9 +759,9 @@ Controls:
 - .env.example contains placeholders only.
 - Ignore .env, .env.* except examples, secrets/, runs/, wallets, Core data, SQLite, JSONL, PSBT, snapshots, keys, and backups.
 - Pin and run Gitleaks in pre-commit/CI.
-- Before any provider call, scan the complete prompt against known-secret fingerprints and secret-like patterns. Block the call on a match.
+- Before any provider call, scan the complete prompt against known-secret fingerprints and secret-like patterns. Block the call on a match unless it is the one actor-owned `inspect_plaintext` tool round authorized by run policy, ownership, and explicit exposure acknowledgement.
 - Redact authorization headers and secret fields at the HTTP client boundary.
-- Full prompt logging occurs only after the prompt passes secret scanning.
+- Full ordinary prompt logging occurs only after the prompt passes secret scanning. An authorized secret-inspection request is never written to ordinary prompt logs; if retention is required, it is encrypted inside the private replay bundle.
 - Public export uses schema allowlists, not text replacement alone.
 - Existing hardcoded legacy lab credentials should be rotated and audited in a separate approved remediation task.
 
@@ -698,15 +790,19 @@ Default output is one daily summary containing day, height, transaction count/vo
 
 Destructive reset/teardown commands require the run ID repeated as confirmation and never remove published exports automatically.
 
+The CLI is the first operational interface. A lightweight TUI may be added after the CLI contract is stable; no web interface is in the initial baseline.
+
 ## 27. Test strategy
 
 Required suites:
 
 - Unit tests for every domain transition, validator, projection, schema, metric, and error mapping.
 - Core integration tests for wallet creation, P2WPKH-only addresses, PSBT lifecycle, zero-conf chains, daily mining, raw export, and reset.
+- Manual-construction tests proving selected inputs, output order, values, address freshness/reuse, explicit change, vsize, and fee survive PSBT creation and signing unchanged; prohibited funding/send RPCs must fail the architecture test.
 - Docker build, digest, health, disposable-volume, and teardown tests.
 - Wallet ownership tests, including forged actor/wallet identifiers and cross-wallet PSBT attempts.
-- Secret-leak tests over prompts, logs, traces, reports, public exports, crash output, and HTTP exceptions.
+- Secret-leak tests over prompts, logs, traces, reports, public exports, crash output, and HTTP exceptions, plus owner-only `sealed_export`, disabled-policy denial, deliberate remote-inspection acknowledgement, encrypted retention, and cross-actor rejection.
+- Bootstrap-manifest tests for `four_split_40_30_20_10_v1`, exact allocation, version/hash recording, and seeded sensitivity geometries.
 - Deterministic event ordering, named randomness, replay, phase-freeze, snapshot restore, and clone tests.
 - Transaction and closed-money-supply conservation.
 - Inventory, capacity, delivery, tax, debt, and treasury conservation.
@@ -722,6 +818,7 @@ Critical invariants:
 
 - An actor never spends another actor's wallet.
 - The gateway never trusts an LLM-supplied principal.
+- The gateway never selects an input, creates or redirects change, changes an output, or substitutes a wallet-funded transaction in the baseline.
 - No economic Bitcoin appears after bootstrap except configured external events.
 - No inventory or service capacity becomes negative.
 - Delivery requires the configured economic precondition.
@@ -729,6 +826,7 @@ Critical invariants:
 - Administrator queries cannot alter event/state hashes.
 - Evaluator results cannot enter prompts or actions.
 - No secret appears in ordinary prompts or publishable artifacts.
+- Plaintext wallet material reaches a remote provider only through a deliberate, owner-authenticated, acknowledged `inspect_plaintext` action recorded in the run manifest; enabling the capability alone never exposes it.
 - Identical snapshot, config, seed, and recorded responses reproduce deterministic state and chain artifacts.
 
 ## 28. Experimental design
@@ -748,11 +846,12 @@ Controls:
 
 - Same exact inhabitant model/provider, prompts apart from treatment text, budgets, world configuration, prices, Core image, and initial UTXO geometry.
 - Trait profiles permuted independently of role/wealth.
-- Bootstrap transactions excluded from primary behavior metrics.
+- Bootstrap transactions excluded from primary behavior metrics, while the downstream behavioral effect of their geometry remains an explicit limitation and sensitivity factor.
 - Knowledge-probe suite run in a separate context before experiments and never inserted into inhabitant prompts.
 - Probe model understanding of address linkage, multi-input transactions, output roles, and public transaction graphs without contaminating experimental conversations.
 - Record agent explanations and the event evidence available when each explanation was produced.
 - Future conditions: expert deterministic government, expert-prompted government, other models, Core 31.1 policy, and no-government control.
+- UTXO-geometry sensitivity conditions: one UTXO per inhabitant, equal-sized sets, role-dependent counts, seeded randomized distributions, and simulated heterogeneous prehistory.
 
 ## 29. Metrics
 
@@ -800,7 +899,9 @@ Emergent behavior:
 | Direct RPC vs wallet service | Gateway only. No LLM or engine code receives unrestricted RPC. |
 | Free-form planning vs structured actions | Free-form communication plus strict typed action envelopes. |
 | Model nondeterminism vs replay | Record every response; exact replay never calls the model. |
-| Prompt logging vs secrets | Construct secret-free prompts, scan before sending/storing, and block on detection. |
+| Manual construction vs protocol complexity | Agents choose all observable transaction structure; deterministic code handles serialization, validation, and cryptography without funding or correction. |
+| Prompt logging vs secrets | Construct secret-free ordinary prompts and block accidental leaks. The sole remote-plaintext exception is deliberately invoked, owner-scoped, acknowledged, encrypted if retained, and recorded as a research condition. |
+| Controlled bootstrap vs shared fingerprint | Version `four_split_40_30_20_10_v1`, record it in every manifest, disclose downstream effects, and run later geometry sensitivity conditions. |
 | Closed supply vs coinbase | Technical wallet excluded; conservation includes cumulative fees and explicit external events. |
 | Autonomy vs consistency | Engine rejects impossible actions but permits economically poor choices. |
 | Zero-conf delivery vs conflicts | Deliver after mempool evidence; later invalidation creates a receivable and conflict event. |
@@ -825,7 +926,7 @@ Prefer actual OpenRouter usage.cost; prospective estimates use a dated versioned
 - Model/provider behavior may drift under the same identifier.
 - OpenRouter routing and provider implementations may differ.
 - Small population and synthetic institutions limit external validity.
-- Initial UTXO shape and declared bootstrap addresses affect observability.
+- Initial UTXO shape and declared bootstrap addresses affect early choices and all downstream graph structure; excluding bootstrap transactions from metrics does not remove that causal influence.
 - Fixed 1 sat/vB and one daily block remove real fee competition.
 - A deterministic engine may constrain behavior more than a real economy.
 - Missing/failed model calls create non-random attrition.
@@ -842,6 +943,8 @@ Mitigate through preregistration, primary/secondary outcome separation, stratifi
 
 Every phase updates project PROGRESS.md, stores evidence under docs/evidence/, changes no unrelated project, and stops at READY_FOR_REVIEW. The next phase begins only after explicit approval.
 
+Before Phase 1 or any later implementation begins, a planning-only run creates `docs/phases/phase-XX-<slug>.md` and stops at `PLAN_READY_FOR_REVIEW`. That document must specify objective, rationale, dependencies, exact ordered tasks, exact files, interfaces and schemas, RPC calls/endpoints, unit/integration/security/end-to-end tests, research invariants, failure cases, acceptance criteria, expected evidence, explicit non-goals, and rollback/recovery. Implementation requires explicit approval of that phase plan and of the preceding implementation phase. Phase 0 is the sole grandfathered phase because it was completed before this planning gate existed.
+
 ### Phase 0 — Project skeleton and canonical ownership
 
 - Objective: create the independent nested project and documentation surfaces.
@@ -857,8 +960,8 @@ Every phase updates project PROGRESS.md, stores evidence under docs/evidence/, c
 
 - Objective: establish secret/config boundaries before runtime work.
 - Files: .env.example, expanded .gitignore, .gitleaks.toml, config models, security tests.
-- Tasks: separate non-secret scenario config from credential files; enforce file modes; add redaction and secret scanner.
-- Tests: placeholder-only example, ignored secret paths, synthetic leak detection, no real credentials in fixtures.
+- Tasks: separate non-secret scenario config from credential files; enforce file modes; add redaction and secret scanner; define public-disable and private owner-access policy values for `sealed_export` and `inspect_plaintext` without implementing wallet access.
+- Tests: placeholder-only example, ignored secret paths, synthetic leak detection, no real credentials in fixtures, and configuration rejection for undeclared remote-secret exposure.
 - Invariants: no secrets committed or printed.
 - Acceptance: clean Gitleaks run and security-test report.
 - Non-goals/recovery: do not rotate or edit legacy credentials here.
@@ -879,8 +982,8 @@ Every phase updates project PROGRESS.md, stores evidence under docs/evidence/, c
 
 - Objective: make the gateway the sole RPC client and initialize closed supply.
 - Files: gateway RPC client/API, bootstrap service, supply manifest.
-- Tasks: create technical wallet; mine maturity blocks; create government/test wallets; distribute funds; checkpoint supply.
-- Tests: RPC errors, maturity, deterministic manifest, technical-wallet denial, supply equation.
+- Tasks: create technical wallet; mine maturity blocks; create government/test wallets; distribute funds with `four_split_40_30_20_10_v1`; checkpoint supply and version/hash the geometry manifest.
+- Tests: RPC errors, maturity, exact four-way allocation, deterministic geometry manifest, technical-wallet denial, supply equation.
 - Invariants: subsidy inaccessible; no LLM/Core credential coupling.
 - Acceptance: bootstrap manifest, block/UTXO evidence, supply check.
 - Recovery: rebuild from a disposable pre-bootstrap volume.
@@ -890,8 +993,8 @@ Every phase updates project PROGRESS.md, stores evidence under docs/evidence/, c
 
 - Objective: implement actor-scoped P2WPKH wallet capabilities.
 - Files: wallet service, capability middleware, wallet repository, ownership tests.
-- Tasks: encrypted wallets, bech32-only addresses, balance/UTXO/history, reservations, additional-wallet policy.
-- Tests: forged principals, cross-wallet reads/spends, concurrent reservation, non-P2WPKH rejection.
+- Tasks: encrypted wallets, bech32-only addresses, neutral canonically ordered balance/UTXO/history views, reservations, additional-wallet policy, and owner-only capability boundaries for later secret access.
+- Tests: forged principals, cross-wallet reads/spends/secret requests, concurrent reservation, non-P2WPKH rejection, and absence of input recommendations.
 - Invariants: no wallet name or passphrase accepted from an action.
 - Acceptance: isolation test matrix and gateway audit.
 - Recovery: restore bootstrap snapshot.
@@ -922,10 +1025,13 @@ Every phase updates project PROGRESS.md, stores evidence under docs/evidence/, c
 ### Phase 7 — PSBT, signing, broadcast, mempool, and mining
 
 - Objective: complete the standard transaction lifecycle.
-- Files: transaction-plan schemas, gateway PSBT service, mempool watcher, daily miner.
-- Tasks: exact inputs/outputs, fee/change, reservations, signing, finalization, preflight, broadcast, evidence, block.
-- Tests: success, dust, insufficient funds, conflicts, unsafe/unconfirmed input, chain limit, races, invalid signatures.
-- Invariants: fixed 1 sat/vB; RBF false; delivery only after mempool evidence.
+- Files: `ManualTransactionAttemptV1`, manual-estimate and PSBT services, mempool watcher, daily miner.
+- Tasks: exact agent-selected inputs and ordered outputs, explicit change, deterministic vsize/fee estimate, value validation, reservations, `createpsbt` construction, PSBT update/sign/finalize, structure revalidation, preflight, broadcast, evidence, block.
+- Tests: exact structure preservation, no-change and explicit-change cases, multi-recipient and multiple-transaction decisions, fresh/reused addresses, prohibited funding/send RPCs, dust, value/fee mismatch before and after signing, conflicts, unsafe/unconfirmed input, chain limit, races, invalid signatures.
+- Invariants: no automatic input selection or output/change mutation; exact 1 sat/vB; RBF false; delivery only after mempool evidence.
+- Required Phase 7 plan questions, to be resolved and explicitly approved before implementation:
+  1. How will exact 1 sat/vB handling account for final ECDSA signature-size variation without silently modifying agent-selected outputs?
+  2. How will repeated output addresses be represented or rejected given Bitcoin Core `createpsbt` output restrictions?
 - Acceptance: raw PSBT/transaction/block artifacts and conservation proof.
 - Recovery: release reservations or restore day snapshot.
 - Status: READY_FOR_REVIEW.
@@ -945,8 +1051,8 @@ Every phase updates project PROGRESS.md, stores evidence under docs/evidence/, c
 
 - Objective: add model calls without granting direct mutation.
 - Files: provider client, prompt compiler, AgentDecisionV1, budgets, recorded-response adapter.
-- Tasks: structured output, provider pinning, retries, usage/cost capture, secret preflight, replay mode.
-- Tests: malformed output, outages, timeouts, no fallback, fake client, accidental network-call guard.
+- Tasks: structured output, provider pinning, retries, usage/cost capture, default-deny secret preflight, narrowly authorized owner-secret inspection transport, replay mode.
+- Tests: malformed output, outages, timeouts, no fallback, fake client, accidental network-call guard, accidental-secret blocking, and explicit acknowledged secret-round isolation.
 - Invariants: every request accounted; no web/plugin use.
 - Acceptance: fixture-backed provider contract suite.
 - Recovery: disable live adapter and retain scripted mode.
@@ -1063,11 +1169,11 @@ Every phase updates project PROGRESS.md, stores evidence under docs/evidence/, c
 
 ### Phase 20 — Collaborative PSBTs and sealed backups
 
-- Objective: multi-party standard transactions and explicit high-risk backup handling.
+- Objective: multi-party manually specified transactions and explicit owner-scoped high-risk backup handling.
 - Files: PSBT collaboration state machine and secret-artifact vault.
-- Tasks: agreement, reservations, partial signatures, combine/finalize, timeout, sealed export.
-- Tests: mutation detection, unauthorized signature, abort, metadata exposure, no plaintext logs/prompts.
-- Invariants: P2WPKH only; backup plaintext never reaches remote models.
+- Tasks: explicit agreement, participant-selected inputs/outputs, reservations, partial signatures, combine/finalize, timeout, `WalletSecretAccessV1`, encrypted `sealed_export`, and deliberately invoked owner-only `inspect_plaintext` transport.
+- Tests: mutation detection, unauthorized signature, abort, metadata exposure, owner-only secret access, disabled public policy, encrypted artifact permissions, acknowledged remote exposure, ordinary-log redaction, and government/evaluator/administrator denial.
+- Invariants: P2WPKH only; ordinary prompts never contain backup plaintext; remote plaintext occurs only for an owner-authenticated and acknowledged action that is available under the private research policy and deliberately invoked.
 - Acceptance: two-party collaborative transaction and audited export request.
 - Recovery: release reservations and destroy incomplete temporary artifacts.
 - Status: READY_FOR_REVIEW.
@@ -1087,8 +1193,8 @@ Every phase updates project PROGRESS.md, stores evidence under docs/evidence/, c
 
 - Objective: execute the 2×2 matrix reproducibly.
 - Files: experiment definitions, probe suite, orchestrator, cost model, analysis exports.
-- Tasks: seed matrix, trait permutation, probes, provider metadata, missingness, pilot summaries.
-- Tests: condition isolation, prompt hash differences only where intended, no heuristic contamination.
+- Tasks: seed matrix, trait permutation, probes, provider metadata, missingness, pilot summaries, bootstrap-geometry manifesting, and versioned UTXO sensitivity conditions.
+- Tests: condition isolation, prompt hash differences only where intended, no heuristic contamination, exact baseline geometry reproduction, and deterministic sensitivity distributions.
 - Invariants: no cross-model fallback; pilot and confirmatory data separated.
 - Acceptance: dry run and one small pilot batch.
 - Recovery: resume from per-run snapshots; never overwrite results.
@@ -1098,7 +1204,7 @@ Every phase updates project PROGRESS.md, stores evidence under docs/evidence/, c
 
 - Objective: release-ready simulator and research package.
 - Files: architecture/methodology/data dictionary, public exporter, final evidence report.
-- Tasks: threat audit, secret scan, license review, clean-room replay, performance/cost review, anonymity/publication classification.
+- Tasks: threat audit, secret scan, license review, clean-room replay, performance/cost review, anonymity/publication classification, and ethics/data-handling review for intentional remote exposure of fictitious wallet secrets.
 - Tests: complete unit/integration/E2E/security suite; build from clean checkout; public-bundle scan.
 - Invariants: legacy projects unchanged; private artifacts excluded.
 - Acceptance: independent replay, checksum manifest, documented limitations, no unresolved high-risk findings.
@@ -1112,7 +1218,8 @@ Every phase updates project PROGRESS.md, stores evidence under docs/evidence/, c
 - RBF, CPFP, fee competition, and congestion.
 - Per-agent nodes and network-observation differences.
 - Lightning or off-chain barter conditions.
-- Local/open-weight models with agent-visible secret experiments.
+- Local/open-weight model comparisons that keep agent-visible secrets on researcher-controlled infrastructure.
+- Automatic coin-selection wallet behavior as a named control condition, never as the primary baseline.
 - Families or legally separate companies.
 - Deliberate adversarial/double-spend scenarios under a separate ethics/security design.
 - Web visualization.
@@ -1130,9 +1237,13 @@ Every phase updates project PROGRESS.md, stores evidence under docs/evidence/, c
 - [x] Core version and policy behavior chosen explicitly.
 - [x] Population, initial supply, economy, taxes, welfare, and vertical slice specified.
 - [x] Principal knowledge boundaries and tool contracts specified.
+- [x] Mandatory manual transaction construction and the no-wallet-fallback boundary specified.
+- [x] Actor-owned sealed export and deliberate private-baseline plaintext inspection specified without automatic exposure.
+- [x] Baseline UTXO geometry versioned with downstream limitations and sensitivity conditions.
 - [x] Persistence, exact replay, snapshots, exports, and secret classes specified.
 - [x] Experimental conditions, metrics, validity threats, and controls specified.
 - [x] Review-gated implementation phases defined.
+- [x] Dedicated phase-specific planning and approval required before Phase 1 or later implementation.
 - [x] Canonical plan materialized project-locally in Phase 0.
 - [ ] Phase 0 reviewed and approved.
 - [ ] Potentially exposed legacy lab credentials rotated in a separately authorized security task.
@@ -1144,4 +1255,4 @@ Every phase updates project PROGRESS.md, stores evidence under docs/evidence/, c
 - Implemented: Phase 0 project and test skeleton only.
 - Not implemented: simulator runtime and all Phase 1–23 behavior.
 - Current status: Phase 0 READY_FOR_REVIEW.
-- Next action: wait for explicit Phase 0 approval; do not start Phase 1 automatically.
+- Next action: wait for explicit Phase 0 approval; then prepare the Phase 1-specific plan in a planning-only run. Do not implement Phase 1 automatically.

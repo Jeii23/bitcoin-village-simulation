@@ -15,10 +15,18 @@ This project is an independent Python 3.12 research simulator for a Bitcoin-only
 - This is a separate nested project and Git repository.
 - `bitcoin-agent-project/` remains an xpub-only, watch-only, unsigned-PSBT system and is not a runtime dependency.
 - Signing-capable Bitcoin operations will exist only behind the village's actor-scoped gateway in later approved phases.
-- LLMs will not receive Bitcoin Core credentials, wallet passphrases, private keys, seed material, unrestricted RPC, shell access, or evaluator-only truth.
+- LLMs will not receive Bitcoin Core credentials, wallet passphrases, unrestricted RPC, shell access, evaluator-only truth, or routine wallet secrets. An owner-only plaintext backup inspection is allowed solely through a deliberately invoked and acknowledged high-risk action using fictitious regtest funds.
 - Existing shared analysis code is read through narrow, pinned adapters; it is not modified as part of this project unless separately approved.
 
 No simulator runtime, wallet, provider, persistence, Docker, or economy behavior has been implemented in Phase 0.
+
+## Locked baseline research controls
+
+- Inhabitants manually choose every transaction input and ordered output, including the existence, value, address, and position of change. The Bitcoin service may estimate, validate, serialize, sign, finalize, and broadcast, but it may not select inputs, create or modify change, repair an invalid proposal, or fall back to an automatically funded wallet transaction.
+- Manual construction concerns economic and observable transaction structure; the LLM does not serialize raw transactions, construct scripts, or perform cryptography.
+- The initial wallet geometry is versioned as `four_split_40_30_20_10_v1`. Its downstream effect remains a validity consideration even when bootstrap transactions are excluded from reported metrics.
+- Wallet seeds and private keys never enter prompts, memories, or routine tool responses automatically. The canonical private research baseline makes encrypted `sealed_export` and owner-only `inspect_plaintext` available, but no material is disclosed unless the owner deliberately invokes the high-risk action with ownership, actor-scoped authorization, and acknowledgement. Public or publishable scenarios may force access to `disabled`; any OpenRouter plaintext exposure is recorded in the run manifest and excluded from ordinary logs, summaries, memories, CLI output, and publishable datasets.
+- The baseline remains P2WPKH-only on Core 30.3 regtest, with an exact 1 sat/vB fee target, unconfirmed-input spending, zero-confirmation commercial acceptance after mempool evidence, no RBF or CPFP, and a closed economic supply.
 
 ## Canonical documents
 
@@ -37,14 +45,16 @@ The root `BITCOIN_VILLAGE_SIMULATION_PLAN.md` is a pointer to the project-local 
 
 Execute exactly one phase from `IMPLEMENTATION_PHASES.md` per run. Each phase must:
 
-1. stay inside its declared scope;
-2. add or update its evidence under `docs/evidence/`;
-3. update this project's `PROGRESS.md`;
-4. verify protected legacy projects remain unchanged when relevant;
-5. stop at `READY_FOR_REVIEW`;
-6. wait for Jaume's explicit approval before beginning the next phase.
+1. first receive a dedicated `docs/phases/phase-XX-<slug>.md` execution plan in a planning-only run;
+2. stop that plan at `PLAN_READY_FOR_REVIEW` and wait for explicit plan approval;
+3. stay inside its approved scope during a later implementation run;
+4. add or update its evidence under `docs/evidence/`;
+5. update this project's `PROGRESS.md`;
+6. verify protected legacy projects remain unchanged when relevant;
+7. stop implementation at `READY_FOR_REVIEW`; and
+8. wait for explicit implementation approval before preparing the next phase.
 
-An agent must never self-approve a phase.
+Phase 0 is grandfathered because it was implemented before the phase-specific planning requirement. An agent must never self-approve a plan or implementation phase. After Phase 0 approval, the next permitted action is to prepare the Phase 1 plan—not to implement Phase 1.
 
 ## Phase 0 development surface
 

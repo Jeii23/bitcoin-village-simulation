@@ -77,3 +77,45 @@ The existing Python 3.12 virtual environment is used only as a test runner becau
 ## Review gate
 
 Phase 0 stops at `READY_FOR_REVIEW`. Phase 1 is not eligible until explicit user approval.
+
+## 2026-07-16 refinement addendum
+
+### Scope
+
+This addendum records a documentation-only refinement of the already approved Phase 0 plan. The only modified files are:
+
+- `IMPLEMENTATION_PHASES.md`;
+- `README.md`;
+- `PROGRESS.md`; and
+- `docs/evidence/phase-00.md`.
+
+The root plan pointer, root workspace documents, dependencies, package source, tests, and unrelated projects remain unchanged. No file was staged or committed. The nested repository started from clean commit `ab07c5a38f7bc8fea0faf68b229369cb3d485389` on `main`; `/home/jaume/feina` is not itself a Git repository.
+
+### Clarifications recorded
+
+- Manual construction is mandatory. Inhabitants choose exact inputs and ordered outputs, including change, address freshness/reuse, transaction grouping, and collaboration. The mechanical service estimates and validates but never selects, funds, adjusts, repairs, or substitutes a transaction.
+- The planned RPC flow now uses exact `createpsbt` construction, PSBT metadata update, actor-scoped signing, finalization, post-signing structure/fee verification, mempool preflight, broadcast, and mempool evidence. Funding and convenience-send RPCs are prohibited in the baseline.
+- `ManualTransactionAttemptV1` records the decision-time UTXO snapshot, selected inputs, requested outputs and purposes, change choice, estimate, exact fee, validation/rejection, retries, PSBT/raw transaction, txid, and mempool result.
+- `WalletSecretAccessV1` distinguishes encrypted `sealed_export` from deliberate owner-only `inspect_plaintext`. The canonical private baseline makes both available without automatic disclosure; public or publishable scenarios may disable access; remote plaintext exposure requires owner authentication, deliberate acknowledgement, manifest recording, restricted retention, and ethics/data-handling documentation.
+- The controlled bootstrap is versioned as `four_split_40_30_20_10_v1`. Its downstream behavioral effect is explicit, and future one-UTXO, equal-size, role-dependent, seeded-random, and simulated-prehistory sensitivity conditions are required.
+- Phase 1 and every later phase require a dedicated `docs/phases/phase-XX-<slug>.md` plan, review, and explicit approval before implementation. Phase 0 is grandfathered. Phase 1 remains `NOT_STARTED`, and no Phase 1 plan or implementation file was created.
+
+### Validation
+
+- Package import: PASS; returned version `0.0.0`.
+- Existing Phase 0 pytest: PASS; `1 passed`.
+- Documentation consistency: PASS; the plan remains `APPROVED`, Phase 0 remains `READY_FOR_REVIEW`, the funded-wallet RPC is absent from the baseline execution flow, stale absolute remote-plaintext prohibitions are removed, and Phase 1 remains unstarted.
+- `git diff --check`: PASS.
+- Nested Git status: only the four intended documentation files are modified and unstaged on `main`; HEAD remains `ab07c5a38f7bc8fea0faf68b229369cb3d485389`.
+
+### Gate
+
+This refinement does not approve Phase 0 or authorize Phase 1. The next permitted activity after explicit Phase 0 approval is preparation of the Phase 1-specific plan in a planning-only run.
+
+## 2026-07-16 final refinement addendum
+
+- Private-baseline inhabitants may deliberately inspect their own plaintext simulated wallet backup material; enabling the capability does not expose it automatically.
+- Seeds and private keys remain absent from automatic prompts, memories, routine tool responses, ordinary logs, summaries, CLI output, and publishable datasets.
+- Ownership, actor-scoped authorization, explicit acknowledgement, institutional/cross-actor denial, optional public disablement, encrypted retention, and run-manifest recording remain mandatory.
+- The future Phase 7-specific plan must answer how exact 1 sat/vB survives final ECDSA signature-size variation without modifying chosen outputs and how repeated output addresses interact with `createpsbt` restrictions. These are unresolved planning questions, not Phase 0 implementation tasks.
+- Existing Phase 0 pytest and `git diff --check` pass after this clarification. Phase 1 remains unstarted, and only the four existing documentation files remain modified and unstaged.
