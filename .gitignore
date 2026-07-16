@@ -1,0 +1,10 @@
+# Phase 0 Python/build artifacts. Phase 1 will add the reviewed secret and run-artifact policy.
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+.venv/
