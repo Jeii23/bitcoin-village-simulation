@@ -175,3 +175,19 @@ No dependency pin, lock file, profile, Gitleaks configuration, policy value, arc
 The documented package import and dependency check pass under CPython `3.12.3` on Linux. The focused encoded-URL suite passes with `15 passed`, the combined scanner/redactor/security-focused run passes with `61 passed`, and the complete suite passes with `197 passed`. Gitleaks `8.30.0` installation canary, repository, history, staged, and pre-commit gates; whitespace checks; and exact five-path inspection are recorded in `docs/evidence/phase-01.md`.
 
 No approved plan, dependency version, lock file, profile, credential loader, Gitleaks configuration, policy value, architecture decision, or Phase 1 non-goal changed. Phase 1 remains `READY_FOR_REVIEW` and is not approved. Phase 2 implementation remains `NOT_STARTED`; its plan has not been prepared, and this correction run neither plans nor begins it.
+
+## 2026-07-17 — Phase 1 embedded encoded-URL sanitization hardened
+
+### Correction completed
+
+- Added shared case-insensitive extraction of embedded `http://` and `https://` candidates in log-like, exception, JSON-like, key-value, punctuation-delimited, and multi-URL strings.
+- Bounded extraction at 64 candidates and 64 KiB per candidate. Ambiguous and oversized candidates fail closed as complete candidate redactions; candidate-count overflow redacts the remaining uninspected region.
+- Reused the existing bounded URL-component canonicalizer for each span, preserved clean embedded URLs byte-for-byte, preserved surrounding non-sensitive text and punctuation, and rescanned every sanitized candidate before emission.
+- Replaced candidate text in scanner locations with fixed numeric URL indexes, so neither raw nor decoded secret-bearing URL text enters finding metadata.
+- Added 17 synthetic-only regressions covering ordinary prefixes and suffixes, JSON-like text, exceptions, f-string logs, multiple URLs, five trailing-punctuation forms, clean URL preservation, recognizable OpenRouter-shaped material, repeated encoding, ambiguous spans, oversized candidates, and candidate-count overflow.
+
+### Validation and gate
+
+The focused embedded-URL suite passes with `17 passed`, and the complete suite passes with `214 passed` under CPython `3.12.3` on Linux. The documented package import and dependency check pass. Gitleaks `8.30.0` installation canary, repository, history, staged, and pre-commit gates; whitespace checks; and exact five-path inspection are recorded in `docs/evidence/phase-01.md`.
+
+No approved plan, dependency version, lock file, profile, credential loader, Gitleaks configuration, wallet-secret policy, architecture decision, or Phase 1 non-goal changed. Phase 1 remains `READY_FOR_REVIEW` and is not approved. Phase 2 implementation remains `NOT_STARTED`; its plan has not been prepared, and this correction run neither plans nor begins it.

@@ -81,6 +81,20 @@ tests/unit/test_url_security.py
 
 No approved plan, dependency input or lock, scenario profile, credential loader, Gitleaks configuration or version, policy value, Phase 2 plan, or unrelated-project path changed. The approved Phase 1 architecture and non-goals remain intact.
 
+### Embedded encoded-URL correction
+
+The embedded encoded-URL correction began from a clean `main` at `1fa409a34c43a584f40daba3a951f9387d21e3f6`, four commits ahead of `origin/main`, with Phase 1 still `READY_FOR_REVIEW` and Phase 2 `NOT_STARTED`. It modifies exactly these five Phase 1 paths:
+
+```text
+PROGRESS.md
+docs/evidence/phase-01.md
+src/bitcoin_village/security/redaction.py
+src/bitcoin_village/security/secret_scan.py
+tests/unit/test_embedded_url_security.py
+```
+
+No approved plan, dependency input or lock, scenario profile, credential loader, Gitleaks configuration or version, wallet-secret policy, Phase 2 plan, or unrelated-project path changed. The approved Phase 1 architecture and non-goals remain intact.
+
 ## Validation platform
 
 | Property | Verified value |
@@ -141,7 +155,7 @@ The placeholder examples are tracked mode-`0644` documentation inputs and remain
 
 ## Secret scanning, redaction, logging, exceptions, and traces
 
-The 31-test existing redaction/scanner unit matrix, 15-test encoded-URL unit matrix, and 20-test integration boundary matrix passed. Verified behavior includes:
+The 31-test existing redaction/scanner unit matrix, 15-test encoded-URL unit matrix, 17-test embedded-URL unit matrix, and 20-test integration boundary matrix passed. Verified behavior includes:
 
 - HMAC-SHA-256 fingerprints keyed by a caller-provided run-local key;
 - finding objects expose category, secret-free structural location, rule ID, and keyed fingerprint only;
@@ -156,6 +170,9 @@ The 31-test existing redaction/scanner unit matrix, 15-test encoded-URL unit mat
 - shared, strict UTF-8 URL-component canonicalization across authority text, user information, path components, query names and values, fragments, and nested URLs, with at most four percent-decoding rounds and three nested-URL levels;
 - inspection of every decoded representation for registered values and recognizable credential patterns, including non-sensitive query values, while clean output reuses only the original raw encoded component;
 - fail-closed whole-component findings and placeholders for malformed percent triplets, decoded non-UTF-8 bytes, excessive component size, continued canonicalization after the decoding bound, and nested URLs beyond the nesting bound;
+- case-insensitive extraction of embedded `http://` and `https://` candidates from arbitrary text, with fixed indexed finding locations, hard textual delimiters, balanced closing-bracket handling, and preservation of surrounding punctuation and non-sensitive text;
+- a maximum of 64 embedded candidates and 64 KiB per candidate; ambiguous or oversized candidates are redacted completely, and candidate-count overflow redacts the remaining uninspected region rather than emitting it;
+- byte-for-byte preservation of clean embedded URLs and mandatory post-sanitization rescanning of unsafe candidates before any reconstructed URL is emitted;
 - explicit, idempotent logging installation that sanitizes logger name, pathname, filename, module, function, thread/process/task names, messages, arguments, structured extras, exception information, and stack information before emission, followed by redaction of the complete formatted string;
 - undecodable byte sequences produce an `opaque_binary` finding whose only material-derived metadata is a keyed HMAC fingerprint; redaction and `require_clean` fail closed;
 - scenario serialization cannot accept or contain credential objects or `SecretStr` values.
@@ -221,6 +238,7 @@ PYTHONPATH=src .venv/bin/python -c "import bitcoin_village; print(bitcoin_villag
 .venv/bin/python -m pytest -q tests/unit/test_credentials.py
 .venv/bin/python -m pytest -q tests/unit/test_redaction.py
 .venv/bin/python -m pytest -q tests/unit/test_url_security.py
+.venv/bin/python -m pytest -q tests/unit/test_embedded_url_security.py
 .venv/bin/python -m pytest -q tests/integration/test_configuration_boundary.py
 .venv/bin/python -m pytest -q tests/security
 .venv/bin/python -m pytest -q
@@ -241,10 +259,11 @@ Results:
 - Credential/POSIX units: PASS, `50 passed`.
 - Redaction/log/trace units: PASS, `31 passed`.
 - Encoded-URL scanner/redactor units: PASS, `15 passed`.
+- Embedded-URL scanner/redactor units: PASS, `17 passed`.
 - Configuration-boundary integration: PASS, `20 passed`.
 - Security/Gitleaks suite: PASS, `22 passed`.
 - Existing package-import test: PASS, `1 passed` as part of the full suite.
-- Complete Phase 1 pytest suite: PASS, `197 passed`.
+- Complete Phase 1 pytest suite: PASS, `214 passed`.
 - Gitleaks canary, repository, history, staged, and pre-commit gates: PASS in the required order.
 - `git diff --check` and `git diff --cached --check`: PASS.
 - Documentation status consistency and exact changed-path inspection: PASS.
@@ -275,6 +294,8 @@ For the review-hardening final gate, all 11 paths listed in the refinement scope
 
 For the encoded-URL correction final gate, all five paths listed in the correction scope are staged and there are no unstaged changes. Porcelain status consists only of four `M` entries and one `A` entry for those paths, and the exact staged path list is identical to the correction list. Post-commit cleanliness and the final commit object ID are verified after this evidence is committed and reported in the handoff.
 
+For the embedded encoded-URL correction final gate, all five paths listed in that correction scope are staged and there are no unstaged changes. Porcelain status consists only of four `M` entries and one `A` entry for those paths, and the exact staged path list is identical to the correction list. Post-commit cleanliness and the final commit object ID are verified after this evidence is committed and reported in the handoff.
+
 ## Known limitations
 
 - Credential loading is intentionally Linux/Python-3.12/POSIX-only. Windows, macOS, Windows-mounted WSL paths, and filesystems without enforceable ownership/mode semantics are unsupported and fail closed.
@@ -286,7 +307,7 @@ For the encoded-URL correction final gate, all five paths listed in the correcti
 ## Recovery procedure
 
 1. Preserve Phase 0 commits and evidence.
-2. Revert the Phase 1 encoded-URL correction, review-hardening, and original implementation commits in reverse order with normal Git reverts; do not rewrite history automatically.
+2. Revert the Phase 1 embedded encoded-URL correction, encoded-URL canonicalization correction, review-hardening, and original implementation commits in reverse order with normal Git reverts; do not rewrite history automatically.
 3. Never inspect, print, stage, delete, or overwrite any user-created ignored file under `secrets/` during recovery.
 4. Recreate the Python environment from `requirements.lock` if dependency recovery is needed.
 5. Reacquire only Gitleaks `v8.30.0` from the recorded official source, verify the official manifest checksum and installed binary checksum, then rerun the complete directory/stdin canary before trusting any clean scan.

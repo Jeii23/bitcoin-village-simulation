@@ -14,10 +14,17 @@ from pydantic import BaseModel, SecretStr
 
 _SAFE_CATEGORY_RE = re.compile(r"^[a-z][a-z0-9_.-]{0,63}$")
 _SAFE_LOCATION_KEY_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_.-]{0,63}$")
+_HTTP_URL_START_RE = re.compile(r"https?://", re.IGNORECASE)
 MAX_URL_CANONICALIZATION_ROUNDS: Final = 4
 _MAX_NESTED_URL_DEPTH: Final = 3
 _MAX_URL_COMPONENT_CHARS: Final = 64 * 1024
+_MAX_EMBEDDED_URL_CANDIDATES: Final = 64
+_MAX_EMBEDDED_URL_CHARS: Final = 64 * 1024
 _HEX_DIGITS: Final = frozenset("0123456789abcdefABCDEF")
+_EMBEDDED_URL_HARD_BOUNDARIES: Final = frozenset(
+    {'"', "'", "<", ">", "`", "\\", "{", "}"}
+)
+_EMBEDDED_URL_TRAILING_PUNCTUATION: Final = frozenset(".,;:!?")
 _SENSITIVE_KEYS = frozenset(
     {
         "access_token",
@@ -179,6 +186,19 @@ class _UrlComponentInspection:
         return not self.issues
 
 
+@dataclass(frozen=True, slots=True)
+class _UrlCandidate:
+    start: int
+    end: int
+    failure_rule: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class _UrlCandidateExtraction:
+    candidates: tuple[_UrlCandidate, ...]
+    overflow_start: int | None
+
+
 class SecretLeakError(RuntimeError):
     """A safe exception containing findings metadata but no plaintext."""
 
@@ -246,8 +266,9 @@ def structural_text_is_safe(text: str, registry: SecretRegistry) -> bool:
 
     if not isinstance(text, str):
         return False
-    return not _direct_secret_issues(text, registry) and not _inspect_url(
-        text, registry, nested_depth=0
+    return (
+        not _direct_secret_issues(text, registry)
+        and not _inspect_urls_in_text(text, registry, nested_depth=0)
     )
 
 
@@ -382,6 +403,97 @@ def _security_url(text: str) -> SplitResult | None:
     return parsed
 
 
+def _is_embedded_url_hard_boundary(character: str) -> bool:
+    return (
+        character.isspace()
+        or ord(character) < 0x20
+        or character in _EMBEDDED_URL_HARD_BOUNDARIES
+    )
+
+
+def _trim_url_candidate_end(text: str, start: int, end: int) -> int:
+    segment = text[start:end]
+    opening_counts = {
+        "(": segment.count("("),
+        "[": segment.count("["),
+    }
+    closing_counts = {
+        ")": segment.count(")"),
+        "]": segment.count("]"),
+    }
+    closing_pairs = {")": "(", "]": "["}
+
+    while end > start:
+        terminal = text[end - 1]
+        if terminal in _EMBEDDED_URL_TRAILING_PUNCTUATION:
+            end -= 1
+            continue
+        opening = closing_pairs.get(terminal)
+        if (
+            opening is not None
+            and closing_counts[terminal] > opening_counts[opening]
+        ):
+            closing_counts[terminal] -= 1
+            end -= 1
+            continue
+        break
+    return end
+
+
+def _find_url_candidates(text: str) -> _UrlCandidateExtraction:
+    candidates: list[_UrlCandidate] = []
+    consumed_until = 0
+    for match in _HTTP_URL_START_RE.finditer(text):
+        if match.start() < consumed_until:
+            continue
+        if len(candidates) >= _MAX_EMBEDDED_URL_CANDIDATES:
+            return _UrlCandidateExtraction(
+                candidates=tuple(candidates),
+                overflow_start=match.start(),
+            )
+
+        raw_end = match.end()
+        while raw_end < len(text) and not _is_embedded_url_hard_boundary(
+            text[raw_end]
+        ):
+            raw_end += 1
+        candidate_end = max(
+            match.end(),
+            _trim_url_candidate_end(text, match.start(), raw_end),
+        )
+        candidate_text = text[match.start() : candidate_end]
+        failure_rule: str | None = None
+        if raw_end - match.start() > _MAX_EMBEDDED_URL_CHARS:
+            failure_rule = "embedded-url-too-large-v1"
+        elif _security_url(candidate_text) is None:
+            failure_rule = "embedded-url-ambiguous-boundary-v1"
+        candidates.append(
+            _UrlCandidate(
+                start=match.start(),
+                end=candidate_end,
+                failure_rule=failure_rule,
+            )
+        )
+        consumed_until = raw_end
+
+    if not candidates and _security_url(text) is not None:
+        failure_rule = (
+            "embedded-url-too-large-v1"
+            if len(text) > _MAX_EMBEDDED_URL_CHARS
+            else None
+        )
+        candidates.append(
+            _UrlCandidate(
+                start=0,
+                end=len(text),
+                failure_rule=failure_rule,
+            )
+        )
+    return _UrlCandidateExtraction(
+        candidates=tuple(candidates), overflow_start=None
+    )
+
+
 def _raw_query_fields(query: str) -> tuple[tuple[str, str, bool], ...]:
     if not query:
         return ()
@@ -423,7 +535,11 @@ def _inspect_url_component(
     for variant in canonical.variants:
         for issue in _direct_secret_issues(variant, registry):
             _append_unique_issue(issues, issue)
-        if _security_url(variant) is None:
+        nested_candidates = _find_url_candidates(variant)
+        if (
+            not nested_candidates.candidates
+            and nested_candidates.overflow_start is None
+        ):
             continue
         if nested_depth >= _MAX_NESTED_URL_DEPTH:
             _append_unique_issue(
@@ -435,8 +551,10 @@ def _inspect_url_component(
                 ),
             )
             continue
-        for _suffix, issue in _inspect_url(
-            variant, registry, nested_depth=nested_depth + 1
+        for _suffix, issue in _inspect_urls_in_text(
+            variant,
+            registry,
+            nested_depth=nested_depth + 1,
         ):
             _append_unique_issue(issues, issue)
     return _UrlComponentInspection(
@@ -542,6 +660,47 @@ def _inspect_url(
     return tuple(located)
 
 
+def _inspect_urls_in_text(
+    text: str, registry: SecretRegistry, *, nested_depth: int
+) -> tuple[tuple[str, _SecretIssue], ...]:
+    extraction = _find_url_candidates(text)
+    located: list[tuple[str, _SecretIssue]] = []
+    for index, candidate in enumerate(extraction.candidates):
+        candidate_location = f"[url:{index}]"
+        if candidate.failure_rule is not None:
+            located.append(
+                (
+                    candidate_location,
+                    _SecretIssue(
+                        category="opaque_url_candidate",
+                        rule_id=candidate.failure_rule,
+                        material="embedded-url-candidate",
+                    ),
+                )
+            )
+            continue
+        candidate_text = text[candidate.start : candidate.end]
+        for suffix, issue in _inspect_url(
+            candidate_text, registry, nested_depth=nested_depth
+        ):
+            item = (candidate_location + suffix, issue)
+            if item not in located:
+                located.append(item)
+
+    if extraction.overflow_start is not None:
+        located.append(
+            (
+                "[url:overflow]",
+                _SecretIssue(
+                    category="opaque_url_candidate",
+                    rule_id="embedded-url-candidate-limit-v1",
+                    material="embedded-url-candidate-limit",
+                ),
+            )
+        )
+    return tuple(located)
+
+
 class SecretScanner:
     def scan(self, value: object, registry: SecretRegistry) -> SecretScanResult:
         matches: list[SecretMatch] = []
@@ -575,7 +734,7 @@ class SecretScanner:
                     issue.rule_id,
                     issue.material,
                 )
-            for suffix, issue in _inspect_url(
+            for suffix, issue in _inspect_urls_in_text(
                 text, registry, nested_depth=0
             ):
                 add_match(

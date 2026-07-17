@@ -15,6 +15,8 @@ from pydantic import BaseModel, SecretStr
 from .secret_scan import (
     SecretRegistry,
     _PATTERN_RULES,
+    _find_url_candidates,
+    _inspect_url,
     _inspect_url_component,
     _raw_query_fields,
     is_sensitive_key,
@@ -101,6 +103,40 @@ def _sanitize_url(text: str, registry: SecretRegistry) -> str:
     return urlunsplit((parsed.scheme, netloc, path, query, fragment))
 
 
+def _sanitize_urls_in_text(text: str, registry: SecretRegistry) -> str:
+    extraction = _find_url_candidates(text)
+    if not extraction.candidates and extraction.overflow_start is None:
+        return text
+
+    parts: list[str] = []
+    cursor = 0
+    for candidate in extraction.candidates:
+        parts.append(text[cursor : candidate.start])
+        candidate_text = text[candidate.start : candidate.end]
+        if candidate.failure_rule is not None:
+            safe_candidate = REDACTED
+        else:
+            candidate_issues = _inspect_url(
+                candidate_text, registry, nested_depth=0
+            )
+            safe_candidate = (
+                _sanitize_url(candidate_text, registry)
+                if candidate_issues
+                else candidate_text
+            )
+            if _inspect_url(safe_candidate, registry, nested_depth=0):
+                safe_candidate = REDACTED
+        parts.append(safe_candidate)
+        cursor = candidate.end
+
+    if extraction.overflow_start is not None:
+        parts.append(text[cursor : extraction.overflow_start])
+        parts.append(REDACTED)
+        return "".join(parts)
+    parts.append(text[cursor:])
+    return "".join(parts)
+
+
 def _redact_text(text: str, registry: SecretRegistry) -> str:
     sanitized = text
     for _label, plaintext in sorted(
@@ -113,7 +149,7 @@ def _redact_text(text: str, registry: SecretRegistry) -> str:
             lambda match, group=rule.secret_group: _replace_match_group(match, group),
             sanitized,
         )
-    sanitized = _sanitize_url(sanitized, registry)
+    sanitized = _sanitize_urls_in_text(sanitized, registry)
     return sanitized
 
 
