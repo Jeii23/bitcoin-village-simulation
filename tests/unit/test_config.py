@@ -265,15 +265,94 @@ def test_unsafe_yaml_shapes_are_rejected(
     assert caught.value.code == code
 
 
-def test_yaml_alias_limit_fails_before_schema_validation(tmp_path: Path) -> None:
+def test_yaml_alias_is_forbidden_before_schema_validation(tmp_path: Path) -> None:
     path = tmp_path / "aliases.yaml"
-    aliases = "\n".join(f"  - *safe" for _ in range(33))
-    path.write_text(f"anchor: &safe clean\naliases:\n{aliases}\n", encoding="utf-8")
+    path.write_text(
+        "anchor: &safe clean\naliases:\n  - *safe\n", encoding="utf-8"
+    )
 
     with pytest.raises(ScenarioConfigError) as caught:
         load_scenario_config(path)
 
-    assert caught.value.code == "yaml_alias_limit"
+    assert caught.value.code == "yaml_alias_forbidden"
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        "scenario_id: first\nscenario_id: second\n",
+        "root:\n  nested: first\n  nested: second\n",
+    ],
+)
+def test_duplicate_mapping_keys_are_rejected_at_every_level(
+    tmp_path: Path, content: str
+) -> None:
+    path = tmp_path / "duplicate.yaml"
+    path.write_text(content, encoding="utf-8")
+
+    with pytest.raises(ScenarioConfigError) as caught:
+        load_scenario_config(path)
+
+    assert caught.value.code == "duplicate_mapping_key"
+    assert "first" not in str(caught.value)
+    assert "second" not in str(caught.value)
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        "root: &root\n  self: *root\n",
+        "root: &root [*root]\n",
+        "base: &base\n  clean: value\nexpanded: *base\n",
+    ],
+)
+def test_recursive_and_expanding_aliases_are_rejected_without_recursion_error(
+    tmp_path: Path, content: str
+) -> None:
+    path = tmp_path / "recursive.yaml"
+    path.write_text(content, encoding="utf-8")
+
+    with pytest.raises(ScenarioConfigError) as caught:
+        load_scenario_config(path)
+
+    assert caught.value.code == "yaml_alias_forbidden"
+    assert "root" not in str(caught.value)
+
+
+@pytest.mark.parametrize(
+    ("content", "expected_code", "sensitive_fragment"),
+    [
+        ("unterminated: [syntheticParserSecret\n", "invalid_yaml", "syntheticParserSecret"),
+        (
+            "value: !syntheticTag syntheticConstructorSecret\n",
+            "invalid_yaml",
+            "syntheticConstructorSecret",
+        ),
+        ("value: &syntheticAnchor [*syntheticAnchor]\n", "yaml_alias_forbidden", "syntheticAnchor"),
+        (
+            "schema_version: scenario-config-v1\n"
+            "scenario_id: InvalidSyntheticValue\n"
+            "security: {}\n",
+            "schema_validation_failed",
+            "InvalidSyntheticValue",
+        ),
+    ],
+)
+def test_yaml_failures_are_sanitized_project_exceptions(
+    tmp_path: Path,
+    content: str,
+    expected_code: str,
+    sensitive_fragment: str,
+) -> None:
+    path = tmp_path / "sanitized-failure.yaml"
+    path.write_text(content, encoding="utf-8")
+
+    with pytest.raises(ScenarioConfigError) as caught:
+        load_scenario_config(path)
+
+    assert caught.value.code == expected_code
+    assert sensitive_fragment not in str(caught.value)
+    assert sensitive_fragment not in repr(caught.value)
 
 
 def test_configuration_is_frozen() -> None:

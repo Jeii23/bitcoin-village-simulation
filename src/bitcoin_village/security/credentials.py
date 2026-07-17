@@ -22,7 +22,9 @@ _ALL_CREDENTIAL_FIELDS: Final = (
     SIMULATOR_CREDENTIAL_FIELDS | BITCOIN_GATEWAY_CREDENTIAL_FIELDS
 )
 _SAFE_FIELD_RE = re.compile(r"^[A-Z][A-Z0-9_]{0,63}$")
-_SAFE_LOCATION_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+_SAFE_LOCATION_LABELS: Final = frozenset(
+    {"simulator-credentials", "bitcoin-gateway-credentials", "<credential-file>"}
+)
 _PLACEHOLDER_RE = re.compile(
     r"^(?:<[^>]+>|change(?:me|-me)|replace(?:me|-me)|your[-_].+|"
     r"example|placeholder|todo|x{3,})$",
@@ -43,6 +45,7 @@ class SecurityPlatformCapabilities:
     platform: str
     effective_uid: int
     descriptor_relative_open: bool
+    path_descriptors: bool
     nofollow: bool
     unix_permissions: bool
 
@@ -59,8 +62,14 @@ class CredentialSecurityError(RuntimeError):
         required_mode: int | None = None,
     ) -> None:
         self.code = code
-        self.field = field if field and _SAFE_FIELD_RE.fullmatch(field) else None
-        self.safe_location = safe_location
+        self.field = field if field in _ALL_CREDENTIAL_FIELDS else None
+        self.safe_location = (
+            safe_location
+            if safe_location in _SAFE_LOCATION_LABELS
+            else "<redacted-location>"
+            if safe_location is not None
+            else None
+        )
         self.required_mode = required_mode
         parts = [f"credential security failure ({code})"]
         if self.field is not None:
@@ -113,13 +122,21 @@ def require_supported_security_platform() -> SecurityPlatformCapabilities:
     if sys.version_info[:2] != (3, 12):
         raise UnsupportedSecurityPlatformError("python_3_12_required")
 
-    required_os_members = ("O_NOFOLLOW", "O_DIRECTORY", "fstat", "geteuid", "open")
-    if any(not hasattr(os, member) for member in required_os_members):
+    required_constants = ("O_PATH", "O_NOFOLLOW")
+    if any(
+        not isinstance(getattr(os, member, None), int)
+        or getattr(os, member) == 0
+        for member in required_constants
+    ):
+        raise UnsupportedSecurityPlatformError("required_posix_primitive_missing")
+    required_functions = ("close", "fstat", "geteuid", "open", "read")
+    if any(not callable(getattr(os, member, None)) for member in required_functions):
         raise UnsupportedSecurityPlatformError("required_posix_primitive_missing")
     if not hasattr(os, "supports_dir_fd") or os.open not in os.supports_dir_fd:
         raise UnsupportedSecurityPlatformError("descriptor_relative_open_unavailable")
-    if not callable(getattr(stat, "S_ISDIR", None)) or not callable(
-        getattr(stat, "S_ISREG", None)
+    if any(
+        not callable(getattr(stat, member, None))
+        for member in ("S_ISDIR", "S_ISLNK", "S_ISREG")
     ):
         raise UnsupportedSecurityPlatformError("file_type_checks_unavailable")
     if not hasattr(os.stat_result, "st_uid") or not hasattr(os.stat_result, "st_mode"):
@@ -136,57 +153,82 @@ def require_supported_security_platform() -> SecurityPlatformCapabilities:
         platform=sys.platform,
         effective_uid=effective_uid,
         descriptor_relative_open=True,
+        path_descriptors=True,
         nofollow=True,
         unix_permissions=True,
     )
 
 
-def _safe_location(path: Path) -> str:
-    name = path.name
-    if _SAFE_LOCATION_RE.fullmatch(name):
-        return name
-    return "<redacted-path>"
-
-
 def _raise_path_error(
-    code: str, path: Path, *, required_mode: int | None = None
+    code: str, safe_location: str, *, required_mode: int | None = None
 ) -> None:
     raise InsecureCredentialPathError(
         code,
-        safe_location=_safe_location(path),
+        safe_location=safe_location,
         required_mode=required_mode,
     )
 
 
-def _open_directory_without_symlinks(path: Path) -> int:
+def _path_descriptor_flags() -> int:
+    return os.O_PATH | os.O_NOFOLLOW | getattr(os, "O_CLOEXEC", 0)
+
+
+def _opened_metadata(fd: int, code: str, safe_location: str) -> os.stat_result:
+    try:
+        return os.fstat(fd)
+    except OSError:
+        raise InsecureCredentialPathError(
+            code, safe_location=safe_location
+        ) from None
+
+
+def _verify_opened_directory_component(
+    fd: int, safe_location: str
+) -> os.stat_result:
+    metadata = _opened_metadata(
+        fd, "directory_metadata_unavailable", safe_location
+    )
+    if stat.S_ISLNK(metadata.st_mode):
+        _raise_path_error("directory_symlink_forbidden", safe_location)
+    if not stat.S_ISDIR(metadata.st_mode):
+        _raise_path_error("path_component_not_directory", safe_location)
+    return metadata
+
+
+def _open_directory_without_symlinks(path: Path, safe_location: str) -> int:
     directory = path.parent
     if ".." in directory.parts:
-        _raise_path_error("path_traversal_forbidden", path)
+        _raise_path_error("path_traversal_forbidden", safe_location)
 
-    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
-    flags |= getattr(os, "O_CLOEXEC", 0)
+    flags = _path_descriptor_flags()
     absolute = directory.is_absolute()
     start = Path("/") if absolute else Path(".")
     try:
         current_fd = os.open(start, flags)
     except OSError:
         raise InsecureCredentialPathError(
-            "directory_open_failed", safe_location=_safe_location(path)
+            "directory_open_failed", safe_location=safe_location
         ) from None
 
-    parts = directory.parts[1:] if absolute else directory.parts
     try:
+        _verify_opened_directory_component(current_fd, safe_location)
+        parts = directory.parts[1:] if absolute else directory.parts
         for part in parts:
             if part in {"", "."}:
                 continue
             if part == ".." or "/" in part or "\x00" in part:
-                _raise_path_error("path_traversal_forbidden", path)
+                _raise_path_error("path_traversal_forbidden", safe_location)
             try:
                 next_fd = os.open(part, flags, dir_fd=current_fd)
             except OSError:
                 raise InsecureCredentialPathError(
-                    "directory_open_failed", safe_location=_safe_location(path)
+                    "directory_open_failed", safe_location=safe_location
                 ) from None
+            try:
+                _verify_opened_directory_component(next_fd, safe_location)
+            except BaseException:
+                os.close(next_fd)
+                raise
             os.close(current_fd)
             current_fd = next_fd
         return current_fd
@@ -195,63 +237,67 @@ def _open_directory_without_symlinks(path: Path) -> int:
         raise
 
 
-def _verify_directory(fd: int, path: Path, effective_uid: int) -> None:
-    try:
-        metadata = os.fstat(fd)
-    except OSError:
-        raise InsecureCredentialPathError(
-            "directory_metadata_unavailable", safe_location=_safe_location(path)
-        ) from None
-    if not stat.S_ISDIR(metadata.st_mode):
-        _raise_path_error("secret_directory_not_directory", path)
+def _verify_secret_directory(
+    fd: int, safe_location: str, effective_uid: int
+) -> None:
+    metadata = _verify_opened_directory_component(fd, safe_location)
     if metadata.st_uid != effective_uid:
-        _raise_path_error("secret_directory_wrong_owner", path)
+        _raise_path_error("secret_directory_wrong_owner", safe_location)
     if stat.S_IMODE(metadata.st_mode) != 0o700:
-        _raise_path_error("secret_directory_wrong_mode", path, required_mode=0o700)
+        _raise_path_error(
+            "secret_directory_wrong_mode", safe_location, required_mode=0o700
+        )
 
 
-def _verify_file(fd: int, path: Path, effective_uid: int) -> int:
-    try:
-        metadata = os.fstat(fd)
-    except OSError:
-        raise InsecureCredentialPathError(
-            "credential_metadata_unavailable", safe_location=_safe_location(path)
-        ) from None
+def _verify_file(fd: int, safe_location: str, effective_uid: int) -> int:
+    metadata = _opened_metadata(
+        fd, "credential_metadata_unavailable", safe_location
+    )
+    if stat.S_ISLNK(metadata.st_mode):
+        _raise_path_error("credential_symlink_forbidden", safe_location)
     if not stat.S_ISREG(metadata.st_mode):
-        _raise_path_error("credential_not_regular_file", path)
+        _raise_path_error("credential_not_regular_file", safe_location)
     if metadata.st_uid != effective_uid:
-        _raise_path_error("credential_file_wrong_owner", path)
+        _raise_path_error("credential_file_wrong_owner", safe_location)
     if stat.S_IMODE(metadata.st_mode) != 0o600:
-        _raise_path_error("credential_file_wrong_mode", path, required_mode=0o600)
+        _raise_path_error(
+            "credential_file_wrong_mode", safe_location, required_mode=0o600
+        )
     if metadata.st_nlink != 1:
-        _raise_path_error("credential_file_link_count", path)
+        _raise_path_error("credential_file_link_count", safe_location)
     if metadata.st_size < 0 or metadata.st_size > MAX_CREDENTIAL_FILE_BYTES:
-        _raise_path_error("credential_file_too_large", path)
+        _raise_path_error("credential_file_too_large", safe_location)
     return metadata.st_size
 
 
-def _read_verified_file(path: Path) -> bytes:
+def _read_verified_file(path: Path, safe_location: str) -> bytes:
     capabilities = require_supported_security_platform()
     if "\x00" in os.fspath(path) or path.name in {"", ".", ".."}:
-        _raise_path_error("invalid_credential_path", path)
+        _raise_path_error("invalid_credential_path", safe_location)
     if ".." in path.parts:
-        _raise_path_error("path_traversal_forbidden", path)
+        _raise_path_error("path_traversal_forbidden", safe_location)
 
-    directory_fd = _open_directory_without_symlinks(path)
+    directory_fd = _open_directory_without_symlinks(path, safe_location)
     try:
-        _verify_directory(directory_fd, path, capabilities.effective_uid)
+        _verify_secret_directory(
+            directory_fd, safe_location, capabilities.effective_uid
+        )
         file_flags = os.O_RDONLY | os.O_NOFOLLOW | getattr(os, "O_CLOEXEC", 0)
         file_flags |= getattr(os, "O_NONBLOCK", 0)
         try:
             file_fd = os.open(path.name, file_flags, dir_fd=directory_fd)
         except OSError as exc:
-            code = "credential_symlink_forbidden" if exc.errno == errno.ELOOP else "credential_open_failed"
+            code = (
+                "credential_symlink_forbidden"
+                if exc.errno == errno.ELOOP
+                else "credential_open_failed"
+            )
             raise InsecureCredentialPathError(
-                code, safe_location=_safe_location(path)
+                code, safe_location=safe_location
             ) from None
         try:
             expected_size = _verify_file(
-                file_fd, path, capabilities.effective_uid
+                file_fd, safe_location, capabilities.effective_uid
             )
             chunks: list[bytes] = []
             total = 0
@@ -260,16 +306,18 @@ def _read_verified_file(path: Path) -> bytes:
                     chunk = os.read(file_fd, min(8192, MAX_CREDENTIAL_FILE_BYTES + 1 - total))
                 except OSError:
                     raise InsecureCredentialPathError(
-                        "credential_read_failed", safe_location=_safe_location(path)
+                        "credential_read_failed", safe_location=safe_location
                     ) from None
                 if not chunk:
                     break
                 chunks.append(chunk)
                 total += len(chunk)
                 if total > MAX_CREDENTIAL_FILE_BYTES:
-                    _raise_path_error("credential_file_too_large", path)
+                    _raise_path_error("credential_file_too_large", safe_location)
             if total != expected_size:
-                _raise_path_error("credential_file_changed_during_read", path)
+                _raise_path_error(
+                    "credential_file_changed_during_read", safe_location
+                )
             return b"".join(chunks)
         finally:
             os.close(file_fd)
@@ -333,8 +381,9 @@ def _load_credentials(
     path: Path,
     model_type: type[CredentialModel],
     allowed_fields: frozenset[str],
+    safe_location: str,
 ) -> CredentialModel:
-    raw = _read_verified_file(Path(path))
+    raw = _read_verified_file(Path(path), safe_location)
     values = _parse_credential_assignments(raw, allowed_fields)
     try:
         return model_type.model_validate(values)
@@ -344,7 +393,10 @@ def _load_credentials(
 
 def load_simulator_credentials(path: Path) -> SimulatorCredentialsV1:
     return _load_credentials(
-        path, SimulatorCredentialsV1, SIMULATOR_CREDENTIAL_FIELDS
+        path,
+        SimulatorCredentialsV1,
+        SIMULATOR_CREDENTIAL_FIELDS,
+        "simulator-credentials",
     )
 
 
@@ -353,6 +405,7 @@ def load_bitcoin_gateway_credentials(path: Path) -> BitcoinGatewayCredentialsV1:
         path,
         BitcoinGatewayCredentialsV1,
         BITCOIN_GATEWAY_CREDENTIAL_FIELDS,
+        "bitcoin-gateway-credentials",
     )
 
 

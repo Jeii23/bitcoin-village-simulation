@@ -143,3 +143,19 @@ The package import, complete pytest suite, profile/configuration matrix, credent
 ### Gate
 
 Phase 1 stops at `READY_FOR_REVIEW`. Phase 2 implementation remains `NOT_STARTED`, its plan has not been prepared, and neither planning nor implementation of Phase 2 is authorized in this run.
+
+## 2026-07-17 — Phase 1 review security boundaries hardened
+
+### Corrections completed
+
+- Replaced directory traversal based on `O_DIRECTORY | O_NOFOLLOW` with descriptor-relative `O_PATH | O_NOFOLLOW` traversal, `fstat` classification of every opened component, explicit symlink/non-directory rejection, fixed credential-scope error locations, and fail-closed handling when required primitives are absent.
+- Replaced alias-tolerant YAML loading with an unambiguous safe loader that rejects duplicate keys at every level, rejects every alias before construction, and converts parser, constructor, recursion, and schema failures into sanitized `ScenarioConfigError` codes.
+- Sanitized standard and custom `LogRecord` metadata plus the final formatted output; secret-bearing mapping, model/dataclass-field, header, query, and scanner-location labels now use deterministic safe placeholders.
+- Classified every undecodable byte sequence as opaque sensitive material with keyed HMAC metadata only; redaction and `require_clean` therefore fail closed.
+- Added deterministic regression coverage for the observed directory-`O_NOFOLLOW` behavior, no-read-before-rejection, ambiguous/recursive YAML, complete log metadata, secret-bearing structural labels and filenames, and undecodable bytes.
+
+### Validation and gate
+
+The package import and dependency check pass. The complete suite passes with `182 passed`: configuration `58`, credential/POSIX `50`, scanner/redaction/logging `31`, integration `20`, security/Gitleaks `22`, and the existing package-import test `1`. Gitleaks `8.30.0` canary, repository, history, staged, and pre-commit gates; whitespace checks; and exact changed-path inspection are recorded in `docs/evidence/phase-01.md`.
+
+No dependency pin, lock file, profile, Gitleaks configuration, policy value, architecture decision, or Phase 1 non-goal changed. Phase 1 remains `READY_FOR_REVIEW` and is not approved. Phase 2 implementation remains `NOT_STARTED`; its plan has not been prepared, and this correction run neither plans nor begins it.

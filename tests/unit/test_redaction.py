@@ -3,7 +3,9 @@ from __future__ import annotations
 import io
 import logging
 import secrets
-from dataclasses import dataclass
+import sys
+from collections.abc import Callable
+from dataclasses import dataclass, make_dataclass
 
 import pytest
 from pydantic import BaseModel, ConfigDict, SecretStr
@@ -14,6 +16,7 @@ from bitcoin_village.security.redaction import (
     REDACTION_FAILED,
     UNSUPPORTED_REDACTED,
     Redactor,
+    SanitizingFormatter,
     format_sanitized_trace,
     install_sanitizing_logging,
     sanitize_exception,
@@ -140,6 +143,99 @@ def test_require_clean_raises_sanitized_exception() -> None:
     assert secret not in str(caught.value)
     assert secret not in repr(caught.value)
     assert "registered" in str(caught.value)
+
+
+def test_scanner_and_redactor_sanitize_registered_mapping_keys_and_locations() -> None:
+    secret = "syntheticKey" + secrets.token_hex(16)
+    registry = _registry(secret)
+    value = {secret: "visible", "outer": {"prefix" + secret: "nested"}}
+
+    result = SecretScanner().scan(value, registry)
+    first = Redactor().sanitize(value, registry)
+    second = Redactor().sanitize(value, registry)
+
+    assert result.clean is False
+    assert all(secret not in match.location for match in result.matches)
+    assert all(secret not in match.category for match in result.matches)
+    assert secret not in repr(result)
+    assert secret not in repr(first)
+    assert first == second
+    assert "redacted_key_0" in first
+    assert "redacted_key_0" in first["outer"]
+
+
+def test_recognizable_secret_pattern_in_mapping_key_is_not_preserved() -> None:
+    patterned_key = "sk-" + "or-v1-" + secrets.token_urlsafe(24)
+    registry = SecretRegistry(secrets.token_bytes(32))
+
+    result = SecretScanner().scan({patterned_key: "visible"}, registry)
+    sanitized = Redactor().sanitize({patterned_key: "visible"}, registry)
+
+    assert result.clean is False
+    assert all(patterned_key not in match.location for match in result.matches)
+    assert patterned_key not in repr(result)
+    assert patterned_key not in repr(sanitized)
+    assert sanitized == {"redacted_key_0": "visible"}
+
+
+def test_dynamic_dataclass_field_name_is_treated_as_structural_input() -> None:
+    secret = "syntheticField" + secrets.token_hex(16)
+    registry = _registry(secret)
+    dynamic_type = make_dataclass("DynamicSecretField", [(secret, str)])
+    value = dynamic_type("visible")
+
+    result = SecretScanner().scan(value, registry)
+    sanitized = Redactor().sanitize(value, registry)
+
+    assert result.clean is False
+    assert all(secret not in match.location for match in result.matches)
+    assert secret not in repr(result)
+    assert secret not in repr(sanitized)
+    assert sanitized == {"redacted_field_0": "visible"}
+
+
+def test_registered_secret_in_header_name_uses_safe_placeholder() -> None:
+    secret = "syntheticHeader" + secrets.token_hex(16)
+    registry = _registry(secret)
+
+    first = sanitize_headers({secret: "visible"}, registry)
+    second = sanitize_headers({secret: "visible"}, registry)
+
+    assert first == second == {"redacted_header_0": "visible"}
+    assert secret not in repr(first)
+
+
+@pytest.mark.parametrize(
+    "raw_factory",
+    [
+        lambda secret: secret.encode("utf-8") + b"\xff",
+        lambda _secret: b"OPENROUTER_"
+        + b"API_KEY=synthetic-pattern-value"
+        + b"\xff",
+        lambda _secret: b"\xff\xfe\x80",
+    ],
+)
+def test_undecodable_bytes_fail_closed_without_raw_material(
+    raw_factory: Callable[[str], bytes],
+) -> None:
+    secret = _synthetic("opaque-binary")
+    registry = _registry(secret)
+    raw = raw_factory(secret)
+
+    result = SecretScanner().scan(raw, registry)
+    sanitized = Redactor().sanitize(raw, registry)
+
+    assert result.clean is False
+    assert result.categories == ("opaque_binary",)
+    assert all(match.rule_id == "undecodable-bytes-v1" for match in result.matches)
+    assert all(len(match.fingerprint.digest) == 64 for match in result.matches)
+    assert secret not in repr(result)
+    assert "\\xff" not in repr(result)
+    assert sanitized == REDACTED.encode("ascii")
+    with pytest.raises(SecretLeakError) as caught:
+        SecretScanner().require_clean(raw, registry)
+    assert secret not in str(caught.value)
+    assert "\\xff" not in str(caught.value)
 
 
 def test_redactor_preserves_container_shape_without_mutating_source() -> None:
@@ -290,6 +386,83 @@ def test_logging_filter_sanitizes_message_args_extras_and_exception() -> None:
     assert REDACTED in output
     assert "Sanitized traceback" in output
     assert "frame locals omitted" in output
+
+
+def test_logging_sanitizes_every_formatted_metadata_field_and_final_bytes() -> None:
+    secret = "syntheticLogMetadata" + secrets.token_hex(16)
+    registry = _registry(secret)
+    stream = io.StringIO()
+    handler = logging.StreamHandler(stream)
+    handler.setFormatter(
+        logging.Formatter(
+            "%(name)s|%(pathname)s|%(filename)s|%(module)s|%(funcName)s|"
+            "%(thread)s|%(threadName)s|%(process)s|%(processName)s|"
+            "%(taskName)s|%(custom)s|%(message)s|%(stack_info)s"
+        )
+    )
+    logger = logging.getLogger("metadata-" + secret)
+    logger.handlers.clear()
+    logger.propagate = False
+    logger.setLevel(logging.INFO)
+    logger.addHandler(handler)
+    install_sanitizing_logging(logger, registry)
+
+    try:
+        raise RuntimeError("exception-" + secret)
+    except RuntimeError:
+        exception_info = sys.exc_info()
+
+    record = logging.LogRecord(
+        name=logger.name,
+        level=logging.INFO,
+        pathname="pathname-" + secret,
+        lineno=1,
+        msg="message=%s",
+        args=(secret,),
+        exc_info=exception_info,
+        func="function-" + secret,
+        sinfo="stack-" + secret,
+    )
+    record.filename = "filename-" + secret
+    record.module = "module-" + secret
+    record.thread = secret
+    record.threadName = "thread-" + secret
+    record.process = secret
+    record.processName = "process-" + secret
+    record.taskName = "task-" + secret
+    record.custom = {"label": secret}
+
+    handler.handle(record)
+
+    output = stream.getvalue()
+    assert "|" in output
+    assert REDACTED in output
+    assert "Sanitized traceback" in output
+    assert secret not in output
+    assert secret.encode("utf-8") not in output.encode("utf-8")
+
+
+def test_final_formatter_redacts_even_without_filter_pass() -> None:
+    secret = "syntheticFinalFormat" + secrets.token_hex(16)
+    registry = _registry(secret)
+    record = logging.LogRecord(
+        name="logger-" + secret,
+        level=logging.INFO,
+        pathname="safe.py",
+        lineno=1,
+        msg="visible",
+        args=(),
+        exc_info=None,
+    )
+    formatter = SanitizingFormatter(
+        registry, fmt="%(name)s :: %(message)s"
+    )
+
+    output = formatter.format(record)
+
+    assert " :: visible" in output
+    assert REDACTED in output
+    assert secret not in output
 
 
 def test_logging_installation_is_idempotent() -> None:

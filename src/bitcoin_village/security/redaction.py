@@ -12,7 +12,12 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from pydantic import BaseModel, SecretStr
 
-from .secret_scan import SecretRegistry, _PATTERN_RULES, is_sensitive_key
+from .secret_scan import (
+    SecretRegistry,
+    _PATTERN_RULES,
+    is_sensitive_key,
+    structural_text_is_safe,
+)
 
 REDACTED = "[REDACTED]"
 UNSUPPORTED_REDACTED = "[UNSUPPORTED_REDACTED]"
@@ -20,31 +25,6 @@ REDACTION_FAILED = "[REDACTION_FAILED]"
 CYCLIC_REDACTED = "[CYCLIC_REDACTED]"
 
 _SAFE_MAPPING_KEY_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_.-]{0,127}$")
-_STANDARD_LOG_RECORD_FIELDS = frozenset(
-    {
-        "name",
-        "msg",
-        "args",
-        "levelname",
-        "levelno",
-        "pathname",
-        "filename",
-        "module",
-        "exc_info",
-        "exc_text",
-        "stack_info",
-        "lineno",
-        "funcName",
-        "created",
-        "msecs",
-        "relativeCreated",
-        "thread",
-        "threadName",
-        "processName",
-        "process",
-        "taskName",
-    }
-)
 
 
 def _replace_match_group(match: re.Match[str], group: int) -> str:
@@ -54,7 +34,7 @@ def _replace_match_group(match: re.Match[str], group: int) -> str:
     return whole[: start - whole_start] + REDACTED + whole[end - whole_start :]
 
 
-def _sanitize_url(text: str) -> str:
+def _sanitize_url(text: str, registry: SecretRegistry) -> str:
     try:
         parsed = urlsplit(text)
     except ValueError:
@@ -69,8 +49,18 @@ def _sanitize_url(text: str) -> str:
         netloc = REDACTED + "@" + netloc
 
     query_items: list[tuple[str, str]] = []
-    for key, value in parse_qsl(parsed.query, keep_blank_values=True):
-        query_items.append((key, REDACTED if is_sensitive_key(key) else value))
+    for index, (key, value) in enumerate(
+        parse_qsl(parsed.query, keep_blank_values=True)
+    ):
+        safe_key = (
+            key
+            if _SAFE_MAPPING_KEY_RE.fullmatch(key)
+            and structural_text_is_safe(key, registry)
+            else f"redacted_query_{index}"
+        )
+        query_items.append(
+            (safe_key, REDACTED if is_sensitive_key(key) else value)
+        )
     query = urlencode(query_items)
     return urlunsplit((parsed.scheme, netloc, parsed.path, query, parsed.fragment))
 
@@ -87,8 +77,27 @@ def _redact_text(text: str, registry: SecretRegistry) -> str:
             lambda match, group=rule.secret_group: _replace_match_group(match, group),
             sanitized,
         )
-    sanitized = _sanitize_url(sanitized)
+    sanitized = _sanitize_url(sanitized, registry)
     return sanitized
+
+
+def _can_preserve_structural_key(
+    key: object, registry: SecretRegistry
+) -> bool:
+    return bool(
+        isinstance(key, str)
+        and _SAFE_MAPPING_KEY_RE.fullmatch(key)
+        and structural_text_is_safe(key, registry)
+    )
+
+
+def _safe_placeholder(
+    prefix: str, index: int, reserved: set[str], used: set[str]
+) -> str:
+    candidate = f"{prefix}_{index}"
+    while candidate in reserved or candidate in used:
+        candidate += "_"
+    return candidate
 
 
 class Redactor:
@@ -107,9 +116,10 @@ class Redactor:
             return REDACTED
         if isinstance(value, str):
             return _redact_text(value, registry)
-        if isinstance(value, bytes):
+        if isinstance(value, (bytes, bytearray, memoryview)):
+            raw = bytes(value)
             try:
-                text = value.decode("utf-8", errors="strict")
+                text = raw.decode("utf-8", errors="strict")
             except UnicodeDecodeError:
                 return REDACTED.encode("ascii")
             return _redact_text(text, registry).encode("utf-8")
@@ -121,11 +131,22 @@ class Redactor:
 
         if isinstance(value, Mapping):
             sanitized_mapping: dict[str, object] = {}
+            reserved = {
+                key
+                for key in value
+                if isinstance(key, str)
+                and _can_preserve_structural_key(key, registry)
+            }
             for index, (key, child) in enumerate(value.items()):
                 safe_key = (
                     key
-                    if isinstance(key, str) and _SAFE_MAPPING_KEY_RE.fullmatch(key)
-                    else f"redacted_key_{index}"
+                    if _can_preserve_structural_key(key, registry)
+                    else _safe_placeholder(
+                        "redacted_key",
+                        index,
+                        reserved,
+                        set(sanitized_mapping),
+                    )
                 )
                 if isinstance(key, str) and is_sensitive_key(key):
                     sanitized_mapping[safe_key] = REDACTED
@@ -135,9 +156,25 @@ class Redactor:
 
         if isinstance(value, BaseModel):
             sanitized_model: dict[str, object] = {}
-            for field_name in type(value).model_fields:
+            field_names = tuple(type(value).model_fields)
+            reserved = {
+                field_name
+                for field_name in field_names
+                if _can_preserve_structural_key(field_name, registry)
+            }
+            for index, field_name in enumerate(field_names):
                 child = getattr(value, field_name)
-                sanitized_model[field_name] = (
+                safe_field_name = (
+                    field_name
+                    if _can_preserve_structural_key(field_name, registry)
+                    else _safe_placeholder(
+                        "redacted_field",
+                        index,
+                        reserved,
+                        set(sanitized_model),
+                    )
+                )
+                sanitized_model[safe_field_name] = (
                     REDACTED
                     if is_sensitive_key(field_name)
                     else self._sanitize(child, registry, seen)
@@ -146,9 +183,25 @@ class Redactor:
 
         if is_dataclass(value) and not isinstance(value, type):
             sanitized_dataclass: dict[str, object] = {}
-            for field in fields(value):
+            dataclass_fields = fields(value)
+            reserved = {
+                field.name
+                for field in dataclass_fields
+                if _can_preserve_structural_key(field.name, registry)
+            }
+            for index, field in enumerate(dataclass_fields):
                 child = getattr(value, field.name)
-                sanitized_dataclass[field.name] = (
+                safe_field_name = (
+                    field.name
+                    if _can_preserve_structural_key(field.name, registry)
+                    else _safe_placeholder(
+                        "redacted_field",
+                        index,
+                        reserved,
+                        set(sanitized_dataclass),
+                    )
+                )
+                sanitized_dataclass[safe_field_name] = (
                     REDACTED
                     if is_sensitive_key(field.name)
                     else self._sanitize(child, registry, seen)
@@ -172,16 +225,24 @@ class Redactor:
 
 
 def sanitize_headers(
-    headers: Mapping[str, object], registry: SecretRegistry
+    headers: Mapping[object, object], registry: SecretRegistry
 ) -> dict[str, object]:
     redactor = Redactor()
     sanitized: dict[str, object] = {}
     try:
+        reserved = {
+            key
+            for key in headers
+            if isinstance(key, str)
+            and _can_preserve_structural_key(key, registry)
+        }
         for index, (key, value) in enumerate(headers.items()):
             safe_key = (
                 key
-                if isinstance(key, str) and _SAFE_MAPPING_KEY_RE.fullmatch(key)
-                else f"redacted_header_{index}"
+                if _can_preserve_structural_key(key, registry)
+                else _safe_placeholder(
+                    "redacted_header", index, reserved, set(sanitized)
+                )
             )
             sanitized[safe_key] = (
                 REDACTED
@@ -223,7 +284,9 @@ def sanitize_exception(
     exc: BaseException, registry: SecretRegistry
 ) -> SanitizedException:
     exception_type = type(exc).__name__
-    if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,127}", exception_type):
+    if not re.fullmatch(
+        r"[A-Za-z_][A-Za-z0-9_]{0,127}", exception_type
+    ) or not structural_text_is_safe(exception_type, registry):
         exception_type = "Exception"
     try:
         arguments = object.__getattribute__(exc, "args")
@@ -267,15 +330,6 @@ class SanitizingLogFilter(logging.Filter):
 
     def filter(self, record: logging.LogRecord) -> bool:
         try:
-            record.msg = self._redactor.sanitize(record.msg, self._registry)
-            record.args = self._redactor.sanitize(record.args, self._registry)
-            if record.args == REDACTION_FAILED or record.args == UNSUPPORTED_REDACTED:
-                record.args = ()
-            for key in tuple(record.__dict__):
-                if key not in _STANDARD_LOG_RECORD_FIELDS and not key.startswith("_sanitized"):
-                    record.__dict__[key] = self._redactor.sanitize(
-                        record.__dict__[key], self._registry
-                    )
             if record.exc_info is not None:
                 exception = record.exc_info[1]
                 record._sanitized_trace = (
@@ -285,9 +339,17 @@ class SanitizingLogFilter(logging.Filter):
                 )
             record.exc_info = None
             record.exc_text = None
-            if record.stack_info is not None:
-                record.stack_info = _safe_render(
-                    self._redactor.sanitize(record.stack_info, self._registry)
+            record.msg = self._redactor.sanitize(record.msg, self._registry)
+            record.args = self._redactor.sanitize(record.args, self._registry)
+            if record.args == REDACTION_FAILED or record.args == UNSUPPORTED_REDACTED:
+                record.args = ()
+            for key in tuple(record.__dict__):
+                if key in {"msg", "args", "exc_info", "exc_text"} or key.startswith(
+                    "_sanitized"
+                ):
+                    continue
+                record.__dict__[key] = self._redactor.sanitize(
+                    record.__dict__[key], self._registry
                 )
         except BaseException:
             record.msg = REDACTION_FAILED
@@ -300,12 +362,45 @@ class SanitizingLogFilter(logging.Filter):
 
 
 class SanitizingFormatter(logging.Formatter):
+    def __init__(
+        self,
+        registry: SecretRegistry,
+        fmt: str | None = None,
+        datefmt: str | None = None,
+        style: str = "%",
+        validate: bool = True,
+        *,
+        defaults: Mapping[str, Any] | None = None,
+    ) -> None:
+        super().__init__(
+            fmt=fmt,
+            datefmt=datefmt,
+            style=style,
+            validate=validate,
+            defaults=defaults,
+        )
+        self._registry = registry
+
     def format(self, record: logging.LogRecord) -> str:
-        rendered = super().format(record)
-        safe_trace = getattr(record, "_sanitized_trace", None)
-        if isinstance(safe_trace, str) and safe_trace:
-            rendered = f"{rendered}\n{safe_trace}"
-        return rendered
+        try:
+            rendered = super().format(record)
+            safe_trace = getattr(record, "_sanitized_trace", None)
+            if isinstance(safe_trace, str) and safe_trace:
+                rendered = f"{rendered}\n{safe_trace}"
+            return _redact_text(rendered, self._registry)
+        except BaseException:
+            return REDACTION_FAILED
+
+
+def _logging_style(formatter: logging.Formatter | None) -> str:
+    if formatter is None:
+        return "%"
+    style = getattr(formatter, "_style", None)
+    if isinstance(style, logging.StrFormatStyle):
+        return "{"
+    if isinstance(style, logging.StringTemplateStyle):
+        return "$"
+    return "%"
 
 
 def install_sanitizing_logging(
@@ -322,7 +417,20 @@ def install_sanitizing_logging(
         current = handler.formatter
         fmt = current._fmt if current is not None else None
         datefmt = current.datefmt if current is not None else None
-        handler.setFormatter(SanitizingFormatter(fmt=fmt, datefmt=datefmt))
+        defaults = (
+            getattr(getattr(current, "_style", None), "_defaults", None)
+            if current is not None
+            else None
+        )
+        handler.setFormatter(
+            SanitizingFormatter(
+                registry,
+                fmt=fmt,
+                datefmt=datefmt,
+                style=_logging_style(current),
+                defaults=defaults,
+            )
+        )
     logger._bitcoin_village_sanitizer_installed = True
 
 

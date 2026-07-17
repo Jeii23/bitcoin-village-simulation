@@ -47,6 +47,26 @@ tests/unit/test_redaction.py
 
 `IMPLEMENTATION_PHASES.md` is included because the implementation request explicitly requires the canonical status surface to move Phase 1 to `READY_FOR_REVIEW` while leaving Phase 2 `NOT_STARTED` with no plan prepared. The approved Phase 1 plan itself remains unchanged.
 
+### Review-hardening refinement
+
+The Phase 1 correction run began from a clean `main` at `630f7cbbe37c20fe4f907fb85491a39c589bde2a`, with Phase 1 still `READY_FOR_REVIEW` and Phase 2 `NOT_STARTED`. It modifies exactly these 11 Phase 1 paths:
+
+```text
+IMPLEMENTATION_PHASES.md
+PROGRESS.md
+README.md
+docs/evidence/phase-01.md
+src/bitcoin_village/config.py
+src/bitcoin_village/security/credentials.py
+src/bitcoin_village/security/redaction.py
+src/bitcoin_village/security/secret_scan.py
+tests/unit/test_config.py
+tests/unit/test_credentials.py
+tests/unit/test_redaction.py
+```
+
+No dependency input or lock, scenario profile, Gitleaks configuration or version, policy value, runtime module, Phase 2 plan, or unrelated-project path changed. The approved Phase 1 architecture and non-goals remain intact.
+
 ## Validation platform
 
 | Property | Verified value |
@@ -87,36 +107,40 @@ The Python 3.12 lock contains exact pins for `annotated-types 0.7.0`, `cfgv 3.5.
 | `research_v1.yaml` | `research` | exactly `sealed_export` | false; provider and acknowledgement absent | `none` | `1beef88c9f95ac244b7fdc3df5f97cfa02cc509761fc434ec8f1959d17493f5f` |
 | `private_v1.yaml` | `private` | exactly `sealed_export`, `inspect_plaintext` | true; OpenRouter and exact run-level acknowledgement required | `none` | `0cc6edbb4fdadada433232486fd731d1f155f2b978855d39824ee325073ecd7a` |
 
-The 49-test configuration unit matrix passed. It accepts the three canonical profiles and rejects wrong profile/mode combinations, undeclared or inconsistent remote exposure, wrong acknowledgement/provider/retention values, invalid identifiers/schema versions, extra keys, unsafe YAML shapes, excessive aliases, and credential-like keys at arbitrary nesting depth. Scenario loading does not consult process environment values or any `.env` path.
+The 58-test configuration unit matrix passed. It accepts the three canonical profiles and rejects wrong profile/mode combinations, undeclared or inconsistent remote exposure, wrong acknowledgement/provider/retention values, invalid identifiers/schema versions, extra keys, duplicate mapping keys at every level, all aliases before construction, recursive mapping/sequence aliases, alias expansion, multiple documents, malformed tags, unsafe YAML shapes, excessive node counts, and credential-like keys at arbitrary nesting depth. Parser, constructor, recursion, and schema failures surface only as sanitized `ScenarioConfigError` codes. Scenario loading does not consult process environment values or any `.env` path.
 
 ## Credential and POSIX boundary results
 
-The 43-test credential unit matrix passed with generated synthetic values only:
+The 50-test credential unit matrix passed with generated synthetic values only:
 
 - simulator scope accepts only the OpenRouter field;
 - Bitcoin gateway scope accepts only the two Bitcoin Core RPC fields;
 - mixed, cross-scope, duplicate, unknown, missing, empty, placeholder, interpolated, command-substituted, quoted, multiline, malformed-UTF-8, and oversized inputs fail closed;
-- the platform gate executes before credential path access;
-- the loader walks directories with descriptor-relative `O_DIRECTORY | O_NOFOLLOW`, validates the final directory as owner-only `0700`, opens the basename with `O_NOFOLLOW`, and validates the post-open file descriptor as a current-user-owned regular `0600` file with one link;
-- actual `0640`, `0644`, `0660`, special-bit, non-`0700` directory, file-symlink, directory-symlink, FIFO, hard-link, traversal, wrong-owner, and post-open non-regular metadata cases are rejected;
-- every error contains only a safe machine code, safe field name/location when applicable, and required mode; supplied values and raw lines are absent.
+- the platform gate requires Linux/Python 3.12, descriptor-relative opening, `O_PATH`, `O_NOFOLLOW`, and descriptor type metadata before credential content can be read;
+- the loader walks every directory component with descriptor-relative `O_PATH | O_NOFOLLOW`, classifies the opened descriptor with `fstat`, explicitly rejects symlinks and non-directories, reuses only the verified descriptor as the next `dir_fd`, validates the final directory as owner-only `0700`, and validates the single opened credential descriptor as a current-user-owned regular `0600` file with one link before reading it;
+- actual `0640`, `0644`, `0660`, special-bit, non-`0700` directory, file-symlink, final-directory symlink, intermediate/nested directory symlink, FIFO, hard-link, traversal, wrong-owner, and post-open non-regular metadata cases are rejected;
+- a deterministic filesystem simulation proves that following a directory symlink under the old `O_DIRECTORY | O_NOFOLLOW` combination does not bypass the new `O_PATH` descriptor classification;
+- missing `O_PATH`, final-file symlinks, and directory-component symlinks fail before `os.read`; and
+- every error contains only a safe machine code, a fixed known credential-scope label, a fixed known field when applicable, and required mode; arbitrary filenames, supplied values, and raw lines are absent.
 
 The placeholder examples are tracked mode-`0644` documentation inputs and remain invalid if copied unchanged into otherwise secure files.
 
 ## Secret scanning, redaction, logging, exceptions, and traces
 
-The 22-test redaction/scanner unit matrix and 20-test integration boundary matrix passed. Verified behavior includes:
+The 31-test redaction/scanner unit matrix and 20-test integration boundary matrix passed. Verified behavior includes:
 
 - HMAC-SHA-256 fingerprints keyed by a caller-provided run-local key;
-- finding objects expose category, structural location, rule ID, and keyed fingerprint only;
+- finding objects expose category, secret-free structural location, rule ID, and keyed fingerprint only;
 - exact registered-value and context-specific authorization, provider-key, RPC assignment, WIF/extended-private-key, labelled seed/mnemonic, passphrase, URL-user-information, and sensitive-query detection;
 - no generic long/high-entropy scientific-text classification;
-- recursive handling of mappings, lists, tuples, dataclasses, Pydantic models, exceptions, headers, URLs, and log arguments;
+- recursive handling of mappings, mapping keys, lists, tuples, dataclasses and dynamic field names, Pydantic models, exceptions, header names, URLs, and log arguments;
 - structure-preserving copies, whole-value redaction for sensitive keys, cycle handling, no source mutation, and fixed markers for unsupported objects or sanitizer failure;
 - no arbitrary-object raw `repr` fallback;
 - sanitized exceptions without raw `str`/`repr` invocation;
 - sanitized trace metadata containing only exception class/message and filename/function/line, with no frame locals or source lines;
-- explicit, idempotent logging installation that sanitizes messages, arguments, structured extras, exception information, and stack information before emission;
+- deterministic placeholders for registered or recognizable secret material in mapping keys, nested keys, field-like labels, header names, query names, and scanner locations;
+- explicit, idempotent logging installation that sanitizes logger name, pathname, filename, module, function, thread/process/task names, messages, arguments, structured extras, exception information, and stack information before emission, followed by redaction of the complete formatted string;
+- undecodable byte sequences produce an `opaque_binary` finding whose only material-derived metadata is a keyed HMAC fingerprint; redaction and `require_clean` fail closed;
 - scenario serialization cannot accept or contain credential objects or `SecretStr` values.
 
 ## Ignore and placeholder checks
@@ -195,13 +219,13 @@ git diff --cached --name-only
 
 Results:
 
-- Configuration units: PASS, `49 passed`.
-- Credential/POSIX units: PASS, `43 passed`.
-- Redaction/log/trace units: PASS, `22 passed`.
+- Configuration units: PASS, `58 passed`.
+- Credential/POSIX units: PASS, `50 passed`.
+- Redaction/log/trace units: PASS, `31 passed`.
 - Configuration-boundary integration: PASS, `20 passed`.
 - Security/Gitleaks suite: PASS, `22 passed`.
 - Existing package-import test: PASS, `1 passed` as part of the full suite.
-- Complete Phase 1 pytest suite: PASS, `157 passed`.
+- Complete Phase 1 pytest suite: PASS, `182 passed`.
 - Gitleaks canary, repository, history, staged, and pre-commit gates: PASS in the required order.
 - `git diff --check` and `git diff --cached --check`: PASS.
 - Documentation status consistency and exact changed-path inspection: PASS.
@@ -228,7 +252,7 @@ The exact changed-path inspection and security tests prove that Phase 1 did not 
 
 ## Exact staged Git status
 
-For the final gate, all 28 paths listed under scope are staged and there are no unstaged changes. Porcelain status consists of `A` for the 21 Phase 1-created files and `M` for `.gitignore`, `IMPLEMENTATION_PHASES.md`, `PROGRESS.md`, `README.md`, `pyproject.toml`, `requirements.in`, and `requirements.lock`. The exact staged path list is identical to the scope list above. Post-commit cleanliness and the final commit object ID are verified after this evidence is committed and reported in the handoff.
+For the review-hardening final gate, all 11 paths listed in the refinement scope are staged and there are no unstaged changes. Porcelain status consists only of `M` entries for those paths, and the exact staged path list is identical to the refinement list. Post-commit cleanliness and the final commit object ID are verified after this evidence is committed and reported in the handoff.
 
 ## Known limitations
 
@@ -241,7 +265,7 @@ For the final gate, all 28 paths listed under scope are staged and there are no 
 ## Recovery procedure
 
 1. Preserve Phase 0 commits and evidence.
-2. Revert the single Phase 1 implementation commit with a normal Git revert; do not rewrite history automatically.
+2. Revert the Phase 1 review-hardening commit and then the original Phase 1 implementation commit with normal Git reverts; do not rewrite history automatically.
 3. Never inspect, print, stage, delete, or overwrite any user-created ignored file under `secrets/` during recovery.
 4. Recreate the Python environment from `requirements.lock` if dependency recovery is needed.
 5. Reacquire only Gitleaks `v8.30.0` from the recorded official source, verify the official manifest checksum and installed binary checksum, then rerun the complete directory/stdin canary before trusting any clean scan.

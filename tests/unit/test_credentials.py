@@ -58,6 +58,7 @@ def test_supported_platform_capabilities_are_explicit() -> None:
     assert capabilities.platform.startswith("linux")
     assert capabilities.effective_uid == os.geteuid()
     assert capabilities.descriptor_relative_open is True
+    assert capabilities.path_descriptors is True
     assert capabilities.nofollow is True
     assert capabilities.unix_permissions is True
 
@@ -175,6 +176,18 @@ def test_invalid_utf8_is_rejected_without_raw_content(tmp_path: Path) -> None:
     assert "\\xff" not in str(caught.value)
 
 
+def test_arbitrary_unknown_field_name_is_not_echoed(tmp_path: Path) -> None:
+    field_secret = "SYNTHETIC_SECRET_FIELD_" + secrets.token_hex(12).upper()
+    path = _secure_file(tmp_path, f"{field_secret}=value\n".encode("utf-8"))
+
+    with pytest.raises(CredentialParseError) as caught:
+        load_simulator_credentials(path)
+
+    assert caught.value.code == "unknown_credential"
+    assert caught.value.field is None
+    assert field_secret not in str(caught.value)
+
+
 def test_oversized_file_is_rejected_before_parsing(tmp_path: Path) -> None:
     content = _simulator_assignment("x" * (64 * 1024))
     path = _secure_file(tmp_path, content)
@@ -232,15 +245,26 @@ def test_insecure_directory_modes_are_rejected(
     assert caught.value.required_mode == 0o700
 
 
-def test_credential_file_symlink_is_rejected(tmp_path: Path) -> None:
+def test_credential_file_symlink_is_rejected_before_content_read(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     real = _secure_file(tmp_path, _simulator_assignment(_synthetic("symlink")), "real.env")
     symlink = real.parent / "simulator.env"
     symlink.symlink_to(real.name)
+    read_called = False
+
+    def forbidden_read(_fd: int, _length: int) -> bytes:
+        nonlocal read_called
+        read_called = True
+        raise AssertionError("credential content read through a file symlink")
+
+    monkeypatch.setattr(credential_module.os, "read", forbidden_read)
 
     with pytest.raises(InsecureCredentialPathError) as caught:
         load_simulator_credentials(symlink)
 
-    assert caught.value.code in {"credential_symlink_forbidden", "credential_open_failed"}
+    assert caught.value.code == "credential_symlink_forbidden"
+    assert read_called is False
 
 
 def test_secret_directory_symlink_is_rejected(tmp_path: Path) -> None:
@@ -256,7 +280,117 @@ def test_secret_directory_symlink_is_rejected(tmp_path: Path) -> None:
     with pytest.raises(InsecureCredentialPathError) as caught:
         load_simulator_credentials(linked_directory / "simulator.env")
 
-    assert caught.value.code == "directory_open_failed"
+    assert caught.value.code == "directory_symlink_forbidden"
+
+
+def test_intermediate_directory_symlink_is_rejected(tmp_path: Path) -> None:
+    real_parent = tmp_path / "real-parent"
+    credential = _secure_file(
+        real_parent,
+        _simulator_assignment(_synthetic("intermediate-directory-symlink")),
+        "simulator.env",
+    )
+    linked_parent = tmp_path / "linked-parent"
+    linked_parent.symlink_to(real_parent, target_is_directory=True)
+
+    with pytest.raises(InsecureCredentialPathError) as caught:
+        load_simulator_credentials(
+            linked_parent / credential.parent.name / credential.name
+        )
+
+    assert caught.value.code == "directory_symlink_forbidden"
+
+
+def test_nested_directory_symlink_component_is_rejected(tmp_path: Path) -> None:
+    real_nested = tmp_path / "real-nested"
+    credential = _secure_file(
+        real_nested / "deeper",
+        _simulator_assignment(_synthetic("nested-directory-symlink")),
+        "simulator.env",
+    )
+    outer = tmp_path / "outer"
+    outer.mkdir()
+    hop = outer / "hop"
+    hop.symlink_to(real_nested, target_is_directory=True)
+
+    with pytest.raises(InsecureCredentialPathError) as caught:
+        load_simulator_credentials(
+            hop / "deeper" / credential.parent.name / credential.name
+        )
+
+    assert caught.value.code == "directory_symlink_forbidden"
+
+
+def test_path_descriptor_walk_rejects_symlink_when_directory_nofollow_is_broken(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    capabilities = require_supported_security_platform()
+    real_directory = tmp_path / "real-secrets"
+    credential = _secure_file(
+        real_directory,
+        _simulator_assignment(_synthetic("simulated-directory-nofollow")),
+        "simulator.env",
+    )
+    linked_directory = tmp_path / "linked-secrets"
+    linked_directory.symlink_to(credential.parent, target_is_directory=True)
+    real_open = os.open
+
+    def directory_nofollow_bug(
+        path: str | bytes | os.PathLike[str] | os.PathLike[bytes],
+        flags: int,
+        mode: int = 0o777,
+        *,
+        dir_fd: int | None = None,
+    ) -> int:
+        if flags & os.O_DIRECTORY and flags & os.O_NOFOLLOW:
+            flags &= ~os.O_NOFOLLOW
+        return real_open(path, flags, mode, dir_fd=dir_fd)
+
+    vulnerable_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    vulnerable_fd = directory_nofollow_bug(linked_directory, vulnerable_flags)
+    try:
+        assert stat.S_ISDIR(os.fstat(vulnerable_fd).st_mode)
+    finally:
+        os.close(vulnerable_fd)
+
+    monkeypatch.setattr(
+        credential_module,
+        "require_supported_security_platform",
+        lambda: capabilities,
+    )
+    monkeypatch.setattr(credential_module.os, "open", directory_nofollow_bug)
+
+    with pytest.raises(InsecureCredentialPathError) as caught:
+        load_simulator_credentials(linked_directory / credential.name)
+
+    assert caught.value.code == "directory_symlink_forbidden"
+
+
+def test_directory_symlink_rejection_happens_before_content_read(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    real_directory = tmp_path / "real-secrets"
+    credential = _secure_file(
+        real_directory,
+        _simulator_assignment(_synthetic("no-read-before-rejection")),
+        "simulator.env",
+    )
+    linked_directory = tmp_path / "linked-secrets"
+    linked_directory.symlink_to(credential.parent, target_is_directory=True)
+    read_called = False
+
+    def forbidden_read(_fd: int, _length: int) -> bytes:
+        nonlocal read_called
+        read_called = True
+        raise AssertionError("credential content read before path rejection")
+
+    monkeypatch.setattr(credential_module.os, "read", forbidden_read)
+
+    with pytest.raises(InsecureCredentialPathError) as caught:
+        load_simulator_credentials(linked_directory / credential.name)
+
+    assert caught.value.code == "directory_symlink_forbidden"
+    assert read_called is False
 
 
 def test_fifo_is_rejected_without_blocking(tmp_path: Path) -> None:
@@ -364,6 +498,49 @@ def test_missing_nofollow_primitive_fails_before_path_access(
         load_simulator_credentials(missing)
 
     assert caught.value.code == "required_posix_primitive_missing"
+
+
+def test_missing_path_descriptor_primitive_fails_before_content_read(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    path = _secure_file(
+        tmp_path, _simulator_assignment(_synthetic("missing-path-descriptor"))
+    )
+    read_called = False
+
+    def forbidden_read(_fd: int, _length: int) -> bytes:
+        nonlocal read_called
+        read_called = True
+        raise AssertionError("credential content read on unsupported platform")
+
+    monkeypatch.delattr(credential_module.os, "O_PATH")
+    monkeypatch.setattr(credential_module.os, "read", forbidden_read)
+
+    with pytest.raises(UnsupportedSecurityPlatformError) as caught:
+        load_simulator_credentials(path)
+
+    assert caught.value.code == "required_posix_primitive_missing"
+    assert read_called is False
+
+
+def test_arbitrary_credential_filename_is_never_an_error_location(
+    tmp_path: Path,
+) -> None:
+    filename_secret = "syntheticFilename" + secrets.token_hex(16)
+    path = _secure_file(
+        tmp_path,
+        _simulator_assignment(_synthetic("filename-location")),
+        filename_secret,
+    )
+    path.chmod(0o644)
+
+    with pytest.raises(InsecureCredentialPathError) as caught:
+        load_simulator_credentials(path)
+
+    assert caught.value.code == "credential_file_wrong_mode"
+    assert caught.value.safe_location == "simulator-credentials"
+    assert filename_secret not in str(caught.value)
+    assert filename_secret not in repr(caught.value)
 
 
 def test_examples_are_mode_0644_and_remain_loader_invalid(tmp_path: Path) -> None:

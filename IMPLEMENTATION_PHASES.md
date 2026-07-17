@@ -963,6 +963,7 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - Files: .env.example, expanded .gitignore, .gitleaks.toml, config models, security tests.
 - Tasks: separate non-secret scenario config from credential files; enforce file modes; add redaction and secret scanner; define public-disable and private owner-access policy values for `sealed_export` and `inspect_plaintext` without implementing wallet access.
 - Tests: placeholder-only example, ignored secret paths, synthetic leak detection, no real credentials in fixtures, and configuration rejection for undeclared remote-secret exposure.
+- Review hardening: descriptor-verified directory traversal, duplicate-key and alias rejection, complete formatted-log and structural-label sanitization, fixed credential error locations, and fail-closed undecodable-byte findings are implemented and regression-tested.
 - Invariants: no secrets committed or printed.
 - Acceptance: clean Gitleaks run and security-test report.
 - Non-goals/recovery: do not rotate or edit legacy credentials here.

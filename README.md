@@ -63,7 +63,7 @@ Phase 0 is grandfathered because it was implemented before the phase-specific pl
 
 ## Phase 1 security and configuration surface
 
-The package now exposes strict non-secret scenario configuration, explicit scope-separated credential loaders, Linux/POSIX credential-file enforcement, structure-aware secret scanning, recursive redaction, and opt-in safe logging. Wallet-secret policy values are declarative only: Phase 1 does not access a wallet, export backup material, or transmit plaintext to OpenRouter.
+The package now exposes strict non-secret scenario configuration, explicit scope-separated credential loaders, Linux/POSIX credential-file enforcement, structure-aware secret scanning, recursive redaction, and opt-in safe logging. The Phase 1 review hardening verifies directory components through `O_PATH | O_NOFOLLOW` descriptors, rejects duplicate keys and all YAML aliases, sanitizes complete formatted log output and structural keys, fixes credential error locations to known scope labels, and treats undecodable bytes as opaque sensitive material. Wallet-secret policy values are declarative only: Phase 1 does not access a wallet, export backup material, or transmit plaintext to OpenRouter.
 
 Direct runtime dependencies are pinned to Pydantic `2.11.7` and PyYAML `6.0.2`; direct development dependencies are pytest `8.4.1` and pre-commit `4.6.0`. Gitleaks is independently pinned to native release `8.30.0`, installed under ignored `.tools/`, and accepted only after its directory/stdin finding canaries and clean controls pass.
 

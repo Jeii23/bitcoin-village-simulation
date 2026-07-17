@@ -192,10 +192,19 @@ class SecretRegistry:
         return self.fingerprint(label, plaintext)
 
     def fingerprint(self, category: str, plaintext: str) -> SecretFingerprint:
+        return self.fingerprint_bytes(
+            category, plaintext.encode("utf-8", errors="surrogatepass")
+        )
+
+    def fingerprint_bytes(
+        self, category: str, material: bytes
+    ) -> SecretFingerprint:
+        if not isinstance(material, bytes):
+            raise TypeError("fingerprint material must be bytes")
         safe_category = category if _SAFE_CATEGORY_RE.fullmatch(category) else "secret"
         digest = hmac.new(
             self.__key,
-            safe_category.encode("utf-8") + b"\0" + plaintext.encode("utf-8"),
+            safe_category.encode("utf-8") + b"\0" + material,
             hashlib.sha256,
         ).hexdigest()
         return SecretFingerprint(category=safe_category, digest=digest)
@@ -204,10 +213,34 @@ class SecretRegistry:
         return tuple(self.__values.items())
 
 
-def _safe_location_segment(key: object, index: int) -> str:
-    if isinstance(key, str) and _SAFE_LOCATION_KEY_RE.fullmatch(key):
+def structural_text_is_safe(text: str, registry: SecretRegistry) -> bool:
+    """Return true only when registered and recognizable secrets are absent."""
+
+    if not isinstance(text, str):
+        return False
+    if any(
+        plaintext and plaintext in text
+        for _label, plaintext in registry._registered_items()
+    ):
+        return False
+    return not _pattern_findings(text)
+
+
+def _safe_location_segment(
+    key: object, index: int, registry: SecretRegistry
+) -> str:
+    if (
+        isinstance(key, str)
+        and _SAFE_LOCATION_KEY_RE.fullmatch(key)
+        and structural_text_is_safe(key, registry)
+    ):
         return f".{key}"
     return f"[key:{index}]"
+
+
+def _sensitive_category(key: str) -> str:
+    normalized = _normalize_key(key)
+    return normalized if normalized in _SENSITIVE_KEYS else "sensitive_value"
 
 
 def _pattern_findings(text: str) -> tuple[tuple[_PatternRule, str, int, int], ...]:
@@ -254,9 +287,13 @@ class SecretScanner:
             category: str,
             location: str,
             rule_id: str,
-            plaintext: str,
+            material: str | bytes,
         ) -> None:
-            fingerprint = registry.fingerprint(category, plaintext)
+            fingerprint = (
+                registry.fingerprint_bytes(category, material)
+                if isinstance(material, bytes)
+                else registry.fingerprint(category, material)
+            )
             candidate = SecretMatch(
                 category=fingerprint.category,
                 location=location,
@@ -286,11 +323,17 @@ class SecretScanner:
             if isinstance(current, str):
                 scan_text(current, location)
                 return
-            if isinstance(current, bytes):
+            if isinstance(current, (bytes, bytearray, memoryview)):
+                raw = bytes(current)
                 try:
-                    scan_text(current.decode("utf-8", errors="strict"), location)
+                    scan_text(raw.decode("utf-8", errors="strict"), location)
                 except UnicodeDecodeError:
-                    return
+                    add_match(
+                        "opaque_binary",
+                        location,
+                        "undecodable-bytes-v1",
+                        raw,
+                    )
                 return
 
             identity = id(current)
@@ -300,18 +343,25 @@ class SecretScanner:
 
             if isinstance(current, Mapping):
                 for index, (key, child) in enumerate(current.items()):
-                    child_location = location + _safe_location_segment(key, index)
+                    key_location = f"{location}[key:{index}]"
+                    if isinstance(key, str):
+                        scan_text(key, key_location)
+                    else:
+                        visit(key, key_location)
+                    child_location = location + _safe_location_segment(
+                        key, index, registry
+                    )
                     if isinstance(key, str) and is_sensitive_key(key):
                         if isinstance(child, SecretStr):
                             material = child.get_secret_value()
                         elif isinstance(child, str):
                             material = child
-                        elif isinstance(child, bytes):
-                            material = child.decode("utf-8", errors="replace")
+                        elif isinstance(child, (bytes, bytearray, memoryview)):
+                            material = bytes(child)
                         else:
                             material = "structured-sensitive-value"
                         add_match(
-                            _normalize_key(key) or "secret",
+                            _sensitive_category(key),
                             child_location,
                             "sensitive-key-v1",
                             material,
@@ -323,7 +373,10 @@ class SecretScanner:
             if isinstance(current, BaseModel):
                 for index, field_name in enumerate(type(current).model_fields):
                     child = getattr(current, field_name)
-                    child_location = location + _safe_location_segment(field_name, index)
+                    scan_text(field_name, f"{location}[field:{index}]")
+                    child_location = location + _safe_location_segment(
+                        field_name, index, registry
+                    )
                     if is_sensitive_key(field_name):
                         if isinstance(child, SecretStr):
                             material = child.get_secret_value()
@@ -332,7 +385,7 @@ class SecretScanner:
                         else:
                             material = "structured-sensitive-value"
                         add_match(
-                            _normalize_key(field_name) or "secret",
+                            _sensitive_category(field_name),
                             child_location,
                             "sensitive-model-field-v1",
                             material,
@@ -344,11 +397,14 @@ class SecretScanner:
             if is_dataclass(current) and not isinstance(current, type):
                 for index, field in enumerate(fields(current)):
                     child = getattr(current, field.name)
-                    child_location = location + _safe_location_segment(field.name, index)
+                    scan_text(field.name, f"{location}[field:{index}]")
+                    child_location = location + _safe_location_segment(
+                        field.name, index, registry
+                    )
                     if is_sensitive_key(field.name):
                         material = child if isinstance(child, str) else "structured-sensitive-value"
                         add_match(
-                            _normalize_key(field.name) or "secret",
+                            _sensitive_category(field.name),
                             child_location,
                             "sensitive-dataclass-field-v1",
                             material,
@@ -400,4 +456,5 @@ __all__ = [
     "SecretScanResult",
     "SecretScanner",
     "is_sensitive_key",
+    "structural_text_is_safe",
 ]

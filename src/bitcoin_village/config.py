@@ -19,6 +19,7 @@ from pydantic import (
     model_validator,
 )
 from yaml.events import AliasEvent, NodeEvent
+from yaml.nodes import MappingNode
 
 OPENROUTER_PLAINTEXT_EXPOSURE_ACK_V1 = (
     "I_ACKNOWLEDGE_OPENROUTER_PLAINTEXT_EXPOSURE_OF_FICTITIOUS_REGTEST_"
@@ -46,7 +47,6 @@ _STRICT_MODEL_CONFIG = ConfigDict(
     hide_input_in_errors=True,
 )
 _MAX_SCENARIO_BYTES = 256 * 1024
-_MAX_YAML_ALIASES = 32
 _MAX_YAML_NODES = 4096
 
 _CREDENTIAL_KEY_NAMES = frozenset(
@@ -89,6 +89,31 @@ class ScenarioConfigError(ValueError):
 
     def __repr__(self) -> str:
         return f"ScenarioConfigError(code={self.code!r})"
+
+
+class _UnambiguousSafeLoader(yaml.SafeLoader):
+    """SafeLoader variant that refuses every duplicate mapping key."""
+
+    def construct_mapping(
+        self, node: MappingNode, deep: bool = False
+    ) -> dict[object, object]:
+        if not isinstance(node, MappingNode):
+            raise ScenarioConfigError("invalid_yaml_mapping")
+        self.flatten_mapping(node)
+        seen: set[object] = set()
+        for key_node, _value_node in node.value:
+            try:
+                key = self.construct_object(key_node, deep=deep)
+                if key in seen:
+                    raise ScenarioConfigError("duplicate_mapping_key")
+                seen.add(key)
+            except ScenarioConfigError:
+                raise
+            except RecursionError:
+                raise ScenarioConfigError("recursive_yaml_forbidden") from None
+            except (TypeError, ValueError, yaml.YAMLError):
+                raise ScenarioConfigError("invalid_yaml_mapping_key") from None
+        return super().construct_mapping(node, deep=deep)
 
 
 class RemoteSecretExposureV1(BaseModel):
@@ -211,22 +236,21 @@ def _load_one_safe_yaml_document(raw: bytes) -> object:
     except UnicodeDecodeError:
         raise ScenarioConfigError("invalid_utf8") from None
 
-    aliases = 0
     nodes = 0
     try:
         for event in yaml.parse(text, Loader=yaml.SafeLoader):
             if isinstance(event, AliasEvent):
-                aliases += 1
-                if aliases > _MAX_YAML_ALIASES:
-                    raise ScenarioConfigError("yaml_alias_limit")
+                raise ScenarioConfigError("yaml_alias_forbidden")
             if isinstance(event, NodeEvent):
                 nodes += 1
                 if nodes > _MAX_YAML_NODES:
                     raise ScenarioConfigError("yaml_node_limit")
-        documents = list(yaml.safe_load_all(text))
+        documents = list(yaml.load_all(text, Loader=_UnambiguousSafeLoader))
     except ScenarioConfigError:
         raise
-    except yaml.YAMLError:
+    except RecursionError:
+        raise ScenarioConfigError("recursive_yaml_forbidden") from None
+    except (TypeError, ValueError, yaml.YAMLError):
         raise ScenarioConfigError("invalid_yaml") from None
 
     if len(documents) != 1:
@@ -245,10 +269,14 @@ def load_scenario_config(path: Path) -> ScenarioConfigV1:
     except OSError:
         raise ScenarioConfigError("scenario_file_unavailable") from None
 
-    document = _load_one_safe_yaml_document(raw)
-    _reject_credential_keys(document)
     try:
+        document = _load_one_safe_yaml_document(raw)
+        _reject_credential_keys(document)
         return ScenarioConfigV1.model_validate(document)
+    except ScenarioConfigError:
+        raise
+    except RecursionError:
+        raise ScenarioConfigError("recursive_yaml_forbidden") from None
     except ValidationError:
         raise ScenarioConfigError("schema_validation_failed") from None
 
