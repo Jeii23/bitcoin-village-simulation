@@ -1,8 +1,23 @@
-# Phase 0 development lock for Python 3.12.
-# Exact versions were resolved from the verified local test environment on 2026-07-16.
-iniconfig==2.1.0
-packaging==25.0
+# Phase 1 runtime/development lock for Python 3.12.
+# Exact versions were resolved in the project-local environment on 2026-07-17.
+annotated-types==0.7.0
+cfgv==3.5.0
+distlib==0.4.3
+filelock==3.30.2
+identify==2.6.19
+iniconfig==2.3.0
+nodeenv==1.10.0
+packaging==26.2
+platformdirs==4.10.0
 pluggy==1.6.0
-Pygments==2.19.2
+pre_commit==4.6.0
+pydantic==2.11.7
+pydantic_core==2.33.2
+Pygments==2.20.0
 pytest==8.4.1
+python-discovery==1.4.4
+PyYAML==6.0.2
 setuptools==80.9.0
+typing-inspection==0.4.2
+typing_extensions==4.16.0
+virtualenv==21.6.1

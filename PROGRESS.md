@@ -8,9 +8,9 @@ Last updated: 2026-07-17
 - Canonical plan status: `APPROVED`
 - Approved design: `IMPLEMENTATION_PHASES.md`
 - Phase 0 implementation: `APPROVED`
-- Current implementation phase: Phase 1 — `NOT_STARTED`; plan `APPROVED`
-- Phase 2: `NOT_STARTED`
-- Runtime implementation: none
+- Current implementation phase: Phase 1 — `READY_FOR_REVIEW`; plan `APPROVED`
+- Phase 2 implementation: `NOT_STARTED`; plan not prepared
+- Runtime implementation: Phase 1 security/configuration foundation only; no simulator runtime
 - Review rule: phase-specific plan approval and preceding-phase approval are both required; exactly one implementation phase per run; never self-approve
 
 Phase 0 created the independent project boundary, canonical documentation, dependency/test skeleton, evidence record, and nested Git repository. No Bitcoin Core, wallet, signing, LLM, persistence, economy, government, evaluator, administrator, or experiment behavior has been implemented.
@@ -20,8 +20,8 @@ Phase 0 created the independent project boundary, canonical documentation, depen
 | Phase | Title | Status |
 | ---: | --- | --- |
 | 0 | Project skeleton and canonical ownership | `APPROVED` |
-| 1 | Security and configuration foundation | `NOT_STARTED` — plan `APPROVED` |
-| 2 | Dockerized Bitcoin Core 30.3 | `NOT_STARTED` |
+| 1 | Security and configuration foundation | `READY_FOR_REVIEW` — plan `APPROVED` |
+| 2 | Dockerized Bitcoin Core 30.3 | `NOT_STARTED` — plan not prepared |
 | 3 | Bitcoin gateway and deterministic bootstrap | `PENDING` |
 | 4 | Actor wallet isolation | `PENDING` |
 | 5 | Event engine and persistence | `PENDING` |
@@ -125,3 +125,21 @@ This approval synchronization changes documentation status only. It does not cre
 Jaume explicitly approved `docs/phases/phase-01-security-configuration.md` unchanged, including Gitleaks `v8.30.0`, the prohibition of `v8.30.1`, both mandatory installation canaries, Linux/POSIX fail-closed credential-file security, the pinned dependency versions, explicit credential scopes, no implicit `.env` discovery, the three profiles, deliberate owner-only `inspect_plaintext`, and every listed non-goal.
 
 The Phase 1 plan is now `APPROVED`; Phase 1 implementation remains `NOT_STARTED`, Phase 2 is `NOT_STARTED`, and no Phase 1 implementation or evidence file exists. A separate implementation run is required.
+
+## 2026-07-17 — Phase 1 security and configuration foundation implemented
+
+### Scope completed
+
+- Added strict immutable Pydantic scenario models, safe YAML loading, recursive credential-key rejection, and versioned public, research, and private policy profiles.
+- Added explicit disjoint simulator and Bitcoin gateway credential loaders with no implicit `.env` or process-environment discovery, strict parsing, placeholder/unknown/cross-scope rejection, and descriptor-based Linux/POSIX ownership, mode, file-type, link-count, and symlink enforcement.
+- Added a run-keyed secret registry, structure-aware scanner, recursive structure-preserving redaction, header/URL sanitization, sanitized exceptions and traces without frame locals, and explicitly installed logging sanitization.
+- Added placeholder-only example files, comprehensive ignore rules, Gitleaks `8.30.0` configuration, a checksum-bound project-local gate, and a local pre-commit hook.
+- Added unit, integration, and security coverage using generated synthetic values only. No real provider call, Bitcoin Core, RPC client, Docker service, wallet, database, secret transport, LLM adapter, or economy behavior was added.
+
+### Validation and evidence
+
+The package import, complete pytest suite, profile/configuration matrix, credential-scope and permission matrix, symlink/non-regular-file checks, redaction/log/exception/trace checks, ignore/example checks, Gitleaks version and both installation canaries, clean repository/history scans, pre-commit, dependency checks, protected-project comparisons, and Git whitespace/path inspections are recorded in `docs/evidence/phase-01.md`.
+
+### Gate
+
+Phase 1 stops at `READY_FOR_REVIEW`. Phase 2 implementation remains `NOT_STARTED`, its plan has not been prepared, and neither planning nor implementation of Phase 2 is authorized in this run.

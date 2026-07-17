@@ -1,0 +1,13 @@
+schema_version: scenario-config-v1
+scenario_id: research_v1
+security:
+  data_profile: research
+  wallet_secret_access:
+    modes:
+      - sealed_export
+    owner_only: true
+    remote_exposure:
+      declared: false
+      provider: null
+      acknowledgement: null
+      retention: none

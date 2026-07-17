@@ -1,4 +1,4 @@
-# Phase 0 Python/build artifacts. Phase 1 will add the reviewed secret and run-artifact policy.
+# Python/build artifacts.
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -8,3 +8,30 @@ htmlcov/
 build/
 dist/
 .venv/
+
+# Credentials, local security tools, and run artifacts.
+.env
+.env.*
+!.env.example
+!.env.*.example
+secrets/
+.tools/
+runs/
+wallets/
+bitcoin-data/
+core-data/
+snapshots/
+keys/
+backups/
+*.sqlite*
+*.db*
+*.jsonl
+*.psbt*
+*.rawtx
+*.wallet
+*.seed
+*.key
+*.pem
+*.cookie
+*.bak
+gitleaks-report.*

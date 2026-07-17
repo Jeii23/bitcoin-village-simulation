@@ -1,3 +1,7 @@
-# Phase 0 has no runtime dependencies.
-# Development/test dependency:
+# Phase 1 direct runtime dependencies.
+pydantic==2.11.7
+PyYAML==6.0.2
+
+# Phase 1 direct development and security dependencies.
+pre-commit==4.6.0
 pytest==8.4.1

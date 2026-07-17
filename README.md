@@ -3,8 +3,8 @@
 - Status: `ACTIVE`
 - Canonical architecture plan: `APPROVED`
 - Phase 0 implementation: `APPROVED`
-- Current implementation phase: Phase 1 — `NOT_STARTED`; plan `APPROVED`
-- Next phase: Phase 2 — `NOT_STARTED`
+- Current implementation phase: Phase 1 — `READY_FOR_REVIEW`; plan `APPROVED`
+- Next phase: Phase 2 — `NOT_STARTED`; plan not prepared
 
 ## Research objective
 
@@ -20,7 +20,7 @@ This project is an independent Python 3.12 research simulator for a Bitcoin-only
 - LLMs will not receive Bitcoin Core credentials, wallet passphrases, unrestricted RPC, shell access, evaluator-only truth, or routine wallet secrets. An owner-only plaintext backup inspection is allowed solely through a deliberately invoked and acknowledged high-risk action using fictitious regtest funds.
 - Existing shared analysis code is read through narrow, pinned adapters; it is not modified as part of this project unless separately approved.
 
-No simulator runtime, wallet, provider, persistence, Docker, or economy behavior has been implemented in Phase 0.
+Phase 1 adds only the reviewed security and configuration foundation. No simulator runtime, wallet, provider transport, persistence, Docker, Bitcoin Core, RPC, or economy behavior has been implemented.
 
 ## Locked baseline research controls
 
@@ -38,8 +38,11 @@ No simulator runtime, wallet, provider, persistence, Docker, or economy behavior
 | `PROGRESS.md` | Current phase state and chronological decisions. |
 | `IMPLEMENTATION_PHASES.md` | Approved architecture and review-gated implementation plan. |
 | `docs/evidence/phase-00.md` | Phase 0 verification evidence. |
-| `requirements.in` | Direct development dependency input for the skeleton. |
-| `requirements.lock` | Exact Phase 0 development environment pins. |
+| `docs/phases/phase-01-security-configuration.md` | Approved Phase 1 execution specification. |
+| `docs/evidence/phase-01.md` | Phase 1 implementation and validation evidence. |
+| `scenarios/profiles/` | Versioned public, research, and private non-secret policy profiles. |
+| `requirements.in` | Direct runtime and development dependency inputs. |
+| `requirements.lock` | Exact Python 3.12 Phase 1 dependency lock. |
 
 The root `BITCOIN_VILLAGE_SIMULATION_PLAN.md` is a pointer to the project-local canonical plan, not a second copy.
 
@@ -56,17 +59,22 @@ Execute exactly one phase from `IMPLEMENTATION_PHASES.md` per run. Each phase mu
 7. stop implementation at `READY_FOR_REVIEW`; and
 8. wait for explicit implementation approval before preparing the next phase.
 
-Phase 0 is grandfathered because it was implemented before the phase-specific planning requirement. An agent must never self-approve a plan or implementation phase. Phase 0 and the Phase 1 plan have now received explicit user approval; Phase 1 implementation remains `NOT_STARTED` and requires a separate implementation run.
+Phase 0 is grandfathered because it was implemented before the phase-specific planning requirement. An agent must never self-approve a plan or implementation phase. Phase 0 and the Phase 1 plan are `APPROVED`; the Phase 1 implementation is now `READY_FOR_REVIEW`. Do not prepare or implement Phase 2 until Phase 1 receives explicit review and approval.
 
-## Phase 0 development surface
+## Phase 1 security and configuration surface
 
-The package currently exposes only import metadata so the independent package boundary can be tested. There are deliberately no runtime dependencies. The only locked direct development dependency is `pytest==8.4.1`; its transitive packages are pinned in `requirements.lock`.
+The package now exposes strict non-secret scenario configuration, explicit scope-separated credential loaders, Linux/POSIX credential-file enforcement, structure-aware secret scanning, recursive redaction, and opt-in safe logging. Wallet-secret policy values are declarative only: Phase 1 does not access a wallet, export backup material, or transmit plaintext to OpenRouter.
 
-Run the Phase 0 checks from this directory:
+Direct runtime dependencies are pinned to Pydantic `2.11.7` and PyYAML `6.0.2`; direct development dependencies are pytest `8.4.1` and pre-commit `4.6.0`. Gitleaks is independently pinned to native release `8.30.0`, installed under ignored `.tools/`, and accepted only after its directory/stdin finding canaries and clean controls pass.
+
+Run the Phase 1 checks from this directory after installing the exact locked Python dependencies and the verified Gitleaks artifact recorded in `docs/evidence/phase-01.md`:
 
 ```bash
-PYTHONPATH=src python3 -c "import bitcoin_village; print(bitcoin_village.__version__)"
-PYTHONPATH=src python3 -m pytest -q
+PYTHONPATH=src .venv/bin/python -c "import bitcoin_village; print(bitcoin_village.__version__)"
+.venv/bin/python -m pytest -q
+.venv/bin/python scripts/gitleaks_gate.py canary
+.venv/bin/python scripts/gitleaks_gate.py repository
+.venv/bin/python scripts/gitleaks_gate.py history
 ```
 
-Later phases will add their own setup and operational commands only after review.
+Credential loaders accept only an explicitly supplied path. They never search for `.env`, merge workspace configuration, or read process environment variables. Later phases will add operational commands only after their own reviewed plans.

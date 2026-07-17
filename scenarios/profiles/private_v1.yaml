@@ -1,0 +1,14 @@
+schema_version: scenario-config-v1
+scenario_id: private_v1
+security:
+  data_profile: private
+  wallet_secret_access:
+    modes:
+      - sealed_export
+      - inspect_plaintext
+    owner_only: true
+    remote_exposure:
+      declared: true
+      provider: openrouter
+      acknowledgement: I_ACKNOWLEDGE_OPENROUTER_PLAINTEXT_EXPOSURE_OF_FICTITIOUS_REGTEST_WALLET_SECRETS
+      retention: none

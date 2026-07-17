@@ -1,0 +1,44 @@
+title = "Bitcoin Village Simulation secret detection"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "bitcoin-village-gitleaks-canary-v1"
+description = "Phase 1 functional installation canary"
+regex = '''BVS_CANARY_([A-F0-9]{32})'''
+secretGroup = 1
+keywords = ["BVS_CANARY_"]
+
+[[rules]]
+id = "bitcoin-village-openrouter-assignment-v1"
+description = "OpenRouter credential assignment"
+regex = '''(?i)OPENROUTER_API_KEY\s*=\s*["']?([^\s"'<>]{12,})'''
+secretGroup = 1
+keywords = ["OPENROUTER_API_KEY"]
+
+[[rules]]
+id = "bitcoin-village-rpc-assignment-v1"
+description = "Bitcoin Core RPC credential assignment"
+regex = '''(?i)BITCOIN_CORE_RPC_(?:USER|PASSWORD)\s*=\s*["']?([^\s"'<>]{8,})'''
+secretGroup = 1
+keywords = ["BITCOIN_CORE_RPC_"]
+
+[[rules]]
+id = "bitcoin-village-authorization-v1"
+description = "Authorization material"
+regex = '''(?i)(?:authorization|proxy[_-]?authorization)\s*[:=]\s*(?:bearer\s+)?([A-Za-z0-9._~+/=-]{12,})'''
+secretGroup = 1
+keywords = ["authorization", "proxy_authorization", "proxy-authorization"]
+
+[[rules]]
+id = "bitcoin-village-private-key-v1"
+description = "WIF or extended private key material"
+regex = '''\b(?:[5KL][1-9A-HJ-NP-Za-km-z]{50,51}|[c9][1-9A-HJ-NP-Za-km-z]{50,51}|(?:xprv|tprv)[1-9A-HJ-NP-Za-km-z]{20,})\b'''
+
+[[rules]]
+id = "bitcoin-village-labelled-seed-v1"
+description = "Labelled seed or mnemonic material"
+regex = '''(?i)(?:seed|mnemonic)\s*[:=]\s*([a-z]+(?:\s+[a-z]+){3,23})'''
+secretGroup = 1
+keywords = ["seed", "mnemonic"]

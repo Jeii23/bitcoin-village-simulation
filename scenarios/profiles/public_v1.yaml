@@ -1,0 +1,13 @@
+schema_version: scenario-config-v1
+scenario_id: public_v1
+security:
+  data_profile: public
+  wallet_secret_access:
+    modes:
+      - disabled
+    owner_only: true
+    remote_exposure:
+      declared: false
+      provider: null
+      acknowledgement: null
+      retention: none

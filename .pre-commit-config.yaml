@@ -1,0 +1,10 @@
+repos:
+  - repo: local
+    hooks:
+      - id: bitcoin-village-gitleaks
+        name: bitcoin-village-gitleaks
+        entry: python3 scripts/gitleaks_gate.py staged
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]
