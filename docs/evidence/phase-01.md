@@ -1,10 +1,10 @@
 # Phase 1 Evidence — Security and Configuration Foundation
 
 - Date: 2026-07-17
-- Evidence status: `READY_FOR_REVIEW`
+- Evidence status: `APPROVED`
 - Phase 0 implementation: `APPROVED`
 - Phase 1 plan: `APPROVED`
-- Phase 1 implementation: `READY_FOR_REVIEW`
+- Phase 1 implementation: `APPROVED`
 - Phase 2 implementation: `NOT_STARTED`
 - Phase 2 plan: not prepared
 
@@ -317,3 +317,9 @@ For the embedded encoded-URL correction final gate, all five paths listed in tha
 ## Review gate
 
 Phase 1 implementation stops at `READY_FOR_REVIEW`. Phase 2 implementation is `NOT_STARTED`; its phase-specific plan has not been prepared. This run neither begins nor plans Phase 2.
+
+## 2026-07-17 explicit user-approval record
+
+Jaume explicitly approved the complete Phase 1 implementation, including the original security and configuration foundation and every recorded review-hardening correction through commit `63b134d` (`security: sanitize embedded encoded URLs`). The Phase 1 evidence and implementation are now `APPROVED`.
+
+All earlier `READY_FOR_REVIEW` statements above are retained as dated implementation and correction chronology. This approval record does not alter or remove any implementation, validation, security, Git, limitation, or recovery evidence. At the approval boundary, Phase 2 implementation remains `NOT_STARTED` and its phase-specific plan has not yet been prepared.

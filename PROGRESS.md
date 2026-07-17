@@ -8,7 +8,7 @@ Last updated: 2026-07-17
 - Canonical plan status: `APPROVED`
 - Approved design: `IMPLEMENTATION_PHASES.md`
 - Phase 0 implementation: `APPROVED`
-- Current implementation phase: Phase 1 — `READY_FOR_REVIEW`; plan `APPROVED`
+- Phase 1 implementation: `APPROVED`; plan `APPROVED`
 - Phase 2 implementation: `NOT_STARTED`; plan not prepared
 - Runtime implementation: Phase 1 security/configuration foundation only; no simulator runtime
 - Review rule: phase-specific plan approval and preceding-phase approval are both required; exactly one implementation phase per run; never self-approve
@@ -20,7 +20,7 @@ Phase 0 created the independent project boundary, canonical documentation, depen
 | Phase | Title | Status |
 | ---: | --- | --- |
 | 0 | Project skeleton and canonical ownership | `APPROVED` |
-| 1 | Security and configuration foundation | `READY_FOR_REVIEW` — plan `APPROVED` |
+| 1 | Security and configuration foundation | `APPROVED` — plan `APPROVED` |
 | 2 | Dockerized Bitcoin Core 30.3 | `NOT_STARTED` — plan not prepared |
 | 3 | Bitcoin gateway and deterministic bootstrap | `PENDING` |
 | 4 | Actor wallet isolation | `PENDING` |
@@ -191,3 +191,9 @@ No approved plan, dependency version, lock file, profile, credential loader, Git
 The focused embedded-URL suite passes with `17 passed`, and the complete suite passes with `214 passed` under CPython `3.12.3` on Linux. The documented package import and dependency check pass. Gitleaks `8.30.0` installation canary, repository, history, staged, and pre-commit gates; whitespace checks; and exact five-path inspection are recorded in `docs/evidence/phase-01.md`.
 
 No approved plan, dependency version, lock file, profile, credential loader, Gitleaks configuration, wallet-secret policy, architecture decision, or Phase 1 non-goal changed. Phase 1 remains `READY_FOR_REVIEW` and is not approved. Phase 2 implementation remains `NOT_STARTED`; its plan has not been prepared, and this correction run neither plans nor begins it.
+
+## 2026-07-17 — Phase 1 implementation explicitly approved
+
+Jaume explicitly approved the complete Phase 1 security and configuration implementation, including the original implementation and all review hardening through commit `63b134d` (`security: sanitize embedded encoded URLs`). The Phase 1 plan and implementation are now `APPROVED`. The earlier `READY_FOR_REVIEW` entries above remain dated historical chronology and do not describe the current state.
+
+This approval synchronization changes documentation status only. It does not rewrite or squash the Phase 1 implementation history, prepare or implement Phase 2, create Docker or Bitcoin Core files, modify credentials, or change any unrelated project. Phase 2 implementation remains `NOT_STARTED`; its phase-specific plan has not yet been prepared.

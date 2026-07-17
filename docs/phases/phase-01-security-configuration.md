@@ -1,7 +1,7 @@
 # Phase 1 Plan — Security and Configuration Foundation
 
 - Plan status: `APPROVED`
-- Implementation status: `NOT_STARTED`
+- Implementation status: `APPROVED`
 - Canonical architecture: `IMPLEMENTATION_PHASES.md`
 - Supported implementation platform: Linux, Python 3.12, POSIX filesystem semantics
 - Default Gitleaks release: `v8.30.0`
@@ -506,6 +506,6 @@ Phase 1 has no database, wallet, service, migration, or persistent simulator sta
 ## 21. Terminal state for this planning run
 
 - Plan: `APPROVED`
-- Phase 1 implementation: `NOT_STARTED`
-- Runtime changes: none
-- Next action: wait for a separate Phase 1 implementation request; do not implement Phase 1 as part of this approval synchronization
+- Phase 1 implementation: `APPROVED`
+- Implemented runtime surface: Phase 1 security and configuration foundation only
+- Next action: prepare the Phase 2-specific plan in a separate planning-only run; do not implement Phase 2
