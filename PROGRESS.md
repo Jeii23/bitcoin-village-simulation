@@ -1,14 +1,15 @@
 # Bitcoin Village Simulation Progress
 
-Last updated: 2026-07-16
+Last updated: 2026-07-17
 
 ## Current state
 
 - Project status: `ACTIVE`
 - Canonical plan status: `APPROVED`
 - Approved design: `IMPLEMENTATION_PHASES.md`
-- Current implementation phase: Phase 0 — `READY_FOR_REVIEW`
-- Next phase implementation: Phase 1 — `NOT_STARTED`; plan `PLAN_READY_FOR_REVIEW`
+- Phase 0 implementation: `APPROVED`
+- Current implementation phase: Phase 1 — `NOT_STARTED`; plan `APPROVED`
+- Phase 2: `NOT_STARTED`
 - Runtime implementation: none
 - Review rule: phase-specific plan approval and preceding-phase approval are both required; exactly one implementation phase per run; never self-approve
 
@@ -18,9 +19,9 @@ Phase 0 created the independent project boundary, canonical documentation, depen
 
 | Phase | Title | Status |
 | ---: | --- | --- |
-| 0 | Project skeleton and canonical ownership | `READY_FOR_REVIEW` |
-| 1 | Security and configuration foundation | `NOT_STARTED` — plan `PLAN_READY_FOR_REVIEW` |
-| 2 | Dockerized Bitcoin Core 30.3 | `PENDING` |
+| 0 | Project skeleton and canonical ownership | `APPROVED` |
+| 1 | Security and configuration foundation | `NOT_STARTED` — plan `APPROVED` |
+| 2 | Dockerized Bitcoin Core 30.3 | `NOT_STARTED` |
 | 3 | Bitcoin gateway and deterministic bootstrap | `PENDING` |
 | 4 | Actor wallet isolation | `PENDING` |
 | 5 | Event engine and persistence | `PENDING` |
@@ -112,3 +113,15 @@ Phase 0 final refinement remains `READY_FOR_REVIEW`; Phase 1 remains `NOT_STARTE
 Pydantic `2.11.7`, PyYAML `6.0.2`, pre-commit `4.6.0`, explicit scope-separated credential loaders, no shared `.env` discovery, public/research/private profiles, owner-only explicit `inspect_plaintext`, recursive sanitization, and all Phase 1 non-goals remain unchanged.
 
 This was a documentation-only planning run. No Phase 1 dependency, configuration, security module, script, test, runtime, Docker, Core, wallet, RPC, persistence, LLM, economy, or unrelated-project file was created or modified. The plan must receive explicit approval before Phase 1 implementation may begin.
+
+## 2026-07-17 — Phase 0 explicitly approved
+
+Jaume explicitly approved the complete Phase 0 implementation and its planning refinements. Phase 0 is now `APPROVED`. The earlier `READY_FOR_REVIEW` records above remain as dated chronology and do not describe the current state.
+
+This approval synchronization changes documentation status only. It does not create or modify any Phase 1 implementation, dependency, configuration, security module, script, test, runtime, Docker, Core, wallet, RPC, persistence, LLM, economy, or unrelated-project file.
+
+## 2026-07-17 — Phase 1 security and configuration plan explicitly approved
+
+Jaume explicitly approved `docs/phases/phase-01-security-configuration.md` unchanged, including Gitleaks `v8.30.0`, the prohibition of `v8.30.1`, both mandatory installation canaries, Linux/POSIX fail-closed credential-file security, the pinned dependency versions, explicit credential scopes, no implicit `.env` discovery, the three profiles, deliberate owner-only `inspect_plaintext`, and every listed non-goal.
+
+The Phase 1 plan is now `APPROVED`; Phase 1 implementation remains `NOT_STARTED`, Phase 2 is `NOT_STARTED`, and no Phase 1 implementation or evidence file exists. A separate implementation run is required.

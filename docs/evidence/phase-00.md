@@ -1,7 +1,8 @@
 # Phase 0 Evidence — Project Skeleton and Canonical Ownership
 
 - Date: 2026-07-16
-- Status: `READY_FOR_REVIEW`
+- Evidence status: `APPROVED`
+- Phase 0 implementation status: `APPROVED`
 
 ## Scope
 
@@ -119,3 +120,9 @@ This refinement does not approve Phase 0 or authorize Phase 1. The next permitte
 - Ownership, actor-scoped authorization, explicit acknowledgement, institutional/cross-actor denial, optional public disablement, encrypted retention, and run-manifest recording remain mandatory.
 - The future Phase 7-specific plan must answer how exact 1 sat/vB survives final ECDSA signature-size variation without modifying chosen outputs and how repeated output addresses interact with `createpsbt` restrictions. These are unresolved planning questions, not Phase 0 implementation tasks.
 - Existing Phase 0 pytest and `git diff --check` pass after this clarification. Phase 1 remains unstarted, and only the four existing documentation files remain modified and unstaged.
+
+## 2026-07-17 explicit approval record
+
+Jaume explicitly approved the Phase 0 implementation and all recorded Phase 0 planning refinements. The evidence and Phase 0 implementation are now `APPROVED`. Earlier `READY_FOR_REVIEW` statements and verification results above are retained as dated historical chronology; none of the earlier evidence was rewritten or removed.
+
+This approval record is documentation-only. Phase 1 implementation remains `NOT_STARTED`, and no Phase 1 implementation or evidence file exists.

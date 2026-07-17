@@ -1,8 +1,10 @@
 # Bitcoin Village Simulation
 
 - Status: `ACTIVE`
-- Current implementation phase: Phase 0 — `READY_FOR_REVIEW`
-- Next phase: Phase 1 — blocked until explicit approval
+- Canonical architecture plan: `APPROVED`
+- Phase 0 implementation: `APPROVED`
+- Current implementation phase: Phase 1 — `NOT_STARTED`; plan `APPROVED`
+- Next phase: Phase 2 — `NOT_STARTED`
 
 ## Research objective
 
@@ -54,7 +56,7 @@ Execute exactly one phase from `IMPLEMENTATION_PHASES.md` per run. Each phase mu
 7. stop implementation at `READY_FOR_REVIEW`; and
 8. wait for explicit implementation approval before preparing the next phase.
 
-Phase 0 is grandfathered because it was implemented before the phase-specific planning requirement. An agent must never self-approve a plan or implementation phase. After Phase 0 approval, the next permitted action is to prepare the Phase 1 plan—not to implement Phase 1.
+Phase 0 is grandfathered because it was implemented before the phase-specific planning requirement. An agent must never self-approve a plan or implementation phase. Phase 0 and the Phase 1 plan have now received explicit user approval; Phase 1 implementation remains `NOT_STARTED` and requires a separate implementation run.
 
 ## Phase 0 development surface
 

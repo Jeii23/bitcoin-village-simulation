@@ -1,8 +1,9 @@
 # Bitcoin Village Simulation — Approved Implementation Plan
 
 - Plan status: APPROVED by implementation request on 2026-07-16
-- Current implementation phase: Phase 0 — READY_FOR_REVIEW
-- Next phase implementation: Phase 1 — NOT_STARTED; phase-specific plan required
+- Previous implementation phase: Phase 0 — APPROVED
+- Current implementation phase: Phase 1 — NOT_STARTED; phase-specific plan APPROVED
+- Next phase: Phase 2 — NOT_STARTED
 Canonical owner: bitcoin-village-simulation/
 
 This is the canonical architecture and implementation plan. The root BITCOIN_VILLAGE_SIMULATION_PLAN.md is only a pointer to this file.
@@ -954,7 +955,7 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - Tests/checks: package import and empty pytest; verify existing agent Git status unchanged.
 - Acceptance/evidence: tree, commit, dependency strategy, and unchanged legacy hashes.
 - Non-goals/recovery: no runtime code; delete only newly created skeleton if rolled back.
-- Status on completion: READY_FOR_REVIEW.
+- Status: APPROVED.
 
 ### Phase 1 — Security and configuration foundation
 
@@ -1245,7 +1246,7 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - [x] Review-gated implementation phases defined.
 - [x] Dedicated phase-specific planning and approval required before Phase 1 or later implementation.
 - [x] Canonical plan materialized project-locally in Phase 0.
-- [ ] Phase 0 reviewed and approved.
+- [x] Phase 0 reviewed and approved.
 - [ ] Potentially exposed legacy lab credentials rotated in a separately authorized security task.
 - [ ] Docker daemon access confirmed before Phase 2 execution.
 
@@ -1253,6 +1254,9 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 
 - Canonical planning document: this file.
 - Implemented: Phase 0 project and test skeleton only.
+- Phase 0 implementation: APPROVED.
+- Phase 1 plan: APPROVED.
+- Phase 1 implementation: NOT_STARTED.
+- Phase 2: NOT_STARTED.
 - Not implemented: simulator runtime and all Phase 1–23 behavior.
-- Current status: Phase 0 READY_FOR_REVIEW.
-- Next action: wait for explicit Phase 0 approval; then prepare the Phase 1-specific plan in a planning-only run. Do not implement Phase 1 automatically.
+- Next action: wait for a separate Phase 1 implementation request. Do not implement Phase 1 as part of this approval synchronization.
