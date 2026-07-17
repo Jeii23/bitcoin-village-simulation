@@ -159,3 +159,19 @@ Phase 1 stops at `READY_FOR_REVIEW`. Phase 2 implementation remains `NOT_STARTED
 The package import and dependency check pass. The complete suite passes with `182 passed`: configuration `58`, credential/POSIX `50`, scanner/redaction/logging `31`, integration `20`, security/Gitleaks `22`, and the existing package-import test `1`. Gitleaks `8.30.0` canary, repository, history, staged, and pre-commit gates; whitespace checks; and exact changed-path inspection are recorded in `docs/evidence/phase-01.md`.
 
 No dependency pin, lock file, profile, Gitleaks configuration, policy value, architecture decision, or Phase 1 non-goal changed. Phase 1 remains `READY_FOR_REVIEW` and is not approved. Phase 2 implementation remains `NOT_STARTED`; its plan has not been prepared, and this correction run neither plans nor begins it.
+
+## 2026-07-17 — Phase 1 encoded-URL canonicalization hardened
+
+### Correction completed
+
+- Added shared strict UTF-8 canonicalization for URL authority text, user information, path components, query names and values, fragments, and nested URL values.
+- Bounded percent decoding at four rounds and nested-URL inspection at three levels; malformed percent triplets, decoded non-UTF-8 bytes, oversized components, and inputs that continue changing beyond either bound fail closed as complete affected components.
+- Scanned every decoded representation for registered values and recognizable credential patterns regardless of query-name sensitivity.
+- Preserved clean URL structure by emitting only original raw encoded components. Unsafe decoded query names and authority text receive safe structural placeholders, while unsafe values, paths, fragments, and user information receive fixed redaction markers.
+- Added 15 synthetic-only regressions covering single and repeated encoding, OpenRouter-shaped values, query names, paths, fragments, user information, authority text, nested URLs in headers and mappings, malformed and non-UTF-8 encodings, bounded failure, opaque structural names, `require_clean`, redaction, sanitized logging, and clean URL preservation.
+
+### Validation and gate
+
+The documented package import and dependency check pass under CPython `3.12.3` on Linux. The focused encoded-URL suite passes with `15 passed`, the combined scanner/redactor/security-focused run passes with `61 passed`, and the complete suite passes with `197 passed`. Gitleaks `8.30.0` installation canary, repository, history, staged, and pre-commit gates; whitespace checks; and exact five-path inspection are recorded in `docs/evidence/phase-01.md`.
+
+No approved plan, dependency version, lock file, profile, credential loader, Gitleaks configuration, policy value, architecture decision, or Phase 1 non-goal changed. Phase 1 remains `READY_FOR_REVIEW` and is not approved. Phase 2 implementation remains `NOT_STARTED`; its plan has not been prepared, and this correction run neither plans nor begins it.

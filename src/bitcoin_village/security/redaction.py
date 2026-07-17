@@ -8,13 +8,15 @@ import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, fields, is_dataclass
 from typing import Any
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.parse import urlsplit, urlunsplit
 
 from pydantic import BaseModel, SecretStr
 
 from .secret_scan import (
     SecretRegistry,
     _PATTERN_RULES,
+    _inspect_url_component,
+    _raw_query_fields,
     is_sensitive_key,
     structural_text_is_safe,
 )
@@ -42,27 +44,61 @@ def _sanitize_url(text: str, registry: SecretRegistry) -> str:
     if not parsed.scheme or not parsed.netloc:
         return text
 
-    hostname = parsed.hostname or ""
-    port = f":{parsed.port}" if parsed.port is not None else ""
-    netloc = hostname + port
-    if parsed.username is not None or parsed.password is not None:
-        netloc = REDACTED + "@" + netloc
+    authority = parsed.netloc.rsplit("@", 1)[-1]
+    authority_inspection = _inspect_url_component(authority, registry)
+    safe_authority = (
+        authority if authority_inspection.clean else "redacted.invalid"
+    )
+    netloc = safe_authority
+    if "@" in parsed.netloc:
+        netloc = REDACTED + "@" + safe_authority
 
-    query_items: list[tuple[str, str]] = []
-    for index, (key, value) in enumerate(
-        parse_qsl(parsed.query, keep_blank_values=True)
+    path_segments: list[str] = []
+    for segment in parsed.path.split("/"):
+        if not segment:
+            path_segments.append(segment)
+            continue
+        inspection = _inspect_url_component(segment, registry)
+        path_segments.append(segment if inspection.clean else REDACTED)
+    path = "/".join(path_segments)
+
+    query_fields: list[str] = []
+    for index, (key, value, has_equals) in enumerate(
+        _raw_query_fields(parsed.query)
     ):
+        key_inspection = _inspect_url_component(
+            key, registry, plus_as_space=True
+        )
         safe_key = (
             key
-            if _SAFE_MAPPING_KEY_RE.fullmatch(key)
-            and structural_text_is_safe(key, registry)
+            if key_inspection.clean
             else f"redacted_query_{index}"
         )
-        query_items.append(
-            (safe_key, REDACTED if is_sensitive_key(key) else value)
+        value_inspection = _inspect_url_component(
+            value, registry, plus_as_space=True
         )
-    query = urlencode(query_items)
-    return urlunsplit((parsed.scheme, netloc, parsed.path, query, parsed.fragment))
+        sensitive_key = any(
+            is_sensitive_key(variant) for variant in key_inspection.variants
+        )
+        safe_value = (
+            value
+            if (
+                key_inspection.clean
+                and value_inspection.clean
+                and not sensitive_key
+            )
+            else REDACTED
+        )
+        query_fields.append(
+            f"{safe_key}={safe_value}" if has_equals else safe_key
+        )
+    query = "&".join(query_fields)
+
+    fragment_inspection = _inspect_url_component(parsed.fragment, registry)
+    fragment = (
+        parsed.fragment if fragment_inspection.clean else REDACTED
+    )
+    return urlunsplit((parsed.scheme, netloc, path, query, fragment))
 
 
 def _redact_text(text: str, registry: SecretRegistry) -> str:

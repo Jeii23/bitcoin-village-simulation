@@ -7,13 +7,17 @@ import hmac
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, fields, is_dataclass
-from typing import Any
-from urllib.parse import parse_qsl, urlsplit
+from typing import Any, Final
+from urllib.parse import SplitResult, unquote_to_bytes, urlsplit
 
 from pydantic import BaseModel, SecretStr
 
 _SAFE_CATEGORY_RE = re.compile(r"^[a-z][a-z0-9_.-]{0,63}$")
 _SAFE_LOCATION_KEY_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_.-]{0,63}$")
+MAX_URL_CANONICALIZATION_ROUNDS: Final = 4
+_MAX_NESTED_URL_DEPTH: Final = 3
+_MAX_URL_COMPONENT_CHARS: Final = 64 * 1024
+_HEX_DIGITS: Final = frozenset("0123456789abcdefABCDEF")
 _SENSITIVE_KEYS = frozenset(
     {
         "access_token",
@@ -151,6 +155,30 @@ class SecretScanResult:
         return tuple(sorted({match.category for match in self.matches}))
 
 
+@dataclass(frozen=True, slots=True)
+class _SecretIssue:
+    category: str
+    rule_id: str
+    material: str | bytes
+    offset: int = 0
+
+
+@dataclass(frozen=True, slots=True)
+class _CanonicalUrlComponent:
+    variants: tuple[str, ...]
+    failure_rule: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class _UrlComponentInspection:
+    variants: tuple[str, ...]
+    issues: tuple[_SecretIssue, ...]
+
+    @property
+    def clean(self) -> bool:
+        return not self.issues
+
+
 class SecretLeakError(RuntimeError):
     """A safe exception containing findings metadata but no plaintext."""
 
@@ -218,12 +246,9 @@ def structural_text_is_safe(text: str, registry: SecretRegistry) -> bool:
 
     if not isinstance(text, str):
         return False
-    if any(
-        plaintext and plaintext in text
-        for _label, plaintext in registry._registered_items()
-    ):
-        return False
-    return not _pattern_findings(text)
+    return not _direct_secret_issues(text, registry) and not _inspect_url(
+        text, registry, nested_depth=0
+    )
 
 
 def _safe_location_segment(
@@ -252,30 +277,269 @@ def _pattern_findings(text: str) -> tuple[tuple[_PatternRule, str, int, int], ..
             if plaintext:
                 findings.append((rule, plaintext, start, end))
 
+    return tuple(findings)
+
+
+def _direct_secret_issues(
+    text: str, registry: SecretRegistry
+) -> tuple[_SecretIssue, ...]:
+    issues: list[_SecretIssue] = []
+    for label, plaintext in registry._registered_items():
+        offset = text.find(plaintext)
+        while offset >= 0:
+            issue = _SecretIssue(
+                category=label,
+                rule_id="registered-secret-v1",
+                material=plaintext,
+                offset=offset,
+            )
+            if issue not in issues:
+                issues.append(issue)
+            offset = text.find(plaintext, offset + max(1, len(plaintext)))
+    for rule, plaintext, start, _end in _pattern_findings(text):
+        issue = _SecretIssue(
+            category=rule.category,
+            rule_id=rule.rule_id,
+            material=plaintext,
+            offset=start,
+        )
+        if issue not in issues:
+            issues.append(issue)
+    return tuple(issues)
+
+
+def _strict_percent_decode(value: str) -> tuple[str | None, str | None]:
+    index = 0
+    while index < len(value):
+        if value[index] != "%":
+            index += 1
+            continue
+        if (
+            index + 2 >= len(value)
+            or value[index + 1] not in _HEX_DIGITS
+            or value[index + 2] not in _HEX_DIGITS
+        ):
+            return None, "url-invalid-percent-encoding-v1"
+        index += 3
+    try:
+        decoded_bytes = unquote_to_bytes(value)
+    except (UnicodeError, ValueError):
+        return None, "url-percent-decoding-failed-v1"
+    try:
+        return decoded_bytes.decode("utf-8", errors="strict"), None
+    except UnicodeDecodeError:
+        return None, "url-decoded-non-utf8-v1"
+
+
+def _canonicalize_url_component(
+    value: str, *, plus_as_space: bool = False
+) -> _CanonicalUrlComponent:
+    if len(value) > _MAX_URL_COMPONENT_CHARS:
+        return _CanonicalUrlComponent(
+            variants=(value,), failure_rule="url-component-too-large-v1"
+        )
+
+    variants = [value]
+    current = value
+    for round_index in range(MAX_URL_CANONICALIZATION_ROUNDS):
+        candidate = (
+            current.replace("+", " ")
+            if plus_as_space and round_index == 0
+            else current
+        )
+        if "%" not in candidate:
+            if candidate != current and candidate not in variants:
+                variants.append(candidate)
+            return _CanonicalUrlComponent(tuple(variants), None)
+        decoded, failure_rule = _strict_percent_decode(candidate)
+        if failure_rule is not None or decoded is None:
+            return _CanonicalUrlComponent(tuple(variants), failure_rule)
+        if decoded == current:
+            return _CanonicalUrlComponent(tuple(variants), None)
+        if decoded not in variants:
+            variants.append(decoded)
+        current = decoded
+
+    if "%" not in current:
+        return _CanonicalUrlComponent(tuple(variants), None)
+    decoded, failure_rule = _strict_percent_decode(current)
+    if failure_rule is not None or decoded is None:
+        return _CanonicalUrlComponent(tuple(variants), failure_rule)
+    if decoded != current:
+        return _CanonicalUrlComponent(
+            tuple(variants), "url-canonicalization-limit-v1"
+        )
+    return _CanonicalUrlComponent(tuple(variants), None)
+
+
+def _security_url(text: str) -> SplitResult | None:
     try:
         parsed = urlsplit(text)
     except ValueError:
-        parsed = None
-    if parsed is not None and parsed.scheme and parsed.netloc:
-        if parsed.username is not None or parsed.password is not None:
-            material = ":".join(
-                part for part in (parsed.username, parsed.password) if part is not None
+        return None
+    if not parsed.scheme or not parsed.netloc:
+        return None
+    return parsed
+
+
+def _raw_query_fields(query: str) -> tuple[tuple[str, str, bool], ...]:
+    if not query:
+        return ()
+    fields: list[tuple[str, str, bool]] = []
+    for field in query.split("&"):
+        key, separator, value = field.partition("=")
+        fields.append((key, value, bool(separator)))
+    return tuple(fields)
+
+
+def _append_unique_issue(
+    issues: list[_SecretIssue], issue: _SecretIssue
+) -> None:
+    if issue not in issues:
+        issues.append(issue)
+
+
+def _inspect_url_component(
+    value: str,
+    registry: SecretRegistry,
+    *,
+    plus_as_space: bool = False,
+    nested_depth: int = 0,
+) -> _UrlComponentInspection:
+    canonical = _canonicalize_url_component(
+        value, plus_as_space=plus_as_space
+    )
+    issues: list[_SecretIssue] = []
+    if canonical.failure_rule is not None:
+        _append_unique_issue(
+            issues,
+            _SecretIssue(
+                category="opaque_url_component",
+                rule_id=canonical.failure_rule,
+                material=value,
+            ),
+        )
+
+    for variant in canonical.variants:
+        for issue in _direct_secret_issues(variant, registry):
+            _append_unique_issue(issues, issue)
+        if _security_url(variant) is None:
+            continue
+        if nested_depth >= _MAX_NESTED_URL_DEPTH:
+            _append_unique_issue(
+                issues,
+                _SecretIssue(
+                    category="opaque_url_component",
+                    rule_id="url-nesting-limit-v1",
+                    material=value,
+                ),
             )
-            if material:
-                rule = _PatternRule(
-                    "url-userinfo-v1", "url_userinfo", re.compile(r"$^"), 0
-                )
-                findings.append((rule, material, 0, len(material)))
-        for key, value in parse_qsl(parsed.query, keep_blank_values=True):
-            if is_sensitive_key(key) and value:
-                rule = _PatternRule(
-                    "url-sensitive-query-v1",
-                    "sensitive_query_parameter",
-                    re.compile(r"$^"),
-                    0,
-                )
-                findings.append((rule, value, 0, len(value)))
-    return tuple(findings)
+            continue
+        for _suffix, issue in _inspect_url(
+            variant, registry, nested_depth=nested_depth + 1
+        ):
+            _append_unique_issue(issues, issue)
+    return _UrlComponentInspection(
+        variants=canonical.variants,
+        issues=tuple(issues),
+    )
+
+
+def _inspect_url(
+    text: str, registry: SecretRegistry, *, nested_depth: int
+) -> tuple[tuple[str, _SecretIssue], ...]:
+    parsed = _security_url(text)
+    if parsed is None:
+        return ()
+    located: list[tuple[str, _SecretIssue]] = []
+
+    def add_component_issues(
+        suffix: str, inspection: _UrlComponentInspection
+    ) -> None:
+        for issue in inspection.issues:
+            candidate = (suffix, issue)
+            if candidate not in located:
+                located.append(candidate)
+
+    if "@" in parsed.netloc:
+        userinfo = parsed.netloc.rsplit("@", 1)[0]
+        issue = _SecretIssue(
+            category="url_userinfo",
+            rule_id="url-userinfo-v1",
+            material=userinfo or "userinfo-present",
+        )
+        located.append(("[url.userinfo]", issue))
+        add_component_issues(
+            "[url.userinfo]",
+            _inspect_url_component(
+                userinfo, registry, nested_depth=nested_depth
+            ),
+        )
+
+    authority = parsed.netloc.rsplit("@", 1)[-1]
+    add_component_issues(
+        "[url.authority]",
+        _inspect_url_component(
+            authority, registry, nested_depth=nested_depth
+        ),
+    )
+
+    for index, segment in enumerate(parsed.path.split("/")):
+        if not segment:
+            continue
+        add_component_issues(
+            f"[url.path:{index}]",
+            _inspect_url_component(
+                segment, registry, nested_depth=nested_depth
+            ),
+        )
+
+    for index, (key, value, has_equals) in enumerate(
+        _raw_query_fields(parsed.query)
+    ):
+        key_inspection = _inspect_url_component(
+            key,
+            registry,
+            plus_as_space=True,
+            nested_depth=nested_depth,
+        )
+        add_component_issues(f"[url.query:{index}.key]", key_inspection)
+        value_inspection = _inspect_url_component(
+            value,
+            registry,
+            plus_as_space=True,
+            nested_depth=nested_depth,
+        )
+        add_component_issues(
+            f"[url.query:{index}.value]", value_inspection
+        )
+        if has_equals and value and any(
+            is_sensitive_key(variant) for variant in key_inspection.variants
+        ):
+            material = (
+                value_inspection.variants[-1]
+                if value_inspection.clean
+                else value
+            )
+            candidate = (
+                f"[url.query:{index}.value]",
+                _SecretIssue(
+                    category="sensitive_query_parameter",
+                    rule_id="url-sensitive-query-v1",
+                    material=material,
+                ),
+            )
+            if candidate not in located:
+                located.append(candidate)
+
+    if parsed.fragment:
+        add_component_issues(
+            "[url.fragment]",
+            _inspect_url_component(
+                parsed.fragment, registry, nested_depth=nested_depth
+            ),
+        )
+    return tuple(located)
 
 
 class SecretScanner:
@@ -304,13 +568,22 @@ class SecretScanner:
                 matches.append(candidate)
 
         def scan_text(text: str, location: str) -> None:
-            for label, plaintext in registry._registered_items():
-                offset = text.find(plaintext)
-                while offset >= 0:
-                    add_match(label, f"{location}@{offset}", "registered-secret-v1", plaintext)
-                    offset = text.find(plaintext, offset + max(1, len(plaintext)))
-            for rule, plaintext, start, _end in _pattern_findings(text):
-                add_match(rule.category, f"{location}@{start}", rule.rule_id, plaintext)
+            for issue in _direct_secret_issues(text, registry):
+                add_match(
+                    issue.category,
+                    f"{location}@{issue.offset}",
+                    issue.rule_id,
+                    issue.material,
+                )
+            for suffix, issue in _inspect_url(
+                text, registry, nested_depth=0
+            ):
+                add_match(
+                    issue.category,
+                    f"{location}{suffix}@{issue.offset}",
+                    issue.rule_id,
+                    issue.material,
+                )
 
         def visit(current: object, location: str) -> None:
             if current is None or isinstance(current, (bool, int, float)):
@@ -449,6 +722,7 @@ class SecretScanner:
 
 
 __all__ = [
+    "MAX_URL_CANONICALIZATION_ROUNDS",
     "SecretFingerprint",
     "SecretLeakError",
     "SecretMatch",
