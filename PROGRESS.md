@@ -9,7 +9,7 @@ Last updated: 2026-07-21
 - Approved design: `IMPLEMENTATION_PHASES.md`
 - Phase 0 implementation: `APPROVED`
 - Phase 1 implementation: `APPROVED`; plan `APPROVED`
-- Phase 2 implementation: `NOT_STARTED`; plan not prepared
+- Phase 2 implementation: `NOT_STARTED`; plan `APPROVED`
 - Runtime implementation: Phase 1 security/configuration foundation only; no simulator runtime
 - Review rule: phase-specific plan approval and preceding-phase approval are both required; exactly one implementation phase per run; never self-approve
 
@@ -21,7 +21,7 @@ Phase 0 created the independent project boundary, canonical documentation, depen
 | ---: | --- | --- |
 | 0 | Project skeleton and canonical ownership | `APPROVED` |
 | 1 | Security and configuration foundation | `APPROVED` — plan `APPROVED` |
-| 2 | Dockerized Bitcoin Core 30.3 | `NOT_STARTED` — plan not prepared |
+| 2 | Dockerized Bitcoin Core 30.3 | `NOT_STARTED` — plan `APPROVED` |
 | 3 | Bitcoin gateway and deterministic bootstrap | `PENDING` |
 | 4 | Actor wallet isolation | `PENDING` |
 | 5 | Event engine and persistence | `PENDING` |
@@ -198,6 +198,16 @@ Jaume explicitly approved the complete Phase 1 security and configuration implem
 
 This approval synchronization changes documentation status only. It does not rewrite or squash the Phase 1 implementation history, prepare or implement Phase 2, create Docker or Bitcoin Core files, modify credentials, or change any unrelated project. Phase 2 implementation remains `NOT_STARTED`; its phase-specific plan has not yet been prepared.
 
+## 2026-07-17 — Phase 2 Bitcoin Core regtest plan prepared
+
+Created `docs/phases/phase-02-bitcoin-core-regtest.md` as the required Phase 2-specific execution plan. It fixes the official Bitcoin Core 30.3 acquisition and verification inputs, local image and Compose topology, internal RPC boundary, Phase 1-backed authentication, persistent and disposable volume lifecycles, authenticated readiness, deterministic mock time, compatibility boundary, exact implementation files and commands, tests, evidence, failure handling, non-goals, and rollback safeguards.
+
+The Phase 2 plan is `PLAN_READY_FOR_REVIEW`; Phase 2 implementation remains `NOT_STARTED`. This was a documentation-only planning run: no Docker daemon access, artifact acquisition, credential generation, image build, container, network, volume, Phase 2 evidence, runtime code, dependency change, or Phase 3 work was performed. Explicit plan approval is required before Phase 2 implementation may begin.
+
+## 2026-07-21 — Phase 2 Bitcoin Core regtest plan explicitly approved
+
+Jaume explicitly approved `docs/phases/phase-02-bitcoin-core-regtest.md` unchanged from the reviewed version. The Phase 2 plan is now `APPROVED`; Phase 2 implementation remains `NOT_STARTED`, and no Phase 3 plan or implementation has begun.
+
 ## 2026-07-21 — Evidence-grounded inhabitant cognitive architecture planned
 
 ### Canonical refinement
@@ -216,6 +226,6 @@ This approval synchronization changes documentation status only. It does not rew
 
 This refinement changes planning documentation only. It creates no runtime code, migration, prompt, test, database, model call, memory, economy, government, evaluator, or experiment implementation. It does not modify the Phase 2-specific plan, Docker, Core, credentials, wallets, RPC, Compose, PSBT, or transaction code.
 
-Phase 0 and the Phase 1 plan and implementation remain APPROVED. Phase 2 remains outside this refinement. Every cognitive and other affected future phase remains PENDING in this progress table and still requires its own reviewed phase-specific plan.
+Phase 0 implementation remains APPROVED; Phase 1 implementation and plan remain APPROVED; the Phase 2 plan is APPROVED; and Phase 2 implementation remains NOT_STARTED. Every cognitive and other affected future phase remains PENDING in this progress table and still requires its own reviewed phase-specific plan.
 
 Jaume explicitly approved the evidence-grounded cognitive architecture refinement. The architecture status is now `APPROVED`; this approval does not implement or authorize any cognitive runtime and does not change Phase 12 or the other future phase ownership recorded above.

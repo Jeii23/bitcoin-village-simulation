@@ -4,7 +4,7 @@
 - Canonical architecture plan: `APPROVED`
 - Phase 0 implementation: `APPROVED`
 - Phase 1 implementation: `APPROVED`; plan `APPROVED`
-- Next phase: Phase 2 — `NOT_STARTED`; plan not prepared
+- Next phase: Phase 2 — `NOT_STARTED`; plan `APPROVED`
 
 ## Research objective
 
@@ -49,6 +49,7 @@ The future private researcher administrator is omniscient over non-secret world,
 | `docs/evidence/phase-00.md` | Phase 0 verification evidence. |
 | `docs/phases/phase-01-security-configuration.md` | Approved Phase 1 execution specification. |
 | `docs/evidence/phase-01.md` | Phase 1 implementation and validation evidence. |
+| `docs/phases/phase-02-bitcoin-core-regtest.md` | Approved Phase 2 execution specification; implementation not started. |
 | `scenarios/profiles/` | Versioned public, research, and private non-secret policy profiles. |
 | `requirements.in` | Direct runtime and development dependency inputs. |
 | `requirements.lock` | Exact Python 3.12 Phase 1 dependency lock. |
@@ -68,7 +69,7 @@ Execute exactly one phase from `IMPLEMENTATION_PHASES.md` per run. Each phase mu
 7. stop implementation at `READY_FOR_REVIEW`; and
 8. wait for explicit implementation approval before preparing the next phase.
 
-Phase 0 is grandfathered because it was implemented before the phase-specific planning requirement. An agent must never self-approve a plan or implementation phase. Phase 0, the Phase 1 plan, and the Phase 1 implementation are `APPROVED`. The next permitted activity is a planning-only Phase 2 plan; Phase 2 implementation remains `NOT_STARTED` until that plan is explicitly approved.
+Phase 0 is grandfathered because it was implemented before the phase-specific planning requirement. An agent must never self-approve a plan or implementation phase. Phase 0, the Phase 1 plan, the Phase 1 implementation, and the Phase 2 plan are `APPROVED`. Phase 2 implementation remains `NOT_STARTED` until its dedicated implementation run begins.
 
 ## Phase 1 security and configuration surface
 

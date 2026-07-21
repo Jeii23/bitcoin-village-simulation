@@ -2,7 +2,7 @@
 
 - Plan status: APPROVED by implementation request on 2026-07-16
 - Completed implementation phases: Phase 0 — APPROVED; Phase 1 — APPROVED; Phase 1 phase-specific plan APPROVED
-- Current implementation phase: Phase 2 — NOT_STARTED; phase-specific plan not prepared
+- Current implementation phase: Phase 2 — NOT_STARTED; phase-specific plan APPROVED
 Canonical owner: bitcoin-village-simulation/
 
 This is the canonical architecture and implementation plan. The root BITCOIN_VILLAGE_SIMULATION_PLAN.md is only a pointer to this file.
@@ -1102,7 +1102,7 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - Invariants: no public RPC; default block capacity; no village wallets yet.
 - Acceptance: image digest and clean disposable startup/teardown evidence.
 - Recovery: delete only disposable test volumes.
-- Status: NOT_STARTED; phase-specific plan not prepared.
+- Status: NOT_STARTED; phase-specific plan APPROVED.
 
 ### Phase 3 — Bitcoin gateway and deterministic bootstrap
 
@@ -1418,6 +1418,7 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - Phase 0 implementation: APPROVED.
 - Phase 1 plan: APPROVED.
 - Phase 1 implementation: APPROVED.
-- Phase 2 implementation: NOT_STARTED; phase-specific plan not prepared.
+- Phase 2 plan: APPROVED.
+- Phase 2 implementation: NOT_STARTED.
 - Not implemented: simulator runtime and all Phase 2–23 behavior.
-- Next action: prepare the Phase 2-specific plan in a planning-only run. Do not implement Phase 2.
+- Next action: implement Phase 2 exactly according to `docs/phases/phase-02-bitcoin-core-regtest.md` and stop at READY_FOR_REVIEW.
