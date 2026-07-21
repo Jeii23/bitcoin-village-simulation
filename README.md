@@ -30,6 +30,14 @@ Phase 1 adds only the reviewed security and configuration foundation. No simulat
 - Wallet seeds and private keys never enter prompts, memories, or routine tool responses automatically. The canonical private research baseline makes encrypted `sealed_export` and owner-only `inspect_plaintext` available, but no material is disclosed unless the owner deliberately invokes the high-risk action with ownership, actor-scoped authorization, and acknowledgement. Public or publishable scenarios may force access to `disabled`; any OpenRouter plaintext exposure is recorded in the run manifest and excluded from ordinary logs, summaries, memories, CLI output, and publishable datasets.
 - The baseline remains P2WPKH-only on Core 30.3 regtest, with an exact 1 sat/vB fee target, unconfirmed-input spending, zero-confirmation commercial acceptance after mempool evidence, no RBF or CPFP, and a closed economic supply.
 
+## Future evidence-grounded cognition
+
+The approved general architecture now requires later agent/world phases to preserve a structured sequence from actor-visible observation through belief or hypothesis, plan, action, result, reflection, behavioural revision, and possible social transmission. Objective world truth, observed events, episodic memories, reflective insights, social/economic/blockchain beliefs, other actors' claims, government claims, and evaluator-only truth remain separate. An LLM may propose source-citing cognitive updates, but the deterministic engine validates identifiers, temporal visibility, ownership, ranges, evidence cycles, and feature flags.
+
+Phase 12 is the dedicated cognitive-memory integration phase. Phase 16 later adds engine-owned need thresholds, hierarchical daily planning, explicit plan interruption, and replanning for the full economy. Government, evaluator, administrator, finance, collaborative-transaction, experiment, and final-audit phases receive scoped follow-on requirements. Future run manifests record cognitive feature flags for full and one-factor ablation conditions. These are planning commitments only: no cognitive schema, migration, prompt, test, LLM, database, economy, or runtime implementation exists, and Phase 2 remains outside this scope.
+
+The future private researcher administrator is omniscient over non-secret world, economic, Bitcoin-ownership, model-call, private-message, cognitive, government, and evaluator evidence, but is strictly read-only and outside the causal simulation. Its private_researcher, research_summary, and public output profiles respectively return detailed authorized evidence, pseudonymized/aggregated internal results, or allowlisted publication-safe results. No profile returns seed, private-key, wallet-passphrase, RPC-credential, or OpenRouter-credential plaintext. Village-centre adjudication remains a separate non-omniscient component that cannot consume administrator results, evaluator-only truth, or private cognition.
+
 ## Canonical documents
 
 | File | Purpose |
@@ -37,6 +45,7 @@ Phase 1 adds only the reviewed security and configuration foundation. No simulat
 | `README.md` | Stable project scope, boundaries, and entry point. |
 | `PROGRESS.md` | Current phase state and chronological decisions. |
 | `IMPLEMENTATION_PHASES.md` | Approved architecture and review-gated implementation plan. |
+| `docs/architecture/agent-cognitive-architecture.md` | Normative future cognitive schemas, truth/visibility boundaries, retrieval, reflection, ablations, metrics, tests, and phase ownership. |
 | `docs/evidence/phase-00.md` | Phase 0 verification evidence. |
 | `docs/phases/phase-01-security-configuration.md` | Approved Phase 1 execution specification. |
 | `docs/evidence/phase-01.md` | Phase 1 implementation and validation evidence. |

@@ -1,6 +1,6 @@
 # Bitcoin Village Simulation Progress
 
-Last updated: 2026-07-17
+Last updated: 2026-07-21
 
 ## Current state
 
@@ -31,7 +31,7 @@ Phase 0 created the independent project boundary, canonical documentation, depen
 | 9 | OpenRouter adapter and action schemas | `PENDING` |
 | 10 | LLM-backed vertical slice | `PENDING` |
 | 11 | Snapshots, replay, clone, and core CLI | `PENDING` |
-| 12 | Memory, beliefs, relationships, and communication | `PENDING` |
+| 12 | Evidence-grounded cognition, memory, relationships, and communication | `PENDING` |
 | 13 | Government observation and hypotheses | `PENDING` |
 | 14 | Deterministic evaluator and TxPrivScore | `PENDING` |
 | 15 | Administrator and daily summaries | `PENDING` |
@@ -197,3 +197,25 @@ No approved plan, dependency version, lock file, profile, credential loader, Git
 Jaume explicitly approved the complete Phase 1 security and configuration implementation, including the original implementation and all review hardening through commit `63b134d` (`security: sanitize embedded encoded URLs`). The Phase 1 plan and implementation are now `APPROVED`. The earlier `READY_FOR_REVIEW` entries above remain dated historical chronology and do not describe the current state.
 
 This approval synchronization changes documentation status only. It does not rewrite or squash the Phase 1 implementation history, prepare or implement Phase 2, create Docker or Bitcoin Core files, modify credentials, or change any unrelated project. Phase 2 implementation remains `NOT_STARTED`; its phase-specific plan has not yet been prepared.
+
+## 2026-07-21 — Evidence-grounded inhabitant cognitive architecture planned
+
+### Canonical refinement
+
+- Added docs/architecture/agent-cognitive-architecture.md as the normative future design for CognitiveStateV1, actor observations, episodic memory, reflective insights, speculation, social/economic/blockchain beliefs, goals/plans, relationship revisions, explicit knowledge sharing, retrieval, reflection, causal links, access classification, ablations, metrics, tests, and validity limits.
+- Integrated the design into IMPLEMENTATION_PHASES.md rather than treating it as a disconnected feature. Phase 12 remains the dedicated cognitive-memory phase; supporting responsibilities now appear in the future event, LLM schema/orchestration, replay, government, evaluator, administrator, needs/economy, finance, collaborative-transaction, experiment, and audit phases.
+- Corrected the administrator boundary: authorized private_researcher queries are omniscient over non-secret ground truth, model records, private communications, cognition, government state, evaluator metrics, and traces but remain hash-proven read-only and causally isolated; research_summary/public outputs are profiled; village-centre adjudication remains separate and non-omniscient; every profile denies secret plaintext.
+- Preserved the deterministic authority boundary: objective world state, observed events, memories, beliefs, inhabitant claims, government claims, and evaluator-only truth are separate. Model-proposed evidence references, ranges, visibility, ownership, temporal order, and cycles require engine validation.
+- Replaced generic future daily planning with a documented obligation/need/goal hierarchy, engine-owned need thresholds, explicit interruption events, and bounded replanning. The full need/interruption implementation remains assigned to Phase 16, not Phase 12 or Phase 2.
+- Added conceptual future records for observations, memories, insights/evidence, speculation, beliefs/evidence/revisions, goals/plans/steps/interruptions, relationships/revisions, knowledge transmission, unresolved questions, cognitive links, retrieval manifests, and cognitive feature flags. No migration or schema was implemented.
+- Added the minimum full/no-reflection/no-episodic-memory/no-social-learning/no-long-term-goals/no-need-interruption/no-government/no-explicit-privacy-motivation ablation set, with every flag required in the run manifest.
+- Added learning, social-diffusion, planning, need-pressure, provenance, and cognitive-to-privacy metrics plus future tests for invalid/invisible/fabricated/cyclic evidence, bounds, revisions, asymmetric relationships, deterministic retrieval budgets, interruptions, toggles, replay, and evaluator-truth exclusion.
+- Extended threats to validity for pretrained knowledge, post-hoc rationalization, fabricated citations, retrieval dependence, reflection steering, mechanical need thresholds, social-network parameters, toggle side effects, and the limits of LLM explanations. The plan requires future papers to describe evidence-grounded reflection as traceable declared reasoning, not hidden reasoning or causal proof.
+
+### Scope and gate
+
+This refinement changes planning documentation only. It creates no runtime code, migration, prompt, test, database, model call, memory, economy, government, evaluator, or experiment implementation. It does not modify the Phase 2-specific plan, Docker, Core, credentials, wallets, RPC, Compose, PSBT, or transaction code.
+
+Phase 0 and the Phase 1 plan and implementation remain APPROVED. Phase 2 remains outside this refinement. Every cognitive and other affected future phase remains PENDING in this progress table and still requires its own reviewed phase-specific plan.
+
+Cognitive architecture refinement is READY_FOR_REVIEW.

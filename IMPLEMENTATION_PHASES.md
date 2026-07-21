@@ -7,6 +7,8 @@ Canonical owner: bitcoin-village-simulation/
 
 This is the canonical architecture and implementation plan. The root BITCOIN_VILLAGE_SIMULATION_PLAN.md is only a pointer to this file.
 
+The normative future cognitive design is documented in docs/architecture/agent-cognitive-architecture.md. That document refines the agent, world-engine, memory, government, evaluator, and experiment phases without changing any Phase 0, Phase 1, or Phase 2 decision or status. This roadmap remains authoritative for phase order and review gates.
+
 ## Execution protocol
 
 - Execute exactly one implementation phase per run.
@@ -30,6 +32,7 @@ Principal decisions:
 - Put all signing-capable RPC operations behind a capability-enforcing Bitcoin gateway. LLMs never receive RPC credentials or routine wallet secrets; a narrowly authorized owner-only plaintext inspection may expose fictitious regtest backup material when the run explicitly enables that research condition.
 - Leave bitcoin-agent-project/ unchanged and xpub-only.
 - Use strict structured actions rather than allowing LLMs to mutate state directly.
+- Use structured, evidence-grounded cognitive state so observations, memories, beliefs, plans, actions, outcomes, reflections, behavioural revisions, and social transmission remain auditable without treating stated rationales as hidden chain-of-thought or objective truth.
 - Require inhabitants to choose every transaction input and output, including any change; deterministic Bitcoin code performs only protocol-level mechanics and never funds or repairs a transaction automatically.
 - Treat SQLite as transactional state, JSONL as an append-only hash-chained audit export, and private daily snapshots as the exact replay boundary.
 - Begin with a scripted and then LLM-backed three-inhabitant vertical slice.
@@ -59,6 +62,7 @@ Core acceptance criteria:
 - An exact replay restores the same initial private snapshot and consumes recorded model responses without contacting OpenRouter.
 - Government and inhabitant prompts never receive evaluator-only labels.
 - No ordinary prompt, log, trace, report, or public export contains wallet secrets or API credentials.
+- An evaluator can reconstruct the source-linked declared sequence that preceded a behavioural or transaction-policy change, while reporting missing links and distinguishing temporal precedence from causal proof.
 - The original agent remains byte-for-byte untouched during the new project's implementation.
 
 ## 3. Repository audit
@@ -125,6 +129,10 @@ The initial implementation excludes:
 - Automatic privacy recommendations from the wallet layer.
 - Editing existing research projects to create shared packages prematurely.
 - Drafting a paper before stable experimental results exist.
+- One million fully reasoning agents, GIS, OpenStreetMap, street-level mobility, five-minute urban schedules, or vehicle routing.
+- Human-likeness judged only by another LLM.
+- A direct CitySim runtime dependency or any unsupported claim that CitySim code is reused.
+- Replacing the Bitcoin privacy and economic-behaviour objective with a general city simulator.
 
 ## 5.1. Locked baseline decisions
 
@@ -136,7 +144,7 @@ The following decisions are non-regression constraints for later phase plans:
 - Run at most one mining action at the end of each simulated day: mine exactly one block when the mempool is non-empty and record a no-op when it is empty.
 - Use approximately fifteen inhabitants in the complete scenario, with one configured OpenRouter model/provider shared by all inhabitants. A separately configured, potentially stronger administrator model may produce read-only answers or narrative summaries but may not mutate the world.
 - Give the government only low-level evidence and no preprogrammed named privacy heuristics. Keep complete ground truth in an omniscient evaluator that is causally separated from government and agent projections.
-- Keep the interactive administrator neutral and query-only. Village-centre request adjudication is a separate policy-enveloped component with only deterministic eligible outcomes and next-day effects.
+- Keep the researcher-facing private administrator omniscient over non-secret world, economic, cognitive, government, and evaluator records but strictly read-only and causally isolated. Restrict research-summary/public results through output profiles. Village-centre request adjudication remains a separate non-omniscient policy-enveloped component with only deterministic eligible outcomes and next-day effects.
 - Use SQLite transactional state, hash-chained append-only JSONL, private daily snapshots, and derived CSV exports. Deliver a CLI or lightweight TUI before considering a web interface.
 
 ## 6. Trust boundaries
@@ -148,13 +156,16 @@ flowchart LR
     SIM --> PROJ[Principal-specific context projections]
     PROJ --> IA[Inhabitant agents]
     PROJ --> GOV[Government agent]
-    PROJ --> ADM[Administrator query/adjudication]
+    SIM --> ADJ[Bounded request adjudicator]
     SIM <--> GW[Capability-enforcing Bitcoin gateway]
     GW <--> CORE[Bitcoin Core 30.3 regtest]
     SIM <--> DB[(SQLite + event outbox)]
     DB --> JSONL[Hash-chained JSONL]
     DB --> EVAL[Omniscient evaluator]
     EVAL --> METRICS[Metrics and reports]
+    DB --> ADM[Private omniscient read-only administrator]
+    EVAL --> ADM
+    ADM --> AOUT[Private / research-summary / public outputs]
     LEGACY[Existing xpub-only agent] -. no runtime dependency .- SIM
     ANALYSIS[Existing scorer / pinned analysis] -. read-only adapters .-> EVAL
 ~~~
@@ -166,9 +177,10 @@ Mandatory boundaries:
 - The Bitcoin gateway has Core credentials and wallet passphrases but no OpenRouter credential.
 - Wallet ownership is derived from the authenticated actor capability, never from an actor_id supplied in an LLM action.
 - Government code receives only government projections and cannot import evaluator repositories.
-- Evaluator code can read truth but exposes no callable interface to agents.
-- Administrator queries use a read-only connection and cannot emit simulation events.
-- Request adjudication is a separate bounded write path from administrator queries.
+- Evaluator code can read truth but exposes no callable interface to inhabitants, government, or the request adjudicator. The authorized private administrator may use a separate read-only evaluator adapter.
+- Administrator queries operate on a frozen snapshot with read-only world, economic, cognitive, government, model-call, and evaluator access. They cannot emit events, modify state, affect retrieval, call a wallet/economic tool, or return seed/private-key/passphrase/RPC/OpenRouter plaintext.
+- Research-summary and public administrator profiles constrain returned fields through schema allowlists; they do not redefine the underlying private administrator's authorized query capability.
+- Request adjudication is a separate bounded write path with allowlisted world information and deterministic eligible outcomes; it receives no private cognition or evaluator-only truth and cannot consume an administrator result.
 - The original xpub-only agent is not mounted into the signing-capable runtime.
 
 ## 7. Component architecture
@@ -177,12 +189,13 @@ Use a modular monolith for world logic plus an isolated Bitcoin gateway:
 
 - engine: simulation clock, phases, deterministic queue, validation, named randomness.
 - domain: typed money, actors, events, inventory, needs, invoices, debts, taxes, beliefs.
-- agents: prompt construction, principal projections, OpenRouter adapter, budgets, action parsing, memory.
+- agents: prompt construction, source-tagged principal projections, OpenRouter adapter, budgets, action parsing, cognitive state, deterministic memory retrieval, reflection proposals, and declared provenance.
 - bitcoin_gateway: actor-scoped wallet capabilities and chain-only explorer endpoints.
 - economy: production, work, prices, inventory, services, contracts, delivery.
 - government: filings, declarations, investigations, hypotheses, sanctions, treasury.
-- evaluator: ground-truth comparison, TxPrivScore, clustering, Boltzmann, economic metrics.
-- administrator: read-only questions, daily summaries, request adjudication.
+- evaluator: ground-truth comparison, TxPrivScore, clustering, Boltzmann, economic metrics, cognitive-trace validation, learning metrics, and social-diffusion metrics.
+- administrator: omniscient non-secret private researcher queries, audited frozen-snapshot reads, daily summaries, and profile-filtered research/public outputs.
+- request_adjudicator: separate bounded approve/deny/defer decisions over deterministic eligibility and allowlisted world projections.
 - persistence: SQLAlchemy repositories, Alembic migrations, event outbox, JSONL writer, snapshots.
 - reporting: CLI views, CSV/raw-chain exports, reproducibility manifest, publication profiles.
 
@@ -235,6 +248,7 @@ bitcoin-village-simulation/
 │   └── fixtures/
 ├── docs/
 │   ├── architecture.md
+│   ├── architecture/agent-cognitive-architecture.md
 │   ├── methodology.md
 │   ├── data_dictionary.md
 │   ├── phases/
@@ -378,12 +392,14 @@ Traits are scenario data, not prompt prose tied to role. Confirmatory runs permu
 Each provider request returns one strict AgentDecisionV1:
 
 - concise stated rationale, not hidden chain-of-thought;
+- one declared provenance category and the exact source identifiers used for every explanation, new belief, or hypothesis;
 - zero or more messages;
 - zero or more structured action proposals;
-- goal updates;
-- memory candidates with supporting event references.
+- selected goal, plan, and plan-step identifiers;
+- bounded goal or plan-update proposals; and
+- cognitive candidates whose references are limited to source-tagged context items.
 
-The engine validates every action. Invalid or impossible actions produce structured failure events and may schedule a reaction call.
+The engine validates every action, source reference, visibility claim, range, and state transition. Invalid or impossible actions and fabricated or inaccessible references produce structured failure events and may schedule a reaction call. The engine assigns accepted identifiers; the model never invents authoritative event or memory IDs.
 
 ### LLM configuration and budget
 
@@ -416,13 +432,26 @@ Failure policy:
 
 ### Knowledge and memory
 
-- Build every prompt from an allowlisted principal-specific projection.
-- Store structured personal state, selected episodic memories, relationships, goals, negotiations, failures, and observed chain facts.
-- Reflection may propose at most five memories per day; each must cite visible event IDs.
-- Deterministic retrieval scores recency, salience, task relevance, counterparty relevance, and goal overlap; no embeddings in v1.
-- Include at most eight memories under a configured token cap.
-- Shared claims become recipient beliefs with provenance, not truth.
-- Raw conversations remain auditable but are not replayed wholesale into future prompts.
+- Build every prompt from an allowlisted principal-specific projection whose items carry exact source identifiers.
+- Keep objective world truth, actor observations, episodic memories, reflective insights, beliefs, social claims, government claims, and evaluator-only truth in separate schemas and repositories.
+- CognitiveStateV1 references episodic memories, reflective insights, social/economic/blockchain beliefs, engine-projected current needs and obligations, short- and long-term goals, the current plan, and unresolved questions.
+- Reflection may propose at most five episodic memories per day; each must cite events that existed and were visible to that actor at the proposal time.
+- Reflective insights require exact source event and memory IDs. Unsupported conclusions are rejected or stored as explicitly unsupported speculation, never silently accepted as evidence-grounded insights.
+- Deterministic retrieval filters visibility before scoring recency, salience, goal relevance, counterparty relevance, and unresolved-question relevance; no embeddings in v1.
+- Include at most eight memory or insight items under a configured token cap, with stable tie-breaking and a recorded retrieval-policy version.
+- Shared and government claims become provenance-bearing recipient beliefs, not truth. Knowledge sharing is an explicit directed action with adoption, rejection, testing, or deferral and later behavioural links.
+- Relationships are asymmetric and multidimensional: trust, familiarity, affinity, economic reliability, privacy trust, cooperation, and conflict have bounded evidence-linked revisions.
+- Raw conversations remain auditable restricted-research data but are not replayed wholesale into future prompts.
+
+### Hierarchical planning and reflection
+
+The daily planner receives engine-owned obligations, need values, thresholds, action affordances, and available time, then prioritizes fixed obligations → urgent needs → economic responsibilities → short-term goals → long-term goals → discretionary actions. It may choose poorly but cannot invent time, erase an obligation, or override objective need state.
+
+Need thresholds are deterministic. Crossing an interruption threshold emits a plan-interruption event that records the goal and steps interrupted, triggering need and threshold, abandoned or deferred actions, replacement decision, and later economic/on-chain consequences. The LLM chooses its response within the available recovery actions.
+
+The formal end-of-day reflection stage may propose memories, insights, belief revisions, goal revisions, relationship revisions, unresolved questions, future experiments, and later sharing intent. The engine validates evidence existence, temporal availability, actor visibility, ownership, acyclicity, ranges, targets, and enabled feature flags. Reflection cannot directly alter balances, UTXOs, inventory, needs, taxes, debts, government evidence, or evaluator truth.
+
+The complete schemas, access classes, retrieval contract, ablations, metrics, and phase ownership are normative in docs/architecture/agent-cognitive-architecture.md.
 
 ## 12. Government architecture
 
@@ -442,6 +471,8 @@ Forbidden information:
 - Undeclared economic truth.
 
 Low-level tools include transaction lookup, outpoint traversal, address history, graph construction, amount/time filtering, declared-address comparison, evidence attachment, and hypothesis storage. No tool labels change or clusters entities automatically.
+
+Government statements and policy communications are stored as GovernmentClaimV1 records with exact source events and visibility. An inhabitant may believe, reject, or test a government claim, but the claim never becomes world or evaluator truth merely because an institution stated it. Government projections never include private cognitive records.
 
 GovernmentHypothesisV1 records:
 
@@ -481,19 +512,46 @@ It computes:
 - Boltzmann entropy/linkability only when the pinned adapter completes within declared limits.
 - Government precision, recall, F1, false-positive/negative rates, calibration, cluster purity, over/under-clustering, change accuracy, role accuracy, false sanctions, and time-to-discovery.
 - Economic, welfare, and emergent-behavior metrics.
+- Evidence-grounded insight counts, unsupported-insight rates, belief confirmation/rejection, repeated mistakes, observation-to-behaviour-change time, and declared-versus-supported provenance.
+- Knowledge-sharing, adoption/rejection/testing, transmission depth and speed, relationship-conditioned diffusion, obligation/goal completion, interruption/replanning, and social-versus-on-chain graph divergence.
+- Source-linked cognitive traces preceding address reuse, wallet creation, input selection, consolidation, change handling, transaction splitting, collaborative transactions, fee cost, and government detection.
 
-Architecture tests must prohibit imports from evaluator packages into engine, agent, government, gateway, or administrator-adjudication code.
+Architecture tests must prohibit imports from evaluator packages into engine, agent, government, gateway, or request-adjudication code. The private administrator's read-only evaluator adapter is the sole researcher-facing exception and exposes no callable path back into the simulation.
 
-## 14. Administrator architecture
+## 14. Private researcher administrator and output profiles
 
-The interactive administrator is neutral and query-only. It may use a separately configured model that is stronger than the inhabitant model, but only for read-only answers and narrative summaries over a frozen snapshot.
+The researcher-facing administrator is omniscient over non-secret simulation evidence and strictly read-only. It may use a separately configured model that is stronger than the inhabitant model to answer questions over a frozen snapshot.
 
-- `admin ask`: read-only query over a frozen snapshot. It cannot emit events, call the gateway, change model memory, or retrieve plaintext wallet secrets.
-- End-of-day request adjudication is a separate policy-enveloped component, not an administrator query capability. It may choose approve/deny/defer only inside a deterministic whitelist and eligibility envelope.
+Authorized private researcher queries may inspect:
 
-Administrator summaries combine deterministic statistics with an optional LLM narrative. The narrative cannot trigger actions.
+- objective world state and complete economic ground truth;
+- exact wallet/address/UTXO ownership plus payment and change labels;
+- prompts, model responses, and private inhabitant messages;
+- episodic memories, reflective insights, beliefs and revisions;
+- goals, plans, interruptions, relationships and revisions;
+- knowledge-sharing events and transmission lineage;
+- government beliefs, hypotheses, investigations, and decisions; and
+- evaluator metrics, event/visibility history, declared cognitive links, and cognitive traces.
 
-Every request decision stores request, category, relevant state, eligible decisions, selected decision, justification, model/config provenance, and next-day effective date.
+This supports detailed questions about input selection, observations preceding a transaction-policy change, beliefs at a historical time, social transmission, need-triggered interruption, and differences between government inference and ground truth.
+
+`admin ask` selects one AdministratorOutputProfileV1:
+
+| Profile | Returned information |
+| --- | --- |
+| `private_researcher` | Detailed omniscient non-secret information, including raw private cognition and communications, under local authorization and query audit |
+| `research_summary` | Pseudonymized or aggregated cognition and ground truth for internal analysis |
+| `public` | Allowlisted aggregate and redacted information suitable for publication |
+
+The profile filters returned fields; it does not narrow what the underlying service can query when private researcher authorization is valid. Query audit records authorization, profile, frozen snapshot, query hash, accessed record classes, result hash, time, and model/config provenance without secret plaintext.
+
+No profile returns seeds, private keys, wallet passphrases, RPC credentials, or OpenRouter credentials. The private profile may report non-secret metadata for a secret access/export event, including owner, time, mode, audit result, and downstream consequences.
+
+Administrator queries and narratives cannot emit or modify events; mutate a belief, memory, relationship, goal, plan, wallet, economy record, snapshot, or retrieval state; send information to an inhabitant/government; invoke a wallet/economic action; influence adjudication; or alter a future outcome. Acceptance compares authoritative state, event-log, cognitive-state, and snapshot hashes before and after every query and proves no administrator result enters an in-world context.
+
+Village-centre request adjudication remains a separate policy-enveloped component. It may choose approve/deny/defer only within a deterministic eligibility whitelist over allowlisted world information and may schedule only approved next-day effects. It receives no evaluator-only or private cognitive data. The administrator may explain a committed adjudication but cannot alter, retry, veto, or influence it.
+
+Administrator summaries combine deterministic statistics with an optional profile-filtered LLM narrative. The narrative cannot trigger actions. Every adjudication decision separately stores request, category, allowlisted relevant state, eligible decisions, selected decision, justification, model/config provenance, and next-day effective date.
 
 ## 15. World-engine architecture
 
@@ -525,7 +583,7 @@ Initial reference prices:
 
 These are engine reference values. Sellers set offers, margins, discounts, and credit terms; buyers accept, negotiate, defer, or borrow.
 
-Needs use bounded [0,100] state and gradual threshold effects. No death exists. Unpaid delivery after an invalidated zero-confirmation payment becomes an explicit receivable rather than reversing a physical transfer.
+Needs use bounded [0,100] engine-owned state and gradual threshold effects. Each need has explicit value semantics, deterioration rate, warning/interruption/critical thresholds, productivity/action effects, recovery actions, and a versioned policy. A threshold crossing may constrain action availability and emit a plan-interruption event, but an LLM cannot invent or override the value. No death exists. Unpaid delivery after an invalidated zero-confirmation payment becomes an explicit receivable rather than reversing a physical transfer.
 
 ## 16. Event model
 
@@ -538,6 +596,7 @@ EventV1 contains:
 - event type and schema version;
 - actor/principal, causation, and correlation IDs;
 - visibility classification;
+- immutable actor-observation projections or observation links for every principal entitled to perceive the event;
 - validated JSON payload;
 - named randomness key/result where applicable;
 - prior-event hash and current hash;
@@ -549,12 +608,14 @@ day → phase ordinal → round → seeded actor rank → insertion sequence.
 
 Randomness uses HMAC-SHA256 keyed by master seed and named coordinates such as stream/day/phase/entity/decision. This avoids unrelated code changes shifting a global PRNG stream.
 
+Evidence links among observations, memories, beliefs, insights, plans, actions, outcomes, revisions, and knowledge-sharing events use validated typed references with temporal, visibility, ownership, and acyclicity checks. These links reconstruct declared reasoning; they do not promote a statement to truth.
+
 ## 17. Daily lifecycle
 
 1. Apply previously approved next-day actions.
 2. Decay needs, health, inventory freshness, equipment, and service capacity.
 3. Create recurring rent, salary, debt, tax, and contract obligations.
-4. Freeze per-agent observations and obtain daily plans.
+4. Freeze source-tagged per-agent observations, obligations, needs, constraints, and available time; obtain hierarchical daily plans.
 5. Execute work and production in a recorded seeded order.
 6. Publish announcements and noticeboard changes.
 7. Run private communication and negotiation rounds.
@@ -565,32 +626,39 @@ Randomness uses HMAC-SHA256 keyed by master seed and named coordinates such as s
 12. Mine one block only when the mempool is non-empty.
 13. Run incremental government chain analysis.
 14. Collect and adjudicate village-centre requests for next-day effect.
-15. Run reflections and memory writes.
+15. Run source-grounded reflections, validate cognitive updates, and write accepted memories, insights, belief/goal/relationship revisions, unresolved questions, and sharing intentions.
 16. Commit and create the private daily snapshot.
 17. Produce administrator summary and evaluator metrics.
 
-Planning uses phase-frozen observations so call concurrency does not create first-mover information. World-changing decisions commit in the seeded order.
+Urgent need crossings may interrupt a plan between lifecycle actions. Each interruption and replacement decision is evented, and the replacement uses only the remaining engine-provided time and action affordances. Planning uses phase-frozen observations so call concurrency does not create first-mover information. World-changing decisions commit in the seeded order.
 
 ## 18. Data model
 
 | Data group | Main records | Access |
 | --- | --- | --- |
-| Run metadata | runs, scenarios, configs, versions, seeds, prompt/model hashes | Researcher/admin/evaluator |
-| Actors | inhabitants, roles, traits, goals, relationships | Scoped projection |
-| Bitcoin truth | wallets, addresses, outpoints, PSBTs, tx inputs/outputs, labels, blocks, mempool events | Gateway/engine/evaluator |
+| Run metadata | runs, scenarios, configs, versions, seeds, prompt/model hashes | Researcher/private administrator/evaluator |
+| Actors | inhabitants, roles, traits | Scoped projection |
+| Bitcoin truth | wallets, addresses, outpoints, PSBTs, tx inputs/outputs, ownership/payment/change labels, blocks, mempool events | Gateway/engine/evaluator/private administrator; profiled outputs |
 | Public chain | raw transactions, blocks, address history, spends | Everyone through low-level projections |
-| Economy | offers, negotiations, invoices, lines, deliveries, work, inventories, production | Engine plus scoped participants |
-| Welfare | needs, health, housing, capacity, assistance | Actor/engine; government only when legally visible |
-| Finance | debts, loans, gifts, shared funds, repayments | Participants; declarations as supplied |
-| Tax | true obligations, declared filings, payments, fines | Truth evaluator-only; declarations government-visible |
-| Knowledge | memories, beliefs, observed facts, provenance | Actor-scoped |
-| Government | hypotheses, evidence, investigations, policies, sanctions | Government/evaluator/admin |
-| Requests | requests, policy envelope, decisions, effective actions, backlog | Requester/admin/evaluator |
-| LLM | calls, prompt hashes, redacted/full-private payloads, usage, cost, failures | Restricted research |
-| Audit | events, outbox, tool calls, validation failures, snapshots | Restricted research |
-| Metrics | privacy, clustering, economic, government, validity flags | Evaluator/reports |
+| Economy | offers, negotiations, invoices, lines, deliveries, work, inventories, production | Engine plus scoped participants; evaluator/private administrator truth |
+| Welfare | needs, health, housing, capacity, assistance | Actor/engine; evaluator/private administrator; government only when legally visible |
+| Finance | debts, loans, gifts, shared funds, repayments | Participants; evaluator/private administrator; declarations as supplied |
+| Tax | true obligations, declared filings, payments, fines | Truth evaluator/private administrator; declarations government-visible |
+| Observations | actor-visible event projections and visibility grants | Engine-created; principal-scoped; evaluator |
+| Cognitive memory | episodic memories, event links, reflective insights, insight evidence, speculation | Owning actor/engine/evaluator/private administrator; profiled outputs |
+| Beliefs | social, economic, and blockchain beliefs; evidence and revision history | Owning actor/engine/evaluator/private administrator; profiled outputs |
+| Planning | goals, plans, plan steps, interruptions, unresolved questions | Owning actor/engine/evaluator/private administrator; profiled outputs |
+| Relationships | directed multidimensional state and evidence-linked revisions | Scoped participants/engine/evaluator/private administrator; profiled outputs |
+| Social learning | claims, knowledge-sharing events, receiver dispositions, transmission lineage | Scoped participants/engine/evaluator/private administrator; profiled outputs |
+| Cognitive configuration | feature flags, retrieval-policy versions, context manifests | Researcher/admin/evaluator; actor receives only enabled affordances |
+| Government | hypotheses, evidence, investigations, policies, sanctions | Government/evaluator/private administrator |
+| Administrator query | authorization, output profile, frozen snapshot, query/access/result hashes, audit metadata | Local authorized researcher; immutable audit |
+| Adjudication | requests, allowlisted policy envelope/state, eligible decisions, selected outcome, next-day effects, backlog | Requester/bounded adjudicator/evaluator/private administrator read-only |
+| LLM | calls, prompt hashes, redacted/full-private payloads, usage, cost, failures | Restricted research/evaluator/private administrator; profiled outputs |
+| Audit | events, outbox, tool calls, validation failures, snapshots | Restricted research/evaluator/private administrator read-only |
+| Metrics | privacy, clustering, economic, government, cognitive learning, diffusion, planning, and validity flags | Evaluator/private administrator/profiled reports |
 
-Use foreign keys, uniqueness constraints, CHECK constraints, and idempotency keys. Monetary and quantity transitions occur inside a SQLite transaction with the corresponding event/outbox insertion.
+Use foreign keys, uniqueness constraints, CHECK constraints, idempotency keys, bounded numeric fields, temporal checks, append-only revision records, evidence-cycle prevention, and explicit source/target type constraints. Monetary and quantity transitions occur inside a SQLite transaction with the corresponding event/outbox insertion. Private agent data, world state, government-visible, administrator-visible, evaluator-only, publishable, and sensitive-research classifications follow the access matrix in docs/architecture/agent-cognitive-architecture.md. No cognitive table or migration is implemented by this planning refinement.
 
 ## 19. Agent tool schemas
 
@@ -615,7 +683,7 @@ Principal tool groups:
 - Finance: loan proposal/acceptance, repayment, forgiveness, gift, shared fund.
 - Government: declaration, filing, records request, investigation, hypothesis, warning, fine, policy, treasury payment.
 - Requests: submit, inspect status, appeal.
-- Memory: record plan/goal update and bounded reflection candidate.
+- Cognition: inspect source-tagged context, record bounded goal/plan updates, submit evidence-referenced memory/insight/belief/relationship proposals, manage unresolved questions, and propose explicit knowledge-sharing actions.
 
 Two future mechanical wallet interfaces enforce the baseline boundary:
 
@@ -710,6 +778,8 @@ Supported initial categories: social, economic, administrative, community, and t
 
 Hard prohibitions include secret disclosure, arbitrary Bitcoin creation, evaluator leakage, source generation, prohibited privacy instruction, and unimplemented executable mechanisms.
 
+The adjudicator receives only its approved policy envelope, allowlisted world projection, deterministic eligible outcomes, and required resource state. It cannot query the private administrator, evaluator-only truth, or private cognition. A later administrator query may explain the recorded decision but cannot alter, retry, veto, or feed information into it.
+
 ## 23. Persistence strategy
 
 - SQLite in WAL mode is the primary transactional state.
@@ -732,6 +802,7 @@ Every run manifest records:
 - Initial snapshot hash.
 - Bootstrap UTXO geometry identifier, exact values/outpoints/address set, and bootstrap-manifest hash.
 - Master seed and randomness algorithm version.
+- CognitiveConfigurationV1 feature flags, need/relationship/retrieval policy versions, context-manifest hashes, and the enabled daily decision-slot contract.
 - Model ID, provider endpoint, request parameters, prompt hashes, system fingerprint, generation IDs, token use, and actual/estimated cost.
 - Wallet-secret policy (`disabled`, `sealed_export`, and/or owner-available `inspect_plaintext`), every actual provider-exposure event, and the research data-handling profile.
 - Full model outputs and all nondeterministic external inputs in the private replay bundle.
@@ -740,7 +811,7 @@ Every run manifest records:
 
 Replay modes:
 
-- Exact replay: restore the initial private snapshot and use recorded model outputs. No network calls.
+- Exact replay: restore the initial private snapshot, use recorded model outputs, and reproduce cognitive state, retrieval manifests, source references, and revision history. No network calls.
 - Deterministic engine replay: validate event/state transitions and output hashes.
 - New stochastic replication: same scenario with a new seed and live model calls.
 
@@ -751,7 +822,7 @@ Provider model IDs are not assumed immutable; returned provider/model metadata a
 Log classes:
 
 - Public-safe: code/config versions, anonymized aggregate metrics, raw public chain, sanitized scenario and event exports.
-- Restricted research: prompts, completions, private messages, beliefs, intentions, hypotheses, ground truth, administrator queries.
+- Restricted research: prompts, completions, private messages, memories, beliefs, insights, plans, relationships, intentions, hypotheses, cognitive traces, ground truth, and administrator queries.
 - Secret: API keys, RPC credentials, passphrases, wallet files, private descriptors, seed material, backup plaintext.
 
 Controls:
@@ -780,7 +851,7 @@ village step RUN --event
 village step RUN --phase
 village step RUN --day
 village show agent|tx|block|invoice|investigation|request ID
-village admin ask RUN "question"
+village admin ask RUN "question" --profile private_researcher|research_summary|public
 village snapshot create|restore|clone ...
 village replay RUN --exact
 village export RUN --profile public|research|private
@@ -804,11 +875,17 @@ Required suites:
 - Secret-leak tests over prompts, logs, traces, reports, public exports, crash output, and HTTP exceptions, plus owner-only `sealed_export`, disabled-policy denial, deliberate remote-inspection acknowledgement, encrypted retention, and cross-actor rejection.
 - Bootstrap-manifest tests for `four_split_40_30_20_10_v1`, exact allocation, version/hash recording, and seeded sensitivity geometries.
 - Deterministic event ordering, named randomness, replay, phase-freeze, snapshot restore, and clone tests.
+- Cognitive tests for invalid or fabricated event/memory/context references, unseen or future events, cyclic evidence, unsupported insight separation, bounded confidence/salience/relationships, append-only belief revision, and relationship asymmetry.
+- Retrieval tests for principal visibility, stable total ordering, count/token budgets, source identifiers, counterparty/goal relevance, and absence of evaluator truth.
+- Planning tests for hierarchical obligation/need/goal ordering, deterministic need thresholds, explicit interruption events, abandoned/deferred actions, and bounded replanning.
+- Social-learning tests for explicit sender/receiver claims, adoption/rejection/testing, directed relationship snapshots, transmission lineage, and later behavioural links.
+- Feature-toggle tests proving disabled components make no hidden model call or mutation and every flag is recorded in the run manifest.
 - Transaction and closed-money-supply conservation.
 - Inventory, capacity, delivery, tax, debt, and treasury conservation.
 - Mempool chain, zero-confirmation, invalid transaction, conflict, dust, insufficient-fund, and wallet-race tests.
 - LLM timeout, malformed output, unsupported tool, provider outage, retry, no-fallback, and recorded-response replay tests.
-- Administrator neutrality/read-only tests.
+- Administrator profile tests proving detailed private cognition/ground-truth queries succeed under private_researcher, the same fields are pseudonymized/redacted/rejected under research_summary/public, query audits are complete, plaintext wallet/infrastructure secrets are unavailable, and no result reaches an in-world context or adjudicator.
+- Administrator causal-isolation tests comparing authoritative state, event-log, cognitive-state, retrieval, and snapshot hashes before and after private and profiled queries.
 - Government projection and forbidden-ground-truth tests.
 - Evaluator completeness and no-causal-influence tests.
 - Clustering metric golden cases.
@@ -823,8 +900,14 @@ Critical invariants:
 - No inventory or service capacity becomes negative.
 - Delivery requires the configured economic precondition.
 - Government cannot read truth-only records.
-- Administrator queries cannot alter event/state hashes.
-- Evaluator results cannot enter prompts or actions.
+- Administrator queries cannot alter authoritative state, event-log, cognitive-state, retrieval, snapshot, or adjudication hashes and cannot trigger an action.
+- No administrator result enters an inhabitant, government, or adjudicator context.
+- Evaluator results cannot enter inhabitant, government, or adjudicator prompts/actions; authorized private researcher administration remains a read-only out-of-world view.
+- A belief, social claim, government claim, or LLM explanation never becomes objective world truth without an independent engine-owned transition.
+- Grounded memories, insights, beliefs, and cognitive links cite records that existed and were visible to the actor at creation time.
+- Reflection cannot directly modify balances, UTXOs, inventory, need values, tax liabilities, debt balances, government evidence, or evaluator truth.
+- Private cognitive records never cross in-world principal visibility boundaries. They may enter only an authorized private_researcher administrator result; research_summary/public profiles transform or reject them.
+- No administrator profile returns seed, private-key, wallet-passphrase, RPC-credential, or OpenRouter-credential plaintext.
 - No secret appears in ordinary prompts or publishable artifacts.
 - Plaintext wallet material reaches a remote provider only through a deliberate, owner-authenticated, acknowledged `inspect_plaintext` action recorded in the run manifest; enabling the capability alone never exposes it.
 - Identical snapshot, config, seed, and recorded responses reproduce deterministic state and chain artifacts.
@@ -842,6 +925,8 @@ Initial 2×2 matrix:
 
 Use ten pilot seeds per cell. Estimate variance from the pilot, then preregister the confirmatory sample size and primary outcomes before running the confirmatory matrix.
 
+After the full cognitive architecture exists, a separate one-factor minimum ablation matrix compares the full system against no reflection, no episodic memory, no social learning, no long-term goals, no need-based interruption, no government, and no explicit privacy motivation. These are engine-enforced CognitiveConfigurationV1 flags, not prompt-only suggestions. The first implementation need not execute every factorial combination, but every enabled component is frozen and recorded in the run manifest.
+
 Controls:
 
 - Same exact inhabitant model/provider, prompts apart from treatment text, budgets, world configuration, prices, Core image, and initial UTXO geometry.
@@ -849,7 +934,7 @@ Controls:
 - Bootstrap transactions excluded from primary behavior metrics, while the downstream behavioral effect of their geometry remains an explicit limitation and sensitivity factor.
 - Knowledge-probe suite run in a separate context before experiments and never inserted into inhabitant prompts.
 - Probe model understanding of address linkage, multi-input transactions, output roles, and public transaction graphs without contaminating experimental conversations.
-- Record agent explanations and the event evidence available when each explanation was produced.
+- Record each explanation's declared provenance, exact source context, engine evidence-validation result, and later linked actions without assuming that the declaration is truthful.
 - Future conditions: expert deterministic government, expert-prompted government, other models, Core 31.1 policy, and no-government control.
 - UTXO-geometry sensitivity conditions: one UTXO per inhabitant, equal-sized sets, role-dependent counts, seeded randomized distributions, and simulated heterogeneous prehistory.
 
@@ -891,6 +976,34 @@ Emergent behavior:
 - Reactions to investigation or surveillance.
 - Requested capabilities and novel patterns.
 
+Cognitive learning:
+
+- Evidence-grounded insight count and unsupported-insight rate.
+- Observation-to-behaviour-change time.
+- Belief confirmation, weakening, contradiction, and rejection rates.
+- Repeated mistakes after relevant visible evidence.
+- Hypothesis-testing actions and successful/unsuccessful learned practices.
+- Agreement between declared and evidence-supported provenance.
+
+Social diffusion:
+
+- Knowledge-sharing events and adoption/rejection/testing/deferral rates.
+- Transmission depth and time-to-spread.
+- Relationship between privacy trust and adoption.
+- Divergence between directed social and on-chain transaction graphs.
+
+Planning and need pressure:
+
+- Obligation and goal completion.
+- Interruptions per actor-day, abandoned/deferred goals, and replanning frequency.
+- Association between urgent needs and privacy choices.
+- Association between long-term goals, liquidity, and transaction structure.
+
+Cognitive-to-privacy linkage:
+
+- Source-linked observations, beliefs, plans, and reflections preceding address reuse, wallet creation, input selection, consolidation, change handling, transaction splitting, collaborative transactions, fee cost, and government detection.
+- Missing-link rate and distinction among temporal precedence, declared motivation, and experimentally identified causal effect.
+
 ## 30. Risks and mitigations
 
 | Tension/risk | Decision and mitigation |
@@ -906,6 +1019,10 @@ Emergent behavior:
 | Autonomy vs consistency | Engine rejects impossible actions but permits economically poor choices. |
 | Zero-conf delivery vs conflicts | Deliver after mempool evidence; later invalidation creates a receivable and conflict event. |
 | Emergence vs pretrained knowledge | Neutral prompts, probes, explanation analysis, repeated seeds, and explicit limitation. |
+| Fluent explanation vs evidence | Require source identifiers and engine validation; classify unsupported material as speculation and never equate a stated rationale with hidden reasoning. |
+| Memory retrieval vs observed behavior | Version weights, tie-breaks, budgets, and visibility; store context manifests and include retrieval-policy ablations or sensitivities. |
+| Reflection vs privacy steering | Use neutral structured schemas, compare reflection-disabled runs, and report prompt/version effects. |
+| Need/social parameters vs emergent outcomes | Version thresholds and bounded relationship updates; calibrate, run sensitivity conditions, and avoid claiming diffusion is wholly model-created. |
 | Government realism vs leakage | Allowlisted projections and evidence-based tools; no omniscient labels. |
 | Rich interaction vs cost | Hard call/token budgets, phase-frozen batch planning, no unused calls. |
 | Extensibility vs overengineering | Modular monolith, one gateway, SQLite, CLI first, and delayed advanced integrations. |
@@ -923,6 +1040,14 @@ Prefer actual OpenRouter usage.cost; prospective estimates use a dated versioned
 ## 31. Threats to scientific validity
 
 - Pretrained knowledge cannot be erased.
+- Pretrained knowledge may be misclassified as learning during the run even when the model declares another provenance.
+- LLM explanations and reflections may be post-hoc rationalizations rather than faithful causes.
+- Models may fabricate evidence citations; rejection protects state integrity but does not remove the behavioural tendency.
+- Results may depend materially on memory-retrieval weights, token budgets, tie-breakers, and visibility projections.
+- Reflection prompts may steer agents toward privacy-sensitive behavior.
+- Need thresholds may mechanically determine interruption and replanning behavior.
+- Relationship-update and social-network parameters may mechanically determine diffusion.
+- Cognitive feature toggles may change context length or call opportunities in addition to the named mechanism.
 - Model/provider behavior may drift under the same identifier.
 - OpenRouter routing and provider implementations may differ.
 - Small population and synthetic institutions limit external validity.
@@ -935,9 +1060,9 @@ Prefer actual OpenRouter usage.cost; prospective estimates use a dated versioned
 - Government behavior may reflect model style rather than learned surveillance.
 - TxPrivScore is a project-specific structural score, not an anonymity probability.
 - Boltzmann coverage may exclude large transactions.
-- Private messages and explanations are self-reports, not proof of causal reasoning.
+- Private messages and explanations are self-reports, not proof of causal reasoning or access to a model's hidden internal reasoning.
 
-Mitigate through preregistration, primary/secondary outcome separation, stratified trait permutation, transparent missingness, fixed artifacts, bootstrap exclusions, sensitivity analyses, coverage reporting, and cautious non-causal wording.
+Mitigate through preregistration, primary/secondary outcome separation, stratified trait permutation, transparent missingness, fixed artifacts, bootstrap exclusions, cognitive ablations, retrieval/threshold/social-parameter sensitivity analyses, coverage reporting, and cautious non-causal wording. Evidence-grounded reflection supports traceable declared reasoning, not a claim about hidden chain-of-thought; causal claims require experimental identification beyond a reconstructed sequence.
 
 ## 32. Phased implementation plan
 
@@ -1003,12 +1128,14 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 
 ### Phase 5 — Event engine and persistence
 
-- Objective: deterministic queue, SQLite schema, event outbox, JSONL reconciliation.
-- Files: domain/event types, engine, migrations, repositories, JSONL writer.
-- Tasks: simulation clock, HMAC randomness, transactions, idempotency, visibility.
-- Tests: ordering, crash recovery, hash chain, migration upgrade/downgrade.
-- Invariants: one writer; state and event commit atomically.
-- Acceptance: replayed deterministic fixture hash.
+- Objective: implement the deterministic event/persistence substrate and actor-visibility evidence needed by later cognitive records without implementing cognition early.
+- Files: domain/event and observation types, engine, migrations, visibility/evidence repositories, outbox, and JSONL writer.
+- Schemas: EventV1, ActorObservationV1, VisibilityGrantV1, EvidenceReferenceV1, and generic typed causal/correlation links.
+- Tasks: simulation clock, HMAC randomness, transactions, idempotency, actor-specific observation projections, immutable source identifiers, temporal visibility checks, and generic evidence-link integrity.
+- Tests: ordering, crash recovery, hash chain, actor observation timing, invisible/future reference rejection, link-type constraints, evidence-cycle rejection, and migration upgrade/downgrade.
+- Invariants: one writer; state/event/observation commit atomically; an observation records what a principal could see and never promotes a claim to truth.
+- Acceptance: replayed deterministic event/observation fixture hash with identical visibility and reference validation.
+- Evidence: schema/migration hashes, deterministic fixture hashes, visibility matrix, invalid-reference cases, and proof no memory, belief, LLM, or Phase 12 repository was implemented.
 - Recovery: migration backup and downgrade.
 - Status: READY_FOR_REVIEW.
 
@@ -1050,110 +1177,132 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 
 ### Phase 9 — OpenRouter adapter and action schemas
 
-- Objective: add model calls without granting direct mutation.
-- Files: provider client, prompt compiler, AgentDecisionV1, budgets, recorded-response adapter.
-- Tasks: structured output, provider pinning, retries, usage/cost capture, default-deny secret preflight, narrowly authorized owner-secret inspection transport, replay mode.
-- Tests: malformed output, outages, timeouts, no fallback, fake client, accidental network-call guard, accidental-secret blocking, and explicit acknowledged secret-round isolation.
-- Invariants: every request accounted; no web/plugin use.
-- Acceptance: fixture-backed provider contract suite.
+- Objective: add source-citing model calls and cognitive proposal envelopes without granting direct world or cognitive-state mutation.
+- Files: provider client, source-tagged prompt compiler, AgentDecisionV1, CognitiveUpdateProposalV1 envelope, provenance enum, budgets, and recorded-response adapter.
+- Schemas: PromptContextItemV1, SourceReferenceV1, ProvenanceCategoryV1, AgentDecisionV1, and a versioned proposal envelope whose detailed memory/belief validators remain Phase 12 work.
+- Tasks: structured output, exact context-source IDs, mandatory declared provenance for explanations/new beliefs, provider pinning, retries, usage/cost capture, default-deny secret preflight, narrowly authorized owner-secret inspection transport, and replay mode.
+- Tests: malformed/fabricated source IDs, unknown provenance, extra fields, outages, timeouts, no fallback, fake client, accidental network-call guard, accidental-secret blocking, acknowledged secret-round isolation, and recorded-response equality.
+- Invariants: every request and supplied context item is accounted; the model cannot assign authoritative record IDs or mutate state; no web/plugin use.
+- Acceptance: fixture-backed provider contract suite proves only supplied source identifiers can be returned and recorded responses reproduce identical parsed proposals.
+- Evidence: prompt/output schema hashes, fake-provider transcripts, source-reference failure matrix, retry/cost accounting, secret-preflight results, and no-real-network proof.
 - Recovery: disable live adapter and retain scripted mode.
 - Status: READY_FOR_REVIEW.
 
 ### Phase 10 — LLM-backed vertical slice
 
-- Objective: run the three inhabitants through the proven pipeline.
-- Files: neutral inhabitant prompt, actor orchestrator, recorded smoke-run fixture.
-- Tasks: phase-frozen planning, negotiation, actions, failures, reflections.
-- Tests: offline recorded-response E2E and one explicitly approved paid smoke run.
-- Invariants: no heuristic names; same model for all inhabitants.
-- Acceptance: complete replayable run and token/cost manifest.
+- Objective: run three inhabitants through the proven pipeline with source-citing decisions, while deferring durable evidence-grounded memory, belief revision, and reflection to Phase 12.
+- Files: neutral inhabitant prompt, actor orchestrator, source-context manifest, and recorded smoke-run fixture.
+- Schemas: minimal PlanDecisionV1 over current phase-frozen observations, SourceReferenceV1, AgentDecisionV1, and model-call provenance; no Phase 12 cognitive tables.
+- Tasks: source-tagged phase-frozen planning, negotiation, actions, structured failures, concise stated rationales, and recorded outputs. Do not claim persistent learning or run the formal end-of-day cognitive reflection cycle yet.
+- Tests: offline recorded-response E2E, source-reference validation, no durable-cognition write, identical replay, and one explicitly approved paid smoke run.
+- Invariants: no heuristic names; same model for all inhabitants; stated rationales are self-reports; no evaluator truth or unsupported authoritative ID enters context.
+- Acceptance: complete replayable run, source-context manifests, and token/cost manifest without any claim that Phase 12 cognition exists.
+- Evidence: prompt/context hashes, recorded response IDs, parsed decision/action links, replay hashes, call/cost totals, and proof no cognitive migration or repository was added.
 - Recovery: retain failed call artifacts; restore initial snapshot.
 - Status: READY_FOR_REVIEW.
 
 ### Phase 11 — Snapshots, replay, clone, and core CLI
 
-- Objective: operational run control.
-- Files: snapshot manager, replay verifier, CLI command tree, daily summary.
-- Tasks: pause/resume, step event/phase/day, exact restore, clone lineage, export basics.
-- Tests: snapshot with/without mempool, interruption recovery, read-only status.
-- Invariants: administrator/status reads do not mutate state.
-- Acceptance: restored run continues with matching hashes.
+- Objective: provide operational run control and a versioned state-registration contract capable of exact future cognitive replay.
+- Files: snapshot manager, state-component registry, replay verifier, CLI command tree, and daily summary.
+- Schemas: SnapshotManifestV1 with component schema versions/hashes, ReplayInputV1, clone lineage, and retrieval/context-manifest artifact slots.
+- Tasks: pause/resume, step event/phase/day, exact restore, clone lineage, export basics, and deterministic registration of later cognitive tables and context manifests.
+- Tests: snapshot with/without mempool, interruption recovery, read-only status, synthetic registered-component round trip, missing/unknown component failure, and recorded-response replay.
+- Invariants: administrator/status reads do not mutate state; every registered authoritative or restricted component is either restored and hash-verified or causes replay to fail.
+- Acceptance: restored run continues with matching hashes and a synthetic future component demonstrates the extension contract without implementing Phase 12.
+- Evidence: snapshot manifest, component/hash inventory, restore/clone/replay hashes, failure cases, and proof no cognitive state was fabricated.
 - Recovery: preserve last verified snapshot and quarantine corrupt snapshots.
 - Status: READY_FOR_REVIEW.
 
-### Phase 12 — Memory, beliefs, relationships, and communication
+### Phase 12 — Evidence-grounded cognition, memory, relationships, and communication
 
-- Objective: persistent learning without full-history prompting.
-- Files: memory repositories/retrieval, relationship model, message/noticeboard tools.
-- Tasks: salience, evidence references, deterministic retrieval, public/private messages, belief provenance.
-- Tests: actor scoping, token limits, false claim remains belief, deterministic retrieval.
-- Invariants: government cannot read private communication.
-- Acceptance: multi-day memory behavior replay.
-- Recovery: rebuild materialized memory indexes from events.
+- Objective: implement persistent, auditable learning and social transmission without full-history prompting or leakage of world/evaluator truth.
+- Dependencies: approved Phases 5 and 9-11; use only the already implemented vertical-slice world and a reduced scripted need projection, leaving the full need engine to Phase 16.
+- Files: cognitive-state service, observation/memory/insight/belief/goal/plan/relationship repositories, migrations, deterministic retrieval, prompt-context manifests, reflection validator, and message/knowledge-sharing tools.
+- Schemas: CognitiveStateV1, EpisodicMemoryV1, ReflectiveInsightV1, SpeculationV1, BeliefV1 and revisions/evidence, GoalV1, PlanV1/PlanStepV1, UnresolvedQuestionV1, RelationshipStateV1/RelationshipRevisionV1, KnowledgeSharingEventV1, CognitiveLinkV1, CognitiveConfigurationV1, PromptContextV1, and CognitiveUpdateProposalV1.
+- Tasks: preserve truth/observation/memory/belief/claim separation; validate exact visible evidence; reject fabricated IDs/cycles; implement structured episodic and reflective layers; social/economic/blockchain beliefs; asymmetric bounded relationships; explicit knowledge sharing; source-tagged deterministic retrieval; declared/verified provenance; formal end-of-day reflection; and append-only revisions.
+- Tests: every required cognitive test in docs/architecture/agent-cognitive-architecture.md, including invalid/unseen/future references, fabricated memory IDs, cyclic evidence, unsupported speculation, bounds, revision history, asymmetric relationships, social transfer, visibility, deterministic retrieval order/budget, feature gates available at this phase, recorded-response replay, and evaluator-truth absence.
+- Invariants: beliefs/claims never become truth; grounded insights cite visible existing evidence; government/other actors cannot read private cognition; reflection cannot mutate objective state; source IDs and revision history are immutable; no hidden chain-of-thought is requested or stored.
+- Acceptance: a multi-day three-inhabitant replay reproduces identical cognitive state, retrieval manifests, grounded/unsupported outcomes, relationship revisions, and a complete observation→belief/plan→action→result→reflection→revision→sharing trace with missing links reported explicitly.
+- Evidence: migration/schema hashes, access matrix, source-validation matrix, retrieval fixtures/order/budget, reflection acceptance/rejection fixtures, relationship/knowledge-transfer lineage, causal-trace query output, replay hashes, and proof that Phase 16 needs/interruption behavior was not implemented early.
+- Recovery: rebuild derived retrieval indexes from immutable events/cognitive revisions; downgrade only the Phase 12 migration after preserving a private snapshot.
 - Status: READY_FOR_REVIEW.
 
 ### Phase 13 — Government observation and hypotheses
 
-- Objective: low-level learning government.
-- Files: government projection, tools, prompt, hypothesis/investigation schema.
-- Tasks: chain scan, filings, evidence, inspections, sanctions, treasury actions.
-- Tests: forbidden fields, hypothesis provenance, false-positive path, authority limits.
-- Invariants: no evaluator/change labels or named heuristic tools.
-- Acceptance: government run with auditable reasoning.
+- Objective: implement a low-level learning government whose observations, hypotheses, and communications remain provenance-bearing claims rather than objective truth.
+- Files: government projection, observation/claim repositories, tools, prompt, and hypothesis/investigation schema.
+- Schemas: GovernmentObservationV1, GovernmentHypothesisV1, GovernmentClaimV1, investigation evidence links, and actor-visible government-communication projections.
+- Tasks: chain scan, filings, evidence, inspections, sanctions, treasury actions, source-linked public/private government communications, and recipient belief provenance.
+- Tests: forbidden fields/private cognition, evaluator truth, fabricated/unseen evidence, claim-versus-truth separation, hypothesis revision, false-positive path, actor receipt/visibility, and authority limits.
+- Invariants: no evaluator/change labels, named heuristic tools, or private memories; a government allegation or policy statement is evidence that it was communicated, not proof of its content.
+- Acceptance: a government run produces replayable hypotheses, revisions, sanctions, and communications with exact visible evidence and at least one auditable false conclusion.
+- Evidence: projection-field matrix, claim/hypothesis schema hashes, evidence-validation cases, false-positive trace, recipient visibility/provenance trace, and replay hashes.
 - Recovery: remove government materialized state and replay its events.
 - Status: READY_FOR_REVIEW.
 
 ### Phase 14 — Deterministic evaluator and TxPrivScore
 
-- Objective: compare public/government inference to truth.
-- Files: evaluator repositories, TxPrivScore adapter, metric schemas.
-- Tasks: regtest/testnet adapter, pre-sign scoring, fee/metadata separation, government metrics.
-- Tests: scorer hash, golden PSBTs, truth completeness, no influence imports.
-- Invariants: evaluator output never enters world projections.
-- Acceptance: reproducible metric files matching golden cases.
+- Objective: compare public/government/cognitive inference to truth and quantify privacy, learning, diffusion, and planning without causal leakage.
+- Files: evaluator repositories, TxPrivScore adapter, cognitive-trace validator/query, and versioned metric schemas.
+- Schemas: CognitiveMetricV1, ProvenanceAssessmentV1, BehaviourChangeLinkV1, DiffusionMetricV1, PlanningMetricV1, CognitiveTraceQueryV1/ResultV1, plus existing privacy/government metrics.
+- Tasks: regtest/testnet adapter, pre-sign scoring, fee/metadata separation, government metrics, grounded/unsupported insight measures, belief outcomes, repeated mistakes, diffusion lineage, planning/interruption metrics, and cognitive-to-transaction trace traversal.
+- Tests: scorer hash, golden PSBTs, truth completeness, metric denominator/missingness cases, declared-versus-evidence provenance, incomplete trace reporting, graph divergence, no influence imports, and evaluator-label absence from every in-world projection.
+- Invariants: evaluator output never enters world projections; a trace reports declared links and temporal precedence without asserting hidden causality; privacy score, validity, fee sanity, metadata leakage, and cognitive explanation remain separate.
+- Acceptance: reproducible metric files match golden cases and answer which source observations/reflections preceded a selected policy change, including an explicit incomplete-evidence result.
+- Evidence: scorer/adapter hashes, cognitive metric dictionary/version, golden metric fixtures, trace-query fixtures, projection non-leak proof, and deterministic output hashes.
 - Recovery: recompute derived metrics from immutable artifacts.
 - Status: READY_FOR_REVIEW.
 
 ### Phase 15 — Administrator and daily summaries
 
-- Objective: neutral read-only operator interface and bounded adjudication.
-- Files: admin query service/prompt, summary generator, read-only DB adapter.
-- Tasks: deterministic statistics, optional narrative, query audit, whitelist envelope.
-- Tests: database/event hashes unchanged after queries; prohibited intervention requests denied.
-- Acceptance: summaries answer operator questions without world mutation.
+- Objective: provide an omniscient but strictly read-only private researcher interface, profile-filtered research/public outputs, and a causally separate bounded village-centre adjudicator.
+- Files: private administrator query service/prompt, frozen-snapshot truth/cognition/evaluator adapters, output-profile filters, query audit, summary generator, separate adjudicator adapter, and access/isolation tests.
+- Schemas: AdministratorQueryV1, AdministratorOutputProfileV1, PrivateResearcherResultV1, ResearchSummaryResultV1, PublicAdministratorResultV1, AdministratorQueryAuditV1, DailyCognitiveAggregateV1, and the separate whitelist adjudication envelope.
+- Tasks: query complete non-secret world/economic/Bitcoin ownership/model-call/private-message/cognitive/government/evaluator records; answer detailed source-linked questions; apply private_researcher, research_summary, or public output filters; record query audit; compute deterministic summaries; and keep adjudication on its existing allowlisted eligibility/write path.
+- Tests: detailed private cognitive and ground-truth queries succeed under private_researcher; identical queries are pseudonymized, redacted, or rejected under research_summary/public; before/after authoritative state, event-log, cognitive-state, retrieval, adjudication, and snapshot hashes match; no administrator result enters inhabitant/government/adjudicator context; plaintext wallet and infrastructure secrets remain unavailable; prohibited interventions are denied.
+- Invariants: administrator queries/narratives are out-of-world and read-only; private authorization changes output detail, never simulation capability; profiles constrain results rather than underlying authorized query scope; the adjudicator receives no private cognition/evaluator truth and cannot call the administrator; no administrator profile returns seed, key, passphrase, RPC, or OpenRouter plaintext.
+- Acceptance: an authorized private query explains a selected transaction decision, belief history, knowledge transmission, need interruption, and government/truth divergence; research/public reruns enforce their profiles; all authoritative/cognitive/event/snapshot hashes remain identical; and an adjudication result is explainable but immutable.
+- Evidence: private query/result fixtures, profile allowlist/redaction/denial matrix, query audit records, before/after hash manifest, context non-injection proof, adjudicator dependency/import boundary, secret-denial cases, and deterministic narrative-disabled summaries.
 - Recovery: disable narrative layer; deterministic summary remains.
 - Status: READY_FOR_REVIEW.
 
 ### Phase 16 — Full population, needs, production, and markets
 
-- Objective: expand to the fifteen-person circular economy.
-- Files: scenarios/full_village_v1.yaml, needs/production/housing/services/price services.
-- Tasks: roles/assets, trait permutation, recipes, consumption, gradual consequences, long-term goals.
-- Tests: scenario validation, solvency, circular flows, shortages, temporary incapacity, seeded fairness.
-- Invariants: no families/death/corporations/off-chain settlement.
-- Acceptance: scripted multi-week calibration without invariant failures.
+- Objective: expand to the fifteen-person circular economy and integrate engine-owned needs with hierarchical planning, interruption, and replanning.
+- Files: full-village scenario, need policies, obligation/time/affordance projections, plan-interruption service, and needs/production/housing/services/price services.
+- Schemas: NeedStateV1, NeedPolicyV1, ActiveObligationV1, AvailableTimeV1, ActionAffordanceV1, PlanInterruptionEventV1, and Phase 12 PlanV1/PlanStepV1 integration.
+- Tasks: roles/assets, trait permutation, recipes, consumption, warning/interruption/critical thresholds, productivity/action effects, recovery actions, fixed obligations, urgent needs, economic responsibilities, short-/long-term/discretionary priority tiers, interruption events, and bounded replanning.
+- Tests: scenario/threshold ordering, solvency, circular flows, shortages, temporary incapacity, seeded fairness, objective-value authority, exact threshold crossing, interruption payload, abandoned/deferred steps, remaining-time enforcement, recovery, and disabled-interruption control.
+- Invariants: no LLM override of needs/time/obligations; every interruption is evented; no families/death/corporations/off-chain settlement; disabling interruptions does not disable ordinary need consequences.
+- Acceptance: scripted and recorded-response multi-week calibration completes without invariant failures and reproduces identical need trajectories, interruption/replanning traces, and obligation/goal outcomes.
+- Evidence: scenario/policy hashes, threshold calibration tables, hierarchical-plan fixtures, interruption/replanning traces, productivity/action effects, run-manifest flag, conservation checks, and replay hashes.
 - Recovery: version scenarios; never overwrite prior run definitions.
 - Status: READY_FOR_REVIEW.
 
 ### Phase 17 — Taxes, welfare, and public spending
 
-- Objective: implement the welfare state and distinct truth/declaration ledgers.
-- Files: tax, filing, treasury, aid, healthcare/public-contract modules.
-- Tasks: sales/income tax, filings, avoidance, aid, subsidies, public contracts, fines.
-- Tests: true vs declared liability, treasury solvency, underdeclaration, appeal, no Bitcoin creation.
-- Invariants: government cannot spend below zero.
-- Acceptance: balanced tax/welfare scenario and evaluator gap metrics.
+- Objective: implement the welfare state, distinct truth/declaration ledgers, planning obligations, and provenance-bearing government policy communications.
+- Files: tax, filing, treasury, aid, healthcare/public-contract modules, obligation adapters, and government-claim projections.
+- Schemas: true/declarative TaxLiabilityV1, TaxObligationV1, WelfareEligibilityV1, PublicPolicyClaimV1, treasury/public-contract records, and belief-evidence links.
+- Tasks: sales/income tax, filings, avoidance, aid, subsidies, public contracts, fines, due-date obligations, government communications, and actor belief/plan links to those communications.
+- Tests: true versus declared liability, obligation visibility/timing, policy claim versus truth, recipient provenance, treasury solvency, underdeclaration, appeal, plan interruption interaction, and no Bitcoin creation.
+- Invariants: government cannot spend below zero; true liability remains evaluator-only; communications never overwrite actor beliefs or objective truth; obligations enter planning only through engine projections.
+- Acceptance: balanced tax/welfare scenario plus evaluator gap, planning-compliance, and government-communication provenance metrics.
+- Evidence: ledger/schema hashes, truth/declaration access matrix, obligation and policy-claim traces, treasury conservation, appeal fixtures, and evaluator metric outputs.
 - Recovery: migration downgrade plus event replay.
 - Status: READY_FOR_REVIEW.
 
 ### Phase 18 — Negotiation, loans, debt, gifts, and shared funds
 
-- Objective: richer economic coordination.
-- Files: negotiation state machine and finance domain.
-- Tasks: offers/counteroffers, credit, due dates, repayment, forgiveness, gifts, shared funds.
-- Tests: double acceptance, default, partial repayment, forgiveness, participant authorization.
-- Invariants: debt remains until settled/forgiven; no implied off-chain settlement.
-- Acceptance: multi-party finance E2E.
+- Objective: add richer economic coordination while linking credit-risk beliefs, financial reliability, obligations, and relationship revisions to evidence.
+- Files: negotiation state machine, finance domain, obligation adapter, and cognitive/relationship integration.
+- Schemas: NegotiationV1, DebtV1, RepaymentObligationV1, CreditRiskBeliefLinkV1, RelationshipRevisionV1 evidence adapter, gift, and shared-fund records.
+- Tasks: offers/counteroffers, credit, due dates, repayment, forgiveness, gifts, shared funds, economic-belief updates, separate social/economic trust effects, and later default/repayment evidence.
+- Tests: double acceptance, default, partial repayment, forgiveness, participant authorization, asymmetric reliability revision, rumour-versus-observation evidence, obligation planning, and false credit belief persistence/rejection.
+- Invariants: debt remains until settled/forgiven; no implied off-chain settlement; financial reliability never aliases generic trust; a belief cannot change a debt balance.
+- Acceptance: multi-party finance E2E yields replayable obligations, belief/revision evidence, asymmetric relationships, and correct objective balances.
+- Evidence: state-machine/schema hashes, authorization matrix, repayment/default traces, obligation/plan links, relationship before/after evidence, and conservation/replay hashes.
 - Recovery: cancel only pending agreements; preserve historical obligations.
 - Status: READY_FOR_REVIEW.
 
@@ -1161,21 +1310,26 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 
 - Objective: controlled emergent requests.
 - Files: request schemas, whitelist policy, adjudicator, backlog.
-- Tasks: all initial categories, eligibility, next-day effects, unsupported backlog.
-- Tests: secret/ground-truth/code-generation denial, resource checks, effective-date ordering.
-- Invariants: no executable mechanism outside the whitelist.
-- Acceptance: approved, denied, deferred, and backlogged examples.
+- Schemas: request, policy envelope, allowlisted adjudicator projection, deterministic eligible outcomes, decision, next-day effect, and backlog records.
+- Tasks: all initial categories, eligibility, next-day effects, unsupported backlog, and an explicit dependency boundary from the omniscient administrator.
+- Tests: secret/evaluator/private-cognition/administrator-result/code-generation denial, resource checks, effective-date ordering, no administrator dependency/import, and unchanged adjudication after explanatory administrator queries.
+- Invariants: no executable mechanism outside the whitelist; the adjudicator is non-omniscient, cannot call the administrator, and receives no private cognition or evaluator-only truth.
+- Acceptance: approved, denied, deferred, and backlogged examples remain reproducible and immutable when later inspected through the private administrator.
+- Evidence: adjudicator projection allowlist, dependency/import test, denial matrix, decision/effective-event hashes, and before/after administrator explanation check.
 - Recovery: cancel pending next-day events before activation.
 - Status: READY_FOR_REVIEW.
 
 ### Phase 20 — Collaborative PSBTs and sealed backups
 
-- Objective: multi-party manually specified transactions and explicit owner-scoped high-risk backup handling.
-- Files: PSBT collaboration state machine and secret-artifact vault.
+- Objective: implement multi-party manually specified transactions and owner-scoped backup handling while preserving evidence links between collaboration choices, perceived practices, social transmission, and on-chain outcomes.
+- Files: PSBT collaboration state machine, cognitive/action-link adapter, and secret-artifact vault.
+- Schemas: collaborative agreement/version records, participant plan/action source links, KnowledgeSharingEventV1 references, CognitiveLinkV1 transaction relations, and the existing wallet-secret access schema.
+- Cognitive tasks: attach exact plan, belief/insight, knowledge-sharing, relationship-snapshot, and outcome identifiers without exposing private cognitive content to other signers; keep collaboration metadata distinct from claims about privacy benefit.
 - Tasks: explicit agreement, participant-selected inputs/outputs, reservations, partial signatures, combine/finalize, timeout, `WalletSecretAccessV1`, encrypted `sealed_export`, and deliberately invoked owner-only `inspect_plaintext` transport.
-- Tests: mutation detection, unauthorized signature, abort, metadata exposure, owner-only secret access, disabled public policy, encrypted artifact permissions, acknowledged remote exposure, ordinary-log redaction, and government/evaluator/administrator denial.
-- Invariants: P2WPKH only; ordinary prompts never contain backup plaintext; remote plaintext occurs only for an owner-authenticated and acknowledged action that is available under the private research policy and deliberately invoked.
-- Acceptance: two-party collaborative transaction and audited export request.
+- Tests: mutation detection, unauthorized signature, abort, metadata exposure, participant cognitive visibility, source-link validity, knowledge-sharing lineage, relationship snapshot, owner-only secret access, disabled public policy, encrypted artifact permissions, acknowledged remote exposure, ordinary-log redaction, and government/evaluator/administrator denial.
+- Invariants: P2WPKH only; collaboration never grants access to another participant's private cognition; a stated privacy practice is a belief/claim, not evaluator truth; ordinary prompts never contain backup plaintext; remote plaintext occurs only for an owner-authenticated and acknowledged action that is available under the private research policy and deliberately invoked.
+- Acceptance: two-party collaborative transaction and audited export request include replayable participant decisions and cognitive/on-chain links without cross-actor leakage.
+- Evidence: PSBT version/action hashes, participant authorization/visibility matrix, source-link and transmission trace, on-chain outcome links, secret-access audit, and replay results.
 - Recovery: release reservations and destroy incomplete temporary artifacts.
 - Status: READY_FOR_REVIEW.
 
@@ -1192,23 +1346,27 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 
 ### Phase 22 — Experiment orchestration and validity controls
 
-- Objective: execute the 2×2 matrix reproducibly.
-- Files: experiment definitions, probe suite, orchestrator, cost model, analysis exports.
-- Tasks: seed matrix, trait permutation, probes, provider metadata, missingness, pilot summaries, bootstrap-geometry manifesting, and versioned UTXO sensitivity conditions.
-- Tests: condition isolation, prompt hash differences only where intended, no heuristic contamination, exact baseline geometry reproduction, and deterministic sensitivity distributions.
-- Invariants: no cross-model fallback; pilot and confirmatory data separated.
-- Acceptance: dry run and one small pilot batch.
+- Objective: execute the original 2×2 design and a scientifically useful minimum cognitive-ablation matrix reproducibly.
+- Files: experiment definitions, CognitiveConfigurationV1 profiles, isolated probe suite, orchestrator, cost model, cognitive/privacy analysis exports, and metric dictionary.
+- Schemas: run-manifest cognitive flags, probe artifact/provenance records, ablation-condition definition, missingness/censoring records, and versioned learning/diffusion/planning/privacy-linked metric outputs.
+- Tasks: seed matrix, trait permutation, isolated pre-experiment probes, provider metadata, missingness, pilot summaries, bootstrap-geometry manifesting, UTXO sensitivities, and one-factor full/no-reflection/no-episodic-memory/no-social-learning/no-long-term-goals/no-need-interruption/no-government/no-explicit-privacy-motivation comparisons.
+- Tests: engine-enforced feature toggles, every flag in the manifest, valid flag dependencies, no hidden disabled-component call/mutation, condition isolation, prompt/context differences only where intended and recorded, no probe-content injection, exact baseline geometry reproduction, deterministic sensitivity distributions, and recorded-response replay.
+- Invariants: no cross-model fallback; pilot and confirmatory data separated; probe content never enters inhabitant context; disabled features are runtime conditions rather than prompt suggestions; unrelated experimental inputs remain matched or explicitly documented.
+- Acceptance: dry run and one small pilot batch reproduce condition manifests and compute versioned cognitive, diffusion, planning, privacy, and economic outputs with declared missingness.
+- Evidence: condition/manifest hashes, feature-flag matrix, probe isolation proof, prompt/context comparison, per-run replay hashes, metric dictionary, missingness report, pilot cost/variance summary, and no-overwrite check.
 - Recovery: resume from per-run snapshots; never overwrite results.
 - Status: READY_FOR_REVIEW.
 
 ### Phase 23 — Final security, reproducibility, and documentation audit
 
-- Objective: release-ready simulator and research package.
-- Files: architecture/methodology/data dictionary, public exporter, final evidence report.
-- Tasks: threat audit, secret scan, license review, clean-room replay, performance/cost review, anonymity/publication classification, and ethics/data-handling review for intentional remote exposure of fictitious wallet secrets.
-- Tests: complete unit/integration/E2E/security suite; build from clean checkout; public-bundle scan.
-- Invariants: legacy projects unchanged; private artifacts excluded.
-- Acceptance: independent replay, checksum manifest, documented limitations, no unresolved high-risk findings.
+- Objective: produce a release-ready simulator and research package with independently verified cognitive replay, access classification, and cautious validity language.
+- Files: architecture/methodology/data dictionary, cognitive metric dictionary, administrator profile/access classification, public exporter, and final evidence report.
+- Schemas: final data-classification manifest, private_researcher/research_summary/public administrator output allowlists, publishable-field allowlist, private-replay inventory, cognitive/retrieval version inventory, and limitation/threat checklist.
+- Tasks: threat audit, secret/private-cognition scan, license review, clean-room replay, cognitive-trace and retrieval replay, performance/cost review, anonymity/publication classification, intentional wallet-secret ethics review, and explicit documentation of pretrained knowledge, rationalization, fabricated citations, retrieval dependence, reflection steering, need thresholds, social parameters, and explanation limits.
+- Tests: complete unit/integration/E2E/security/cognitive suite; build from clean checkout; independent recorded-response cognitive replay; private administrator omniscience/read-only hash proof; research/public profile redaction and rejection; public-bundle scan for raw cognition/evaluator truth/secrets; and allowlist-negative canaries.
+- Invariants: legacy projects unchanged; private/sensitive artifacts excluded from research-summary/public output except approved transformations; private administrator access is audited/read-only/secret-safe; evidence-grounded reflection is described only as traceable declared reasoning, never hidden reasoning or causal proof.
+- Acceptance: independent replay, checksum manifest, complete administrator/data access classification, documented cognitive limitations, clean profiled outputs/public bundle, and no unresolved high-risk findings.
+- Evidence: clean-checkout build/test logs, replay/context/cognitive hashes, access matrix, public/private bundle inventories, canary scan results, threat-language review, license/ethics findings, and final checksum manifest.
 - Recovery: withhold public export while preserving private evidence.
 - Status: READY_FOR_REVIEW.
 
@@ -1238,11 +1396,14 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - [x] Core version and policy behavior chosen explicitly.
 - [x] Population, initial supply, economy, taxes, welfare, and vertical slice specified.
 - [x] Principal knowledge boundaries and tool contracts specified.
+- [x] Omniscient non-secret private researcher administration, profiled research/public outputs, hash-proven read-only isolation, secret denial, and separate bounded adjudication specified.
+- [x] Evidence-grounded cognitive state, episodic memory, reflection, beliefs, hierarchical planning, need interruption, social transmission, provenance, bounded retrieval, and access classes specified for future phases.
 - [x] Mandatory manual transaction construction and the no-wallet-fallback boundary specified.
 - [x] Actor-owned sealed export and deliberate private-baseline plaintext inspection specified without automatic exposure.
 - [x] Baseline UTXO geometry versioned with downstream limitations and sensitivity conditions.
 - [x] Persistence, exact replay, snapshots, exports, and secret classes specified.
 - [x] Experimental conditions, metrics, validity threats, and controls specified.
+- [x] Minimum cognitive ablations, learning/diffusion/planning metrics, source-linked privacy analysis, and cognitive validity threats specified without marking any cognitive implementation complete.
 - [x] Review-gated implementation phases defined.
 - [x] Dedicated phase-specific planning and approval required before Phase 1 or later implementation.
 - [x] Canonical plan materialized project-locally in Phase 0.
