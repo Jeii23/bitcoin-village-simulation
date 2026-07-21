@@ -1,6 +1,7 @@
 # Evidence-Grounded Inhabitant Cognitive Architecture
 
-- Design status: canonical future architecture; implementation not started
+- Design status: `APPROVED`
+- Runtime implementation status: future work; not started
 - Canonical roadmap: ../../IMPLEMENTATION_PHASES.md
 - First owning implementation phase: Phase 12
 - Supporting future phases: 5, 9-18, 20, 22, and 23

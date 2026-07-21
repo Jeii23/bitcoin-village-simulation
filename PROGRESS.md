@@ -218,4 +218,4 @@ This refinement changes planning documentation only. It creates no runtime code,
 
 Phase 0 and the Phase 1 plan and implementation remain APPROVED. Phase 2 remains outside this refinement. Every cognitive and other affected future phase remains PENDING in this progress table and still requires its own reviewed phase-specific plan.
 
-Cognitive architecture refinement is READY_FOR_REVIEW.
+Jaume explicitly approved the evidence-grounded cognitive architecture refinement. The architecture status is now `APPROVED`; this approval does not implement or authorize any cognitive runtime and does not change Phase 12 or the other future phase ownership recorded above.
