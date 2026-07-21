@@ -94,9 +94,7 @@ def test_security_modules_do_not_import_legacy_agent_or_network_clients() -> Non
 @pytest.mark.parametrize(
     "forbidden_path",
     [
-        "compose.yaml",
         "Dockerfile",
-        "docker",
         "wallets",
         "migrations",
         "src/bitcoin_village/bitcoin_gateway",
@@ -105,7 +103,7 @@ def test_security_modules_do_not_import_legacy_agent_or_network_clients() -> Non
         "src/bitcoin_village/persistence",
     ],
 )
-def test_phase_two_and_runtime_surfaces_do_not_exist(forbidden_path: str) -> None:
+def test_phase_three_and_later_runtime_surfaces_do_not_exist(forbidden_path: str) -> None:
     assert not (PROJECT_ROOT / forbidden_path).exists()
 
 

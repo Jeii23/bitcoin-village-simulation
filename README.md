@@ -4,7 +4,7 @@
 - Canonical architecture plan: `APPROVED`
 - Phase 0 implementation: `APPROVED`
 - Phase 1 implementation: `APPROVED`; plan `APPROVED`
-- Next phase: Phase 2 — `NOT_STARTED`; plan `APPROVED`
+- Current phase: Phase 2 — `READY_FOR_REVIEW`; plan `APPROVED`
 
 ## Research objective
 
@@ -20,7 +20,7 @@ This project is an independent Python 3.12 research simulator for a Bitcoin-only
 - LLMs will not receive Bitcoin Core credentials, wallet passphrases, unrestricted RPC, shell access, evaluator-only truth, or routine wallet secrets. An owner-only plaintext backup inspection is allowed solely through a deliberately invoked and acknowledged high-risk action using fictitious regtest funds.
 - Existing shared analysis code is read through narrow, pinned adapters; it is not modified as part of this project unless separately approved.
 
-Phase 1 adds only the reviewed security and configuration foundation. No simulator runtime, wallet, provider transport, persistence, Docker, Bitcoin Core, RPC, or economy behavior has been implemented.
+Phase 2 adds only the reviewed Dockerized Bitcoin Core 30.3 regtest foundation: verified official binaries, a reproducible local image, an internal-only Compose network, owner-only local RPC credentials, authenticated health/probes, a persistent development volume, disposable test lifecycles, and deterministic mock time. No village wallet, gateway service, mining, transaction, PSBT, signing, broadcast, LLM, persistence, or economy behavior has been implemented.
 
 ## Locked baseline research controls
 
@@ -49,7 +49,8 @@ The future private researcher administrator is omniscient over non-secret world,
 | `docs/evidence/phase-00.md` | Phase 0 verification evidence. |
 | `docs/phases/phase-01-security-configuration.md` | Approved Phase 1 execution specification. |
 | `docs/evidence/phase-01.md` | Phase 1 implementation and validation evidence. |
-| `docs/phases/phase-02-bitcoin-core-regtest.md` | Approved Phase 2 execution specification; implementation not started. |
+| `docs/phases/phase-02-bitcoin-core-regtest.md` | Approved Phase 2 execution specification. |
+| `docs/evidence/phase-02.md` | Phase 2 implementation and validation evidence. |
 | `scenarios/profiles/` | Versioned public, research, and private non-secret policy profiles. |
 | `requirements.in` | Direct runtime and development dependency inputs. |
 | `requirements.lock` | Exact Python 3.12 Phase 1 dependency lock. |
@@ -69,7 +70,7 @@ Execute exactly one phase from `IMPLEMENTATION_PHASES.md` per run. Each phase mu
 7. stop implementation at `READY_FOR_REVIEW`; and
 8. wait for explicit implementation approval before preparing the next phase.
 
-Phase 0 is grandfathered because it was implemented before the phase-specific planning requirement. An agent must never self-approve a plan or implementation phase. Phase 0, the Phase 1 plan, the Phase 1 implementation, and the Phase 2 plan are `APPROVED`. Phase 2 implementation remains `NOT_STARTED` until its dedicated implementation run begins.
+Phase 0 is grandfathered because it was implemented before the phase-specific planning requirement. An agent must never self-approve a plan or implementation phase. Phase 0, the Phase 1 plan, the Phase 1 implementation, and the Phase 2 plan are `APPROVED`. Phase 2 implementation is `READY_FOR_REVIEW`; Phase 3 implementation is `NOT_STARTED`, and no Phase 3 plan may be prepared before explicit Phase 2 implementation approval.
 
 ## Phase 1 security and configuration surface
 
@@ -88,3 +89,25 @@ PYTHONPATH=src .venv/bin/python -c "import bitcoin_village; print(bitcoin_villag
 ```
 
 Credential loaders accept only an explicitly supplied path. They never search for `.env`, merge workspace configuration, or read process environment variables. Later phases will add operational commands only after their own reviewed plans.
+
+## Phase 2 Bitcoin Core development surface
+
+Phase 2 supports Linux/POSIX on native `amd64` or `arm64`. It requires Docker Engine, Buildx, Compose v2, the static internal subnet `172.30.30.0/29`, and the exact ignored artifact/credential paths described in `docs/phases/phase-02-bitcoin-core-regtest.md`. Credential initialization and verification are deliberately silent.
+
+Run the approved gates from this directory:
+
+```bash
+PYTHONPATH=src .venv/bin/python scripts/phase02_core_gate.py doctor
+.venv/bin/python scripts/bitcoin_core_artifact.py acquire --architecture amd64 --cache-root .tools/bitcoin-core
+PYTHONPATH=src .venv/bin/python scripts/bitcoin_core_credentials.py init --secrets-dir secrets
+PYTHONPATH=src .venv/bin/python scripts/bitcoin_core_credentials.py verify --secrets-dir secrets
+PYTHONPATH=src .venv/bin/python scripts/phase02_core_gate.py render --project-name bvs-p2-dev
+PYTHONPATH=src .venv/bin/python scripts/phase02_core_gate.py build --architecture amd64
+PYTHONPATH=src .venv/bin/python -m pytest -q
+PYTHONPATH=src .venv/bin/python scripts/phase02_core_gate.py up --project-name bvs-p2-dev
+PYTHONPATH=src .venv/bin/python scripts/phase02_core_gate.py wait-healthy --project-name bvs-p2-dev
+PYTHONPATH=src .venv/bin/python scripts/phase02_core_gate.py verify --project-name bvs-p2-dev
+PYTHONPATH=src .venv/bin/python scripts/phase02_core_gate.py stop --project-name bvs-p2-dev
+```
+
+Use `reset-test` only with an exact `bvs-p2-test-*` project name repeated in `--confirm`. `reset-dev` is a separate explicit action restricted to `bvs-p2-dev`; normal stop/down operations preserve the development volume. No Phase 2 command creates a wallet, mines, submits a transaction, exposes a host port, or starts Phase 3.

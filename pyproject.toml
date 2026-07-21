@@ -31,3 +31,6 @@ where = ["src"]
 addopts = "--strict-config --strict-markers"
 testpaths = ["tests"]
 pythonpath = ["src"]
+markers = [
+    "phase2_docker: requires the live approved Phase 2 Docker foundation",
+]

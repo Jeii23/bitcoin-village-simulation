@@ -1,0 +1,107 @@
+services:
+  bitcoin-core-init:
+    image: ${BVS_IMAGE:?BVS_IMAGE is required}
+    user: "0:0"
+    environment:
+      BVS_UID: ${BVS_UID:?BVS_UID is required}
+      BVS_GID: ${BVS_GID:?BVS_GID is required}
+    entrypoint: ["/usr/local/libexec/init-data-dir.sh"]
+    command: []
+    network_mode: none
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 32
+    volumes:
+      - type: volume
+        source: bitcoin_core_data
+        target: /var/lib/bitcoin
+        volume:
+          nocopy: true
+    restart: "no"
+
+  bitcoin-core:
+    image: ${BVS_IMAGE:?BVS_IMAGE is required}
+    user: "${BVS_UID:?BVS_UID is required}:${BVS_GID:?BVS_GID is required}"
+    environment:
+      BVS_UID: ${BVS_UID:?BVS_UID is required}
+      BVS_GID: ${BVS_GID:?BVS_GID is required}
+    depends_on:
+      bitcoin-core-init:
+        condition: service_completed_successfully
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    tmpfs:
+      - /run/bitcoin:rw,noexec,nosuid,nodev,uid=${BVS_UID:?BVS_UID is required},gid=${BVS_GID:?BVS_GID is required},mode=0700
+      - /tmp:rw,noexec,nosuid,nodev,uid=${BVS_UID:?BVS_UID is required},gid=${BVS_GID:?BVS_GID is required},mode=0700
+    volumes:
+      - type: volume
+        source: bitcoin_core_data
+        target: /var/lib/bitcoin
+        volume:
+          nocopy: true
+      - type: bind
+        source: ./secrets/bitcoin-core-rpcauth.conf
+        target: /run/secrets/bitcoin-core-rpcauth.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      bitcoin_rpc:
+        ipv4_address: 172.30.30.2
+    healthcheck:
+      test: ["CMD", "/usr/local/libexec/healthcheck.sh"]
+      interval: 2s
+      timeout: 8s
+      retries: 30
+      start_period: 2s
+    stop_signal: SIGTERM
+    stop_grace_period: 30s
+    restart: "no"
+
+  bitcoin-core-probe:
+    profiles: ["phase2-test"]
+    image: ${BVS_IMAGE:?BVS_IMAGE is required}
+    user: "${BVS_UID:?BVS_UID is required}:${BVS_GID:?BVS_GID is required}"
+    environment:
+      BVS_UID: ${BVS_UID:?BVS_UID is required}
+      BVS_GID: ${BVS_GID:?BVS_GID is required}
+    entrypoint: ["/usr/local/libexec/rpc-probe.sh"]
+    command: ["positive"]
+    depends_on:
+      bitcoin-core:
+        condition: service_healthy
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 32
+    tmpfs:
+      - /run/probe:rw,noexec,nosuid,nodev,uid=${BVS_UID:?BVS_UID is required},gid=${BVS_GID:?BVS_GID is required},mode=0700
+    volumes:
+      - type: bind
+        source: ./secrets/bitcoin-gateway.env
+        target: /run/secrets/bitcoin-gateway.env
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      bitcoin_rpc:
+        ipv4_address: 172.30.30.4
+    restart: "no"
+
+networks:
+  bitcoin_rpc:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.30.0/29
+          gateway: 172.30.30.1
+
+volumes:
+  bitcoin_core_data:
+    labels:
+      org.bitcoin-village.component: bitcoin-core-regtest-data

@@ -1,0 +1,15 @@
+**
+!docker/
+!docker/bitcoin-core/
+!docker/bitcoin-core/**
+!.tools/
+!.tools/bitcoin-core/
+!.tools/bitcoin-core/30.3/
+!.tools/bitcoin-core/30.3/linux-amd64/
+!.tools/bitcoin-core/30.3/linux-amd64/bin/
+!.tools/bitcoin-core/30.3/linux-amd64/bin/bitcoind
+!.tools/bitcoin-core/30.3/linux-amd64/bin/bitcoin-cli
+!.tools/bitcoin-core/30.3/linux-arm64/
+!.tools/bitcoin-core/30.3/linux-arm64/bin/
+!.tools/bitcoin-core/30.3/linux-arm64/bin/bitcoind
+!.tools/bitcoin-core/30.3/linux-arm64/bin/bitcoin-cli

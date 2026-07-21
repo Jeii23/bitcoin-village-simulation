@@ -9,11 +9,12 @@ Last updated: 2026-07-21
 - Approved design: `IMPLEMENTATION_PHASES.md`
 - Phase 0 implementation: `APPROVED`
 - Phase 1 implementation: `APPROVED`; plan `APPROVED`
-- Phase 2 implementation: `NOT_STARTED`; plan `APPROVED`
-- Runtime implementation: Phase 1 security/configuration foundation only; no simulator runtime
+- Phase 2 implementation: `READY_FOR_REVIEW`; plan `APPROVED`
+- Phase 3 implementation: `NOT_STARTED`; phase-specific plan not prepared
+- Runtime implementation: Phase 1 security/configuration plus the isolated Phase 2 Bitcoin Core foundation; no simulator runtime
 - Review rule: phase-specific plan approval and preceding-phase approval are both required; exactly one implementation phase per run; never self-approve
 
-Phase 0 created the independent project boundary, canonical documentation, dependency/test skeleton, evidence record, and nested Git repository. No Bitcoin Core, wallet, signing, LLM, persistence, economy, government, evaluator, administrator, or experiment behavior has been implemented.
+Phase 0 created the independent project boundary, canonical documentation, dependency/test skeleton, evidence record, and nested Git repository. Phase 1 implemented the security/configuration boundary. Phase 2 now implements only the isolated Bitcoin Core 30.3 regtest foundation; no village wallet, gateway, mining, transaction, signing, LLM, persistence, economy, government, evaluator, administrator, or experiment behavior has been implemented.
 
 ## Phase status
 
@@ -21,7 +22,7 @@ Phase 0 created the independent project boundary, canonical documentation, depen
 | ---: | --- | --- |
 | 0 | Project skeleton and canonical ownership | `APPROVED` |
 | 1 | Security and configuration foundation | `APPROVED` — plan `APPROVED` |
-| 2 | Dockerized Bitcoin Core 30.3 | `NOT_STARTED` — plan `APPROVED` |
+| 2 | Dockerized Bitcoin Core 30.3 | `READY_FOR_REVIEW` — plan `APPROVED` |
 | 3 | Bitcoin gateway and deterministic bootstrap | `PENDING` |
 | 4 | Actor wallet isolation | `PENDING` |
 | 5 | Event engine and persistence | `PENDING` |
@@ -229,3 +230,15 @@ This refinement changes planning documentation only. It creates no runtime code,
 Phase 0 implementation remains APPROVED; Phase 1 implementation and plan remain APPROVED; the Phase 2 plan is APPROVED; and Phase 2 implementation remains NOT_STARTED. Every cognitive and other affected future phase remains PENDING in this progress table and still requires its own reviewed phase-specific plan.
 
 Jaume explicitly approved the evidence-grounded cognitive architecture refinement. The architecture status is now `APPROVED`; this approval does not implement or authorize any cognitive runtime and does not change Phase 12 or the other future phase ownership recorded above.
+
+## 2026-07-21 — Phase 2 Dockerized Bitcoin Core implementation ready for review
+
+Implemented the approved Phase 2 scope and stopped at `READY_FOR_REVIEW`. The implementation pins official Bitcoin Core `30.3` artifacts and three required builder identities, verifies the signed manifest and selected archive offline, safely extracts only `bitcoind` and `bitcoin-cli`, pins the dated Debian base by multi-platform and native-platform digest, and produces identical manifest/config/ordered-layer identities across two no-cache `--network=none` builds.
+
+Added the initializer/Core/probe Compose topology with only the initializer running as root, strict positive decimal UID/GID validation, owner-only atomic RPC credential-pair publication, read-only non-root Core/probe containers, an internal fixed-subnet network with no host ports, exact secret grants, a persistent development volume, guarded disposable resets, authenticated semantic health, default-policy checks, positive/negative/source RPC authorization checks, and monotonic restart-stable mock time. The development service was cleanly stopped with exit code `0`; its volume remains preserved.
+
+Updated the Phase 1 boundary assertion to permit only the newly approved Phase 2 surfaces. The WIF Gitleaks rule now requires a standalone or assignment delimiter so a Base58-like run inside the verbatim Sjors public OpenPGP key is not misclassified; the functional WIF canary still passes, and no suppression, baseline, or allowlist was added.
+
+Validation passed with exact Core/RPC versions, regtest genesis at height `0`, synchronized txindex, zero wallets, zero mempool entries, the default `4,000,000` weight limit, P2P inactive, zero connections, and no mining or transaction operation. The complete suite passed `276` tests with zero failures/errors/skips. Package import, `pip check`, Compose render/config, offline artifact verification, reproducible builds, Gitleaks canary/repository/history/staged gates, pre-commit, diff checks, exact-path inspection, lifecycle isolation, credential/cookie absence scans, and documentation consistency are recorded in `docs/evidence/phase-02.md`.
+
+Phase 2 is not self-approved. Phase 3 implementation remains `NOT_STARTED`; no Phase 3 plan, wallet/bootstrap, gateway, mining, transaction, PSBT, signing, finalization, broadcast, persistence, economy, LLM, or cognitive runtime was created.

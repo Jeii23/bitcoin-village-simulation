@@ -1,0 +1,189 @@
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+import subprocess
+import sys
+import tarfile
+from pathlib import Path
+
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import phase02_core_gate as gate  # noqa: E402
+
+
+@pytest.mark.parametrize("value", ["1", "1000", "2147483647", 1000])
+def test_numeric_runtime_identity_accepts_supported_positive_decimal(value: object) -> None:
+    assert gate.validate_numeric_identity(value, "bvs_uid") == int(value)
+
+
+@pytest.mark.parametrize(
+    ("value", "code"),
+    [
+        ("", "bvs_uid_invalid"),
+        ("0", "bvs_uid_invalid"),
+        (0, "bvs_uid_invalid"),
+        ("-1", "bvs_uid_invalid"),
+        ("+1", "bvs_uid_invalid"),
+        ("1.0", "bvs_uid_invalid"),
+        (" 1", "bvs_uid_invalid"),
+        ("0x10", "bvs_uid_invalid"),
+        ("2147483648", "bvs_uid_unsupported"),
+        ("99999999999", "bvs_uid_unsupported"),
+    ],
+)
+def test_numeric_runtime_identity_rejects_invalid_or_unsupported_values(
+    value: object, code: str
+) -> None:
+    with pytest.raises(gate.GateError, match=code):
+        gate.validate_numeric_identity(value, "bvs_uid")
+
+
+def test_project_names_are_closed() -> None:
+    assert gate.validate_project_name("bvs-p2-dev") == "bvs-p2-dev"
+    assert gate.validate_project_name("bvs-p2-test-a1b2c3") == "bvs-p2-test-a1b2c3"
+    for value in ("", "bvs-p2-test-", "bvs-p2-prod", "../bvs-p2-test-a", "BVS-p2-test-a"):
+        with pytest.raises(gate.GateError, match="project_name_forbidden"):
+            gate.validate_project_name(value)
+
+
+def test_tracked_compose_has_exact_phase2_service_and_resource_surface() -> None:
+    rendered = yaml.safe_load((ROOT / "compose.yaml").read_text(encoding="utf-8"))
+    assert set(rendered["services"]) == {
+        "bitcoin-core-init",
+        "bitcoin-core",
+        "bitcoin-core-probe",
+    }
+    assert set(rendered["networks"]) == {"bitcoin_rpc"}
+    assert set(rendered["volumes"]) == {"bitcoin_core_data"}
+    core = rendered["services"]["bitcoin-core"]
+    probe = rendered["services"]["bitcoin-core-probe"]
+    initializer = rendered["services"]["bitcoin-core-init"]
+    assert "ports" not in core
+    assert core["read_only"] is True
+    assert core["cap_drop"] == ["ALL"]
+    assert probe["profiles"] == ["phase2-test"]
+    assert initializer["network_mode"] == "none"
+    assert initializer["user"] == "0:0"
+    assert "bitcoin-gateway" not in rendered["services"]
+    assert "simulator" not in rendered["services"]
+
+
+def test_bitcoin_configuration_is_exact_and_has_no_policy_override() -> None:
+    values = gate.validate_bitcoin_config()
+    assert values["global.regtest"] == "1"
+    assert values["global.networkactive"] == "0"
+    assert values["regtest.rpcbind"] == "0.0.0.0:18443"
+    text = (ROOT / "docker/bitcoin-core/bitcoin.conf").read_text(encoding="ascii")
+    for forbidden in gate._FORBIDDEN_POLICY_KEYS:
+        assert f"{forbidden}=" not in text
+    assert "rpcuser=" not in text
+    assert "rpcpassword=" not in text
+    assert "rpcauth=" not in text
+
+
+def test_bitcoin_configuration_rejects_policy_and_public_allowlist(
+    tmp_path: Path,
+) -> None:
+    original = (ROOT / "docker/bitcoin-core/bitcoin.conf").read_text(encoding="ascii")
+    policy = tmp_path / "policy.conf"
+    policy.write_text(original + "maxmempool=10\n", encoding="ascii")
+    with pytest.raises(gate.GateError, match="bitcoin_policy_override_forbidden"):
+        gate.validate_bitcoin_config(policy)
+    public = tmp_path / "public.conf"
+    public.write_text(original.replace("172.30.30.4/32", "0.0.0.0/0"), encoding="ascii")
+    with pytest.raises(gate.GateError, match="bitcoin_rpc_allowlist_invalid"):
+        gate.validate_bitcoin_config(public)
+
+
+def _oci_archive(path: Path, *, layer_seed: str = "layer") -> dict[str, object]:
+    config_raw = json.dumps({"created": 1767225600}, sort_keys=True).encode()
+    config_digest = f"sha256:{hashlib.sha256(config_raw).hexdigest()}"
+    layer_raw = layer_seed.encode()
+    layer_digest = f"sha256:{hashlib.sha256(layer_raw).hexdigest()}"
+    manifest_raw = json.dumps(
+        {
+            "schemaVersion": 2,
+            "config": {"digest": config_digest, "size": len(config_raw)},
+            "layers": [{"digest": layer_digest, "size": len(layer_raw)}],
+        },
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode()
+    manifest_digest = f"sha256:{hashlib.sha256(manifest_raw).hexdigest()}"
+    index_raw = json.dumps(
+        {"schemaVersion": 2, "manifests": [{"digest": manifest_digest}]},
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode()
+    with tarfile.open(path, "w") as archive:
+        for name, payload in (
+            ("index.json", index_raw),
+            (f"blobs/sha256/{manifest_digest[7:]}", manifest_raw),
+            (f"blobs/sha256/{config_digest[7:]}", config_raw),
+        ):
+            info = tarfile.TarInfo(name)
+            info.size = len(payload)
+            archive.addfile(info, io.BytesIO(payload))
+    return {
+        "manifest_digest": manifest_digest,
+        "config_digest": config_digest,
+        "layer_digests": [layer_digest],
+    }
+
+
+def test_oci_identity_reads_manifest_config_and_ordered_layers(tmp_path: Path) -> None:
+    archive = tmp_path / "image.oci.tar"
+    expected = _oci_archive(archive)
+    observed = gate._oci_identity(archive)
+    for field in ("manifest_digest", "config_digest", "layer_digests"):
+        assert observed[field] == expected[field]
+
+
+def test_reproducibility_comparison_rejects_any_content_difference() -> None:
+    baseline = {
+        "manifest_digest": "sha256:" + "1" * 64,
+        "config_digest": "sha256:" + "2" * 64,
+        "layer_digests": ["sha256:" + "3" * 64],
+    }
+    gate.compare_build_identities(baseline, dict(baseline))
+    for field, changed in (
+        ("manifest_digest", "sha256:" + "4" * 64),
+        ("config_digest", "sha256:" + "5" * 64),
+        ("layer_digests", ["sha256:" + "6" * 64]),
+    ):
+        candidate = dict(baseline)
+        candidate[field] = changed
+        with pytest.raises(gate.GateError, match="reproducible_build_mismatch"):
+            gate.compare_build_identities(baseline, candidate)
+
+
+def test_doctor_fails_closed_when_daemon_is_unavailable(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(gate.os, "geteuid", lambda: 1000)
+    monkeypatch.setattr(gate.os, "getegid", lambda: 1000)
+    monkeypatch.setattr(gate, "native_architecture", lambda: "amd64")
+
+    def docker(arguments: list[str], **_kwargs: object) -> subprocess.CompletedProcess[str]:
+        assert arguments[:2] == ["version", "--format"]
+        return subprocess.CompletedProcess(arguments, 1, "", "denied")
+
+    monkeypatch.setattr(gate, "_docker", docker)
+    with pytest.raises(gate.GateError, match="docker_daemon_unavailable"):
+        gate.doctor()
+
+
+def test_dockerfile_is_offline_pinned_nonroot_and_has_no_port_declaration() -> None:
+    text = (ROOT / "docker/bitcoin-core/Dockerfile").read_text(encoding="utf-8")
+    assert f"FROM {gate.BASE_REFERENCE}" in text
+    assert "USER 10001:10001" in text
+    assert "ARG SOURCE_DATE_EPOCH=1767225600" in text
+    assert "EXPOSE" not in text
+    for forbidden in ("apt ", "apt-get", "curl ", "wget ", "ADD http", "git clone"):
+        assert forbidden not in text
