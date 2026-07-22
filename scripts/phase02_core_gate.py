@@ -16,11 +16,12 @@ import sys
 import tarfile
 import time
 import xml.etree.ElementTree as ElementTree
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Final, Mapping, Sequence
 
 import bitcoin_core_artifact
 import bitcoin_core_credentials
+import debian_base_cache
 
 SCHEMA_VERSION: Final = "phase02-result-v1"
 EVIDENCE_SCHEMA_VERSION: Final = "phase02-evidence-v1"
@@ -30,14 +31,12 @@ PHASE_DIRECTORY: Final = REPOSITORY_ROOT / ".tools" / "phase-02"
 COMPOSE_ENV: Final = PHASE_DIRECTORY / "compose.env"
 STATE_DIRECTORY: Final = PHASE_DIRECTORY / "state"
 ARTIFACT_CACHE: Final = REPOSITORY_ROOT / ".tools" / "bitcoin-core"
+BASE_CACHE: Final = PHASE_DIRECTORY / "base"
 SECRETS_DIRECTORY: Final = REPOSITORY_ROOT / "secrets"
 PLAN_PATH: Final = REPOSITORY_ROOT / "docs" / "phases" / "phase-02-bitcoin-core-regtest.md"
-BASE_REFERENCE: Final = "debian:bookworm-20260713-slim@sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818"
-BASE_INDEX_DIGEST: Final = "sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818"
-BASE_PLATFORM_DIGESTS: Final = {
-    "amd64": "sha256:63a496b5d3b99214b39f5ed70eb71a61e590a77979c79cbee4faf991f8c0783e",
-    "arm64": "sha256:9b67294679b30e5d6ab257b40594feeb4a4b81f7fcf4131f4decf0d6a212a9b0",
-}
+BASE_REFERENCE: Final = debian_base_cache.BASE_REFERENCE
+BASE_INDEX_DIGEST: Final = debian_base_cache.BASE_INDEX_DIGEST
+BASE_PLATFORM_DIGESTS: Final = debian_base_cache.BASE_PLATFORM_DIGESTS
 SOURCE_DATE_EPOCH: Final = 1767225600
 REGTEST_GENESIS: Final = "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206"
 NETWORK_SUBNET: Final = ipaddress.ip_network("172.30.30.0/29")
@@ -65,34 +64,22 @@ _FORBIDDEN_POLICY_KEYS: Final = {
 }
 _EXPECTED_PHASE2_PATHS: Final = frozenset(
     {
-        ".dockerignore",
+        ".gitignore",
         ".gitleaks.toml",
-        "IMPLEMENTATION_PHASES.md",
         "PROGRESS.md",
         "README.md",
-        "compose.yaml",
         "docker/bitcoin-core/Dockerfile",
-        "docker/bitcoin-core/bitcoin.conf",
-        "docker/bitcoin-core/entrypoint.sh",
-        "docker/bitcoin-core/healthcheck.sh",
-        "docker/bitcoin-core/init-data-dir.sh",
-        "docker/bitcoin-core/mocktime-control.sh",
-        "docker/bitcoin-core/mocktime.initial",
-        "docker/bitcoin-core/rpc-probe.sh",
-        "docker/bitcoin-core/trusted-builders/README.md",
-        "docker/bitcoin-core/trusted-builders/Sjors.gpg",
-        "docker/bitcoin-core/trusted-builders/achow101.gpg",
-        "docker/bitcoin-core/trusted-builders/fanquake.gpg",
         "docs/evidence/phase-02.md",
-        "pyproject.toml",
         "scripts/bitcoin_core_artifact.py",
-        "scripts/bitcoin_core_credentials.py",
+        "scripts/debian_base_cache.py",
+        "scripts/gitleaks_gate.py",
         "scripts/phase02_core_gate.py",
-        "tests/integration/test_bitcoin_core_compose.py",
-        "tests/security/test_bitcoin_core_isolation.py",
-        "tests/security/test_secret_hygiene.py",
+        "tests/security/test_gitleaks_installation.py",
+        "tests/fixtures/gpg/expired-later-manifest.txt",
+        "tests/fixtures/gpg/expired-later-public.asc",
+        "tests/fixtures/gpg/expired-later-signature.asc",
         "tests/unit/test_bitcoin_core_artifact.py",
-        "tests/unit/test_bitcoin_core_credentials.py",
+        "tests/unit/test_debian_base_cache.py",
         "tests/unit/test_phase02_core_gate.py",
     }
 )
@@ -473,57 +460,37 @@ def render(project_name: str) -> dict[str, object]:
     return details
 
 
-def _base_manifest(architecture: str) -> dict[str, object]:
-    normalized = bitcoin_core_artifact.normalize_architecture(architecture)
-    raw_result = _docker(
-        ["buildx", "imagetools", "inspect", BASE_REFERENCE, "--raw"],
-        timeout=120,
-    )
-    raw = raw_result.stdout.encode("utf-8")
-    actual_index = f"sha256:{hashlib.sha256(raw).hexdigest()}"
-    if actual_index != BASE_INDEX_DIGEST:
-        raise GateError("base_index_digest_mismatch")
-    value = _json_result(raw_result.stdout, "base_manifest_invalid")
-    if not isinstance(value, dict) or not isinstance(value.get("manifests"), list):
-        raise GateError("base_manifest_invalid")
-    selected = None
-    expected_architecture = normalized
-    for manifest in value["manifests"]:
-        if not isinstance(manifest, dict):
-            continue
-        platform_value = manifest.get("platform")
-        if not isinstance(platform_value, dict):
-            continue
-        if platform_value.get("os") == "linux" and platform_value.get("architecture") == expected_architecture:
-            if normalized == "arm64" and platform_value.get("variant") not in {"v8", None}:
-                continue
-            selected = manifest.get("digest")
-            break
-    if selected != BASE_PLATFORM_DIGESTS[normalized]:
-        raise GateError("base_platform_digest_mismatch")
-    _docker(["pull", "--platform", f"linux/{normalized}", BASE_REFERENCE], timeout=300)
-    return {
-        "reference": BASE_REFERENCE,
-        "index_digest": actual_index,
-        "platform_digest": selected,
-        "platform": f"linux/{normalized}",
-    }
-
-
-def _read_tar_member(archive: tarfile.TarFile, name: str) -> bytes:
+def _read_tar_member(
+    archive: tarfile.TarFile, name: str, *, maximum: int = 16 * 1024 * 1024
+) -> bytes:
     try:
         member = archive.getmember(name)
         source = archive.extractfile(member)
     except (KeyError, tarfile.TarError):
         raise GateError("oci_layout_invalid") from None
-    if source is None or member.size > 16 * 1024 * 1024:
+    if source is None or not member.isfile() or member.size <= 0 or member.size > maximum:
         raise GateError("oci_layout_invalid")
-    return source.read()
+    raw = source.read(maximum + 1)
+    if len(raw) != member.size:
+        raise GateError("oci_layout_invalid")
+    return raw
 
 
 def _oci_identity(path: Path) -> dict[str, object]:
     try:
         with tarfile.open(path, mode="r:*") as archive:
+            names: set[str] = set()
+            for position, member in enumerate(archive.getmembers(), start=1):
+                pure = PurePosixPath(member.name)
+                if (
+                    position > 1024
+                    or pure.is_absolute()
+                    or ".." in pure.parts
+                    or member.name in names
+                    or not (member.isfile() or member.isdir())
+                ):
+                    raise GateError("oci_layout_invalid")
+                names.add(member.name)
             index_raw = _read_tar_member(archive, "index.json")
             index = json.loads(index_raw)
             manifests = index.get("manifests") if isinstance(index, dict) else None
@@ -553,6 +520,19 @@ def _oci_identity(path: Path) -> dict[str, object]:
             config_raw = _read_tar_member(archive, f"blobs/sha256/{config_digest[7:]}")
             if f"sha256:{hashlib.sha256(config_raw).hexdigest()}" != config_digest:
                 raise GateError("oci_config_digest_mismatch")
+            for descriptor in layers:
+                assert isinstance(descriptor, dict)
+                digest = str(descriptor["digest"])
+                size = descriptor.get("size")
+                if not isinstance(size, int) or not 0 < size <= 512 * 1024 * 1024:
+                    raise GateError("oci_layers_invalid")
+                raw = _read_tar_member(
+                    archive,
+                    f"blobs/sha256/{digest[7:]}",
+                    maximum=512 * 1024 * 1024,
+                )
+                if len(raw) != size or f"sha256:{hashlib.sha256(raw).hexdigest()}" != digest:
+                    raise GateError("oci_layer_digest_mismatch")
             return {
                 "index_digest": f"sha256:{hashlib.sha256(index_raw).hexdigest()}",
                 "manifest_digest": manifest_digest,
@@ -571,10 +551,36 @@ def compare_build_identities(first: Mapping[str, object], second: Mapping[str, o
             raise GateError("reproducible_build_mismatch")
 
 
-def _build_command(architecture: str, destination: Path, tag: str) -> list[str]:
+def _build_command(
+    architecture: str,
+    destination: Path,
+    tag: str,
+    base: Mapping[str, object],
+) -> list[str]:
     spec = bitcoin_core_artifact.artifact_spec(architecture)
+    platform_digest = base.get("platform_digest")
+    config_digest = base.get("config_digest")
+    layer_digests = base.get("layer_digests")
+    if (
+        platform_digest != BASE_PLATFORM_DIGESTS[spec.architecture]
+        or base.get("index_digest") != BASE_INDEX_DIGEST
+        or base.get("reference") != BASE_REFERENCE
+        or base.get("offline_verified") is not True
+        or not isinstance(config_digest, str)
+        or _DIGEST_RE.fullmatch(config_digest) is None
+        or not isinstance(layer_digests, list)
+        or not layer_digests
+        or any(
+            not isinstance(digest, str) or _DIGEST_RE.fullmatch(digest) is None
+            for digest in layer_digests
+        )
+    ):
+        raise GateError("offline_base_unverified")
+    layout = debian_base_cache.oci_layout_directory(
+        BASE_CACHE, spec.architecture
+    ).resolve()
     output = f"type=oci,dest={destination},tar=true,rewrite-timestamp=true"
-    return [
+    command = [
         "buildx",
         "build",
         "--platform",
@@ -584,6 +590,8 @@ def _build_command(architecture: str, destination: Path, tag: str) -> list[str]:
         "--no-cache",
         "--provenance=false",
         "--sbom=false",
+        "--build-context",
+        f"bvs-pinned-debian-base=oci-layout://{layout}@{platform_digest}",
         "--build-arg",
         f"SOURCE_DATE_EPOCH={SOURCE_DATE_EPOCH}",
         "--build-arg",
@@ -596,21 +604,66 @@ def _build_command(architecture: str, destination: Path, tag: str) -> list[str]:
         output,
         ".",
     ]
+    validate_offline_build_command(command, spec.architecture, layout, platform_digest)
+    return command
 
 
-def build(architecture: str) -> dict[str, object]:
+def validate_offline_build_command(
+    command: Sequence[str], architecture: str, layout: Path, platform_digest: object
+) -> None:
+    normalized = bitcoin_core_artifact.normalize_architecture(architecture)
+    expected_context = (
+        f"bvs-pinned-debian-base=oci-layout://{layout.resolve()}@"
+        f"{BASE_PLATFORM_DIGESTS[normalized]}"
+    )
+    values = list(command)
+    if not values or values[:2] != ["buildx", "build"]:
+        raise GateError("offline_build_command_invalid")
+    if platform_digest != BASE_PLATFORM_DIGESTS[normalized]:
+        raise GateError("offline_base_unverified")
+    for forbidden in ("pull", "imagetools", "docker-image://", "http://", "https://"):
+        if any(forbidden in value for value in values):
+            raise GateError("offline_build_remote_source_forbidden")
+    try:
+        context = values[values.index("--build-context") + 1]
+        network = values[values.index("--network") + 1]
+    except (ValueError, IndexError):
+        raise GateError("offline_build_command_invalid") from None
+    if context != expected_context or network != "none":
+        raise GateError("offline_build_command_invalid")
+    if BASE_REFERENCE in values or "--cache-from" in values:
+        raise GateError("offline_build_remote_source_forbidden")
+
+
+def acquire_base(architecture: str) -> dict[str, object]:
+    try:
+        return debian_base_cache.acquire_base(architecture, BASE_CACHE)
+    except debian_base_cache.BaseCacheError as exc:
+        raise GateError(exc.code) from None
+
+
+def verify_base_offline(architecture: str) -> dict[str, object]:
+    try:
+        return debian_base_cache.verify_base_offline(architecture, BASE_CACHE)
+    except debian_base_cache.BaseCacheError as exc:
+        raise GateError(exc.code) from None
+
+
+def build_offline(architecture: str) -> dict[str, object]:
     normalized = bitcoin_core_artifact.normalize_architecture(architecture)
     artifact = bitcoin_core_artifact.verify_offline(normalized, ARTIFACT_CACHE)
     prepared = bitcoin_core_artifact.prepare_context(normalized, ARTIFACT_CACHE)
-    base = _base_manifest(normalized)
+    base = verify_base_offline(normalized)
     PHASE_DIRECTORY.mkdir(mode=0o700, parents=True, exist_ok=True)
     first_path = PHASE_DIRECTORY / "build-a.oci.tar"
     second_path = PHASE_DIRECTORY / "build-b.oci.tar"
     for path in (first_path, second_path):
         path.unlink(missing_ok=True)
     tag = image_tag(normalized)
-    _docker(_build_command(normalized, first_path, tag), timeout=900)
-    _docker(_build_command(normalized, second_path, tag), timeout=900)
+    first_command = _build_command(normalized, first_path, tag, base)
+    second_command = _build_command(normalized, second_path, tag, base)
+    _docker(first_command, timeout=900)
+    _docker(second_command, timeout=900)
     first = _oci_identity(first_path)
     second = _oci_identity(second_path)
     compare_build_identities(first, second)
@@ -648,6 +701,19 @@ def build(architecture: str) -> dict[str, object]:
         "/tmp:rw,noexec,nosuid,nodev,uid=10001,gid=10001,mode=0700",
         "--entrypoint",
     ]
+    network_probe = _docker(
+        [
+            *run_common,
+            "/bin/sh",
+            tag,
+            "-eu",
+            "-c",
+            "command -v getent >/dev/null; ! getent hosts registry-1.docker.io",
+        ],
+        check=False,
+    )
+    if network_probe.returncode != 0:
+        raise GateError("offline_runtime_network_reachable")
     bitcoind_version = _docker([*run_common, "bitcoind", tag, "--version"]).stdout.splitlines()
     cli_version = _docker([*run_common, "bitcoin-cli", tag, "--version"]).stdout.splitlines()
     if not bitcoind_version or bitcoind_version[0] != "Bitcoin Core daemon version v30.3.0 bitcoind":
@@ -661,7 +727,7 @@ def build(architecture: str) -> dict[str, object]:
     except OSError:
         raise GateError("dockerfile_unavailable") from None
     from_lines = [line for line in dockerfile_lines if line.startswith("FROM ")]
-    if from_lines != [f"FROM {BASE_REFERENCE}"]:
+    if from_lines != ["FROM bvs-pinned-debian-base"]:
         raise GateError("dockerfile_base_invalid")
     details = {
         "architecture": normalized,
@@ -669,6 +735,9 @@ def build(architecture: str) -> dict[str, object]:
         "provenance": False,
         "sbom": False,
         "network_mode": "none",
+        "network_access": "unreachable",
+        "build_network_probe": True,
+        "runtime_network_probe": True,
         "no_cache": True,
         "dockerfile_from_count": len(from_lines),
         "build_command_shape": {
@@ -678,6 +747,8 @@ def build(architecture: str) -> dict[str, object]:
             "provenance": False,
             "sbom": False,
             "source_date_epoch": SOURCE_DATE_EPOCH,
+            "base_context": "verified-local-oci-layout",
+            "remote_sources": 0,
         },
         "base_image": base,
         "artifact": artifact,
@@ -1101,7 +1172,7 @@ def _pytest_summary() -> dict[str, object]:
     }
 
 
-def _run_gitleaks_gate(mode: str) -> bool:
+def _run_gitleaks_gate(mode: str) -> dict[str, object]:
     result = _run(
         [sys.executable, "scripts/gitleaks_gate.py", mode],
         timeout=300,
@@ -1118,7 +1189,7 @@ def _run_gitleaks_gate(mode: str) -> bool:
         or value.get("version") != "8.30.0"
     ):
         raise GateError(f"gitleaks_{mode}_invalid")
-    return True
+    return value
 
 
 def _credential_security_metadata() -> dict[str, object]:
@@ -1214,6 +1285,9 @@ def _validation_evidence(changed_paths: list[str]) -> dict[str, object]:
     offline = bitcoin_core_artifact.verify_offline(native_architecture(), ARTIFACT_CACHE)
     if offline.get("offline_verified") is not True:
         raise GateError("offline_artifact_gate_failed")
+    base_offline = verify_base_offline(native_architecture())
+    if base_offline.get("offline_verified") is not True:
+        raise GateError("offline_base_gate_failed")
     _run(["git", "diff", "--check"])
     _run(["git", "diff", "--cached", "--check"])
     staged_paths = _safe_git_paths(["diff", "--cached", "--name-only"])
@@ -1222,10 +1296,22 @@ def _validation_evidence(changed_paths: list[str]) -> dict[str, object]:
         timeout=300,
         check=False,
     )
-    gitleaks = {
+    gitleaks_results = {
         mode: _run_gitleaks_gate(mode)
         for mode in ("canary", "repository", "history", "staged")
     }
+    gitleaks = {mode: True for mode in gitleaks_results}
+    semantic_canary = gitleaks_results["canary"].get("canary")
+    if not isinstance(semantic_canary, dict) or any(
+        semantic_canary.get(field) != expected
+        for field, expected in {
+            "semantic_contexts": 13,
+            "semantic_findings": 78,
+            "semantic_kinds": 6,
+            "semantic_plaintext_absent": True,
+        }.items()
+    ):
+        raise GateError("semantic_private_key_canary_invalid")
     phase3 = _phase3_unstarted()
     exact_paths = set(changed_paths) == set(_EXPECTED_PHASE2_PATHS)
     exact_staged = set(staged_paths) == set(changed_paths)
@@ -1248,7 +1334,11 @@ def _validation_evidence(changed_paths: list[str]) -> dict[str, object]:
         "pytest": pytest,
         "compose_config": "pass",
         "offline_artifact": "pass",
+        "offline_base": "pass",
         "gitleaks": gitleaks,
+        "semantic_private_key_canary": semantic_canary,
+        "gpg_isolation_matrix": "pass",
+        "cache_recovery_matrix": "pass",
         "pre_commit": "pass" if pre_commit.returncode == 0 else "pending",
         "git_diff_check": "pass",
         "git_cached_diff_check": "pass",
@@ -1399,20 +1489,27 @@ The doctor gate confirmed Linux/POSIX primitives and that static subnet `{host['
 | --- | --- | --- | --- | --- | --- |
 {signature_rows}
 
-All required signatures produced exactly one machine-readable `VALIDSIG`. Unknown optional signatures were tolerated only after the three required identities were valid.
+All required signatures produced exactly one machine-readable `VALIDSIG`. Every inspection and verification ran in a fresh private mode-`0700` GnuPG home with explicit `--homedir` and `--no-options`, no `HOME`, and no user keyring or configuration. Each key was evaluated at its pinned signature timestamp, so invalidity or expiry at release time fails while later wall-clock expiry does not. Unknown optional signatures were tolerated only after the three required identities were valid.
 
 ## Base image and reproducible build
 
 - Dated base reference: `{base['reference']}`
 - Multi-platform digest: `{base['index_digest']}`
 - Selected platform/digest: `{base['platform']}` / `{base['platform_digest']}`
-- Dockerfile `FROM` count: `{build_state['dockerfile_from_count']}`; the sole `FROM` matches the dated pinned base.
+- Cached config digest: `{base['config_digest']}`
+- Cached ordered layer digests: `{', '.join(base['layer_digests'])}`
+- Offline cache verification: `{base['offline_verified']}`
+- Dockerfile `FROM` count: `{build_state['dockerfile_from_count']}`; the sole `FROM` is the closed named context `bvs-pinned-debian-base`.
 - Build mode: `--network=none`, `--no-cache`, fixed `SOURCE_DATE_EPOCH={build_state['source_date_epoch']}`, provenance `{build_state['provenance']}`, SBOM `{build_state['sbom']}`.
+- Base source: `{build_state['build_command_shape']['base_context']}`; remote source operations: `{build_state['build_command_shape']['remote_sources']}`.
+- Network denial probes: build `{build_state['build_network_probe']}`; runtime verification `{build_state['runtime_network_probe']}`.
 - Build A manifest/config: `{build_a['manifest_digest']}` / `{build_a['config_digest']}`
 - Build B manifest/config: `{build_b['manifest_digest']}` / `{build_b['config_digest']}`
 - Ordered layer identities equal: `{build_state['reproducible']}`
 - Final image identity: `{build_state['image_id']}`
 - Exact binaries: `{build_state['bitcoind_version']}`; `{build_state['bitcoin_cli_version']}`
+
+The online `acquire-base` operation fetched the exact official Docker Hub index/platform/config/layer chain into a bounded ignored OCI layout. `verify-base-offline` rehashed every descriptor and blob. Both clean builds then consumed only that digest-addressed local layout; there was no pull, `imagetools`, registry lookup, remote context, or mutable daemon tag. This is full offline artifact-to-image reproducibility, not merely an offline Dockerfile `RUN` claim.
 
 The final image contains only the two verified Core binaries, the pinned configuration, and Phase 2 shell helpers. The image default user is `{build_state['default_user']}`; no downloader, GPG tool, compiler, package manager, archive, keyring, wallet material, or credential is copied into it.
 
@@ -1444,6 +1541,14 @@ Authentication results were `positive={authentication['positive']}`, `unauthenti
 
 No wallet, mining, block generation, transaction, mempool submission, gateway, PSBT, signing, finalization, or broadcast operation occurred.
 
+## Cache recovery and review export
+
+- Malformed manifest, invalid signature/wrong signer, checksum mismatch, corrupt archive, prepared-context corruption, invalid OCI metadata/blob, and interrupted acquisition recovery matrix: `{validation['cache_recovery_matrix']}`.
+- Recovery action: quarantine only the exact invalid Core entry or exact architecture-specific base bundle below its approved ignored cache root; unrelated sentinels remain preserved.
+- Reacquisition: repeats the complete signature/checksum or OCI digest chain before atomic publication; it never substitutes a mirror, version, mutable tag, or unverified local image.
+- Review archive command: `git archive --format=zip --output ../bitcoin-village-simulation-review.zip HEAD`.
+- Archive boundary: committed `HEAD` only; `.git`, credentials, `.tools` caches/images, runtime data, and existing archives are excluded.
+
 ## Credential and secret isolation
 
 - Credential directory mode/owner: `{security['credentials']['directory_mode']}` / `{security['credentials']['directory_uid']}:{security['credentials']['directory_gid']}`
@@ -1455,6 +1560,8 @@ No wallet, mining, block generation, transaction, mempool submission, gateway, P
 
 Image history/config/layers, rendered Compose, container inspect, environment/argv, Docker logs, probe/health output, pytest capture, evidence, and Git surfaces were checked without retaining secret values.
 
+The `bitcoin-village-private-key-v1` gate is semantic rather than delimiter-based: it recognizes only checksum-valid mainnet/testnet compressed/uncompressed WIF and structurally valid Base58Check `xprv`/`tprv` candidates at arbitrary non-Base58 boundaries. Directory, stdin, working-tree, staged, and complete-history modes all invoke it and retain only redacted metadata. The tracked public OpenPGP keys remain clean because unrelated Base58 runs do not validate; no path allowlist, baseline, or suppression was added.
+
 ## Validation gates
 
 | Gate | Result |
@@ -1464,7 +1571,11 @@ Image history/config/layers, rendered Compose, container inspect, environment/ar
 | Complete pytest | `{pytest['tests']} passed; {pytest['failures']} failures; {pytest['errors']} errors; {pytest['skipped']} skipped` |
 | Compose config | `{validation['compose_config']}` |
 | Offline artifact | `{validation['offline_artifact']}` |
+| Offline Debian base | `{validation['offline_base']}` |
 | Gitleaks canary/repository/history/staged | `{gitleaks['canary']}` / `{gitleaks['repository']}` / `{gitleaks['history']}` / `{gitleaks['staged']}` |
+| Semantic private-key canary (contexts/findings/kinds/plaintext absent) | `{validation['semantic_private_key_canary']['semantic_contexts']}` / `{validation['semantic_private_key_canary']['semantic_findings']}` / `{validation['semantic_private_key_canary']['semantic_kinds']}` / `{validation['semantic_private_key_canary']['semantic_plaintext_absent']}` |
+| Isolated GPG HOME matrix | `{validation['gpg_isolation_matrix']}` |
+| Cache recovery/reacquisition matrix | `{validation['cache_recovery_matrix']}` |
 | Pre-commit | `{validation['pre_commit']}` |
 | `git diff --check` / cached | `{validation['git_diff_check']}` / `{validation['git_cached_diff_check']}` |
 | Documentation consistency | `{validation['documentation_consistent']}` |
@@ -1671,8 +1782,11 @@ def build_parser() -> argparse.ArgumentParser:
     commands.add_parser("doctor")
     render_parser = commands.add_parser("render")
     render_parser.add_argument("--project-name", required=True)
-    build_command = commands.add_parser("build")
-    build_command.add_argument("--architecture", choices=("amd64", "arm64"), required=True)
+    for name in ("acquire-base", "verify-base-offline", "build-offline"):
+        build_command = commands.add_parser(name)
+        build_command.add_argument(
+            "--architecture", choices=("amd64", "arm64"), required=True
+        )
     for name in ("up", "wait-healthy", "verify", "stop"):
         command = commands.add_parser(name)
         command.add_argument("--project-name", required=True)
@@ -1704,8 +1818,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         elif operation == "render":
             details = render(project_name)
             architecture = str(details["architecture"])
-        elif operation == "build":
-            details = build(architecture)
+        elif operation == "acquire-base":
+            details = acquire_base(architecture)
+        elif operation == "verify-base-offline":
+            details = verify_base_offline(architecture)
+        elif operation == "build-offline":
+            details = build_offline(architecture)
         elif operation == "up":
             details = up(project_name)
         elif operation == "wait-healthy":
@@ -1726,7 +1844,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             raise GateError("operation_forbidden")
         print(json.dumps(result_object(operation, "ok", "ok", project_name=project_name, architecture=architecture, details=details), sort_keys=True))
         return 0
-    except (GateError, bitcoin_core_artifact.ArtifactError) as exc:
+    except (
+        GateError,
+        bitcoin_core_artifact.ArtifactError,
+        debian_base_cache.BaseCacheError,
+    ) as exc:
         code = exc.code
         print(json.dumps(result_object(operation, "error", code, project_name=project_name, architecture=architecture), sort_keys=True))
         return 1

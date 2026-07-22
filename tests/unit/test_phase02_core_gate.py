@@ -126,6 +126,7 @@ def _oci_archive(path: Path, *, layer_seed: str = "layer") -> dict[str, object]:
             ("index.json", index_raw),
             (f"blobs/sha256/{manifest_digest[7:]}", manifest_raw),
             (f"blobs/sha256/{config_digest[7:]}", config_raw),
+            (f"blobs/sha256/{layer_digest[7:]}", layer_raw),
         ):
             info = tarfile.TarInfo(name)
             info.size = len(payload)
@@ -181,9 +182,84 @@ def test_doctor_fails_closed_when_daemon_is_unavailable(
 
 def test_dockerfile_is_offline_pinned_nonroot_and_has_no_port_declaration() -> None:
     text = (ROOT / "docker/bitcoin-core/Dockerfile").read_text(encoding="utf-8")
-    assert f"FROM {gate.BASE_REFERENCE}" in text
+    assert text.splitlines()[0] == "FROM bvs-pinned-debian-base"
+    assert gate.BASE_REFERENCE not in [
+        line.removeprefix("FROM ") for line in text.splitlines() if line.startswith("FROM ")
+    ]
     assert "USER 10001:10001" in text
     assert "ARG SOURCE_DATE_EPOCH=1767225600" in text
+    assert "! getent hosts registry-1.docker.io" in text
     assert "EXPOSE" not in text
     for forbidden in ("apt ", "apt-get", "curl ", "wget ", "ADD http", "git clone"):
         assert forbidden not in text
+
+
+def test_offline_build_command_uses_only_verified_local_oci_context(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cache = tmp_path / "base"
+    monkeypatch.setattr(gate, "BASE_CACHE", cache)
+    base = {
+        "reference": gate.BASE_REFERENCE,
+        "index_digest": gate.BASE_INDEX_DIGEST,
+        "platform_digest": gate.BASE_PLATFORM_DIGESTS["amd64"],
+        "config_digest": "sha256:" + "a" * 64,
+        "layer_digests": ["sha256:" + "b" * 64],
+        "offline_verified": True,
+    }
+    destination = tmp_path / "result.oci.tar"
+
+    command = gate._build_command("amd64", destination, "phase2:test", base)
+
+    assert "pull" not in command
+    assert "imagetools" not in command
+    assert gate.BASE_REFERENCE not in command
+    context = command[command.index("--build-context") + 1]
+    assert context.startswith(
+        f"bvs-pinned-debian-base=oci-layout://{cache.resolve()}/amd64/oci@sha256:"
+    )
+    assert command[command.index("--network") + 1] == "none"
+
+
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        ["buildx", "imagetools", "inspect"],
+        ["buildx", "build", "--pull"],
+        [
+            "buildx",
+            "build",
+            "--network",
+            "none",
+            "--build-context",
+            "bvs-pinned-debian-base=docker-image://debian:latest",
+        ],
+        [
+            "buildx",
+            "build",
+            "--network",
+            "none",
+            "--build-context",
+            "bvs-pinned-debian-base=https://example.invalid/context",
+        ],
+    ],
+)
+def test_offline_build_command_rejects_remote_or_mutable_sources(
+    tmp_path: Path, mutation: list[str]
+) -> None:
+    with pytest.raises(gate.GateError):
+        gate.validate_offline_build_command(
+            mutation,
+            "amd64",
+            tmp_path,
+            gate.BASE_PLATFORM_DIGESTS["amd64"],
+        )
+
+
+def test_cli_separates_online_base_acquisition_from_offline_verification_and_build() -> None:
+    parser = gate.build_parser()
+    for operation in ("acquire-base", "verify-base-offline", "build-offline"):
+        parsed = parser.parse_args([operation, "--architecture", "amd64"])
+        assert parsed.operation == operation
+    with pytest.raises(SystemExit):
+        parser.parse_args(["build", "--architecture", "amd64"])

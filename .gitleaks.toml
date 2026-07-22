@@ -32,12 +32,6 @@ secretGroup = 1
 keywords = ["authorization", "proxy_authorization", "proxy-authorization"]
 
 [[rules]]
-id = "bitcoin-village-private-key-v1"
-description = "WIF or extended private key material"
-regex = '''(?:^|[\s=:,"'([{])((?:[5KL][1-9A-HJ-NP-Za-km-z]{50,51}|[c9][1-9A-HJ-NP-Za-km-z]{50,51}|(?:xprv|tprv)[1-9A-HJ-NP-Za-km-z]{20,}))\b'''
-secretGroup = 1
-
-[[rules]]
 id = "bitcoin-village-labelled-seed-v1"
 description = "Labelled seed or mnemonic material"
 regex = '''(?i)(?:seed|mnemonic)\s*[:=]\s*([a-z]+(?:\s+[a-z]+){3,23})'''

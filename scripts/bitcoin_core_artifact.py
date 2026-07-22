@@ -54,6 +54,7 @@ class RequiredSigner:
     source_sha256: str
     primary_fingerprint: str
     signing_fingerprint: str
+    signature_created: int
 
 
 ARTIFACTS: Final = {
@@ -80,6 +81,7 @@ REQUIRED_SIGNERS: Final = (
         source_sha256="1b31ab2e336d5ee44dd4d9f5703ad4445798fcee3b1352ab75afa145e737224a",
         primary_fingerprint="152812300785C96444D3334D17565732E08E5E41",
         signing_fingerprint="152812300785C96444D3334D17565732E08E5E41",
+        signature_created=1783447108,
     ),
     RequiredSigner(
         name="fanquake",
@@ -87,6 +89,7 @@ REQUIRED_SIGNERS: Final = (
         source_sha256="d9d6d89f5d9da0811ed94469f790d5bd0e185b7ee678e7ca7b3121995ded3d26",
         primary_fingerprint="E777299FC265DD04793070EB944D35F9AC3DB76A",
         signing_fingerprint="CFB16E21C950F67FA95E558F2EEB9F5CC09526C1",
+        signature_created=1783498928,
     ),
     RequiredSigner(
         name="Sjors",
@@ -94,6 +97,7 @@ REQUIRED_SIGNERS: Final = (
         source_sha256="f7d0c746d69686302cb8465bddd4faf2e1930a22785dfc98c6f0cd149d0cfb13",
         primary_fingerprint="ED9BDF7AD6A55E232E84524257FF9BDBCC301009",
         signing_fingerprint="ED9BDF7AD6A55E232E84524257FF9BDBCC301009",
+        signature_created=1783448308,
     ),
 )
 
@@ -228,11 +232,41 @@ def parse_manifest(raw: bytes) -> dict[str, str]:
     return entries
 
 
+def _isolated_gpg_arguments(
+    executable: str, homedir: Path, arguments: Sequence[str]
+) -> list[str]:
+    return [
+        executable,
+        "--homedir",
+        os.fspath(homedir),
+        "--no-options",
+        *arguments,
+    ]
+
+
 def _run_gpg(arguments: Sequence[str]) -> subprocess.CompletedProcess[str]:
-    environment = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LC_ALL": "C"}
+    command = list(arguments)
+    try:
+        homedir_index = command.index("--homedir") + 1
+        homedir = Path(command[homedir_index])
+    except (ValueError, IndexError):
+        raise ArtifactError("gpg_isolation_missing") from None
+    if "--no-options" not in command:
+        raise ArtifactError("gpg_isolation_missing")
+    try:
+        metadata = os.lstat(homedir)
+    except OSError:
+        raise ArtifactError("gpg_homedir_invalid") from None
+    if not stat.S_ISDIR(metadata.st_mode) or stat.S_IMODE(metadata.st_mode) != 0o700:
+        raise ArtifactError("gpg_homedir_invalid")
+    environment = {
+        "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
+        "LC_ALL": "C",
+        "GNUPGHOME": os.fspath(homedir),
+    }
     try:
         return subprocess.run(
-            list(arguments),
+            command,
             check=False,
             capture_output=True,
             text=True,
@@ -248,18 +282,24 @@ def inspect_key_fingerprints(
     *,
     runner=_run_gpg,
 ) -> tuple[str, frozenset[str]]:
-    result = runner(
-        [
-            "gpg",
-            "--batch",
-            "--no-options",
-            "--with-colons",
-            "--import-options",
-            "show-only",
-            "--import",
-            os.fspath(key_path),
-        ]
-    )
+    with tempfile.TemporaryDirectory(prefix="bvs-bitcoin-core-gpg-inspect-") as temporary:
+        homedir = Path(temporary)
+        os.chmod(homedir, 0o700)
+        result = runner(
+            _isolated_gpg_arguments(
+                "gpg",
+                homedir,
+                [
+                    "--batch",
+                    "--quiet",
+                    "--with-colons",
+                    "--import-options",
+                    "show-only",
+                    "--import",
+                    os.fspath(key_path),
+                ],
+            )
+        )
     if result.returncode != 0:
         raise ArtifactError("builder_key_invalid")
     primary: list[str] = []
@@ -293,9 +333,10 @@ def parse_gpg_status(status_text: str) -> tuple[tuple[str, str, str], ...]:
         "EXPKEYSIG",
         "EXPSIG",
         "KEYREVOKED",
+        "KEYEXPIRED",
+        "SIGEXPIRED",
         "BADARMOR",
         "NODATA",
-        "FAILURE",
     }
     for line in status_text.splitlines():
         if not line.startswith("[GNUPG:] "):
@@ -337,31 +378,49 @@ def verify_required_signatures(
             raise ArtifactError("builder_primary_fingerprint_mismatch")
         if signer.signing_fingerprint not in fingerprints:
             raise ArtifactError("builder_signing_fingerprint_missing")
-        with tempfile.TemporaryDirectory(prefix="bvs-bitcoin-core-keyring-") as temporary:
-            keyring = Path(temporary) / "trustedkeys.gpg"
-            dearmor = runner(
-                [
+        with tempfile.TemporaryDirectory(prefix="bvs-bitcoin-core-gpg-verify-") as temporary:
+            homedir = Path(temporary)
+            os.chmod(homedir, 0o700)
+            imported = runner(
+                _isolated_gpg_arguments(
                     "gpg",
-                    "--batch",
-                    "--no-options",
-                    "--dearmor",
-                    "--output",
-                    os.fspath(keyring),
-                    os.fspath(key_path),
-                ]
+                    homedir,
+                    [
+                        "--batch",
+                        "--quiet",
+                        "--no-autostart",
+                        "--no-auto-check-trustdb",
+                        "--no-auto-key-retrieve",
+                        "--auto-key-locate",
+                        "clear",
+                        "--import",
+                        os.fspath(key_path),
+                    ],
+                )
             )
-            if dearmor.returncode != 0 or not keyring.is_file():
-                raise ArtifactError("builder_key_dearmor_failed")
+            if imported.returncode != 0:
+                raise ArtifactError("builder_key_import_failed")
             result = runner(
-                [
-                    "gpgv",
-                    "--status-fd",
-                    "1",
-                    "--keyring",
-                    os.fspath(keyring),
-                    os.fspath(signature_bundle),
-                    os.fspath(manifest),
-                ]
+                _isolated_gpg_arguments(
+                    "gpg",
+                    homedir,
+                    [
+                        "--batch",
+                        "--quiet",
+                        "--no-autostart",
+                        "--no-auto-check-trustdb",
+                        "--no-auto-key-retrieve",
+                        "--auto-key-locate",
+                        "clear",
+                        "--faked-system-time",
+                        f"{signer.signature_created}!",
+                        "--status-fd",
+                        "1",
+                        "--verify",
+                        os.fspath(signature_bundle),
+                        os.fspath(manifest),
+                    ],
+                )
             )
         valid = parse_gpg_status(result.stdout)
         matching = [
@@ -372,6 +431,8 @@ def verify_required_signatures(
         ]
         if len(matching) != 1 or len(valid) != 1:
             raise ArtifactError("required_signature_missing_or_ambiguous")
+        if matching[0][2] != str(signer.signature_created):
+            raise ArtifactError("required_signature_time_mismatch")
         records.append(
             {
                 "name": signer.name,
@@ -389,29 +450,180 @@ def _release_directory(cache_root: Path) -> Path:
     return cache_root / VERSION
 
 
+def _require_directory_chain(path: Path, *, create: bool) -> None:
+    absolute = path.absolute()
+    current = Path(absolute.anchor)
+    for component in absolute.parts[1:]:
+        current /= component
+        try:
+            metadata = os.lstat(current)
+        except FileNotFoundError:
+            if not create:
+                return
+            try:
+                os.mkdir(current, mode=0o700)
+                metadata = os.lstat(current)
+            except OSError:
+                raise ArtifactError("cache_path_invalid") from None
+        except OSError:
+            raise ArtifactError("cache_path_invalid") from None
+        if not stat.S_ISDIR(metadata.st_mode) or stat.S_ISLNK(metadata.st_mode):
+            raise ArtifactError("cache_path_invalid")
+
+
+def _quarantine_entry(cache_root: Path, entry: Path) -> Path | None:
+    root = cache_root.resolve()
+    candidate = entry.absolute()
+    try:
+        parent = candidate.parent.resolve(strict=True)
+    except OSError:
+        raise ArtifactError("cache_quarantine_boundary_invalid") from None
+    if candidate == root or (parent != root and root not in parent.parents):
+        raise ArtifactError("cache_quarantine_boundary_invalid")
+    if not os.path.lexists(candidate):
+        return None
+    quarantine = root / "quarantine" / VERSION
+    try:
+        quarantine.mkdir(mode=0o700, parents=True, exist_ok=True)
+        metadata = os.lstat(quarantine)
+    except OSError:
+        raise ArtifactError("cache_quarantine_failed") from None
+    if not stat.S_ISDIR(metadata.st_mode) or quarantine.is_symlink():
+        raise ArtifactError("cache_quarantine_failed")
+    relative = candidate.relative_to(root)
+    token = hashlib.sha256(relative.as_posix().encode("utf-8")).hexdigest()[:16]
+    stem = re.sub(r"[^A-Za-z0-9._-]", "_", relative.as_posix())
+    destination = quarantine / f"{stem}.{token}.invalid"
+    suffix = 0
+    while os.path.lexists(destination):
+        suffix += 1
+        destination = quarantine / f"{stem}.{token}.{suffix}.invalid"
+    try:
+        os.rename(candidate, destination)
+    except OSError:
+        raise ArtifactError("cache_quarantine_failed") from None
+    return destination
+
+
+_MANIFEST_CACHE_ERRORS: Final = frozenset(
+    {
+        "manifest_encoding_invalid",
+        "manifest_line_invalid",
+        "manifest_duplicate_filename",
+        "manifest_empty",
+        "manifest_checksum_mismatch",
+    }
+)
+_SIGNATURE_CACHE_ERRORS: Final = frozenset(
+    {
+        "required_signature_invalid",
+        "required_signature_missing_or_ambiguous",
+        "required_signature_time_mismatch",
+        "validsig_record_malformed",
+    }
+)
+_ARCHIVE_CACHE_ERRORS: Final = frozenset(
+    {
+        "archive_unavailable",
+        "archive_checksum_mismatch",
+        "archive_invalid",
+        "archive_member_limit",
+        "archive_path_unsafe",
+        "archive_root_unexpected",
+        "archive_duplicate_member",
+        "archive_member_type_forbidden",
+        "archive_special_mode_forbidden",
+        "archive_size_invalid",
+        "archive_expanded_size_limit",
+        "required_binary_missing",
+        "archive_binary_unavailable",
+        "archive_binary_size_mismatch",
+    }
+)
+
+
+def _recover_invalid_artifact_entry(
+    cache_root: Path, release: Path, spec: ArtifactSpec, code: str
+) -> Path | None:
+    if code in _MANIFEST_CACHE_ERRORS:
+        return _quarantine_entry(cache_root, release / "SHA256SUMS")
+    if code in _SIGNATURE_CACHE_ERRORS:
+        return _quarantine_entry(cache_root, release / "SHA256SUMS.asc")
+    if code in _ARCHIVE_CACHE_ERRORS:
+        return _quarantine_entry(cache_root, release / spec.archive_name)
+    if code == "manifest_unavailable" and os.path.lexists(release / "SHA256SUMS"):
+        return _quarantine_entry(cache_root, release / "SHA256SUMS")
+    if code == "signature_bundle_unavailable" and os.path.lexists(
+        release / "SHA256SUMS.asc"
+    ):
+        return _quarantine_entry(cache_root, release / "SHA256SUMS.asc")
+    return None
+
+
 def _read_bounded(path: Path, maximum: int, code: str) -> bytes:
     try:
+        metadata = os.lstat(path)
+        if (
+            not stat.S_ISREG(metadata.st_mode)
+            or metadata.st_nlink != 1
+            or metadata.st_size <= 0
+            or metadata.st_size > maximum
+        ):
+            raise ArtifactError(code)
         data = path.read_bytes()
+    except ArtifactError:
+        raise
     except OSError:
         raise ArtifactError(code) from None
-    if not data or len(data) > maximum:
+    if len(data) != metadata.st_size:
         raise ArtifactError(code)
     return data
 
 
-def verify_offline(architecture: str, cache_root: Path) -> dict[str, object]:
-    spec = artifact_spec(architecture)
-    release = _release_directory(cache_root)
+def _sha256_bounded_regular(path: Path, maximum: int, code: str) -> str:
+    try:
+        metadata = os.lstat(path)
+        if (
+            not stat.S_ISREG(metadata.st_mode)
+            or metadata.st_nlink != 1
+            or metadata.st_size <= 0
+            or metadata.st_size > maximum
+        ):
+            raise ArtifactError(code)
+        digest = hashlib.sha256()
+        read = 0
+        with path.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                read += len(chunk)
+                if read > maximum:
+                    raise ArtifactError(code)
+                digest.update(chunk)
+    except ArtifactError:
+        raise
+    except OSError:
+        raise ArtifactError(code) from None
+    if read != metadata.st_size:
+        raise ArtifactError(code)
+    return digest.hexdigest()
+
+
+def _verify_release(
+    spec: ArtifactSpec, release: Path, *, repository_root: Path = REPOSITORY_ROOT
+) -> dict[str, object]:
     manifest = release / "SHA256SUMS"
     signatures = release / "SHA256SUMS.asc"
     archive = release / spec.archive_name
     manifest_raw = _read_bounded(manifest, MAX_MANIFEST_BYTES, "manifest_unavailable")
-    _read_bounded(signatures, MAX_SIGNATURE_BYTES, "signature_bundle_unavailable")
     entries = parse_manifest(manifest_raw)
     if entries.get(spec.archive_name) != spec.checksum:
         raise ArtifactError("manifest_checksum_mismatch")
-    signature_records = verify_required_signatures(manifest, signatures)
-    archive_checksum = sha256_file(archive)
+    _read_bounded(signatures, MAX_SIGNATURE_BYTES, "signature_bundle_unavailable")
+    signature_records = verify_required_signatures(
+        manifest, signatures, repository_root=repository_root
+    )
+    archive_checksum = _sha256_bounded_regular(
+        archive, MAX_ARCHIVE_BYTES, "archive_unavailable"
+    )
     if archive_checksum != spec.checksum:
         raise ArtifactError("archive_checksum_mismatch")
     metadata: dict[str, object] = {
@@ -424,8 +636,10 @@ def verify_offline(architecture: str, cache_root: Path) -> dict[str, object]:
         "archive": spec.archive_name,
         "archive_sha256_expected": spec.checksum,
         "archive_sha256_computed": archive_checksum,
-        "manifest_sha256": sha256_file(manifest),
-        "signature_bundle_sha256": sha256_file(signatures),
+        "manifest_sha256": hashlib.sha256(manifest_raw).hexdigest(),
+        "signature_bundle_sha256": hashlib.sha256(
+            _read_bounded(signatures, MAX_SIGNATURE_BYTES, "signature_bundle_unavailable")
+        ).hexdigest(),
         "guix_sigs_commit": GUIX_SIGS_COMMIT,
         "required_signatures": list(signature_records),
         "offline_verified": True,
@@ -433,24 +647,100 @@ def verify_offline(architecture: str, cache_root: Path) -> dict[str, object]:
     return metadata
 
 
+def verify_offline(architecture: str, cache_root: Path) -> dict[str, object]:
+    spec = artifact_spec(architecture)
+    release = _release_directory(cache_root)
+    _require_directory_chain(cache_root, create=False)
+    try:
+        _require_directory_chain(release, create=False)
+    except ArtifactError:
+        if os.path.lexists(release):
+            _quarantine_entry(cache_root, release)
+        raise
+    try:
+        return _verify_release(spec, release)
+    except ArtifactError as exc:
+        _recover_invalid_artifact_entry(cache_root, release, spec, exc.code)
+        raise
+
+
+def _publish_verified_file(cache_root: Path, source: Path, destination: Path) -> None:
+    if os.path.lexists(destination):
+        try:
+            source_metadata = os.lstat(source)
+            destination_metadata = os.lstat(destination)
+        except OSError:
+            raise ArtifactError("cache_publish_failed") from None
+        if (
+            stat.S_ISREG(source_metadata.st_mode)
+            and source_metadata.st_nlink == 1
+            and stat.S_ISREG(destination_metadata.st_mode)
+            and destination_metadata.st_nlink == 1
+            and sha256_file(source) == sha256_file(destination)
+        ):
+            source.unlink()
+            return
+        _quarantine_entry(cache_root, destination)
+    try:
+        os.rename(source, destination)
+    except OSError:
+        raise ArtifactError("cache_publish_failed") from None
+
+
 def acquire(architecture: str, cache_root: Path) -> dict[str, object]:
     spec = artifact_spec(architecture)
     release = _release_directory(cache_root)
-    release.mkdir(mode=0o700, parents=True, exist_ok=True)
-    _download(MANIFEST_URL, release / "SHA256SUMS", maximum=MAX_MANIFEST_BYTES)
-    _download(SIGNATURE_URL, release / "SHA256SUMS.asc", maximum=MAX_SIGNATURE_BYTES)
-    manifest_raw = _read_bounded(
-        release / "SHA256SUMS", MAX_MANIFEST_BYTES, "manifest_unavailable"
-    )
-    entries = parse_manifest(manifest_raw)
-    if entries.get(spec.archive_name) != spec.checksum:
-        raise ArtifactError("manifest_checksum_mismatch")
-    verify_required_signatures(release / "SHA256SUMS", release / "SHA256SUMS.asc")
-    _download(
-        f"{RELEASE_ROOT}/{spec.archive_name}",
-        release / spec.archive_name,
-        maximum=MAX_ARCHIVE_BYTES,
-    )
+    _require_directory_chain(cache_root, create=True)
+    try:
+        _require_directory_chain(release, create=True)
+    except ArtifactError:
+        if os.path.lexists(release):
+            _quarantine_entry(cache_root, release)
+            _require_directory_chain(release, create=True)
+        else:
+            raise
+    try:
+        return verify_offline(spec.architecture, cache_root)
+    except ArtifactError as exc:
+        recoverable = (
+            _MANIFEST_CACHE_ERRORS
+            | _SIGNATURE_CACHE_ERRORS
+            | _ARCHIVE_CACHE_ERRORS
+            | {
+                "manifest_unavailable",
+                "signature_bundle_unavailable",
+                "artifact_read_failed",
+            }
+        )
+        if exc.code not in recoverable:
+            raise
+    staging = release / f".acquire-{spec.architecture}"
+    if os.path.lexists(staging):
+        _quarantine_entry(cache_root, staging)
+    try:
+        staging.mkdir(mode=0o700)
+        _download(MANIFEST_URL, staging / "SHA256SUMS", maximum=MAX_MANIFEST_BYTES)
+        _download(
+            SIGNATURE_URL,
+            staging / "SHA256SUMS.asc",
+            maximum=MAX_SIGNATURE_BYTES,
+        )
+        _download(
+            f"{RELEASE_ROOT}/{spec.archive_name}",
+            staging / spec.archive_name,
+            maximum=MAX_ARCHIVE_BYTES,
+        )
+        _verify_release(spec, staging)
+    except BaseException:
+        if os.path.lexists(staging):
+            _quarantine_entry(cache_root, staging)
+        raise
+    for filename in ("SHA256SUMS", "SHA256SUMS.asc", spec.archive_name):
+        _publish_verified_file(cache_root, staging / filename, release / filename)
+    try:
+        staging.rmdir()
+    except OSError:
+        raise ArtifactError("cache_publish_failed") from None
     metadata = verify_offline(spec.architecture, cache_root)
     _atomic_write_json(release / "artifact.json", metadata)
     return metadata
@@ -546,7 +836,12 @@ def prepare_context(architecture: str, cache_root: Path) -> dict[str, object]:
                     if member is None or not member.isfile():
                         raise ArtifactError("required_binary_missing")
                     _write_selected_binary(archive, member, binary_directory / name)
+        except ArtifactError as exc:
+            if exc.code in _ARCHIVE_CACHE_ERRORS:
+                _quarantine_entry(cache_root, archive_path)
+            raise
         except (tarfile.TarError, OSError):
+            _quarantine_entry(cache_root, archive_path)
             raise ArtifactError("archive_invalid") from None
         os.chmod(binary_directory, 0o755)
         os.chmod(temporary, 0o755)
@@ -559,25 +854,32 @@ def prepare_context(architecture: str, cache_root: Path) -> dict[str, object]:
                 existing = final_directory / "bin"
                 existing_metadata = os.lstat(existing)
             except OSError:
-                raise ArtifactError("prepared_context_incomplete") from None
-            if not stat.S_ISDIR(final_metadata.st_mode) or not stat.S_ISDIR(
-                existing_metadata.st_mode
-            ):
-                raise ArtifactError("prepared_context_incomplete")
-            for name in expected_names:
-                path = existing / name
-                try:
-                    path_metadata = os.lstat(path)
-                except OSError:
-                    raise ArtifactError("prepared_context_incomplete") from None
-                if (
-                    not stat.S_ISREG(path_metadata.st_mode)
-                    or path_metadata.st_nlink != 1
-                    or stat.S_IMODE(path_metadata.st_mode) != 0o555
-                    or sha256_file(path) != prepared[name]
-                ):
-                    raise ArtifactError("prepared_context_mismatch")
-            shutil.rmtree(temporary)
+                valid_existing = False
+            else:
+                valid_existing = stat.S_ISDIR(
+                    final_metadata.st_mode
+                ) and stat.S_ISDIR(existing_metadata.st_mode)
+                if valid_existing:
+                    for name in expected_names:
+                        path = existing / name
+                        try:
+                            path_metadata = os.lstat(path)
+                        except OSError:
+                            valid_existing = False
+                            break
+                        if (
+                            not stat.S_ISREG(path_metadata.st_mode)
+                            or path_metadata.st_nlink != 1
+                            or stat.S_IMODE(path_metadata.st_mode) != 0o555
+                            or sha256_file(path) != prepared[name]
+                        ):
+                            valid_existing = False
+                            break
+            if valid_existing:
+                shutil.rmtree(temporary)
+            else:
+                _quarantine_entry(cache_root, final_directory)
+                os.rename(temporary, final_directory)
         else:
             os.rename(temporary, final_directory)
     except BaseException:
@@ -600,10 +902,13 @@ def prepare_context(architecture: str, cache_root: Path) -> dict[str, object]:
 
 
 def _resolve_cli_cache(raw: str) -> Path:
-    candidate = (REPOSITORY_ROOT / raw).resolve() if not Path(raw).is_absolute() else Path(raw).resolve()
-    allowed = (REPOSITORY_ROOT / ".tools" / "bitcoin-core").resolve()
+    candidate = Path(
+        os.path.abspath(REPOSITORY_ROOT / raw if not Path(raw).is_absolute() else raw)
+    )
+    allowed = Path(os.path.abspath(REPOSITORY_ROOT / ".tools" / "bitcoin-core"))
     if candidate != allowed:
         raise ArtifactError("cache_root_forbidden")
+    _require_directory_chain(candidate, create=False)
     return candidate
 
 

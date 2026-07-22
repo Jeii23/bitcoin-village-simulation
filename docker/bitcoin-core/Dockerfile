@@ -1,5 +1,4 @@
-# syntax=docker/dockerfile:1.7
-FROM debian:bookworm-20260713-slim@sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818
+FROM bvs-pinned-debian-base
 
 ARG TARGETARCH
 ARG SOURCE_DATE_EPOCH=1767225600
@@ -18,6 +17,8 @@ RUN case "${TARGETARCH}:${BITCOIN_ARCHIVE_SHA256}" in \
     && mkdir -p /etc/bitcoin /usr/local/libexec /var/lib/bitcoin /run/bitcoin /home/bitcoin \
     && chown -R 10001:10001 /var/lib/bitcoin /run/bitcoin /home/bitcoin \
     && chmod 0755 /etc/bitcoin /usr/local/libexec /var/lib/bitcoin /run/bitcoin /home/bitcoin
+
+RUN command -v getent >/dev/null && ! getent hosts registry-1.docker.io
 
 COPY --chmod=0555 .tools/bitcoin-core/30.3/linux-${TARGETARCH}/bin/bitcoind /usr/local/bin/bitcoind
 COPY --chmod=0555 .tools/bitcoin-core/30.3/linux-${TARGETARCH}/bin/bitcoin-cli /usr/local/bin/bitcoin-cli

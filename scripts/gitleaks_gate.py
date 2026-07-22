@@ -6,6 +6,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import secrets
 import shutil
 import subprocess
@@ -19,7 +20,18 @@ VERSION_FILE = PROJECT_ROOT / ".gitleaks-version"
 CONFIG_FILE = PROJECT_ROOT / ".gitleaks.toml"
 EXPECTED_VERSION = "8.30.0"
 CANARY_RULE_ID = "bitcoin-village-gitleaks-canary-v1"
+PRIVATE_KEY_RULE_ID = "bitcoin-village-private-key-v1"
 SCAN_TIMEOUT_SECONDS = 120
+MAX_SEMANTIC_FILE_BYTES = 8 * 1024 * 1024
+MAX_SEMANTIC_TOTAL_BYTES = 512 * 1024 * 1024
+MAX_SEMANTIC_FILES = 20_000
+_BASE58_ALPHABET = b"123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+_BASE58_VALUES = {value: position for position, value in enumerate(_BASE58_ALPHABET)}
+_SECP256K1_ORDER = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
+_EXTENDED_PRIVATE_VERSIONS = {
+    bytes.fromhex("0488ade4"): "xprv",
+    bytes.fromhex("04358394"): "tprv",
+}
 
 
 class GateError(RuntimeError):
@@ -46,6 +58,202 @@ class CanaryResult:
     stdin_control_status: int
     rule_id: str
     plaintext_absent: bool
+    semantic_contexts: int
+    semantic_findings: int
+    semantic_kinds: int
+    semantic_plaintext_absent: bool
+
+
+@dataclass(frozen=True, slots=True)
+class SemanticFinding:
+    kind: str
+    source: str
+    byte_offset: int
+    line: int
+
+    def report_record(self) -> dict[str, object]:
+        return {
+            "Description": "Semantically valid Bitcoin private key material",
+            "File": self.source,
+            "Kind": self.kind,
+            "Match": "REDACTED",
+            "RuleID": PRIVATE_KEY_RULE_ID,
+            "Secret": "REDACTED",
+            "StartLine": self.line,
+        }
+
+
+def _encode_base58check(payload: bytes) -> bytes:
+    checksum = hashlib.sha256(hashlib.sha256(payload).digest()).digest()[:4]
+    raw = payload + checksum
+    leading = len(raw) - len(raw.lstrip(b"\0"))
+    numeric = int.from_bytes(raw, "big")
+    encoded = bytearray()
+    while numeric:
+        numeric, remainder = divmod(numeric, 58)
+        encoded.append(_BASE58_ALPHABET[remainder])
+    encoded.extend(b"1" * leading)
+    encoded.reverse()
+    return bytes(encoded)
+
+
+def _decode_base58check(candidate: bytes) -> bytes | None:
+    if not candidate or len(candidate) > 128:
+        return None
+    numeric = 0
+    try:
+        for value in candidate:
+            numeric = numeric * 58 + _BASE58_VALUES[value]
+    except KeyError:
+        return None
+    leading = len(candidate) - len(candidate.lstrip(b"1"))
+    decoded = numeric.to_bytes((numeric.bit_length() + 7) // 8, "big")
+    raw = b"\0" * leading + decoded
+    if len(raw) < 5:
+        return None
+    payload, checksum = raw[:-4], raw[-4:]
+    expected = hashlib.sha256(hashlib.sha256(payload).digest()).digest()[:4]
+    if not secrets.compare_digest(checksum, expected):
+        return None
+    return payload
+
+
+def _private_key_kind(candidate: bytes) -> str | None:
+    payload = _decode_base58check(candidate)
+    if payload is None:
+        return None
+    if len(candidate) in {51, 52} and payload[:1] in {b"\x80", b"\xef"}:
+        compressed = len(payload) == 34 and payload[-1:] == b"\x01"
+        if len(payload) == 33:
+            compressed = False
+            scalar_bytes = payload[1:]
+        elif compressed:
+            scalar_bytes = payload[1:-1]
+        else:
+            return None
+        scalar = int.from_bytes(scalar_bytes, "big")
+        if not 1 <= scalar < _SECP256K1_ORDER:
+            return None
+        network = "mainnet" if payload[0] == 0x80 else "testnet"
+        form = "compressed" if compressed else "uncompressed"
+        return f"wif-{network}-{form}"
+    if len(candidate) == 111 and len(payload) == 78:
+        kind = _EXTENDED_PRIVATE_VERSIONS.get(payload[:4])
+        key_data = payload[45:]
+        if kind is None or len(key_data) != 33 or key_data[:1] != b"\0":
+            return None
+        scalar = int.from_bytes(key_data[1:], "big")
+        if not 1 <= scalar < _SECP256K1_ORDER:
+            return None
+        return kind
+    return None
+
+
+def semantic_private_key_findings(
+    data: bytes, *, source: str
+) -> list[SemanticFinding]:
+    findings: list[SemanticFinding] = []
+    start: int | None = None
+    for position in range(len(data) + 1):
+        value = data[position] if position < len(data) else None
+        if value is not None and value in _BASE58_VALUES:
+            if start is None:
+                start = position
+            continue
+        if start is not None:
+            candidate = data[start:position]
+            if 51 <= len(candidate) <= 111:
+                kind = _private_key_kind(candidate)
+                if kind is not None:
+                    findings.append(
+                        SemanticFinding(
+                            kind=kind,
+                            source=source,
+                            byte_offset=start,
+                            line=data.count(b"\n", 0, start) + 1,
+                        )
+                    )
+            start = None
+    return findings
+
+
+def _semantic_canary_values() -> tuple[bytes, ...]:
+    scalar = hashlib.sha256(b"bitcoin-village-phase02-private-key-canary").digest()
+    chain_code = hashlib.sha256(b"bitcoin-village-phase02-chain-code-canary").digest()
+    values = [
+        _encode_base58check(prefix + scalar + suffix)
+        for prefix in (b"\x80", b"\xef")
+        for suffix in (b"", b"\x01")
+    ]
+    for version in _EXTENDED_PRIVATE_VERSIONS:
+        payload = version + b"\0" + b"\0" * 4 + b"\0" * 4 + chain_code + b"\0" + scalar
+        values.append(_encode_base58check(payload))
+    return tuple(values)
+
+
+def _write_semantic_report(path: Path, findings: list[SemanticFinding]) -> None:
+    path.write_text(
+        json.dumps(
+            [finding.report_record() for finding in findings],
+            ensure_ascii=True,
+            sort_keys=True,
+        ),
+        encoding="utf-8",
+    )
+
+
+def _run_semantic_canary(directory: Path) -> tuple[int, int, int, bool]:
+    values = _semantic_canary_values()
+    contexts = (
+        b"%s",
+        b" %s ",
+        b"=%s,",
+        b":%s;",
+        b'"%s"',
+        b"'%s'",
+        b"(%s)",
+        b"[%s]",
+        b"{%s}",
+        b"<%s>",
+        b"\n%s\n",
+        b"\t%s\t",
+        b"prefix-%s-suffix",
+    )
+    findings: list[SemanticFinding] = []
+    plaintexts: list[bytes] = []
+    for value in values:
+        for context in contexts:
+            payload = context % value
+            plaintexts.append(value)
+            observed = semantic_private_key_findings(payload, source="semantic-canary")
+            if len(observed) != 1:
+                raise GateError("private_key_canary_not_detected")
+            findings.extend(observed)
+    report = directory / "semantic-private-key-canary.json"
+    _write_semantic_report(report, findings)
+    report_bytes = report.read_bytes()
+    if any(value in report_bytes for value in plaintexts):
+        raise GateError("private_key_canary_plaintext_exposed")
+    clean_controls = [
+        hashlib.sha256(b"bitcoin-village-clean-control").hexdigest().encode("ascii"),
+        *(path.read_bytes() for path in sorted((PROJECT_ROOT / "docker/bitcoin-core/trusted-builders").glob("*.gpg"))),
+    ]
+    if any(
+        semantic_private_key_findings(value, source="semantic-clean-control")
+        for value in clean_controls
+    ):
+        raise GateError("private_key_canary_clean_control_failed")
+    kinds = {finding.kind for finding in findings}
+    if kinds != {
+        "wif-mainnet-compressed",
+        "wif-mainnet-uncompressed",
+        "wif-testnet-compressed",
+        "wif-testnet-uncompressed",
+        "xprv",
+        "tprv",
+    }:
+        raise GateError("private_key_canary_kind_coverage_failed")
+    return len(contexts), len(findings), len(kinds), True
 
 
 def _read_selected_version() -> str:
@@ -280,6 +488,13 @@ def run_installation_canary() -> CanaryResult:
         if stdin_control.status != 0 or _load_report(stdin_control_report):
             raise GateError("canary_stdin_control_failed")
 
+        (
+            semantic_contexts,
+            semantic_findings,
+            semantic_kinds,
+            semantic_plaintext_absent,
+        ) = _run_semantic_canary(temp_path)
+
     return CanaryResult(
         directory_finding_status=directory_result.status,
         stdin_finding_status=stdin_result.status,
@@ -287,6 +502,10 @@ def run_installation_canary() -> CanaryResult:
         stdin_control_status=stdin_control.status,
         rule_id=CANARY_RULE_ID,
         plaintext_absent=True,
+        semantic_contexts=semantic_contexts,
+        semantic_findings=semantic_findings,
+        semantic_kinds=semantic_kinds,
+        semantic_plaintext_absent=semantic_plaintext_absent,
     )
 
 
@@ -345,6 +564,112 @@ def _require_clean_result(result: ProcessResult, report_path: Path) -> None:
         raise GateError("clean_status_with_findings")
 
 
+def _semantic_directory_findings(path: Path) -> list[SemanticFinding]:
+    if path.is_symlink() or not path.is_dir():
+        raise GateError("semantic_scan_target_invalid")
+    findings: list[SemanticFinding] = []
+    file_count = 0
+    member_count = 0
+    total = 0
+    try:
+        candidates = path.rglob("*")
+    except OSError as exc:
+        raise GateError("semantic_scan_read_failed") from exc
+    iterator = iter(candidates)
+    while True:
+        try:
+            candidate = next(iterator)
+        except StopIteration:
+            break
+        except OSError as exc:
+            raise GateError("semantic_scan_read_failed") from exc
+        member_count += 1
+        if member_count > MAX_SEMANTIC_FILES * 2:
+            raise GateError("semantic_scan_member_limit")
+        if candidate.is_symlink():
+            raise GateError("semantic_scan_symlink_forbidden")
+        if candidate.is_dir():
+            continue
+        if not candidate.is_file():
+            raise GateError("semantic_scan_member_forbidden")
+        file_count += 1
+        if file_count > MAX_SEMANTIC_FILES:
+            raise GateError("semantic_scan_file_limit")
+        try:
+            size = candidate.stat().st_size
+        except OSError as exc:
+            raise GateError("semantic_scan_read_failed") from exc
+        if size > MAX_SEMANTIC_FILE_BYTES:
+            raise GateError("semantic_scan_file_size_limit")
+        total += size
+        if total > MAX_SEMANTIC_TOTAL_BYTES:
+            raise GateError("semantic_scan_total_size_limit")
+        try:
+            raw = candidate.read_bytes()
+        except OSError as exc:
+            raise GateError("semantic_scan_read_failed") from exc
+        relative = candidate.relative_to(path).as_posix()
+        findings.extend(semantic_private_key_findings(raw, source=relative))
+    return findings
+
+
+def _semantic_history_findings() -> list[SemanticFinding]:
+    raw_objects = _git_output(["rev-list", "--objects", "--all"])
+    object_ids: list[str] = []
+    seen: set[str] = set()
+    for line in raw_objects.splitlines():
+        raw_identifier = line.split(b" ", 1)[0]
+        try:
+            identifier = raw_identifier.decode("ascii", errors="strict")
+        except UnicodeDecodeError as exc:
+            raise GateError("git_object_invalid") from exc
+        if not re.fullmatch(r"[0-9a-f]{40,64}", identifier):
+            raise GateError("git_object_invalid")
+        if identifier not in seen:
+            seen.add(identifier)
+            object_ids.append(identifier)
+    if len(object_ids) > MAX_SEMANTIC_FILES:
+        raise GateError("semantic_scan_file_limit")
+    findings: list[SemanticFinding] = []
+    total = 0
+    blob_count = 0
+    for identifier in object_ids:
+        kind = _git_output(["cat-file", "-t", identifier]).strip()
+        if kind != b"blob":
+            continue
+        blob_count += 1
+        if blob_count > MAX_SEMANTIC_FILES:
+            raise GateError("semantic_scan_file_limit")
+        size_raw = _git_output(["cat-file", "-s", identifier]).strip()
+        try:
+            size = int(size_raw.decode("ascii", errors="strict"), 10)
+        except (UnicodeDecodeError, ValueError):
+            raise GateError("git_object_invalid") from None
+        if size < 0 or size > MAX_SEMANTIC_FILE_BYTES:
+            raise GateError("semantic_scan_file_size_limit")
+        total += size
+        if total > MAX_SEMANTIC_TOTAL_BYTES:
+            raise GateError("semantic_scan_total_size_limit")
+        blob = _git_output(["cat-file", "blob", identifier])
+        if len(blob) != size:
+            raise GateError("git_object_invalid")
+        findings.extend(
+            semantic_private_key_findings(
+                blob, source=f"git-object-{identifier[:12]}"
+            )
+        )
+    return findings
+
+
+def _require_semantic_clean(
+    findings: list[SemanticFinding], report_path: Path
+) -> None:
+    if not findings:
+        return
+    _write_semantic_report(report_path, findings)
+    raise GateError("bitcoin_private_material_detected")
+
+
 def scan_repository_snapshot(*, staged: bool = False) -> None:
     run_installation_canary()
     binary = _verify_installation()
@@ -360,6 +685,10 @@ def scan_repository_snapshot(*, staged: bool = False) -> None:
         report = temp_path / "report.json"
         result = _run(_scan_arguments(binary, "dir", report, snapshot))
         _require_clean_result(result, report)
+        _require_semantic_clean(
+            _semantic_directory_findings(snapshot),
+            temp_path / "semantic-report.json",
+        )
 
 
 def scan_history() -> None:
@@ -371,6 +700,9 @@ def scan_history() -> None:
             _scan_arguments(binary, "git", report, PROJECT_ROOT, history=True)
         )
         _require_clean_result(result, report)
+        _require_semantic_clean(
+            _semantic_history_findings(), Path(temp) / "semantic-report.json"
+        )
 
 
 def scan_directory(path: Path) -> None:
@@ -380,6 +712,9 @@ def scan_directory(path: Path) -> None:
         report = Path(temp) / "report.json"
         result = _run(_scan_arguments(binary, "dir", report, path))
         _require_clean_result(result, report)
+        _require_semantic_clean(
+            _semantic_directory_findings(path), Path(temp) / "semantic-report.json"
+        )
 
 
 def scan_stdin(data: bytes) -> None:
@@ -391,6 +726,8 @@ def scan_stdin(data: bytes) -> None:
             _scan_arguments(binary, "stdin", report), input_bytes=data
         )
         _require_clean_result(result, report)
+        findings = semantic_private_key_findings(data, source="stdin")
+        _require_semantic_clean(findings, Path(temp) / "semantic-report.json")
 
 
 def _success_payload(mode: str, canary: CanaryResult | None = None) -> str:

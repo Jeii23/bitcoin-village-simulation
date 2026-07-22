@@ -35,3 +35,7 @@ backups/
 *.cookie
 *.bak
 gitleaks-report.*
+
+# Local review/export artifacts.
+*-review.zip
+*.oci.tar

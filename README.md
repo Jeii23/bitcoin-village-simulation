@@ -99,10 +99,14 @@ Run the approved gates from this directory:
 ```bash
 PYTHONPATH=src .venv/bin/python scripts/phase02_core_gate.py doctor
 .venv/bin/python scripts/bitcoin_core_artifact.py acquire --architecture amd64 --cache-root .tools/bitcoin-core
+.venv/bin/python scripts/bitcoin_core_artifact.py verify-offline --architecture amd64 --cache-root .tools/bitcoin-core
+.venv/bin/python scripts/bitcoin_core_artifact.py prepare-context --architecture amd64 --cache-root .tools/bitcoin-core
+PYTHONPATH=src .venv/bin/python scripts/phase02_core_gate.py acquire-base --architecture amd64
+PYTHONPATH=src .venv/bin/python scripts/phase02_core_gate.py verify-base-offline --architecture amd64
 PYTHONPATH=src .venv/bin/python scripts/bitcoin_core_credentials.py init --secrets-dir secrets
 PYTHONPATH=src .venv/bin/python scripts/bitcoin_core_credentials.py verify --secrets-dir secrets
 PYTHONPATH=src .venv/bin/python scripts/phase02_core_gate.py render --project-name bvs-p2-dev
-PYTHONPATH=src .venv/bin/python scripts/phase02_core_gate.py build --architecture amd64
+PYTHONPATH=src .venv/bin/python scripts/phase02_core_gate.py build-offline --architecture amd64
 PYTHONPATH=src .venv/bin/python -m pytest -q
 PYTHONPATH=src .venv/bin/python scripts/phase02_core_gate.py up --project-name bvs-p2-dev
 PYTHONPATH=src .venv/bin/python scripts/phase02_core_gate.py wait-healthy --project-name bvs-p2-dev
@@ -111,3 +115,13 @@ PYTHONPATH=src .venv/bin/python scripts/phase02_core_gate.py stop --project-name
 ```
 
 Use `reset-test` only with an exact `bvs-p2-test-*` project name repeated in `--confirm`. `reset-dev` is a separate explicit action restricted to `bvs-p2-dev`; normal stop/down operations preserve the development volume. No Phase 2 command creates a wallet, mines, submits a transaction, exposes a host port, or starts Phase 3.
+
+`acquire` and `acquire-base` are the only online supply-chain operations. After they finish, Core verification, base verification, both clean image builds, and the network-disabled image checks consume only the ignored, digest-verified local caches. Invalid cache bundles are failed closed and moved under the corresponding ignored quarantine directory; no command prunes Docker or deletes unrelated cache data.
+
+For a source-only review archive, first commit the exact reviewed tree and then run this command from the repository root:
+
+```bash
+git archive --format=zip --output ../bitcoin-village-simulation-review.zip HEAD
+```
+
+This exports tracked `HEAD` only. It excludes `.git`, ignored `.tools/` caches and OCI images, ignored credentials and runtime data, existing local archives, and every untracked file. Do not use a filesystem-recursive archiver for review exports, and never add or export the existing ignored credential files.
