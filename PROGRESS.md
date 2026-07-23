@@ -1,6 +1,6 @@
 # Bitcoin Village Simulation Progress
 
-Last updated: 2026-07-21
+Last updated: 2026-07-23
 
 ## Current state
 
@@ -9,7 +9,7 @@ Last updated: 2026-07-21
 - Approved design: `IMPLEMENTATION_PHASES.md`
 - Phase 0 implementation: `APPROVED`
 - Phase 1 implementation: `APPROVED`; plan `APPROVED`
-- Phase 2 implementation: `READY_FOR_REVIEW`; plan `APPROVED`
+- Phase 2 implementation: `APPROVED`; plan `APPROVED`
 - Phase 3 implementation: `NOT_STARTED`; phase-specific plan not prepared
 - Runtime implementation: Phase 1 security/configuration plus the isolated Phase 2 Bitcoin Core foundation; no simulator runtime
 - Review rule: phase-specific plan approval and preceding-phase approval are both required; exactly one implementation phase per run; never self-approve
@@ -22,8 +22,8 @@ Phase 0 created the independent project boundary, canonical documentation, depen
 | ---: | --- | --- |
 | 0 | Project skeleton and canonical ownership | `APPROVED` |
 | 1 | Security and configuration foundation | `APPROVED` — plan `APPROVED` |
-| 2 | Dockerized Bitcoin Core 30.3 | `READY_FOR_REVIEW` — plan `APPROVED` |
-| 3 | Bitcoin gateway and deterministic bootstrap | `PENDING` |
+| 2 | Dockerized Bitcoin Core 30.3 | `APPROVED` — plan `APPROVED` |
+| 3 | Bitcoin gateway and deterministic bootstrap | `NOT_STARTED` — plan not prepared |
 | 4 | Actor wallet isolation | `PENDING` |
 | 5 | Event engine and persistence | `PENDING` |
 | 6 | Minimal economy kernel | `PENDING` |
@@ -256,3 +256,9 @@ Invalid Core manifest/signature/archive/prepared-context entries and invalid or 
 The complete Docker-inclusive suite passes `303` tests with zero failures, errors, or skips. The final offline Core and base gates, two reproducible builds, build/runtime network probes, semantic secret-gate modes, recovery tests, Compose/runtime isolation, pre-commit, and exact changed-path checks are recorded in `docs/evidence/phase-02.md`.
 
 Phase 2 implementation remains `READY_FOR_REVIEW` and is not self-approved. Phase 3 implementation remains `NOT_STARTED`; no Phase 3 plan or runtime surface was prepared.
+
+## 2026-07-23 — Phase 2 implementation explicitly approved
+
+Jaume explicitly approved the complete Phase 2 Dockerized Bitcoin Core 30.3 implementation, including the original implementation and all review hardening through commit `f9c8262` (`infrastructure: harden Phase 2 offline verification`). The Phase 2 plan and implementation are now `APPROVED`. The earlier `READY_FOR_REVIEW` entries above remain dated historical chronology and do not describe the current state.
+
+This approval synchronization changes documentation status only. It preserves every implementation, validation, security, recovery, and Git evidence record; does not rewrite or squash history; and does not prepare or implement Phase 3. Phase 3 implementation remains `NOT_STARTED`, and its phase-specific plan has not yet been prepared.

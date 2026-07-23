@@ -1,7 +1,7 @@
 # Phase 2 Evidence — Dockerized Bitcoin Core 30.3 Regtest
 
 - Evidence date: `2026-07-22`
-- Implementation status: `READY_FOR_REVIEW`
+- Implementation status: `APPROVED`
 - Approved plan: `docs/phases/phase-02-bitcoin-core-regtest.md`
 - Approved plan SHA-256: `80197fca4912a4c58c9b2c72040182aaef0cf3687093f9f60cefde17b429ac41`
 - Phase 3 implementation: `NOT_STARTED`
@@ -167,3 +167,9 @@ The `bitcoin-village-private-key-v1` gate is semantic rather than delimiter-base
 ## Known limitations
 
 Phase 2 supports Linux/POSIX and native `amd64`/`arm64` only, requires the static subnet `172.30.30.0/29`, and trusts the local Docker daemon boundary. It intentionally provides no public P2P, high availability, wallet bootstrap, mining, transaction generation, gateway service, or Bitcoin Core 31.x equivalence claim. Later run manifests must reuse Core `30.3`, archive `4753cd70416c629a2090503e8545a3c05e94a0f5037f8fb97b4c35c6e1afee0e`, base `sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818`, and image `sha256:ececbf98a5c6a47c0fcfc41703f6913d204b799e6fb1c31f8b84d8a658d59635` rather than resolve mutable inputs.
+
+## User approval — 2026-07-23
+
+Jaume explicitly approved the complete Phase 2 implementation, including the original implementation and every review correction through commit `f9c8262` (`infrastructure: harden Phase 2 offline verification`). The Phase 2 plan and implementation are now `APPROVED`.
+
+All prior `READY_FOR_REVIEW` statements in the project chronology are retained as dated implementation and correction records. This approval does not alter or remove any implementation, validation, security, limitation, recovery, or Git evidence above; it does not rewrite history; and it does not prepare or implement Phase 3. At this approval boundary, Phase 3 implementation remains `NOT_STARTED` and its phase-specific plan has not yet been prepared.

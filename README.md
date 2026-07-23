@@ -4,7 +4,8 @@
 - Canonical architecture plan: `APPROVED`
 - Phase 0 implementation: `APPROVED`
 - Phase 1 implementation: `APPROVED`; plan `APPROVED`
-- Current phase: Phase 2 — `READY_FOR_REVIEW`; plan `APPROVED`
+- Phase 2 implementation: `APPROVED`; plan `APPROVED`
+- Current phase: Phase 3 — implementation `NOT_STARTED`; phase-specific plan not prepared
 
 ## Research objective
 
@@ -70,7 +71,7 @@ Execute exactly one phase from `IMPLEMENTATION_PHASES.md` per run. Each phase mu
 7. stop implementation at `READY_FOR_REVIEW`; and
 8. wait for explicit implementation approval before preparing the next phase.
 
-Phase 0 is grandfathered because it was implemented before the phase-specific planning requirement. An agent must never self-approve a plan or implementation phase. Phase 0, the Phase 1 plan, the Phase 1 implementation, and the Phase 2 plan are `APPROVED`. Phase 2 implementation is `READY_FOR_REVIEW`; Phase 3 implementation is `NOT_STARTED`, and no Phase 3 plan may be prepared before explicit Phase 2 implementation approval.
+Phase 0 is grandfathered because it was implemented before the phase-specific planning requirement. An agent must never self-approve a plan or implementation phase. Phase 0, the Phase 1 plan and implementation, and the Phase 2 plan and implementation are `APPROVED`. Phase 3 implementation is `NOT_STARTED`; the next permitted activity is a planning-only Phase 3 plan, which must stop at `PLAN_READY_FOR_REVIEW`.
 
 ## Phase 1 security and configuration surface
 
