@@ -313,7 +313,7 @@ Production-like future research runs use their own explicit project/run names an
 - the service is not in an entrypoint/startup-only state and is ready for later authenticated Compose clients; and
 - no command output, cookie, RPC value, verifier, raw credential, or secret-derived value reaches health output.
 
-The height-zero and empty-wallet assertions are Phase 2 baseline checks. Phase 3 must explicitly revise the health contract when it creates the technical and actor wallets and mines bootstrap blocks; Phase 2 must not preempt that change.
+The height-zero and empty-wallet assertions are Phase 2 baseline checks. Phase 3 must explicitly revise the health contract when it creates its administrative wallets and mines bootstrap blocks; Phase 2 must not preempt that change.
 
 ## 11. Deterministic mock-time contract
 
@@ -626,5 +626,5 @@ It must also inspect documentation status consistency, the exact changed paths, 
 - Phase 2 implementation: `APPROVED`
 - Phase 2 implementation evidence: `docs/evidence/phase-02.md`
 - Phase 3 implementation: `NOT_STARTED`
-- Phase 3 phase-specific plan: not prepared
-- Next action: prepare the Phase 3-specific plan in a separate planning-only run; do not implement Phase 3
+- Phase 3 phase-specific plan: `APPROVED`
+- Next action: implement Phase 3 exactly as approved in `docs/phases/phase-03-bitcoin-gateway-bootstrap.md`; do not plan or implement Phase 4

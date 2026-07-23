@@ -10,7 +10,7 @@ Last updated: 2026-07-23
 - Phase 0 implementation: `APPROVED`
 - Phase 1 implementation: `APPROVED`; plan `APPROVED`
 - Phase 2 implementation: `APPROVED`; plan `APPROVED`
-- Phase 3 implementation: `NOT_STARTED`; phase-specific plan not prepared
+- Phase 3 implementation: `NOT_STARTED`; plan `APPROVED`
 - Runtime implementation: Phase 1 security/configuration plus the isolated Phase 2 Bitcoin Core foundation; no simulator runtime
 - Review rule: phase-specific plan approval and preceding-phase approval are both required; exactly one implementation phase per run; never self-approve
 
@@ -23,7 +23,7 @@ Phase 0 created the independent project boundary, canonical documentation, depen
 | 0 | Project skeleton and canonical ownership | `APPROVED` |
 | 1 | Security and configuration foundation | `APPROVED` — plan `APPROVED` |
 | 2 | Dockerized Bitcoin Core 30.3 | `APPROVED` — plan `APPROVED` |
-| 3 | Bitcoin gateway and deterministic bootstrap | `NOT_STARTED` — plan not prepared |
+| 3 | Bitcoin gateway and deterministic bootstrap | `NOT_STARTED` — plan `APPROVED` |
 | 4 | Actor wallet isolation | `PENDING` |
 | 5 | Event engine and persistence | `PENDING` |
 | 6 | Minimal economy kernel | `PENDING` |
@@ -262,3 +262,43 @@ Phase 2 implementation remains `READY_FOR_REVIEW` and is not self-approved. Phas
 Jaume explicitly approved the complete Phase 2 Dockerized Bitcoin Core 30.3 implementation, including the original implementation and all review hardening through commit `f9c8262` (`infrastructure: harden Phase 2 offline verification`). The Phase 2 plan and implementation are now `APPROVED`. The earlier `READY_FOR_REVIEW` entries above remain dated historical chronology and do not describe the current state.
 
 This approval synchronization changes documentation status only. It preserves every implementation, validation, security, recovery, and Git evidence record; does not rewrite or squash history; and does not prepare or implement Phase 3. Phase 3 implementation remains `NOT_STARTED`, and its phase-specific plan has not yet been prepared.
+
+## 2026-07-23 — Phase 3 Bitcoin gateway/bootstrap plan prepared
+
+Created `docs/phases/phase-03-bitcoin-gateway-bootstrap.md` as the required planning-only Phase 3 specification. The plan makes the gateway the sole application-level Core RPC boundary, retains only the explicit Core health/Phase 2 probe/administrative exceptions, defines a closed typed operation allowlist and sanitized audit/error contracts, and keeps the gateway internal with no host port or OpenRouter credential.
+
+The plan resolves the Phase 3/Phase 4 wallet dependency with a staged checkpoint. Phase 3 creates only encrypted technical-mining, government-treasury, and gateway-controlled actor-allocation-reserve wallets. It assigns exactly `14,000,000` sats to government and materializes the approved `136,000,000` inhabitant allocation as sixty reserve UTXOs using `four_split_40_30_20_10_v1`; Phase 4 retains ownership of general actor wallets and isolation. The checkpoint equation is exactly `14,000,000 + 136,000,000 + 0 = 150,000,000` economic sats, with subsidy, fees, and technical change excluded.
+
+The specification fixes integer rounding/remainder handling, address/output/transaction/block order, per-block mock-time progression through height 102, encrypted descriptor-wallet/key policy, explicit input selection, exact fee convergence, manifest canonicalization/hashing, state transitions, idempotency, fail-closed recovery, reset boundaries, tests, evidence, and non-goals.
+
+This planning run creates no gateway image/service, credential, wallet root, wallet, address, block, transaction, UTXO, manifest, runtime state, actor capability, economy, LLM, cognitive runtime, or Phase 4 implementation. The Phase 3 plan is `PLAN_READY_FOR_REVIEW`; Phase 3 implementation remains `NOT_STARTED`.
+
+## 2026-07-23 — Phase 3 plan review refinement
+
+Refined `docs/phases/phase-03-bitcoin-gateway-bootstrap.md` without approving or implementing it. The gateway baseline is now exactly Python `3.12.13` from `python:3.12.13-slim-bookworm`; the future implementation must acquire, verify, freeze, and evidence the official index, amd64 and arm64/v8 manifests, per-platform configurations, and ordered layers rather than copying unverified digest values into the plan.
+
+The implementation workflow now derives image source identity from an inspected staged Git tree, a canonical source-inventory hash, and a clean exported build context. It explicitly separates the runtime/source commit from the evidence/status commit, keeps prospective commit hashes out of the sealed bootstrap manifest, and requires proof that no unstaged, untracked, ignored, or `.git` working-tree file entered the image.
+
+The canonical manifest is now explicitly evaluator/researcher-private. The ordinary checkpoint route has an exact aggregate-only `BootstrapCheckpointViewV1`; bootstrap-history visibility, transaction classification, and the deferred behavioral-measurement start are versioned; and later government/evaluator work must separate bootstrap-excluded behavior from bootstrap-assisted inference and geometry effects. The sixty reserve outputs use the deterministic `reserve_hmac_slot_permutation_v1` baseline, with the logical actor mapping private and a grouped-order sensitivity retained as an explicit confound.
+
+This correction is planning-only. It creates no Phase 3 runtime, evidence, image, service, wallet, block, transaction, manifest, Docker state, or Phase 4 plan. Phase 2 remains `APPROVED`; the Phase 3 plan remains `PLAN_READY_FOR_REVIEW`; Phase 3 implementation remains `NOT_STARTED`.
+
+## 2026-07-23 — Phase 3 direct actor provisioning correction
+
+Corrected the still-unapproved Phase 3 plan so the single bootstrap distribution pays all sixty final actor destinations directly. The earlier common-holding design recorded above remains historical chronology and is no longer canonical. The final checkpoint equation is government `14,000,000` + direct actors `136,000,000` + temporary/test `0` + administrative holding `0` = `150,000,000` sats. There is no common holding wallet, holding output, later allocation transaction, allocation fee, or successor bootstrap checkpoint.
+
+Added conceptual `ActorProvisioningPolicyV1` with `deterministic_actor_roots_v1`: one approved encrypted provisioning boundary derives separate technical, government, actor-output-order, and fifteen actor domains; each actor root derives exactly four `40/30/20/10` P2WPKH keys. Phase 3 creates only the technical and government encrypted Core wallets. Actor private descriptors remain transient and unimported, while the evaluator/researcher-private manifest retains only the actor identifiers, logical slots, public fingerprints, addresses/scripts, values, and physical `vout` mapping needed for reconstruction and ground truth. The ordinary HTTP checkpoint exposes only the actor aggregate and no private mapping.
+
+The checkpoint now fixes `behavioral_measurement_start_height = 103`: height 102 confirms the final bootstrap distribution and block 103 does not yet exist. Canonical government visibility remains full-chain without the private mapping; bootstrap-excluded behavioral metrics, bootstrap-assisted inference, geometry effects, and `government_bootstrap_prehistory_withheld_v1` remain distinct.
+
+The Phase 3 handoff contract requires future actor-wallet adoption to reconstruct four matching descriptors/outpoints per actor, import and rescan without any chain, transaction, block, value, geometry, fee, or supply mutation, and deny every administrative or non-matching capability owned-wallet visibility/spend after adoption; public-chain visibility remains separate. This is a compatibility contract only, not a Phase 4 plan or implementation.
+
+This correction is documentation-only. It derives no real key, creates no provisioning artifact, wallet, Docker resource, block, transaction, UTXO, manifest, runtime, evidence, or Phase 4 module. Phase 2 remains `APPROVED`; the Phase 3 plan remains `PLAN_READY_FOR_REVIEW`; Phase 3 implementation remains `NOT_STARTED`.
+
+## 2026-07-23 — Phase 3 Bitcoin gateway/bootstrap plan explicitly approved
+
+Jaume explicitly approved `docs/phases/phase-03-bitcoin-gateway-bootstrap.md`, including direct final actor outputs with no allocation reserve, `deterministic_actor_roots_v1`, `four_split_40_30_20_10_v1`, `actor_hmac_slot_permutation_v1`, the exact `14,000,000 + 136,000,000 + 0 + 0 = 150,000,000`-sat supply equation, and `behavioral_measurement_start_height = 103` with no block 103 at checkpoint sealing.
+
+The approval includes the evaluator/researcher-private actor/output mapping, aggregate-only HTTP checkpoint, immutable staged Git-tree source identity and two-commit implementation workflow, exact Python `3.12.13` gateway runtime, and the Phase 4 descriptor-adoption handoff without chain mutation. The Phase 3 plan is now `APPROVED`; Phase 3 implementation remains `NOT_STARTED`.
+
+This synchronization is documentation-only. It creates no gateway runtime, image, service, credential, provisioning artifact, wallet, address, block, transaction, UTXO, manifest, evidence, actor capability, economy, LLM, cognitive runtime, or Phase 4 plan or implementation.

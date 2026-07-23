@@ -5,7 +5,7 @@
 - Phase 0 implementation: `APPROVED`
 - Phase 1 implementation: `APPROVED`; plan `APPROVED`
 - Phase 2 implementation: `APPROVED`; plan `APPROVED`
-- Current phase: Phase 3 — implementation `NOT_STARTED`; phase-specific plan not prepared
+- Current phase: Phase 3 — implementation `NOT_STARTED`; plan `APPROVED`
 
 ## Research objective
 
@@ -52,6 +52,7 @@ The future private researcher administrator is omniscient over non-secret world,
 | `docs/evidence/phase-01.md` | Phase 1 implementation and validation evidence. |
 | `docs/phases/phase-02-bitcoin-core-regtest.md` | Approved Phase 2 execution specification. |
 | `docs/evidence/phase-02.md` | Phase 2 implementation and validation evidence. |
+| `docs/phases/phase-03-bitcoin-gateway-bootstrap.md` | Approved Phase 3 gateway/bootstrap execution specification; no Phase 3 implementation. |
 | `scenarios/profiles/` | Versioned public, research, and private non-secret policy profiles. |
 | `requirements.in` | Direct runtime and development dependency inputs. |
 | `requirements.lock` | Exact Python 3.12 Phase 1 dependency lock. |
@@ -71,7 +72,7 @@ Execute exactly one phase from `IMPLEMENTATION_PHASES.md` per run. Each phase mu
 7. stop implementation at `READY_FOR_REVIEW`; and
 8. wait for explicit implementation approval before preparing the next phase.
 
-Phase 0 is grandfathered because it was implemented before the phase-specific planning requirement. An agent must never self-approve a plan or implementation phase. Phase 0, the Phase 1 plan and implementation, and the Phase 2 plan and implementation are `APPROVED`. Phase 3 implementation is `NOT_STARTED`; the next permitted activity is a planning-only Phase 3 plan, which must stop at `PLAN_READY_FOR_REVIEW`.
+Phase 0 is grandfathered because it was implemented before the phase-specific planning requirement. An agent must never self-approve a plan or implementation phase. Phase 0, the Phase 1 plan and implementation, the Phase 2 plan and implementation, and the Phase 3 plan are `APPROVED`. Phase 3 implementation is `NOT_STARTED`.
 
 ## Phase 1 security and configuration surface
 

@@ -2,7 +2,7 @@
 
 - Plan status: APPROVED by implementation request on 2026-07-16
 - Completed implementation phases: Phase 0 — APPROVED; Phase 1 — APPROVED; Phase 2 — APPROVED
-- Current implementation phase: Phase 3 — NOT_STARTED; phase-specific plan not prepared
+- Current implementation phase: Phase 3 — NOT_STARTED; phase-specific plan APPROVED
 Canonical owner: bitcoin-village-simulation/
 
 This is the canonical architecture and implementation plan. The root BITCOIN_VILLAGE_SIMULATION_PLAN.md is only a pointer to this file.
@@ -1108,12 +1108,12 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 
 - Objective: make the gateway the sole RPC client and initialize closed supply.
 - Files: gateway RPC client/API, bootstrap service, supply manifest.
-- Tasks: create technical wallet; mine maturity blocks; create government/test wallets; distribute funds with `four_split_40_30_20_10_v1`; checkpoint supply and version/hash the geometry manifest.
-- Tests: RPC errors, maturity, exact four-way allocation, deterministic geometry manifest, technical-wallet denial, supply equation.
-- Invariants: subsidy inaccessible; no LLM/Core credential coupling.
+- Tasks: create only technical/government administrative wallets; derive fifteen isolated actor roots behind the encrypted provisioning boundary; pay sixty final actor outputs directly with `four_split_40_30_20_10_v1`; mine maturity/confirmation blocks; checkpoint supply and version/hash the private geometry manifest.
+- Tests: RPC errors, maturity, fifteen-by-four domain separation, exact direct allocation and output permutation, private aggregate checkpoint boundary, measurement start at height 103, deterministic reconstruction without chain mutation, technical/administrative actor-spend denial, supply equation.
+- Invariants: subsidy inaccessible; no common holding wallet or later allocation transaction; no LLM/Core credential coupling.
 - Acceptance: bootstrap manifest, block/UTXO evidence, supply check.
 - Recovery: rebuild from a disposable pre-bootstrap volume.
-- Status: NOT_STARTED; phase-specific plan not prepared.
+- Status: NOT_STARTED; phase-specific plan APPROVED in `docs/phases/phase-03-bitcoin-gateway-bootstrap.md`.
 
 ### Phase 4 — Actor wallet isolation
 
@@ -1420,6 +1420,7 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - Phase 1 implementation: APPROVED.
 - Phase 2 plan: APPROVED.
 - Phase 2 implementation: APPROVED.
-- Phase 3 implementation: NOT_STARTED; phase-specific plan not prepared.
+- Phase 3 plan: APPROVED.
+- Phase 3 implementation: NOT_STARTED.
 - Not implemented: simulator runtime and all Phase 3–23 behavior.
-- Next action: prepare the Phase 3-specific plan in a planning-only run; do not implement Phase 3 before explicit plan approval.
+- Next action: implement Phase 3 exactly as approved in `docs/phases/phase-03-bitcoin-gateway-bootstrap.md`; do not plan or implement Phase 4.
