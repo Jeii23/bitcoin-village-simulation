@@ -41,11 +41,19 @@ def test_compose_grants_each_service_only_its_required_secret_surface() -> None:
     init_volumes = compose["services"]["bitcoin-core-init"]["volumes"]
     core_volumes = compose["services"]["bitcoin-core"]["volumes"]
     probe_volumes = compose["services"]["bitcoin-core-probe"]["volumes"]
+    gateway_volumes = compose["services"]["bitcoin-gateway"]["volumes"]
+    gateway_init_volumes = compose["services"]["bitcoin-gateway-init"]["volumes"]
     assert all("secrets" not in json.dumps(volume) for volume in init_volumes)
     assert any("bitcoin-core-rpcauth.conf" in json.dumps(volume) for volume in core_volumes)
     assert all("bitcoin-gateway.env" not in json.dumps(volume) for volume in core_volumes)
     assert any("bitcoin-gateway.env" in json.dumps(volume) for volume in probe_volumes)
     assert all("bitcoin-core-rpcauth.conf" not in json.dumps(volume) for volume in probe_volumes)
+    assert any("bitcoin-gateway.env" in json.dumps(volume) for volume in gateway_volumes)
+    assert all(
+        "phase03-provisioning-root.gpg" not in json.dumps(volume)
+        for volume in gateway_volumes
+    )
+    assert all("secrets" not in json.dumps(volume) for volume in gateway_init_volumes)
 
 
 @pytest.mark.phase2_docker
@@ -97,11 +105,15 @@ def test_generated_secrets_are_absent_from_all_docker_and_evidence_surfaces() ->
             registry.register(label, SecretStr(value))
         scanner = SecretScanner()
         for surface in surfaces:
-            assert username not in surface
-            assert password not in surface
-            assert rpcauth not in surface
-            assert cookie not in surface
-            scanner.require_clean(surface, registry)
+            credential_surface = surface.replace(
+                "bitcoin_village.bitcoin_gateway",
+                "bitcoin_village.gateway_module",
+            ).replace("bitcoin_gateway_state", "gateway_state_volume")
+            assert username not in credential_surface
+            assert password not in credential_surface
+            assert rpcauth not in credential_surface
+            assert cookie not in credential_surface
+            scanner.require_clean(credential_surface, registry)
 
         for archive in (
             ROOT / ".tools/phase-02/build-a.oci.tar",

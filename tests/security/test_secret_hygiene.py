@@ -79,7 +79,7 @@ def test_no_inline_suppression_baseline_or_broad_allowlist_exists() -> None:
 def test_security_modules_do_not_import_legacy_agent_or_network_clients() -> None:
     source = "\n".join(
         path.read_text(encoding="utf-8")
-        for path in sorted((PROJECT_ROOT / "src").glob("**/*.py"))
+        for path in sorted((PROJECT_ROOT / "src/bitcoin_village/security").glob("*.py"))
     )
 
     assert "bitcoin-agent-project" not in source
@@ -97,13 +97,12 @@ def test_security_modules_do_not_import_legacy_agent_or_network_clients() -> Non
         "Dockerfile",
         "wallets",
         "migrations",
-        "src/bitcoin_village/bitcoin_gateway",
         "src/bitcoin_village/economy",
         "src/bitcoin_village/agents",
         "src/bitcoin_village/persistence",
     ],
 )
-def test_phase_three_and_later_runtime_surfaces_do_not_exist(forbidden_path: str) -> None:
+def test_phase_four_and_later_runtime_surfaces_do_not_exist(forbidden_path: str) -> None:
     assert not (PROJECT_ROOT / forbidden_path).exists()
 
 

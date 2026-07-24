@@ -5,8 +5,37 @@ services:
     environment:
       BVS_UID: ${BVS_UID:?BVS_UID is required}
       BVS_GID: ${BVS_GID:?BVS_GID is required}
-    entrypoint: ["/usr/local/libexec/init-data-dir.sh"]
-    command: []
+      BVS_CORE_MOCKTIME_TARGET: ${BVS_CORE_MOCKTIME_TARGET:-}
+    entrypoint: ["/bin/sh", "-eu", "-c"]
+    command:
+      - |
+        fail() {
+            printf '%s\n' "$$1" >&2
+            exit 1
+        }
+        /usr/local/libexec/init-data-dir.sh
+        target=$${BVS_CORE_MOCKTIME_TARGET-}
+        if [ -n "$$target" ]; then
+            case "$$target" in
+                *[!0-9]*) fail phase03_mocktime_target_invalid ;;
+            esac
+            [ "$${#target}" -le 10 ] || fail phase03_mocktime_target_invalid
+            [ "$$target" -ge 1767225600 ] 2>/dev/null || fail phase03_mocktime_target_invalid
+            [ "$$target" -le 1767286800 ] 2>/dev/null || fail phase03_mocktime_target_invalid
+            delta=$$((target - 1767225600))
+            [ $$((delta % 600)) -eq 0 ] || fail phase03_mocktime_target_invalid
+            marker=/var/lib/bitcoin/.bvs-mocktime
+            current=$$(cat "$$marker") || fail phase03_mocktime_marker_unreadable
+            [ "$$target" -ge "$$current" ] 2>/dev/null || fail phase03_mocktime_decrease_forbidden
+            if [ "$$target" != "$$current" ]; then
+                temporary=/var/lib/bitcoin/.bvs-mocktime.phase03-new
+                [ ! -e "$$temporary" ] || fail phase03_mocktime_temporary_exists
+                printf '%s\n' "$$target" > "$$temporary" || fail phase03_mocktime_write_failed
+                chown "$${BVS_UID}:$${BVS_GID}" "$$temporary" || fail phase03_mocktime_ownership_failed
+                chmod 0600 "$$temporary" || fail phase03_mocktime_mode_failed
+                mv "$$temporary" "$$marker" || fail phase03_mocktime_publish_failed
+            fi
+        fi
     network_mode: none
     read_only: true
     security_opt:
@@ -44,7 +73,7 @@ services:
         volume:
           nocopy: true
       - type: bind
-        source: ./secrets/bitcoin-core-rpcauth.conf
+        source: ${BVS_SECRETS_DIRECTORY:?BVS_SECRETS_DIRECTORY is required}/bitcoin-core-rpcauth.conf
         target: /run/secrets/bitcoin-core-rpcauth.conf
         read_only: true
         bind:
@@ -53,7 +82,41 @@ services:
       bitcoin_rpc:
         ipv4_address: 172.30.30.2
     healthcheck:
-      test: ["CMD", "/usr/local/libexec/healthcheck.sh"]
+      test:
+        - CMD-SHELL
+        - |
+          set -eu
+          cli() {
+              /usr/local/bin/bitcoin-cli \
+                  -conf=/etc/bitcoin/bitcoin.conf \
+                  -datadir=/var/lib/bitcoin \
+                  -rpcwait \
+                  -rpcwaittimeout=5 \
+                  "$$@"
+          }
+          /usr/local/bin/bitcoind -datadir=/var/lib/bitcoin --version 2>/dev/null \
+              | head -n 1 \
+              | grep -Fx 'Bitcoin Core daemon version v30.3.0 bitcoind' >/dev/null
+          /usr/local/bin/bitcoin-cli --version 2>/dev/null \
+              | head -n 1 \
+              | grep -Fx 'Bitcoin Core RPC client version v30.3.0' >/dev/null
+          network=$$(cli getnetworkinfo 2>/dev/null)
+          printf '%s' "$$network" \
+              | grep -E '"version"[[:space:]]*:[[:space:]]*300300' >/dev/null
+          printf '%s' "$$network" \
+              | grep -F '"subversion": "/Satoshi:30.3.0/"' >/dev/null
+          chain=$$(cli getblockchaininfo 2>/dev/null)
+          printf '%s' "$$chain" | grep -F '"chain": "regtest"' >/dev/null
+          printf '%s' "$$chain" \
+              | grep -E '"blocks"[[:space:]]*:[[:space:]]*[0-9]+' >/dev/null
+          printf '%s' "$$chain" \
+              | grep -E '"bestblockhash"[[:space:]]*:[[:space:]]*"[0-9a-f]{64}"' >/dev/null
+          index=$$(cli getindexinfo txindex 2>/dev/null)
+          printf '%s' "$$index" | grep -F '"txindex"' >/dev/null
+          printf '%s' "$$index" \
+              | grep -E '"synced"[[:space:]]*:[[:space:]]*true' >/dev/null
+          printf '%s' "$$index" \
+              | grep -E '"best_block_height"[[:space:]]*:[[:space:]]*[0-9]+' >/dev/null
       interval: 2s
       timeout: 8s
       retries: 30
@@ -83,7 +146,7 @@ services:
       - /run/probe:rw,noexec,nosuid,nodev,uid=${BVS_UID:?BVS_UID is required},gid=${BVS_GID:?BVS_GID is required},mode=0700
     volumes:
       - type: bind
-        source: ./secrets/bitcoin-gateway.env
+        source: ${BVS_SECRETS_DIRECTORY:?BVS_SECRETS_DIRECTORY is required}/bitcoin-gateway.env
         target: /run/secrets/bitcoin-gateway.env
         read_only: true
         bind:
@@ -93,6 +156,87 @@ services:
         ipv4_address: 172.30.30.4
     restart: "no"
 
+  bitcoin-gateway-init:
+    image: ${BVS_GATEWAY_IMAGE:?BVS_GATEWAY_IMAGE is required}
+    user: "0:0"
+    entrypoint: ["python", "-m", "bitcoin_village.bitcoin_gateway.service"]
+    command:
+      - init-state
+      - --uid
+      - ${BVS_UID:?BVS_UID is required}
+      - --gid
+      - ${BVS_GID:?BVS_GID is required}
+    network_mode: none
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 32
+    volumes:
+      - type: volume
+        source: bitcoin_gateway_state
+        target: /var/lib/bitcoin-gateway
+        volume:
+          nocopy: true
+    restart: "no"
+
+  bitcoin-gateway:
+    image: ${BVS_GATEWAY_IMAGE:?BVS_GATEWAY_IMAGE is required}
+    user: "${BVS_UID:?BVS_UID is required}:${BVS_GID:?BVS_GID is required}"
+    environment:
+      BVS_IMPLEMENTATION_BASE_COMMIT: ${BVS_IMPLEMENTATION_BASE_COMMIT:?BVS_IMPLEMENTATION_BASE_COMMIT is required}
+      BVS_SOURCE_TREE_OID: ${BVS_SOURCE_TREE_OID:?BVS_SOURCE_TREE_OID is required}
+      BVS_SOURCE_INVENTORY_SHA256: ${BVS_SOURCE_INVENTORY_SHA256:?BVS_SOURCE_INVENTORY_SHA256 is required}
+      BVS_GATEWAY_IMAGE_DIGEST: ${BVS_GATEWAY_IMAGE_DIGEST:?BVS_GATEWAY_IMAGE_DIGEST is required}
+      BVS_PYTHON_BASE_IDENTITY_B64: ${BVS_PYTHON_BASE_IDENTITY_B64:?BVS_PYTHON_BASE_IDENTITY_B64 is required}
+      BVS_COMPOSE_SHA256: ${BVS_COMPOSE_SHA256:?BVS_COMPOSE_SHA256 is required}
+      BVS_BITCOIN_CONFIG_SHA256: ${BVS_BITCOIN_CONFIG_SHA256:?BVS_BITCOIN_CONFIG_SHA256 is required}
+      BVS_PHASE2_EVIDENCE_SHA256: ${BVS_PHASE2_EVIDENCE_SHA256:?BVS_PHASE2_EVIDENCE_SHA256 is required}
+      BVS_GATEWAY_REQUIREMENTS_SHA256: ${BVS_GATEWAY_REQUIREMENTS_SHA256:?BVS_GATEWAY_REQUIREMENTS_SHA256 is required}
+    depends_on:
+      bitcoin-core:
+        condition: service_healthy
+      bitcoin-gateway-init:
+        condition: service_completed_successfully
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,uid=${BVS_UID:?BVS_UID is required},gid=${BVS_GID:?BVS_GID is required},mode=0700
+      - /run/secrets:rw,noexec,nosuid,nodev,uid=${BVS_UID:?BVS_UID is required},gid=${BVS_GID:?BVS_GID is required},mode=0700
+    volumes:
+      - type: volume
+        source: bitcoin_gateway_state
+        target: /var/lib/bitcoin-gateway
+        volume:
+          nocopy: true
+      - type: bind
+        source: ${BVS_SECRETS_DIRECTORY:?BVS_SECRETS_DIRECTORY is required}/bitcoin-gateway.env
+        target: /run/secrets/bitcoin-gateway.env
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      bitcoin_rpc:
+        ipv4_address: 172.30.30.3
+      gateway_api:
+        ipv4_address: 172.30.31.2
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -m
+        - bitcoin_village.bitcoin_gateway.service
+        - probe
+      interval: 2s
+      timeout: 8s
+      retries: 30
+      start_period: 2s
+    stop_signal: SIGTERM
+    stop_grace_period: 15s
+    restart: "no"
+
 networks:
   bitcoin_rpc:
     internal: true
@@ -100,8 +244,17 @@ networks:
       config:
         - subnet: 172.30.30.0/29
           gateway: 172.30.30.1
+  gateway_api:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.31.0/29
+          gateway: 172.30.31.1
 
 volumes:
   bitcoin_core_data:
     labels:
       org.bitcoin-village.component: bitcoin-core-regtest-data
+  bitcoin_gateway_state:
+    labels:
+      org.bitcoin-village.component: bitcoin-gateway-bootstrap-state

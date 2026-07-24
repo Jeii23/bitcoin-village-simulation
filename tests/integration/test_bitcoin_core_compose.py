@@ -44,6 +44,12 @@ def test_verified_core_lifecycle_mocktime_authentication_and_exact_reset() -> No
     try:
         gate.up(project)
         gate.wait_healthy(project)
+        assert not gate._compose(
+            project,
+            ["ps", "--quiet", "bitcoin-gateway"],
+            check=False,
+            profile=True,
+        ).stdout.strip()
         first = gate.verify(project)
         assert first["chain"] == "regtest"
         assert first["height"] == 0

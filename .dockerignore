@@ -2,6 +2,17 @@
 !docker/
 !docker/bitcoin-core/
 !docker/bitcoin-core/**
+!docker/bitcoin-gateway/
+!docker/bitcoin-gateway/**
+!requirements.gateway.lock
+!scenarios/
+!scenarios/bootstrap/
+!scenarios/bootstrap/closed_supply_150m_v1.yaml
+!src/
+!src/bitcoin_village/
+!src/bitcoin_village/**
+**/__pycache__/
+**/*.pyc
 !.tools/
 !.tools/bitcoin-core/
 !.tools/bitcoin-core/30.3/

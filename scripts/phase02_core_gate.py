@@ -237,6 +237,17 @@ def _write_compose_environment(architecture: str) -> dict[str, object]:
         f"BVS_GID={gid}\n"
         f"BVS_ARCH={normalized}\n"
         f"BVS_IMAGE={image_tag(normalized)}\n"
+        f"BVS_SECRETS_DIRECTORY={SECRETS_DIRECTORY.resolve()}\n"
+        f"BVS_GATEWAY_IMAGE={image_tag(normalized)}\n"
+        f"BVS_IMPLEMENTATION_BASE_COMMIT={'0' * 40}\n"
+        f"BVS_SOURCE_TREE_OID={'0' * 40}\n"
+        f"BVS_SOURCE_INVENTORY_SHA256=sha256:{'0' * 64}\n"
+        f"BVS_GATEWAY_IMAGE_DIGEST=sha256:{'0' * 64}\n"
+        "BVS_PYTHON_BASE_IDENTITY_B64=e30=\n"
+        f"BVS_COMPOSE_SHA256=sha256:{'0' * 64}\n"
+        f"BVS_BITCOIN_CONFIG_SHA256=sha256:{'0' * 64}\n"
+        f"BVS_PHASE2_EVIDENCE_SHA256=sha256:{'0' * 64}\n"
+        f"BVS_GATEWAY_REQUIREMENTS_SHA256=sha256:{'0' * 64}\n"
     ).encode("ascii")
     temporary = COMPOSE_ENV.with_name(".compose.env.part")
     try:
@@ -345,19 +356,42 @@ def _validate_rendered_compose(rendered: dict[str, object]) -> dict[str, object]
     services = rendered.get("services")
     networks = rendered.get("networks")
     volumes = rendered.get("volumes")
-    expected_services = {"bitcoin-core-init", "bitcoin-core", "bitcoin-core-probe"}
+    expected_services = {
+        "bitcoin-core-init",
+        "bitcoin-core",
+        "bitcoin-core-probe",
+        "bitcoin-gateway-init",
+        "bitcoin-gateway",
+    }
     if not isinstance(services, dict) or set(services) != expected_services:
         raise GateError("compose_service_set_invalid")
-    if not isinstance(networks, dict) or set(networks) != {"bitcoin_rpc"}:
+    if not isinstance(networks, dict) or set(networks) != {
+        "bitcoin_rpc",
+        "gateway_api",
+    }:
         raise GateError("compose_network_set_invalid")
-    if not isinstance(volumes, dict) or set(volumes) != {"bitcoin_core_data"}:
+    if not isinstance(volumes, dict) or set(volumes) != {
+        "bitcoin_core_data",
+        "bitcoin_gateway_state",
+    }:
         raise GateError("compose_volume_set_invalid")
     core = services.get("bitcoin-core")
     init = services.get("bitcoin-core-init")
     probe = services.get("bitcoin-core-probe")
-    if not all(isinstance(item, dict) for item in (core, init, probe)):
+    gateway = services.get("bitcoin-gateway")
+    gateway_init = services.get("bitcoin-gateway-init")
+    if not all(
+        isinstance(item, dict)
+        for item in (core, init, probe, gateway, gateway_init)
+    ):
         raise GateError("compose_service_invalid")
-    assert isinstance(core, dict) and isinstance(init, dict) and isinstance(probe, dict)
+    assert (
+        isinstance(core, dict)
+        and isinstance(init, dict)
+        and isinstance(probe, dict)
+        and isinstance(gateway, dict)
+        and isinstance(gateway_init, dict)
+    )
     if "ports" in core or core.get("network_mode") == "host" or core.get("privileged") is True:
         raise GateError("compose_core_isolation_invalid")
     if init.get("network_mode") != "none" or str(init.get("user")) not in {"0:0", "0"}:
@@ -366,6 +400,13 @@ def _validate_rendered_compose(rendered: dict[str, object]) -> dict[str, object]
         raise GateError("compose_core_root_forbidden")
     if str(probe.get("user", "")).split(":", 1)[0] == "0":
         raise GateError("compose_probe_root_forbidden")
+    if (
+        gateway_init.get("network_mode") != "none"
+        or str(gateway_init.get("user")) not in {"0:0", "0"}
+        or str(gateway.get("user", "")).split(":", 1)[0] == "0"
+        or "ports" in gateway
+    ):
+        raise GateError("compose_gateway_boundary_invalid")
     serialized = json.dumps(rendered, sort_keys=True)
     forbidden = ("BITCOIN_CORE_RPC_PASSWORD=", "rpcauth=", "/var/run/docker.sock")
     if any(value in serialized for value in forbidden):

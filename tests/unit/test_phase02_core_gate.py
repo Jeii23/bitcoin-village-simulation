@@ -52,26 +52,76 @@ def test_project_names_are_closed() -> None:
             gate.validate_project_name(value)
 
 
-def test_tracked_compose_has_exact_phase2_service_and_resource_surface() -> None:
+def test_tracked_compose_preserves_phase2_and_adds_only_phase3_gateway_surface() -> None:
     rendered = yaml.safe_load((ROOT / "compose.yaml").read_text(encoding="utf-8"))
     assert set(rendered["services"]) == {
         "bitcoin-core-init",
         "bitcoin-core",
         "bitcoin-core-probe",
+        "bitcoin-gateway-init",
+        "bitcoin-gateway",
     }
-    assert set(rendered["networks"]) == {"bitcoin_rpc"}
-    assert set(rendered["volumes"]) == {"bitcoin_core_data"}
+    assert set(rendered["networks"]) == {"bitcoin_rpc", "gateway_api"}
+    assert set(rendered["volumes"]) == {
+        "bitcoin_core_data",
+        "bitcoin_gateway_state",
+    }
     core = rendered["services"]["bitcoin-core"]
     probe = rendered["services"]["bitcoin-core-probe"]
     initializer = rendered["services"]["bitcoin-core-init"]
     assert "ports" not in core
     assert core["read_only"] is True
     assert core["cap_drop"] == ["ALL"]
+    health = json.dumps(core["healthcheck"], sort_keys=True)
+    assert "getblockchaininfo" in health
+    assert "getindexinfo txindex" in health
+    assert "listwallets" not in health
     assert probe["profiles"] == ["phase2-test"]
     assert initializer["network_mode"] == "none"
     assert initializer["user"] == "0:0"
-    assert "bitcoin-gateway" not in rendered["services"]
     assert "simulator" not in rendered["services"]
+    gateway = rendered["services"]["bitcoin-gateway"]
+    assert "ports" not in gateway
+    assert gateway["read_only"] is True
+    assert gateway["cap_drop"] == ["ALL"]
+    assert set(gateway["networks"]) == {"bitcoin_rpc", "gateway_api"}
+
+
+def test_phase2_compose_environment_satisfies_all_phase3_interpolations(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    phase_directory = tmp_path / "phase-02"
+    compose_environment = phase_directory / "compose.env"
+    secrets_directory = tmp_path / "secrets"
+    monkeypatch.setattr(gate, "PHASE_DIRECTORY", phase_directory)
+    monkeypatch.setattr(gate, "COMPOSE_ENV", compose_environment)
+    monkeypatch.setattr(gate, "SECRETS_DIRECTORY", secrets_directory)
+
+    gate._write_compose_environment("amd64")
+
+    assignments = dict(
+        line.split("=", 1)
+        for line in compose_environment.read_text(encoding="ascii").splitlines()
+    )
+    assert set(assignments) == {
+        "BVS_UID",
+        "BVS_GID",
+        "BVS_ARCH",
+        "BVS_IMAGE",
+        "BVS_SECRETS_DIRECTORY",
+        "BVS_GATEWAY_IMAGE",
+        "BVS_IMPLEMENTATION_BASE_COMMIT",
+        "BVS_SOURCE_TREE_OID",
+        "BVS_SOURCE_INVENTORY_SHA256",
+        "BVS_GATEWAY_IMAGE_DIGEST",
+        "BVS_PYTHON_BASE_IDENTITY_B64",
+        "BVS_COMPOSE_SHA256",
+        "BVS_BITCOIN_CONFIG_SHA256",
+        "BVS_PHASE2_EVIDENCE_SHA256",
+        "BVS_GATEWAY_REQUIREMENTS_SHA256",
+    }
+    assert assignments["BVS_PHASE2_EVIDENCE_SHA256"] == "sha256:" + "0" * 64
 
 
 def test_bitcoin_configuration_is_exact_and_has_no_policy_override() -> None:

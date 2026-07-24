@@ -24,13 +24,10 @@ printf '%s' "$network" | grep -F '"subversion": "/Satoshi:30.3.0/"' >/dev/null |
 
 chain=$(cli getblockchaininfo 2>/dev/null) || fail health_chain_unavailable
 printf '%s' "$chain" | grep -F '"chain": "regtest"' >/dev/null || fail health_wrong_chain
-printf '%s' "$chain" | grep -E '"blocks"[[:space:]]*:[[:space:]]*0' >/dev/null || fail health_wrong_height
-printf '%s' "$chain" | grep -F '"bestblockhash": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206"' >/dev/null || fail health_wrong_genesis
+printf '%s' "$chain" | grep -E '"blocks"[[:space:]]*:[[:space:]]*[0-9]+' >/dev/null || fail health_height_invalid
+printf '%s' "$chain" | grep -E '"bestblockhash"[[:space:]]*:[[:space:]]*"[0-9a-f]{64}"' >/dev/null || fail health_best_block_invalid
 
 index=$(cli getindexinfo txindex 2>/dev/null) || fail health_txindex_unavailable
 printf '%s' "$index" | grep -F '"txindex"' >/dev/null || fail health_txindex_missing
 printf '%s' "$index" | grep -E '"synced"[[:space:]]*:[[:space:]]*true' >/dev/null || fail health_txindex_unsynchronized
-printf '%s' "$index" | grep -E '"best_block_height"[[:space:]]*:[[:space:]]*0' >/dev/null || fail health_txindex_height
-
-wallets=$(cli listwallets 2>/dev/null) || fail health_wallet_rpc_unavailable
-[ "$(printf '%s' "$wallets" | tr -d '[:space:]')" = '[]' ] || fail health_wallet_present
+printf '%s' "$index" | grep -E '"best_block_height"[[:space:]]*:[[:space:]]*[0-9]+' >/dev/null || fail health_txindex_height

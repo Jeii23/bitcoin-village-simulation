@@ -1,0 +1,59 @@
+schema_version: bootstrap-config-v1
+scenario_id: closed_supply_150m_v1
+bootstrap_policy_id: closed_supply_bootstrap_v1
+geometry_id: four_split_40_30_20_10_v1
+actor_provisioning_policy_id: deterministic_actor_roots_v1
+provisioning_secret_boundary_policy_id: gpg_symmetric_aes256_s2k_v1
+actor_output_classification: direct_actor_economic_v1
+economic_output_ordering_policy_id: actor_hmac_slot_permutation_v1
+fee_policy_id: bootstrap_actual_vsize_1satvb_v1
+gateway_python_version: 3.12.13
+gateway_python_image_locator: python:3.12.13-slim-bookworm
+initial_mock_time: 1767225600
+block_interval_seconds: 600
+maturity_block_count: 101
+confirmation_block_count: 1
+behavioral_measurement_start_height: 103
+behavioral_measurement_start_height_policy_id: after_last_bootstrap_confirmation_v1
+bootstrap_history_visibility: government_full_chain_no_private_mapping_v1
+bootstrap_transaction_classification: exclude_bootstrap_from_behavioral_metrics_v1
+government_allocation_sats: 14000000
+actors:
+  - actor_identifier: ada
+    balance_sats: 18000000
+  - actor_identifier: biel
+    balance_sats: 4500000
+  - actor_identifier: carla
+    balance_sats: 4000000
+  - actor_identifier: didac
+    balance_sats: 14000000
+  - actor_identifier: elena
+    balance_sats: 10000000
+  - actor_identifier: ferran
+    balance_sats: 20000000
+  - actor_identifier: gina
+    balance_sats: 8000000
+  - actor_identifier: hugo
+    balance_sats: 9000000
+  - actor_identifier: iris
+    balance_sats: 12000000
+  - actor_identifier: jordi
+    balance_sats: 11000000
+  - actor_identifier: laia
+    balance_sats: 10000000
+  - actor_identifier: marc
+    balance_sats: 5500000
+  - actor_identifier: nuria
+    balance_sats: 7000000
+  - actor_identifier: oriol
+    balance_sats: 2000000
+  - actor_identifier: paula
+    balance_sats: 1000000
+economic_supply_sats: 150000000
+bitcoin_core_release: "30.3"
+bitcoin_core_version: 300300
+bitcoin_core_subversion: "/Satoshi:30.3.0/"
+bitcoin_core_image_digest: "sha256:ececbf98a5c6a47c0fcfc41703f6913d204b799e6fb1c31f8b84d8a658d59635"
+bitcoin_core_archive_sha256: "4753cd70416c629a2090503e8545a3c05e94a0f5037f8fb97b4c35c6e1afee0e"
+bitcoin_core_base_digest: "sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818"
+regtest_genesis_hash: "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206"
