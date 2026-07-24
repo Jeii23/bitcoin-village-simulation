@@ -1,7 +1,9 @@
 # Phase 3 Plan — Bitcoin Gateway and Deterministic Bootstrap
 
 - Plan status: `APPROVED`
-- Implementation status: `NOT_STARTED`
+- Implementation status: `READY_FOR_REVIEW`
+- Runtime/source implementation commit: `1adea45596be94b110147cd1059166ab6e356ce2`
+- Implementation evidence: `docs/evidence/phase-03.md`
 - Canonical architecture: `IMPLEMENTATION_PHASES.md`
 - Approved cognitive architecture: `docs/architecture/agent-cognitive-architecture.md`
 - Preceding implementation phases: Phase 0 `APPROVED`; Phase 1 `APPROVED`; Phase 2 `APPROVED`
@@ -10,7 +12,7 @@
 - Baseline Bitcoin Core release: `30.3`
 - Gateway Python baseline: exactly `3.12.13`, preserving the project requirement `>=3.12,<3.13`
 - Supported implementation platform: Linux, Python 3.12, Docker Engine with BuildKit, Docker Compose v2, GnuPG with batch/loopback and disabled-symkey-cache support, and enforceable POSIX ownership/mode semantics
-- Planning boundary: this document creates no gateway image, service, wallet, address, block, transaction, UTXO, manifest, credential, secret, container, network, volume, or Phase 4 runtime
+- Planning-run boundary: the approved-plan commit created no gateway image, service, wallet, address, block, transaction, UTXO, manifest, credential, secret, container, network, volume, or Phase 4 runtime
 
 ## 1. Canonical objective and rationale
 
@@ -1404,7 +1406,7 @@ git status --short --branch --untracked-files=all
 
 Also run documentation/status consistency checks, inspect the exact changed paths, prove every requested refinement appears, prove obsolete common-holding/later-allocation/nullable-checkpoint terminology and every superseded Python patch/digest or grouped-`vout` contract are absent from the canonical Phase 3 design, and confirm no Phase 3 runtime/evidence path exists. Docker startup, tests that start Docker, wallet creation, real-key derivation, mining, transaction creation, bootstrap execution, manifest generation, source staging/commit creation, and Phase 4 work are intentionally not required or permitted for this planning-only validation.
 
-## 27. Terminal state for this planning run
+## 27. Terminal state for the 2026-07-23 planning run
 
 - Phase 0 implementation: `APPROVED`
 - Phase 1 plan and implementation: `APPROVED`
@@ -1415,3 +1417,21 @@ Also run documentation/status consistency checks, inspect the exact changed path
 - Phase 3 runtime/evidence: not created
 - Phase 4 plan and implementation: not started
 - Next action: implement Phase 3 exactly as approved in this plan; do not plan or implement Phase 4
+
+## 28. Phase 3 implementation handoff — 2026-07-24
+
+- Phase 0 implementation: `APPROVED`
+- Phase 1 plan and implementation: `APPROVED`
+- Evidence-grounded cognitive architecture: `APPROVED`
+- Phase 2 plan and implementation: `APPROVED`
+- Phase 3 plan: `APPROVED`
+- Phase 3 implementation: `READY_FOR_REVIEW`
+- Runtime/source commit: `1adea45596be94b110147cd1059166ab6e356ce2`
+- Frozen source and runtime-commit tree: `e46dae177d531a2dbd044ae5365bf66f5f10d226`
+- Source-inventory SHA-256: `sha256:8a32c8e3e3d617e9f5a9395b74e7e4f957de9557bc27aa052ef04a24dd5be02d`
+- Gateway image: `sha256:246481843bf965930163debd3ef8de6ffd497d0ad96fdbebfa46e63bbcbf5aad`
+- Complete exported-tree validation: `369 passed; 0 failures; 0 errors; 0 skipped`
+- Evidence: `docs/evidence/phase-03.md`
+- Phase 4 plan: not prepared
+- Phase 4 implementation: `NOT_STARTED`
+- Next action: review Phase 3 explicitly; do not approve it implicitly, prepare Phase 4, implement Phase 4, or push in this handoff

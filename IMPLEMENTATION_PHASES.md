@@ -2,7 +2,8 @@
 
 - Plan status: APPROVED by implementation request on 2026-07-16
 - Completed implementation phases: Phase 0 — APPROVED; Phase 1 — APPROVED; Phase 2 — APPROVED
-- Current implementation phase: Phase 3 — NOT_STARTED; phase-specific plan APPROVED
+- Current implementation phase: Phase 3 — READY_FOR_REVIEW; phase-specific plan APPROVED
+- Next implementation phase: Phase 4 — NOT_STARTED; phase-specific plan not prepared
 Canonical owner: bitcoin-village-simulation/
 
 This is the canonical architecture and implementation plan. The root BITCOIN_VILLAGE_SIMULATION_PLAN.md is only a pointer to this file.
@@ -1113,7 +1114,7 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - Invariants: subsidy inaccessible; no common holding wallet or later allocation transaction; no LLM/Core credential coupling.
 - Acceptance: bootstrap manifest, block/UTXO evidence, supply check.
 - Recovery: rebuild from a disposable pre-bootstrap volume.
-- Status: NOT_STARTED; phase-specific plan APPROVED in `docs/phases/phase-03-bitcoin-gateway-bootstrap.md`.
+- Status: READY_FOR_REVIEW; phase-specific plan APPROVED in `docs/phases/phase-03-bitcoin-gateway-bootstrap.md`; implementation evidence in `docs/evidence/phase-03.md`.
 
 ### Phase 4 — Actor wallet isolation
 
@@ -1124,7 +1125,7 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - Invariants: no wallet name or passphrase accepted from an action.
 - Acceptance: isolation test matrix and gateway audit.
 - Recovery: restore bootstrap snapshot.
-- Status: READY_FOR_REVIEW.
+- Status: NOT_STARTED; phase-specific plan not prepared.
 
 ### Phase 5 — Event engine and persistence
 
@@ -1410,17 +1411,19 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - [x] Phase 0 reviewed and approved.
 - [ ] Potentially exposed legacy lab credentials rotated in a separately authorized security task.
 - [x] Docker daemon access confirmed for Phase 2 execution.
+- [x] Phase 3 gateway/bootstrap implemented and stopped at `READY_FOR_REVIEW`.
 
 ## Current terminal state
 
 - Canonical planning document: this file.
-- Implemented: Phase 0 project skeleton, the Phase 1 security/configuration foundation, and the isolated Phase 2 Bitcoin Core foundation only.
+- Implemented: Phase 0 project skeleton, the Phase 1 security/configuration foundation, the isolated Phase 2 Bitcoin Core foundation, and the Phase 3 internal gateway/deterministic bootstrap.
 - Phase 0 implementation: APPROVED.
 - Phase 1 plan: APPROVED.
 - Phase 1 implementation: APPROVED.
 - Phase 2 plan: APPROVED.
 - Phase 2 implementation: APPROVED.
 - Phase 3 plan: APPROVED.
-- Phase 3 implementation: NOT_STARTED.
-- Not implemented: simulator runtime and all Phase 3–23 behavior.
-- Next action: implement Phase 3 exactly as approved in `docs/phases/phase-03-bitcoin-gateway-bootstrap.md`; do not plan or implement Phase 4.
+- Phase 3 implementation: READY_FOR_REVIEW.
+- Phase 4 implementation: NOT_STARTED; phase-specific plan not prepared.
+- Not implemented: simulator runtime and all Phase 4–23 behavior.
+- Next action: review Phase 3 explicitly; do not self-approve Phase 3 or prepare/implement Phase 4.

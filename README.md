@@ -5,7 +5,8 @@
 - Phase 0 implementation: `APPROVED`
 - Phase 1 implementation: `APPROVED`; plan `APPROVED`
 - Phase 2 implementation: `APPROVED`; plan `APPROVED`
-- Current phase: Phase 3 — implementation `NOT_STARTED`; plan `APPROVED`
+- Current phase: Phase 3 — implementation `READY_FOR_REVIEW`; plan `APPROVED`
+- Next phase: Phase 4 — implementation `NOT_STARTED`
 
 ## Research objective
 
@@ -17,11 +18,13 @@ This project is an independent Python 3.12 research simulator for a Bitcoin-only
 
 - This is a separate nested project and Git repository.
 - `bitcoin-agent-project/` remains an xpub-only, watch-only, unsigned-PSBT system and is not a runtime dependency.
-- Signing-capable Bitcoin operations will exist only behind the village's actor-scoped gateway in later approved phases.
+- Signing-capable Bitcoin operations exist only behind the reviewed gateway boundary. Phase 3 permits only its administrative bootstrap authority; actor-scoped ordinary signing remains a later review-gated phase.
 - LLMs will not receive Bitcoin Core credentials, wallet passphrases, unrestricted RPC, shell access, evaluator-only truth, or routine wallet secrets. An owner-only plaintext backup inspection is allowed solely through a deliberately invoked and acknowledged high-risk action using fictitious regtest funds.
 - Existing shared analysis code is read through narrow, pinned adapters; it is not modified as part of this project unless separately approved.
 
-Phase 2 adds only the reviewed Dockerized Bitcoin Core 30.3 regtest foundation: verified official binaries, a reproducible local image, an internal-only Compose network, owner-only local RPC credentials, authenticated health/probes, a persistent development volume, disposable test lifecycles, and deterministic mock time. No village wallet, gateway service, mining, transaction, PSBT, signing, broadcast, LLM, persistence, or economy behavior has been implemented.
+Phase 2 adds only the approved Dockerized Bitcoin Core 30.3 regtest foundation: verified official binaries, a reproducible local image, an internal-only Compose network, owner-only local RPC credentials, authenticated health/probes, a persistent development volume, disposable test lifecycles, and deterministic mock time.
+
+Phase 3 now implements the reviewed internal Python 3.12.13 gateway and deterministic closed-supply bootstrap. It creates only encrypted technical-mining and government-treasury administrative wallets, derives sixty final actor destinations transiently from fifteen isolated actor roots, pays them directly in one exact distribution transaction, and seals a private checkpoint at height 102 with `150,000,000` economic sats and behavioral measurement starting at height 103. The ordinary HTTP surface remains aggregate/read-only, the provisioning root is never mounted, and no actor descriptor is imported into a Phase 3 wallet. Phase 3 is `READY_FOR_REVIEW`, not approved; Phase 4 actor wallets/capabilities and every simulator, LLM, persistence, economy, government, evaluator, administrator, and experiment runtime remain unimplemented.
 
 ## Locked baseline research controls
 
@@ -35,7 +38,7 @@ Phase 2 adds only the reviewed Dockerized Bitcoin Core 30.3 regtest foundation: 
 
 The approved general architecture now requires later agent/world phases to preserve a structured sequence from actor-visible observation through belief or hypothesis, plan, action, result, reflection, behavioural revision, and possible social transmission. Objective world truth, observed events, episodic memories, reflective insights, social/economic/blockchain beliefs, other actors' claims, government claims, and evaluator-only truth remain separate. An LLM may propose source-citing cognitive updates, but the deterministic engine validates identifiers, temporal visibility, ownership, ranges, evidence cycles, and feature flags.
 
-Phase 12 is the dedicated cognitive-memory integration phase. Phase 16 later adds engine-owned need thresholds, hierarchical daily planning, explicit plan interruption, and replanning for the full economy. Government, evaluator, administrator, finance, collaborative-transaction, experiment, and final-audit phases receive scoped follow-on requirements. Future run manifests record cognitive feature flags for full and one-factor ablation conditions. These are planning commitments only: no cognitive schema, migration, prompt, test, LLM, database, economy, or runtime implementation exists, and Phase 2 remains outside this scope.
+Phase 12 is the dedicated cognitive-memory integration phase. Phase 16 later adds engine-owned need thresholds, hierarchical daily planning, explicit plan interruption, and replanning for the full economy. Government, evaluator, administrator, finance, collaborative-transaction, experiment, and final-audit phases receive scoped follow-on requirements. Future run manifests record cognitive feature flags for full and one-factor ablation conditions. These are planning commitments only: no cognitive schema, migration, prompt, LLM, database, economy, or future-phase runtime implementation exists, and Phases 0–3 remain outside this scope.
 
 The future private researcher administrator is omniscient over non-secret world, economic, Bitcoin-ownership, model-call, private-message, cognitive, government, and evaluator evidence, but is strictly read-only and outside the causal simulation. Its private_researcher, research_summary, and public output profiles respectively return detailed authorized evidence, pseudonymized/aggregated internal results, or allowlisted publication-safe results. No profile returns seed, private-key, wallet-passphrase, RPC-credential, or OpenRouter-credential plaintext. Village-centre adjudication remains a separate non-omniscient component that cannot consume administrator results, evaluator-only truth, or private cognition.
 
@@ -52,7 +55,8 @@ The future private researcher administrator is omniscient over non-secret world,
 | `docs/evidence/phase-01.md` | Phase 1 implementation and validation evidence. |
 | `docs/phases/phase-02-bitcoin-core-regtest.md` | Approved Phase 2 execution specification. |
 | `docs/evidence/phase-02.md` | Phase 2 implementation and validation evidence. |
-| `docs/phases/phase-03-bitcoin-gateway-bootstrap.md` | Approved Phase 3 gateway/bootstrap execution specification; no Phase 3 implementation. |
+| `docs/phases/phase-03-bitcoin-gateway-bootstrap.md` | Approved Phase 3 gateway/bootstrap execution specification. |
+| `docs/evidence/phase-03.md` | Phase 3 implementation, reproducibility, bootstrap, recovery, security, and validation evidence. |
 | `scenarios/profiles/` | Versioned public, research, and private non-secret policy profiles. |
 | `requirements.in` | Direct runtime and development dependency inputs. |
 | `requirements.lock` | Exact Python 3.12 Phase 1 dependency lock. |
@@ -72,7 +76,7 @@ Execute exactly one phase from `IMPLEMENTATION_PHASES.md` per run. Each phase mu
 7. stop implementation at `READY_FOR_REVIEW`; and
 8. wait for explicit implementation approval before preparing the next phase.
 
-Phase 0 is grandfathered because it was implemented before the phase-specific planning requirement. An agent must never self-approve a plan or implementation phase. Phase 0, the Phase 1 plan and implementation, the Phase 2 plan and implementation, and the Phase 3 plan are `APPROVED`. Phase 3 implementation is `NOT_STARTED`.
+Phase 0 is grandfathered because it was implemented before the phase-specific planning requirement. An agent must never self-approve a plan or implementation phase. Phase 0, the Phase 1 plan and implementation, the Phase 2 plan and implementation, and the Phase 3 plan are `APPROVED`. Phase 3 implementation is `READY_FOR_REVIEW`; Phase 4 implementation is `NOT_STARTED`.
 
 ## Phase 1 security and configuration surface
 

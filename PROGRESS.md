@@ -1,6 +1,6 @@
 # Bitcoin Village Simulation Progress
 
-Last updated: 2026-07-23
+Last updated: 2026-07-24
 
 ## Current state
 
@@ -10,11 +10,12 @@ Last updated: 2026-07-23
 - Phase 0 implementation: `APPROVED`
 - Phase 1 implementation: `APPROVED`; plan `APPROVED`
 - Phase 2 implementation: `APPROVED`; plan `APPROVED`
-- Phase 3 implementation: `NOT_STARTED`; plan `APPROVED`
-- Runtime implementation: Phase 1 security/configuration plus the isolated Phase 2 Bitcoin Core foundation; no simulator runtime
+- Phase 3 implementation: `READY_FOR_REVIEW`; plan `APPROVED`
+- Phase 4 implementation: `NOT_STARTED`; phase-specific plan not prepared
+- Runtime implementation: Phase 1 security/configuration, the isolated Phase 2 Bitcoin Core foundation, and the Phase 3 internal gateway/deterministic bootstrap; no simulator runtime
 - Review rule: phase-specific plan approval and preceding-phase approval are both required; exactly one implementation phase per run; never self-approve
 
-Phase 0 created the independent project boundary, canonical documentation, dependency/test skeleton, evidence record, and nested Git repository. Phase 1 implemented the security/configuration boundary. Phase 2 now implements only the isolated Bitcoin Core 30.3 regtest foundation; no village wallet, gateway, mining, transaction, signing, LLM, persistence, economy, government, evaluator, administrator, or experiment behavior has been implemented.
+Phase 0 created the independent project boundary, canonical documentation, dependency/test skeleton, evidence record, and nested Git repository. Phase 1 implemented the security/configuration boundary. Phase 2 implements the isolated Bitcoin Core 30.3 regtest foundation. Phase 3 implements only the internal gateway and deterministic administrative bootstrap through a sealed height-102 closed-supply checkpoint. General actor wallets/capabilities and every simulator, LLM, persistence, economy, government, evaluator, administrator, and experiment behavior remain unimplemented.
 
 ## Phase status
 
@@ -23,8 +24,8 @@ Phase 0 created the independent project boundary, canonical documentation, depen
 | 0 | Project skeleton and canonical ownership | `APPROVED` |
 | 1 | Security and configuration foundation | `APPROVED` — plan `APPROVED` |
 | 2 | Dockerized Bitcoin Core 30.3 | `APPROVED` — plan `APPROVED` |
-| 3 | Bitcoin gateway and deterministic bootstrap | `NOT_STARTED` — plan `APPROVED` |
-| 4 | Actor wallet isolation | `PENDING` |
+| 3 | Bitcoin gateway and deterministic bootstrap | `READY_FOR_REVIEW` — plan `APPROVED` |
+| 4 | Actor wallet isolation | `NOT_STARTED` — plan not prepared |
 | 5 | Event engine and persistence | `PENDING` |
 | 6 | Minimal economy kernel | `PENDING` |
 | 7 | PSBT, signing, broadcast, mempool, and mining | `PENDING` |
@@ -302,3 +303,17 @@ Jaume explicitly approved `docs/phases/phase-03-bitcoin-gateway-bootstrap.md`, i
 The approval includes the evaluator/researcher-private actor/output mapping, aggregate-only HTTP checkpoint, immutable staged Git-tree source identity and two-commit implementation workflow, exact Python `3.12.13` gateway runtime, and the Phase 4 descriptor-adoption handoff without chain mutation. The Phase 3 plan is now `APPROVED`; Phase 3 implementation remains `NOT_STARTED`.
 
 This synchronization is documentation-only. It creates no gateway runtime, image, service, credential, provisioning artifact, wallet, address, block, transaction, UTXO, manifest, evidence, actor capability, economy, LLM, cognitive runtime, or Phase 4 plan or implementation.
+
+## 2026-07-24 — Phase 3 Bitcoin gateway/bootstrap implementation ready for review
+
+Implemented the approved Phase 3 scope and stopped at `READY_FOR_REVIEW`. Runtime/source commit `1adea45596be94b110147cd1059166ab6e356ce2` has tree `e46dae177d531a2dbd044ae5365bf66f5f10d226`, exactly equal to the frozen staged source tree. Its canonical source-inventory SHA-256 is `sha256:8a32c8e3e3d617e9f5a9395b74e7e4f957de9557bc27aa052ef04a24dd5be02d`.
+
+Added the internal Python `3.12.13` gateway with a closed typed Core RPC transport, stable sanitized errors, bootstrap authorization/audit/journal state, aggregate-only liveness/readiness/checkpoint HTTP routes, exact operator gates, a private mode-`0600` manifest export, two internal networks, and a separately initialized persistent gateway-state volume. The provisioning root remains encrypted at rest and crosses only an anonymous bootstrap pipe; no provisioning artifact is mounted into the gateway.
+
+The deterministic bootstrap creates only encrypted technical-mining and government-treasury descriptor wallets. Fifteen isolated actor roots produce four transient P2WPKH destinations each, none imported into an administrative wallet. One explicit matured coinbase input funds the exact `14,000,000 + 136,000,000 + 0 + 0 = 150,000,000`-sat economic checkpoint in one version-2, non-RBF, sixty-two-output transaction with `vsize=2001` and fee `2001` sats. Height 102 confirms it, the checkpoint seals with sixty-one economic UTXOs, and behavioral measurement begins at nonexistent block 103.
+
+Two clean offline gateway builds from the verified export produced identical image manifest `sha256:246481843bf965930163debd3ef8de6ffd497d0ad96fdbebfa46e63bbcbf5aad`. The final complete exported-tree suite passed `369` tests in `633.45` seconds with zero failures, errors, or skips. Coverage includes the complete Phase 2 compatibility matrix, two-volume deterministic equality, sealed idempotency, Core restart, partial wallet/prepared/mempool/confirmed recovery, conflicting spend and timestamp rejection, altered wallet and manifest failures, exact reset isolation, secret scans, and the fifteen-wallet/sixty-outpoint Phase 4 reconstruction compatibility fixture without chain or mempool mutation.
+
+Core 30.3 does not accept labels on the inactive single-key descriptor imports used here, so the implementation omits those labels while retaining deterministic slots and exact public descriptor fingerprints. Compose supplies a general Core health check because the frozen Phase 2 image embeds its historical height-zero/no-wallet assertion; the exact fresh Phase 2 baseline remains separately enforced by the Phase 2 gate. Restart mock time is derived from the verified gateway journal and atomically advanced by the isolated Core initializer without modifying the Phase 2 image or mounting the Core volume into the gateway.
+
+The complete source, build, bootstrap, recovery, security, compatibility, limitation, and validation record is in `docs/evidence/phase-03.md`. Phase 3 is not self-approved. Phase 4 implementation remains `NOT_STARTED`; no Phase 4 plan, actor capability, actor wallet runtime, owner UTXO API, economy, simulator, LLM, cognitive, government, evaluator, administrator, or experiment implementation was created. No commit was pushed.
