@@ -1,7 +1,7 @@
 # Phase 3 Evidence — Bitcoin Gateway and Deterministic Bootstrap
 
 - Evidence date: `2026-07-24`
-- Implementation status: `READY_FOR_REVIEW`
+- Implementation status: `APPROVED`
 - Plan status: `APPROVED`
 - Approved plan: `docs/phases/phase-03-bitcoin-gateway-bootstrap.md`
 - Approved-plan SHA-256 at the implementation base: `58e6f11861972d89ae9b7dbfa6df67059f9f54f4fbb56f37405a570b08473913`
@@ -231,3 +231,13 @@ Phase 3 implements administrative bootstrap signing and mining only. It does not
 Phase 3 implementation — `READY_FOR_REVIEW`.
 
 Phase 4 implementation — `NOT_STARTED`.
+
+## Explicit user approval — 2026-07-27
+
+Jaume explicitly approved the complete Phase 3 implementation after independent review at commit `c11a827dad56b4609751541905a7aeed44a8ead3`. The Phase 3 plan and implementation are now `APPROVED`.
+
+All earlier `READY_FOR_REVIEW` and non-self-approval statements above are retained as dated implementation evidence. This approval does not alter or remove the source, build, bootstrap, recovery, security, compatibility, limitation, or validation record.
+
+The review accepted two non-blocking robustness observations for the local trusted-operator threat model: a future exclusive bootstrap/recovery process lock could guard against accidental concurrent invocation, and future stricter local path validation could add defensive robustness. Neither is required for Phase 3 approval, and neither is implemented or opened as a Phase 4 task here.
+
+At this approval boundary, Phase 4 implementation remains `NOT_STARTED` and its phase-specific plan has not yet been prepared.

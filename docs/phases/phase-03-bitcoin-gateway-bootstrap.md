@@ -1,7 +1,7 @@
 # Phase 3 Plan — Bitcoin Gateway and Deterministic Bootstrap
 
 - Plan status: `APPROVED`
-- Implementation status: `READY_FOR_REVIEW`
+- Implementation status: `APPROVED`
 - Runtime/source implementation commit: `1adea45596be94b110147cd1059166ab6e356ce2`
 - Implementation evidence: `docs/evidence/phase-03.md`
 - Canonical architecture: `IMPLEMENTATION_PHASES.md`
@@ -1435,3 +1435,14 @@ Also run documentation/status consistency checks, inspect the exact changed path
 - Phase 4 plan: not prepared
 - Phase 4 implementation: `NOT_STARTED`
 - Next action: review Phase 3 explicitly; do not approve it implicitly, prepare Phase 4, implement Phase 4, or push in this handoff
+
+## 29. Phase 3 explicit user approval — 2026-07-27
+
+- Phase 3 plan: `APPROVED`
+- Phase 3 implementation: `APPROVED`
+- Approval scope: the complete reviewed implementation and evidence at commit `c11a827dad56b4609751541905a7aeed44a8ead3`
+- Phase 4 plan: not prepared
+- Phase 4 implementation: `NOT_STARTED`
+- Next action: prepare the Phase 4-specific plan in a planning-only run; do not implement Phase 4
+
+The dated planning and implementation handoffs above remain historical records of their respective gates. This approval changes documentation status only and does not modify Phase 3 runtime behavior or authorize Phase 4 implementation.

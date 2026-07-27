@@ -1,9 +1,8 @@
 # Bitcoin Village Simulation — Approved Implementation Plan
 
 - Plan status: APPROVED by implementation request on 2026-07-16
-- Completed implementation phases: Phase 0 — APPROVED; Phase 1 — APPROVED; Phase 2 — APPROVED
-- Current implementation phase: Phase 3 — READY_FOR_REVIEW; phase-specific plan APPROVED
-- Next implementation phase: Phase 4 — NOT_STARTED; phase-specific plan not prepared
+- Completed implementation phases: Phase 0 — APPROVED; Phase 1 — APPROVED; Phase 2 — APPROVED; Phase 3 — APPROVED
+- Current implementation phase: Phase 4 — NOT_STARTED; phase-specific plan not prepared
 Canonical owner: bitcoin-village-simulation/
 
 This is the canonical architecture and implementation plan. The root BITCOIN_VILLAGE_SIMULATION_PLAN.md is only a pointer to this file.
@@ -1114,7 +1113,7 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - Invariants: subsidy inaccessible; no common holding wallet or later allocation transaction; no LLM/Core credential coupling.
 - Acceptance: bootstrap manifest, block/UTXO evidence, supply check.
 - Recovery: rebuild from a disposable pre-bootstrap volume.
-- Status: READY_FOR_REVIEW; phase-specific plan APPROVED in `docs/phases/phase-03-bitcoin-gateway-bootstrap.md`; implementation evidence in `docs/evidence/phase-03.md`.
+- Status: APPROVED; phase-specific plan APPROVED in `docs/phases/phase-03-bitcoin-gateway-bootstrap.md`; implementation evidence in `docs/evidence/phase-03.md`.
 
 ### Phase 4 — Actor wallet isolation
 
@@ -1411,7 +1410,7 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - [x] Phase 0 reviewed and approved.
 - [ ] Potentially exposed legacy lab credentials rotated in a separately authorized security task.
 - [x] Docker daemon access confirmed for Phase 2 execution.
-- [x] Phase 3 gateway/bootstrap implemented and stopped at `READY_FOR_REVIEW`.
+- [x] Phase 3 gateway/bootstrap implemented, reviewed, and approved.
 
 ## Current terminal state
 
@@ -1423,7 +1422,7 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - Phase 2 plan: APPROVED.
 - Phase 2 implementation: APPROVED.
 - Phase 3 plan: APPROVED.
-- Phase 3 implementation: READY_FOR_REVIEW.
+- Phase 3 implementation: APPROVED.
 - Phase 4 implementation: NOT_STARTED; phase-specific plan not prepared.
 - Not implemented: simulator runtime and all Phase 4–23 behavior.
-- Next action: review Phase 3 explicitly; do not self-approve Phase 3 or prepare/implement Phase 4.
+- Next action: prepare the Phase 4-specific plan in a planning-only run; do not implement Phase 4.

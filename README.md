@@ -5,8 +5,8 @@
 - Phase 0 implementation: `APPROVED`
 - Phase 1 implementation: `APPROVED`; plan `APPROVED`
 - Phase 2 implementation: `APPROVED`; plan `APPROVED`
-- Current phase: Phase 3 — implementation `READY_FOR_REVIEW`; plan `APPROVED`
-- Next phase: Phase 4 — implementation `NOT_STARTED`
+- Phase 3 implementation: `APPROVED`; plan `APPROVED`
+- Current phase: Phase 4 — implementation `NOT_STARTED`; phase-specific plan not prepared
 
 ## Research objective
 
@@ -24,7 +24,7 @@ This project is an independent Python 3.12 research simulator for a Bitcoin-only
 
 Phase 2 adds only the approved Dockerized Bitcoin Core 30.3 regtest foundation: verified official binaries, a reproducible local image, an internal-only Compose network, owner-only local RPC credentials, authenticated health/probes, a persistent development volume, disposable test lifecycles, and deterministic mock time.
 
-Phase 3 now implements the reviewed internal Python 3.12.13 gateway and deterministic closed-supply bootstrap. It creates only encrypted technical-mining and government-treasury administrative wallets, derives sixty final actor destinations transiently from fifteen isolated actor roots, pays them directly in one exact distribution transaction, and seals a private checkpoint at height 102 with `150,000,000` economic sats and behavioral measurement starting at height 103. The ordinary HTTP surface remains aggregate/read-only, the provisioning root is never mounted, and no actor descriptor is imported into a Phase 3 wallet. Phase 3 is `READY_FOR_REVIEW`, not approved; Phase 4 actor wallets/capabilities and every simulator, LLM, persistence, economy, government, evaluator, administrator, and experiment runtime remain unimplemented.
+Phase 3 now implements the approved internal Python 3.12.13 gateway and deterministic closed-supply bootstrap. It creates only encrypted technical-mining and government-treasury administrative wallets, derives sixty final actor destinations transiently from fifteen isolated actor roots, pays them directly in one exact distribution transaction, and seals a private checkpoint at height 102 with `150,000,000` economic sats and behavioral measurement starting at height 103. The ordinary HTTP surface remains aggregate/read-only, the provisioning root is never mounted, and no actor descriptor is imported into a Phase 3 wallet. Phase 3 is `APPROVED`; Phase 4 actor wallets/capabilities and every simulator, LLM, persistence, economy, government, evaluator, administrator, and experiment runtime remain unimplemented.
 
 ## Locked baseline research controls
 
@@ -76,7 +76,7 @@ Execute exactly one phase from `IMPLEMENTATION_PHASES.md` per run. Each phase mu
 7. stop implementation at `READY_FOR_REVIEW`; and
 8. wait for explicit implementation approval before preparing the next phase.
 
-Phase 0 is grandfathered because it was implemented before the phase-specific planning requirement. An agent must never self-approve a plan or implementation phase. Phase 0, the Phase 1 plan and implementation, the Phase 2 plan and implementation, and the Phase 3 plan are `APPROVED`. Phase 3 implementation is `READY_FOR_REVIEW`; Phase 4 implementation is `NOT_STARTED`.
+Phase 0 is grandfathered because it was implemented before the phase-specific planning requirement. An agent must never self-approve a plan or implementation phase. Phase 0, the Phase 1 plan and implementation, the Phase 2 plan and implementation, and the Phase 3 plan and implementation are `APPROVED`. Phase 4 implementation is `NOT_STARTED`; its phase-specific plan has not been prepared.
 
 ## Phase 1 security and configuration surface
 
