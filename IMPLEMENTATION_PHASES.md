@@ -2,7 +2,7 @@
 
 - Plan status: APPROVED by implementation request on 2026-07-16
 - Completed implementation phases: Phase 0 — APPROVED; Phase 1 — APPROVED; Phase 2 — APPROVED; Phase 3 — APPROVED
-- Current implementation phase: Phase 4 — NOT_STARTED; phase-specific plan not prepared
+- Current implementation phase: Phase 4 — NOT_STARTED; phase-specific plan APPROVED
 Canonical owner: bitcoin-village-simulation/
 
 This is the canonical architecture and implementation plan. The root BITCOIN_VILLAGE_SIMULATION_PLAN.md is only a pointer to this file.
@@ -1124,7 +1124,7 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - Invariants: no wallet name or passphrase accepted from an action.
 - Acceptance: isolation test matrix and gateway audit.
 - Recovery: restore bootstrap snapshot.
-- Status: NOT_STARTED; phase-specific plan not prepared.
+- Status: NOT_STARTED; phase-specific plan APPROVED in `docs/phases/phase-04-actor-wallet-isolation.md`.
 
 ### Phase 5 — Event engine and persistence
 
@@ -1423,6 +1423,7 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - Phase 2 implementation: APPROVED.
 - Phase 3 plan: APPROVED.
 - Phase 3 implementation: APPROVED.
-- Phase 4 implementation: NOT_STARTED; phase-specific plan not prepared.
+- Phase 4 plan: APPROVED.
+- Phase 4 implementation: NOT_STARTED.
 - Not implemented: simulator runtime and all Phase 4–23 behavior.
-- Next action: prepare the Phase 4-specific plan in a planning-only run; do not implement Phase 4.
+- Next action: implement Phase 4 exactly under the approved phase-specific plan and stop at READY_FOR_REVIEW.

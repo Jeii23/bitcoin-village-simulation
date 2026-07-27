@@ -11,7 +11,7 @@ Last updated: 2026-07-27
 - Phase 1 implementation: `APPROVED`; plan `APPROVED`
 - Phase 2 implementation: `APPROVED`; plan `APPROVED`
 - Phase 3 implementation: `APPROVED`; plan `APPROVED`
-- Phase 4 implementation: `NOT_STARTED`; phase-specific plan not prepared
+- Phase 4 implementation: `NOT_STARTED`; plan `APPROVED`
 - Runtime implementation: Phase 1 security/configuration, the isolated Phase 2 Bitcoin Core foundation, and the Phase 3 internal gateway/deterministic bootstrap; no simulator runtime
 - Review rule: phase-specific plan approval and preceding-phase approval are both required; exactly one implementation phase per run; never self-approve
 
@@ -25,7 +25,7 @@ Phase 0 created the independent project boundary, canonical documentation, depen
 | 1 | Security and configuration foundation | `APPROVED` — plan `APPROVED` |
 | 2 | Dockerized Bitcoin Core 30.3 | `APPROVED` — plan `APPROVED` |
 | 3 | Bitcoin gateway and deterministic bootstrap | `APPROVED` — plan `APPROVED` |
-| 4 | Actor wallet isolation | `NOT_STARTED` — plan not prepared |
+| 4 | Actor wallet isolation | `NOT_STARTED` — plan `APPROVED` |
 | 5 | Event engine and persistence | `PENDING` |
 | 6 | Minimal economy kernel | `PENDING` |
 | 7 | PSBT, signing, broadcast, mempool, and mining | `PENDING` |
@@ -325,3 +325,35 @@ Jaume explicitly approved the complete Phase 3 Bitcoin gateway and deterministic
 The review accepted two non-blocking robustness observations for the trusted local operator environment: an exclusive bootstrap/recovery process lock could later protect against accidental concurrent invocation, and stricter local path validation could later strengthen defensive handling. Neither is required by the current local regtest threat model, and neither creates an implementation task in this approval run.
 
 This approval synchronization is documentation-only. It does not change Phase 3 runtime code, bootstrap state, supply, wallets, transactions, locking, path handling, or any unrelated project. Phase 4 implementation remains `NOT_STARTED`; its phase-specific plan has not yet been prepared.
+
+## 2026-07-27 — Phase 4 actor-wallet isolation plan prepared
+
+Created `docs/phases/phase-04-actor-wallet-isolation.md` as the required Phase 4-specific planning document. It defines chain-neutral adoption of the sixty existing actor outputs into fifteen isolated encrypted wallets, capability-derived actor identity, neutral wallet/address/UTXO/history views, a four-wallet limit, explicit reservations, deterministic recovery, exact interfaces and models, reproducibility, tests, evidence, completion criteria, risks, and later-phase deferrals.
+
+The plan preserves the Phase 3 checkpoint, supply, bootstrap classification, height-103 measurement boundary, sole Core RPC gateway, actor-driven future transaction choices, no automatic coin selection/change, secret isolation, engine authority, government/evaluator separation, read-only future administrator, and cognitive phase ownership.
+
+The Phase 4 plan is `PLAN_READY_FOR_REVIEW`; Phase 4 implementation remains `NOT_STARTED`. This planning run changes documentation only. It creates no actor capability, wallet, address, descriptor, reservation, database, Docker resource, runtime, evidence file, LLM integration, cognition, economy, government, evaluator, administrator, or Phase 5 functionality.
+
+## 2026-07-27 — Phase 4 restricted plan corrections
+
+Corrected only the still-unapproved `docs/phases/phase-04-actor-wallet-isolation.md`. Actor-facing wallet, UTXO, history, balance, and address schemas now exclude bootstrap/behavioral origin and evaluator classifications while the private Phase 3 manifest, Phase 4 adoption state, and future research infrastructure retain the scientific classification.
+
+The plan now derives balance and UTXO responses from one exact unlocked-plus-locked UTXO snapshot and fixes integer-satoshi equations for confirmed, unconfirmed, reserved, available, total, and zero immature balances, including trusted/unsafe unconfirmed, reservation, release, spend, mixed, and no-double-counting tests. It also freezes every deterministic identifier/fingerprint byte formula, explicit repository sequence, exact private container/host path and mount boundary, and same-root/different-root vector requirement.
+
+`ActorAuthorizationContextV1` is now explicitly an internal token-free non-serializable object rather than a public Pydantic schema. The accepted capability-derived key design now explicitly records that the raw capability cryptographically enables derivation of that actor's Phase 4 wallet material, that API scopes do not attenuate the token, and that this is accepted only under the local trusted-host boundary with no LLM exposure.
+
+The Phase 4 plan remains `PLAN_READY_FOR_REVIEW`; Phase 4 implementation remains `NOT_STARTED`. These corrections create no runtime, source, test, scenario file, evidence, secret, wallet, database, manifest, Docker resource, cache, ignored artifact, Phase 5 work, stage, commit, or push.
+
+## 2026-07-27 — Phase 4 final restricted authorization and mempool-snapshot corrections
+
+Corrected the two remaining contradictions in the still-unapproved Phase 4 plan. Actor-level `POST /v1/actor/wallets` now uses `require_actor_principal(context)` because its target wallet does not yet exist, while address creation, reservation list/create/release, scoped wallet reads, and all future existing-wallet operations retain `require_owned_wallet(context, wallet_handle)`. The plan fixes the wallet-create order from bearer authentication through principal authorization, per-actor serialization, idempotency, committed-wallet ordinal allocation, maximum-four enforcement, capability-derived wallet material, single-wallet persistence, and mandatory secret-buffer clearing. Caller identity/ordinal/handle/Core-name/passphrase/root/scope influence, duplicate concurrent ordinals, non-exact replay, and cross-actor access are explicitly rejected and tested.
+
+The shared unlocked-plus-locked wallet snapshot now drains Core's validation-interface queue and requires three identical unsigned mempool-sequence reads in addition to matching repository terminals and `lastprocessedblock` pairs. The plan adds only the closed typed `syncwithvalidationinterfacequeue()` and `get_mempool_sequence()` operations; the latter calls exactly `getrawmempool(false, true)`, discards transaction IDs inside the transport, and exposes no actor or generic RPC surface. Every unstable partial attempt is discarded, retry is bounded to three attempts, and the required test/evidence matrix covers stable empty/non-empty mempools, addition/removal/RBF, callback lag, chain-only and mempool-only changes, retry success, bounded failure, and no mixed response.
+
+All earlier restricted corrections, exact identifiers and paths, integer balance equations, confirmed/trusted-unconfirmed/unsafe UTXO handling, capability-derived-key consequence, local trusted-host threat model, scope, and non-goals remain unchanged. The Phase 4 plan remains `PLAN_READY_FOR_REVIEW`; Phase 4 implementation remains `NOT_STARTED`. This correction changes planning/status documentation only and creates no source, test, configuration, dependency, Compose, Docker, secret, wallet, database, manifest, evidence, cache, runtime artifact, stage, commit, or push.
+
+## 2026-07-27 — Phase 4 actor-wallet isolation plan explicitly approved
+
+Jaume explicitly approved `docs/phases/phase-04-actor-wallet-isolation.md` in its reviewed form, including the principal-versus-owned-wallet authorization split, exact additional-wallet creation order, validation-interface and three-mempool-sequence snapshot boundary, integer balance equations, neutral actor-facing views, frozen identifiers and paths, non-serializable authorization context, capability-derived wallet-material security contract, local trusted-operator threat model, and every Phase 4 non-goal.
+
+The Phase 4 plan is now `APPROVED`. Phase 4 implementation remains `NOT_STARTED` until implementation work begins, and Phase 5 remains `NOT_STARTED`. This approval synchronization changes planning/status documentation only; it creates no runtime source, test, evidence, secret, wallet, database, manifest, Docker artifact, cache, Phase 5 work, or push.
