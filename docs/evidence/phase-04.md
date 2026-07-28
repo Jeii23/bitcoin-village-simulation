@@ -2,7 +2,7 @@
 
 - Evidence date: `2026-07-28`
 - Plan status: `APPROVED`
-- Implementation status: `READY_FOR_REVIEW`
+- Implementation status: `APPROVED`
 - Approved plan: `docs/phases/phase-04-actor-wallet-isolation.md`
 - Approved-plan SHA-256 at the implementation base: `b2d4c65bba9fe496fa16e9149ca05ad483d5f1f40eed4ab35724bd15adc01c35`
 - Plan-approval and implementation-base commit: `28ede183f5461c62d3dbb046a3d28a223e0e7cf3`
@@ -352,3 +352,18 @@ Phase 4 implementation — `READY_FOR_REVIEW`.
 Phase 5 plan — `NOT_STARTED`.
 
 Phase 5 implementation — `NOT_STARTED`.
+
+## Explicit user approval — 2026-07-28
+
+Jaume explicitly approved the complete reviewed Phase 4 package at this evidence boundary, including runtime/source commit `ab747675a6e37f058f386ac2d9c8d187d8b50667`, implementation tree `aaf74da634315fd03543f966462b1a97634ee075`, evidence commit `e95f26d0f3ea0e94221122c13d1d8c2d2cdd0eea`, and final reviewed evidence tree `528cec5f22323a6c3cc3aff0fcdcb5c6ce2bc305`.
+
+The approval covers all fifteen deterministic actor capabilities; all fifteen encrypted and normally locked default actor wallets; chain-neutral adoption of sixty Phase 3 actor outpoints totaling exactly `136,000,000` sats; no administrative or cross-actor ownership; principal-only actor identity; `require_actor_principal` for actor-level wallet creation; `require_owned_wallet` for existing-wallet operations; deterministic additional-wallet creation with a maximum of four; actor-requested receive/change addresses; explicit caller-selected reservations; persistent Core locks and deterministic reconciliation; stable repository/chain/mempool wallet snapshots; exact integer balance equations; neutral confirmed and unconfirmed UTXO visibility; and no automatic coin selection or transaction recommendation.
+
+The approved implementation has no transaction construction, PSBT, signing, broadcast, mining, economy, LLM, cognition, government, evaluator, administrator, or Phase 5 functionality. All earlier `READY_FOR_REVIEW` and non-self-approval statements above remain dated implementation evidence.
+
+Two independent-review findings are preserved only as non-blocking prerequisites for the future reviewed Phase 7 plan:
+
+1. Before outgoing payments, history must accept normal `send` entries whose address is an external recipient rather than an actor-owned address.
+2. Before behavioral transaction decisions, `receive_count`, `spend_count`, `first_block_height`, and `last_block_height` must come from factual chain history rather than fixed Phase 4 adoption/address-creation values.
+
+These findings are not Phase 4 defects, create no immediate implementation task, and do not authorize Phase 7 planning or implementation. At this approval boundary, Phase 5 plan and implementation remain `NOT_STARTED`.

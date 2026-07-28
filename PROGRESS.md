@@ -11,7 +11,7 @@ Last updated: 2026-07-28
 - Phase 1 implementation: `APPROVED`; plan `APPROVED`
 - Phase 2 implementation: `APPROVED`; plan `APPROVED`
 - Phase 3 implementation: `APPROVED`; plan `APPROVED`
-- Phase 4 implementation: `READY_FOR_REVIEW`; plan `APPROVED`
+- Phase 4 implementation: `APPROVED`; plan `APPROVED`
 - Phase 5 implementation: `NOT_STARTED`; phase-specific plan `NOT_STARTED`
 - Runtime implementation: Phase 1 security/configuration, the isolated Phase 2 Bitcoin Core foundation, the Phase 3 internal gateway/deterministic bootstrap, and the Phase 4 actor capability/wallet-isolation boundary; no simulator runtime
 - Review rule: phase-specific plan approval and preceding-phase approval are both required; exactly one implementation phase per run; never self-approve
@@ -26,7 +26,7 @@ Phase 0 created the independent project boundary, canonical documentation, depen
 | 1 | Security and configuration foundation | `APPROVED` — plan `APPROVED` |
 | 2 | Dockerized Bitcoin Core 30.3 | `APPROVED` — plan `APPROVED` |
 | 3 | Bitcoin gateway and deterministic bootstrap | `APPROVED` — plan `APPROVED` |
-| 4 | Actor wallet isolation | `READY_FOR_REVIEW` — plan `APPROVED` |
+| 4 | Actor wallet isolation | `APPROVED` — plan `APPROVED` |
 | 5 | Event engine and persistence | `NOT_STARTED` — plan `NOT_STARTED` |
 | 6 | Minimal economy kernel | `PENDING` |
 | 7 | PSBT, signing, broadcast, mempool, and mining | `PENDING` |
@@ -374,3 +374,26 @@ Four offline builds from the same export reproduced gateway image `sha256:ecd0ce
 The complete sanitized record is in `docs/evidence/phase-04.md`. Raw capabilities, the capability-bundle hash and mappings, wallet secrets, private descriptors/addresses, RPC credentials, private manifest rows, and repository rows are excluded. Possessing a raw capability is explicitly treated as possession of all Phase 4-derived actor wallet material; API scopes are not cryptographic attenuation, and no model-facing component receives the capability.
 
 Phase 4 is not self-approved. Phase 5 has no phase-specific plan and remains `NOT_STARTED`; no event engine, world persistence, outbox, JSONL, migration framework, simulator, economy, LLM, cognition, government, evaluator, administrator, transaction/signing, or later-phase implementation was added. No commit was pushed.
+
+## 2026-07-28 — Phase 4 implementation explicitly approved
+
+Jaume explicitly approved the complete reviewed Phase 4 package at evidence commit `e95f26d0f3ea0e94221122c13d1d8c2d2cdd0eea`, including runtime/source commit `ab747675a6e37f058f386ac2d9c8d187d8b50667`, implementation tree `aaf74da634315fd03543f966462b1a97634ee075`, and final reviewed evidence tree `528cec5f22323a6c3cc3aff0fcdcb5c6ce2bc305`. The Phase 4 plan and implementation are now `APPROVED`. Earlier `NOT_STARTED` and `READY_FOR_REVIEW` entries remain dated historical records and do not describe the current state.
+
+The approval covers the complete reviewed boundary:
+
+- fifteen deterministic actor capabilities and fifteen encrypted, normally locked default actor wallets;
+- chain-neutral adoption of sixty Phase 3 actor outpoints totaling exactly `136,000,000` sats, with no administrative or cross-actor ownership;
+- principal-only actor identity, `require_actor_principal` for actor-level wallet creation, and `require_owned_wallet` for every existing-wallet operation;
+- deterministic additional-wallet creation with a maximum of four wallets per actor, plus actor-requested receive and change addresses;
+- explicit caller-selected reservations, persistent Core locks, and deterministic reconciliation;
+- stable repository/chain/mempool wallet snapshots, exact integer balance equations, and neutral visibility of confirmed and trusted or unsafe unconfirmed UTXOs; and
+- no automatic coin selection or transaction recommendation.
+
+The approved implementation contains no transaction construction, PSBT, signing, broadcast, mining, economy, LLM, cognition, government, evaluator, administrator, or Phase 5 functionality.
+
+Independent review also identified two non-blocking future integration constraints. They are not Phase 4 defects, do not create immediate implementation work, and are preserved only as prerequisites for the future reviewed Phase 7 plan:
+
+1. Before Phase 7 enables outgoing payments, the history projection must accept normal `send` entries whose address is an external recipient rather than an actor-owned address.
+2. Before Phase 7 exposes behavioral transaction decisions, `receive_count`, `spend_count`, `first_block_height`, and `last_block_height` must be derived or updated from factual chain history rather than remaining fixed at Phase 4 adoption/address-creation values.
+
+This approval synchronization is documentation-only. It does not alter the approved Phase 4 runtime, the Phase 3 checkpoint, Core wallets, addresses, UTXOs, reservations, locks, or the blockchain; it does not plan or implement Phase 7. Phase 5 plan and implementation remain `NOT_STARTED`.

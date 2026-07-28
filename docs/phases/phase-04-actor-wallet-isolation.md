@@ -1,7 +1,7 @@
 # Phase 4 Plan — Actor Wallet Isolation
 
 - Plan status: `APPROVED`
-- Implementation status: `READY_FOR_REVIEW`
+- Implementation status: `APPROVED`
 - Planning date: `2026-07-27`
 - Planning base: `27a92444bba185587bb315f5652966bd2040ff9b`
 - Implementation date: `2026-07-28`
@@ -14,7 +14,7 @@
 - Approved Phase 3 evidence: `docs/evidence/phase-03.md`
 - Approved cognitive architecture: `docs/architecture/agent-cognitive-architecture.md`
 - Baseline chain: Bitcoin Core `30.3` regtest, sealed Phase 3 checkpoint at height `102`
-- Review gate: Phase 4 implementation awaits independent approval; Phase 5 remains unplanned and unimplemented
+- Review gate: Phase 4 implementation is independently approved; Phase 5 remains unplanned and unimplemented
 
 ## 1. Precise objective
 
@@ -1370,3 +1370,22 @@ Phase 4 plan — APPROVED
 Phase 4 implementation — READY_FOR_REVIEW
 Phase 5 plan — NOT_STARTED
 Phase 5 implementation — NOT_STARTED
+
+## 29. Explicit user approval — 2026-07-28
+
+- Phase 4 plan: `APPROVED`
+- Phase 4 implementation: `APPROVED`
+- Approved runtime/source commit: `ab747675a6e37f058f386ac2d9c8d187d8b50667`
+- Approved implementation tree: `aaf74da634315fd03543f966462b1a97634ee075`
+- Reviewed evidence commit: `e95f26d0f3ea0e94221122c13d1d8c2d2cdd0eea`
+- Reviewed evidence tree: `528cec5f22323a6c3cc3aff0fcdcb5c6ce2bc305`
+- Phase 5 plan: `NOT_STARTED`
+- Phase 5 implementation: `NOT_STARTED`
+
+The approval covers the complete actor capability, encrypted-wallet, chain-neutral adoption, ownership, authorization, additional-wallet, address, reservation, Core-lock reconciliation, stable snapshot, integer balance, and neutral UTXO-view implementation recorded in `docs/evidence/phase-04.md`. It includes exactly fifteen capabilities, fifteen default wallets, sixty adopted outpoints, and `136,000,000` actor sats with no administrative or cross-actor ownership. It preserves principal-only identity, the `require_actor_principal`/`require_owned_wallet` split, the maximum of four wallets, and the absence of automatic coin selection or transaction recommendation.
+
+No transaction construction, PSBT, signing, broadcast, mining, economy, LLM, cognition, government, evaluator, administrator, or Phase 5 functionality is approved as implemented.
+
+The future reviewed Phase 7 plan must treat external-recipient `send` history entries as valid and must derive or update `receive_count`, `spend_count`, `first_block_height`, and `last_block_height` from factual chain history before behavioral transaction decisions. These are non-blocking future integration prerequisites, not Phase 4 defects or immediate implementation tasks, and they do not authorize Phase 7 planning or implementation.
+
+The dated planning and implementation handoffs above remain historical records of their respective gates. This approval changes current documentation status only and does not modify Phase 4 runtime behavior.

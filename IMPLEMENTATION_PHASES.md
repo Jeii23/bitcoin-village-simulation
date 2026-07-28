@@ -1,8 +1,8 @@
 # Bitcoin Village Simulation — Approved Implementation Plan
 
 - Plan status: APPROVED by implementation request on 2026-07-16
-- Completed implementation phases: Phase 0 — APPROVED; Phase 1 — APPROVED; Phase 2 — APPROVED; Phase 3 — APPROVED
-- Current implementation phase: Phase 4 — READY_FOR_REVIEW; phase-specific plan APPROVED
+- Completed implementation phases: Phase 0 — APPROVED; Phase 1 — APPROVED; Phase 2 — APPROVED; Phase 3 — APPROVED; Phase 4 — APPROVED
+- Current planning phase: Phase 5 — NOT_STARTED; implementation NOT_STARTED
 Canonical owner: bitcoin-village-simulation/
 
 This is the canonical architecture and implementation plan. The root BITCOIN_VILLAGE_SIMULATION_PLAN.md is only a pointer to this file.
@@ -1125,7 +1125,7 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - Acceptance: isolation test matrix and gateway audit.
 - Recovery: restore bootstrap snapshot.
 - Evidence: `docs/evidence/phase-04.md`.
-- Status: READY_FOR_REVIEW; phase-specific plan APPROVED in `docs/phases/phase-04-actor-wallet-isolation.md`; implementation is not self-approved.
+- Status: APPROVED; phase-specific plan APPROVED in `docs/phases/phase-04-actor-wallet-isolation.md`; implementation evidence in `docs/evidence/phase-04.md`.
 
 ### Phase 5 — Event engine and persistence
 
@@ -1161,6 +1161,8 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - Required Phase 7 plan questions, to be resolved and explicitly approved before implementation:
   1. How will exact 1 sat/vB handling account for final ECDSA signature-size variation without silently modifying agent-selected outputs?
   2. How will repeated output addresses be represented or rejected given Bitcoin Core `createpsbt` output restrictions?
+  3. Before outgoing payments are enabled, how will the history projection accept normal `send` entries whose address is an external recipient rather than an actor-owned address?
+  4. Before behavioral transaction decisions are exposed, how will `receive_count`, `spend_count`, `first_block_height`, and `last_block_height` be derived or updated from factual chain history rather than fixed Phase 4 adoption/address-creation values?
 - Acceptance: raw PSBT/transaction/block artifacts and conservation proof.
 - Recovery: release reservations or restore day snapshot.
 - Status: READY_FOR_REVIEW.
@@ -1412,6 +1414,7 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - [ ] Potentially exposed legacy lab credentials rotated in a separately authorized security task.
 - [x] Docker daemon access confirmed for Phase 2 execution.
 - [x] Phase 3 gateway/bootstrap implemented, reviewed, and approved.
+- [x] Phase 4 actor-wallet isolation implemented, reviewed, and approved.
 
 ## Current terminal state
 
@@ -1425,8 +1428,8 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - Phase 3 plan: APPROVED.
 - Phase 3 implementation: APPROVED.
 - Phase 4 plan: APPROVED.
-- Phase 4 implementation: READY_FOR_REVIEW.
+- Phase 4 implementation: APPROVED.
 - Phase 5 plan: NOT_STARTED.
 - Phase 5 implementation: NOT_STARTED.
 - Not implemented: simulator runtime and all Phase 5–23 behavior.
-- Next action: independent review of the Phase 4 implementation; do not prepare or implement Phase 5 before explicit Phase 4 approval and a separate Phase 5 planning run.
+- Next action: prepare the Phase 5-specific plan in a planning-only run; do not implement Phase 5.
