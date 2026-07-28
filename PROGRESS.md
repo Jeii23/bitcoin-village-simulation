@@ -1,6 +1,6 @@
 # Bitcoin Village Simulation Progress
 
-Last updated: 2026-07-27
+Last updated: 2026-07-28
 
 ## Current state
 
@@ -11,11 +11,12 @@ Last updated: 2026-07-27
 - Phase 1 implementation: `APPROVED`; plan `APPROVED`
 - Phase 2 implementation: `APPROVED`; plan `APPROVED`
 - Phase 3 implementation: `APPROVED`; plan `APPROVED`
-- Phase 4 implementation: `NOT_STARTED`; plan `APPROVED`
-- Runtime implementation: Phase 1 security/configuration, the isolated Phase 2 Bitcoin Core foundation, and the Phase 3 internal gateway/deterministic bootstrap; no simulator runtime
+- Phase 4 implementation: `READY_FOR_REVIEW`; plan `APPROVED`
+- Phase 5 implementation: `NOT_STARTED`; phase-specific plan `NOT_STARTED`
+- Runtime implementation: Phase 1 security/configuration, the isolated Phase 2 Bitcoin Core foundation, the Phase 3 internal gateway/deterministic bootstrap, and the Phase 4 actor capability/wallet-isolation boundary; no simulator runtime
 - Review rule: phase-specific plan approval and preceding-phase approval are both required; exactly one implementation phase per run; never self-approve
 
-Phase 0 created the independent project boundary, canonical documentation, dependency/test skeleton, evidence record, and nested Git repository. Phase 1 implemented the security/configuration boundary. Phase 2 implements the isolated Bitcoin Core 30.3 regtest foundation. Phase 3 implements only the internal gateway and deterministic administrative bootstrap through a sealed height-102 closed-supply checkpoint. General actor wallets/capabilities and every simulator, LLM, persistence, economy, government, evaluator, administrator, and experiment behavior remain unimplemented.
+Phase 0 created the independent project boundary, canonical documentation, dependency/test skeleton, evidence record, and nested Git repository. Phase 1 implemented the security/configuration boundary. Phase 2 implements the isolated Bitcoin Core 30.3 regtest foundation. Phase 3 implements the internal gateway and deterministic administrative bootstrap through a sealed height-102 closed-supply checkpoint. Phase 4 implements actor capabilities, isolated encrypted P2WPKH wallets, chain-neutral adoption, neutral wallet views, explicit addresses, and exact persistent reservations. Every simulator, LLM, world/event persistence, economy, cognition, government, evaluator, administrator, transaction/signing, and experiment behavior remains unimplemented.
 
 ## Phase status
 
@@ -25,8 +26,8 @@ Phase 0 created the independent project boundary, canonical documentation, depen
 | 1 | Security and configuration foundation | `APPROVED` — plan `APPROVED` |
 | 2 | Dockerized Bitcoin Core 30.3 | `APPROVED` — plan `APPROVED` |
 | 3 | Bitcoin gateway and deterministic bootstrap | `APPROVED` — plan `APPROVED` |
-| 4 | Actor wallet isolation | `NOT_STARTED` — plan `APPROVED` |
-| 5 | Event engine and persistence | `PENDING` |
+| 4 | Actor wallet isolation | `READY_FOR_REVIEW` — plan `APPROVED` |
+| 5 | Event engine and persistence | `NOT_STARTED` — plan `NOT_STARTED` |
 | 6 | Minimal economy kernel | `PENDING` |
 | 7 | PSBT, signing, broadcast, mempool, and mining | `PENDING` |
 | 8 | Scripted vertical-slice E2E | `PENDING` |
@@ -357,3 +358,19 @@ All earlier restricted corrections, exact identifiers and paths, integer balance
 Jaume explicitly approved `docs/phases/phase-04-actor-wallet-isolation.md` in its reviewed form, including the principal-versus-owned-wallet authorization split, exact additional-wallet creation order, validation-interface and three-mempool-sequence snapshot boundary, integer balance equations, neutral actor-facing views, frozen identifiers and paths, non-serializable authorization context, capability-derived wallet-material security contract, local trusted-operator threat model, and every Phase 4 non-goal.
 
 The Phase 4 plan is now `APPROVED`. Phase 4 implementation remains `NOT_STARTED` until implementation work begins, and Phase 5 remains `NOT_STARTED`. This approval synchronization changes planning/status documentation only; it creates no runtime source, test, evidence, secret, wallet, database, manifest, Docker artifact, cache, Phase 5 work, or push.
+
+## 2026-07-28 — Phase 4 actor-wallet isolation implementation ready for review
+
+Implemented exactly the approved Phase 4 actor capability and wallet-isolation boundary and stopped at `READY_FOR_REVIEW`. Runtime/source commit `ab747675a6e37f058f386ac2d9c8d187d8b50667` has tree `aaf74da634315fd03543f966462b1a97634ee075`, exactly equal to the immutable staged source tree. Its canonical source-inventory SHA-256 is `sha256:8fd1140e85990093c16402b7fffda3f79667b322ad3c02c624ce4a13e355b0d2`.
+
+Phase 4 creates exactly fifteen unique deterministic capabilities and fifteen encrypted, normally locked default P2WPKH descriptor wallets. A fresh bounded operator unlock reconstructs and imports only each actor's four matching Phase 3 bootstrap descriptors. The final two-project E2E found exactly sixty unique actor outpoints totaling `136,000,000` sats, no administrative or cross-actor ownership, and byte/identity-equal Phase 3 and Phase 4 manifests across the same-root runs. Adoption preserved height `102`, best block, zero mempool, distribution transaction and fee, Phase 3 manifest bytes, output geometry, and the exact `150,000,000`-sat economic supply.
+
+Actor identity now comes only from bearer authentication. The internal authorization context is token-free and non-serializable; actor-level wallet creation uses `require_actor_principal(context)`, while every existing-wallet operation uses `require_owned_wallet(context, wallet_handle)`. Strict routes expose neutral wallet, balance, UTXO, history, address, and exact reservation facts. They accept no caller identity, wallet ordinal/name/passphrase/root/descriptor/scope/RPC selection and provide no automatic selection, ranking, recommendation, transaction construction, PSBT, signing, finalization, broadcast, fee behavior, or mining.
+
+The shared wallet snapshot drains the validation-interface queue, requires three equal unsigned mempool sequences plus matching chain and repository terminals, reconstructs the unlocked-plus-locked UTXO union, and discards unstable partial attempts. Both integer balance equations passed confirmed, trusted-unconfirmed, unsafe-unconfirmed, reserved, released, spent, and mixed fixtures. Concurrent wallet creation produced distinct committed ordinals; exact replay did not allocate again. Concurrent reservation of one outpoint now produces exactly one `active` result and one `input_reserved` result, with one Core lock and one repository reservation. Interrupted wallet, address, lock, and release operations reconcile exactly.
+
+Four offline builds from the same export reproduced gateway image `sha256:ecd0ce864c5302eec166c5960ef8162e245943a86982b54f30c4be437e049c1d`. The final complete suite ran with exact Python `3.12.13` and Core `30.3` and passed `438` tests in `961.35` seconds. The collected inventory is `351` unit, `30` integration, `51` security, and `6` E2E tests. Dependency checks, Compose/runtime isolation, source/archive equality, Gitleaks canary/repository/history/staged scans, pre-commit, diff checks, deterministic vectors, same-root reproduction, different-root separation, recovery, exact reset, and secret-surface checks all passed.
+
+The complete sanitized record is in `docs/evidence/phase-04.md`. Raw capabilities, the capability-bundle hash and mappings, wallet secrets, private descriptors/addresses, RPC credentials, private manifest rows, and repository rows are excluded. Possessing a raw capability is explicitly treated as possession of all Phase 4-derived actor wallet material; API scopes are not cryptographic attenuation, and no model-facing component receives the capability.
+
+Phase 4 is not self-approved. Phase 5 has no phase-specific plan and remains `NOT_STARTED`; no event engine, world persistence, outbox, JSONL, migration framework, simulator, economy, LLM, cognition, government, evaluator, administrator, transaction/signing, or later-phase implementation was added. No commit was pushed.

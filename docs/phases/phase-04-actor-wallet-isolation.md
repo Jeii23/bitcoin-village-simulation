@@ -1,16 +1,20 @@
 # Phase 4 Plan — Actor Wallet Isolation
 
 - Plan status: `APPROVED`
-- Implementation status: `NOT_STARTED`
+- Implementation status: `READY_FOR_REVIEW`
 - Planning date: `2026-07-27`
 - Planning base: `27a92444bba185587bb315f5652966bd2040ff9b`
+- Implementation date: `2026-07-28`
+- Implementation base: `28ede183f5461c62d3dbb046a3d28a223e0e7cf3`
+- Runtime/source commit: `ab747675a6e37f058f386ac2d9c8d187d8b50667`
+- Implementation evidence: `docs/evidence/phase-04.md`
 - Canonical architecture: `IMPLEMENTATION_PHASES.md`
 - Approved predecessor: Phase 3 plan and implementation `APPROVED`
 - Approved Phase 3 specification: `docs/phases/phase-03-bitcoin-gateway-bootstrap.md`
 - Approved Phase 3 evidence: `docs/evidence/phase-03.md`
 - Approved cognitive architecture: `docs/architecture/agent-cognitive-architecture.md`
 - Baseline chain: Bitcoin Core `30.3` regtest, sealed Phase 3 checkpoint at height `102`
-- Review gate: this document does not authorize Phase 4 implementation
+- Review gate: Phase 4 implementation awaits independent approval; Phase 5 remains unplanned and unimplemented
 
 ## 1. Precise objective
 
@@ -1350,4 +1354,19 @@ The planning run must:
 - stop without staging, committing, implementing Phase 4, starting Docker, decrypting provisioning material, or pushing.
 
 Phase 4 plan — APPROVED
-Phase 4 implementation — NOT_STARTED
+Phase 4 implementation — READY_FOR_REVIEW
+
+## 28. Implementation handoff — 2026-07-28
+
+The approved Phase 4 scope is implemented in runtime/source commit `ab747675a6e37f058f386ac2d9c8d187d8b50667`. Its committed tree `aaf74da634315fd03543f966462b1a97634ee075` exactly equals the immutable staged source tree, whose canonical source-inventory SHA-256 is `sha256:8fd1140e85990093c16402b7fffda3f79667b322ad3c02c624ce4a13e355b0d2`.
+
+The sanitized implementation, build, configuration, adoption, authorization, snapshot, reservation, recovery, security, deterministic-vector, and complete-test record is `docs/evidence/phase-04.md`. The final exact Python `3.12.13` / Bitcoin Core `30.3` suite passed `438` tests. Four offline builds from the same clean export reproduced gateway image `sha256:ecd0ce864c5302eec166c5960ef8162e245943a86982b54f30c4be437e049c1d`.
+
+The implementation preserves the approved principal-versus-owned-wallet split, exact additional-wallet creation order, three-mempool-sequence snapshot boundary, integer balance equations, neutral actor-facing views, fixed identifiers and paths, non-serializable authorization context, capability-derived wallet-material consequence, local trusted-operator threat model, and every Phase 4 non-goal.
+
+Phase 4 is deliberately not self-approved. Phase 5 has no phase-specific plan and no implementation. No push was performed.
+
+Phase 4 plan — APPROVED
+Phase 4 implementation — READY_FOR_REVIEW
+Phase 5 plan — NOT_STARTED
+Phase 5 implementation — NOT_STARTED
