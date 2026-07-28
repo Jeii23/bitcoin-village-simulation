@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from typing import Final
+from typing import Final, Mapping
 
 from bitcoin_village.bitcoin_gateway.bootstrap import (
     read_core_readiness,
@@ -25,12 +25,19 @@ from bitcoin_village.bitcoin_gateway.state import BootstrapStateStore
 API_HOST: Final = "172.30.31.2"
 API_PORT: Final = 8080
 MAX_RESPONSE_BYTES: Final = 64 * 1024
+MAX_REQUEST_BYTES: Final = 64 * 1024
 
 
 class GatewayApplication:
-    def __init__(self, client: CoreRpcClient, store: BootstrapStateStore) -> None:
+    def __init__(
+        self,
+        client: CoreRpcClient,
+        store: BootstrapStateStore,
+        actor_application: object | None = None,
+    ) -> None:
         self._client = client
         self._store = store
+        self._actor_application = actor_application
 
     @staticmethod
     def _success(code: str, data: object) -> tuple[int, dict[str, object]]:
@@ -46,6 +53,7 @@ class GatewayApplication:
             "core_unavailable",
             "core_timeout",
             "manifest_missing",
+            "actor_adoption_required",
         } else 409 if error.code != "route_not_found" else 404
         try:
             state = (
@@ -65,9 +73,24 @@ class GatewayApplication:
         )
         return status, envelope.model_dump(mode="json")
 
-    def handle(self, method: str, path: str) -> tuple[int, dict[str, object]]:
+    def handle(
+        self,
+        method: str,
+        path: str,
+        headers: Mapping[str, tuple[str, ...]] | None = None,
+        body: bytes = b"",
+    ) -> tuple[int, dict[str, object]]:
         try:
+            if path.startswith("/v1/actor/") or path == "/v1/actor":
+                if self._actor_application is None:
+                    raise GatewayError("actor_adoption_required")
+                handler = getattr(self._actor_application, "handle", None)
+                if not callable(handler):
+                    raise GatewayError("core_protocol_invalid")
+                return handler(method, path, headers or {}, body)
             if method != "GET":
+                raise GatewayError("route_not_found")
+            if body or headers and "authorization" in headers:
                 raise GatewayError("route_not_found")
             if path == "/v1/health/live":
                 return self._success("live", GatewayLivenessV1())
@@ -98,7 +121,35 @@ class _GatewayRequestHandler(BaseHTTPRequestHandler):
     application: GatewayApplication
 
     def _dispatch(self) -> None:
-        status, payload = self.application.handle(self.command, self.path)
+        names = {name.casefold() for name in self.headers.keys()}
+        headers = {
+            name: tuple(self.headers.get_all(name) or ())
+            for name in names
+        }
+        lengths = headers.get("content-length", ())
+        transfer = headers.get("transfer-encoding", ())
+        invalid_body = bool(transfer) or len(lengths) > 1
+        length = 0
+        if lengths:
+            try:
+                length = int(lengths[0])
+            except ValueError:
+                invalid_body = True
+            if length < 0 or length > MAX_REQUEST_BYTES:
+                invalid_body = True
+        body = b""
+        if not invalid_body and length:
+            body = self.rfile.read(length)
+            if len(body) != length:
+                invalid_body = True
+        if invalid_body:
+            body = b"\x00"
+        status, payload = self.application.handle(
+            self.command,
+            self.path,
+            headers,
+            body,
+        )
         raw = json.dumps(
             payload,
             ensure_ascii=True,
@@ -149,4 +200,10 @@ def serve(application: GatewayApplication) -> None:
     server.serve_forever(poll_interval=0.25)
 
 
-__all__ = ["API_HOST", "API_PORT", "GatewayApplication", "serve"]
+__all__ = [
+    "API_HOST",
+    "API_PORT",
+    "GatewayApplication",
+    "MAX_REQUEST_BYTES",
+    "serve",
+]

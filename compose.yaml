@@ -237,6 +237,59 @@ services:
     stop_grace_period: 15s
     restart: "no"
 
+  bitcoin-gateway-adoption:
+    profiles: ["phase4-adoption"]
+    image: ${BVS_GATEWAY_IMAGE:?BVS_GATEWAY_IMAGE is required}
+    user: "${BVS_UID:?BVS_UID is required}:${BVS_GID:?BVS_GID is required}"
+    environment:
+      BVS_IMPLEMENTATION_BASE_COMMIT: ${BVS_IMPLEMENTATION_BASE_COMMIT:?BVS_IMPLEMENTATION_BASE_COMMIT is required}
+      BVS_SOURCE_TREE_OID: ${BVS_SOURCE_TREE_OID:?BVS_SOURCE_TREE_OID is required}
+      BVS_SOURCE_INVENTORY_SHA256: ${BVS_SOURCE_INVENTORY_SHA256:?BVS_SOURCE_INVENTORY_SHA256 is required}
+      BVS_GATEWAY_IMAGE_DIGEST: ${BVS_GATEWAY_IMAGE_DIGEST:?BVS_GATEWAY_IMAGE_DIGEST is required}
+      BVS_PYTHON_BASE_IDENTITY_B64: ${BVS_PYTHON_BASE_IDENTITY_B64:?BVS_PYTHON_BASE_IDENTITY_B64 is required}
+      BVS_COMPOSE_SHA256: ${BVS_COMPOSE_SHA256:?BVS_COMPOSE_SHA256 is required}
+      BVS_BITCOIN_CONFIG_SHA256: ${BVS_BITCOIN_CONFIG_SHA256:?BVS_BITCOIN_CONFIG_SHA256 is required}
+      BVS_PHASE2_EVIDENCE_SHA256: ${BVS_PHASE2_EVIDENCE_SHA256:?BVS_PHASE2_EVIDENCE_SHA256 is required}
+      BVS_GATEWAY_REQUIREMENTS_SHA256: ${BVS_GATEWAY_REQUIREMENTS_SHA256:?BVS_GATEWAY_REQUIREMENTS_SHA256 is required}
+      BVS_PHASE04_APPROVED_PLAN_SHA256: ${BVS_PHASE04_APPROVED_PLAN_SHA256:-phase04-profile-not-enabled}
+    entrypoint: ["python", "-m", "bitcoin_village.bitcoin_gateway.service"]
+    command: ["adopt-actors"]
+    depends_on:
+      bitcoin-core:
+        condition: service_healthy
+      bitcoin-gateway-init:
+        condition: service_completed_successfully
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,uid=${BVS_UID:?BVS_UID is required},gid=${BVS_GID:?BVS_GID is required},mode=0700
+      - /run/secrets:rw,noexec,nosuid,nodev,uid=${BVS_UID:?BVS_UID is required},gid=${BVS_GID:?BVS_GID is required},mode=0700
+    volumes:
+      - type: volume
+        source: bitcoin_gateway_state
+        target: /var/lib/bitcoin-gateway
+        volume:
+          nocopy: true
+      - type: bind
+        source: ${BVS_SECRETS_DIRECTORY:?BVS_SECRETS_DIRECTORY is required}/bitcoin-gateway.env
+        target: /run/secrets/bitcoin-gateway.env
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${BVS_PHASE04_PRIVATE_DIRECTORY:-/phase04-profile-not-enabled}
+        target: /run/phase-04-private
+        read_only: false
+        bind:
+          create_host_path: false
+    networks:
+      bitcoin_rpc:
+        ipv4_address: 172.30.30.4
+    restart: "no"
+
 networks:
   bitcoin_rpc:
     internal: true

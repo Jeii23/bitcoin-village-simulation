@@ -18,6 +18,8 @@ secrets/
 .tools/
 runs/
 wallets/
+!scenarios/wallets/
+!scenarios/wallets/actor_wallet_isolation_v1.yaml
 bitcoin-data/
 core-data/
 snapshots/

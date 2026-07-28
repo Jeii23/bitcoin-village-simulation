@@ -8,6 +8,8 @@
 !scenarios/
 !scenarios/bootstrap/
 !scenarios/bootstrap/closed_supply_150m_v1.yaml
+!scenarios/wallets/
+!scenarios/wallets/actor_wallet_isolation_v1.yaml
 !src/
 !src/bitcoin_village/
 !src/bitcoin_village/**

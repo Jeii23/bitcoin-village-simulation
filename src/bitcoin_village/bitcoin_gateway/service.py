@@ -17,6 +17,16 @@ from typing import Mapping, Sequence
 
 from pydantic import ValidationError
 
+from bitcoin_village.bitcoin_gateway.actor_adoption import (
+    read_actor_adoption_manifest,
+    run_actor_adoption,
+)
+from bitcoin_village.bitcoin_gateway.actor_api import ActorGatewayApplication
+from bitcoin_village.bitcoin_gateway.actor_wallets import (
+    ActorWalletService,
+    actor_wallet_config_sha256,
+    load_actor_wallet_config,
+)
 from bitcoin_village.bitcoin_gateway.api import API_HOST, API_PORT, GatewayApplication, serve
 from bitcoin_village.bitcoin_gateway.auth import mint_bootstrap_authority
 from bitcoin_village.bitcoin_gateway.bootstrap import (
@@ -36,6 +46,13 @@ from bitcoin_village.bitcoin_gateway.schemas import (
     SourceIdentityV1,
 )
 from bitcoin_village.bitcoin_gateway.state import BootstrapStateStore
+from bitcoin_village.bitcoin_gateway.wallet_repository import (
+    ActorWalletRepository,
+    PHASE04_ADOPTION_MANIFEST,
+    PHASE04_CAPABILITY_BUNDLE,
+    PHASE04_DATABASE,
+    PHASE04_POLICY,
+)
 
 STATE_ROOT = Path("/var/lib/bitcoin-gateway")
 CREDENTIALS = Path("/run/secrets/bitcoin-gateway.env")
@@ -132,7 +149,80 @@ def command_serve(_arguments: argparse.Namespace) -> int:
     if not runtime_python_is_exact():
         raise GatewayError("core_version_mismatch")
     client, store = _dependencies()
-    serve(GatewayApplication(client, store))
+    actor_application = None
+    if PHASE04_DATABASE.exists() or PHASE04_ADOPTION_MANIFEST.exists():
+        config = load_actor_wallet_config(PHASE04_POLICY)
+        repository = ActorWalletRepository(PHASE04_DATABASE)
+        adoption = read_actor_adoption_manifest(PHASE04_ADOPTION_MANIFEST)
+        if (
+            adoption.manifest.config_sha256 != actor_wallet_config_sha256(config)
+            or repository.adoption_state().value != "ADOPTED"
+        ):
+            raise GatewayError("actor_adoption_invalid")
+        actor_service = ActorWalletService(client, repository, config)
+        actor_service.reconcile_runtime()
+        actor_application = ActorGatewayApplication(repository, actor_service)
+    serve(GatewayApplication(client, store, actor_application))
+    return 0
+
+
+def command_adopt_actors(_arguments: argparse.Namespace) -> int:
+    if not runtime_python_is_exact():
+        raise GatewayError("core_version_mismatch")
+    approved_plan_sha256 = os.environ.get("BVS_PHASE04_APPROVED_PLAN_SHA256", "")
+    root = _read_provisioning_root()
+    try:
+        config = load_actor_wallet_config(PHASE04_POLICY)
+        runtime = _runtime_from_environment(os.environ)
+        client, store = _dependencies()
+        result = run_actor_adoption(
+            client=client,
+            bootstrap_store=store,
+            repository=ActorWalletRepository(PHASE04_DATABASE),
+            config=config,
+            provisioning_root=bytes(root),
+            runtime=runtime,
+            approved_plan_sha256=approved_plan_sha256,
+            capability_bundle_path=PHASE04_CAPABILITY_BUNDLE,
+            adoption_manifest_path=PHASE04_ADOPTION_MANIFEST,
+        )
+        sys.stdout.write(
+            json.dumps(result, ensure_ascii=True, sort_keys=True, separators=(",", ":"))
+            + "\n"
+        )
+        return 0
+    finally:
+        for index in range(len(root)):
+            root[index] = 0
+        root.clear()
+
+
+def command_verify_actor_adoption(_arguments: argparse.Namespace) -> int:
+    config = load_actor_wallet_config(PHASE04_POLICY)
+    client, _store = _dependencies()
+    repository = ActorWalletRepository(PHASE04_DATABASE)
+    adoption = read_actor_adoption_manifest(PHASE04_ADOPTION_MANIFEST)
+    if (
+        adoption.manifest.config_sha256 != actor_wallet_config_sha256(config)
+        or repository.adoption_state().value != "ADOPTED"
+    ):
+        raise GatewayError("actor_adoption_invalid")
+    ActorWalletService(client, repository, config).reconcile_runtime()
+    result = {
+        "schema_version": "phase04-actor-adoption-verification-v1",
+        "status": "verified",
+        "manifest_hash": adoption.manifest_hash,
+        "actor_count": adoption.manifest.actor_count,
+        "wallet_count": adoption.manifest.wallet_count,
+        "bootstrap_outpoint_count": adoption.manifest.bootstrap_outpoint_count,
+        "actor_sats": adoption.manifest.actor_sats,
+        "final_height": adoption.manifest.final_height,
+        "chain_unchanged": adoption.manifest.chain_unchanged,
+    }
+    sys.stdout.write(
+        json.dumps(result, ensure_ascii=True, sort_keys=True, separators=(",", ":"))
+        + "\n"
+    )
     return 0
 
 
@@ -293,8 +383,10 @@ def build_parser() -> argparse.ArgumentParser:
         ("serve", command_serve),
         ("probe", command_probe),
         ("bootstrap", command_bootstrap),
+        ("adopt-actors", command_adopt_actors),
         ("restart-mocktime-target", command_restart_mocktime_target),
         ("verify-checkpoint", command_verify_checkpoint),
+        ("verify-actor-adoption", command_verify_actor_adoption),
         ("export-private-manifest", command_export_private_manifest),
     ):
         command = subparsers.add_parser(name)

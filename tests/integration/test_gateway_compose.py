@@ -27,6 +27,7 @@ def test_compose_has_exact_gateway_services_networks_volumes_and_mounts() -> Non
         "bitcoin-core-probe",
         "bitcoin-gateway-init",
         "bitcoin-gateway",
+        "bitcoin-gateway-adoption",
     }
     assert set(compose["networks"]) == {"bitcoin_rpc", "gateway_api"}
     assert set(compose["volumes"]) == {
@@ -38,6 +39,7 @@ def test_compose_has_exact_gateway_services_networks_volumes_and_mounts() -> Non
     core = services["bitcoin-core"]
     core_init = services["bitcoin-core-init"]
     gateway = services["bitcoin-gateway"]
+    adoption = services["bitcoin-gateway-adoption"]
     gateway_init = services["bitcoin-gateway-init"]
     assert set(core["networks"]) == {"bitcoin_rpc"}
     core_health = json.dumps(core["healthcheck"], sort_keys=True)
@@ -74,6 +76,13 @@ def test_compose_has_exact_gateway_services_networks_volumes_and_mounts() -> Non
     assert "phase03-provisioning-root.gpg" not in gateway_mounts
     assert "bitcoin-core-rpcauth.conf" in core_mounts
     assert "bitcoin-gateway.env" not in core_mounts
+    adoption_mounts = json.dumps(adoption["volumes"], sort_keys=True)
+    assert adoption["profiles"] == ["phase4-adoption"]
+    assert set(adoption["networks"]) == {"bitcoin_rpc"}
+    assert "gateway_api" not in adoption["networks"]
+    assert "/run/phase-04-private" in adoption_mounts
+    assert "/run/phase-04-private" not in gateway_mounts
+    assert "/run/phase-04-private" not in core_mounts
 
 
 @pytest.mark.phase3_docker

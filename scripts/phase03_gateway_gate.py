@@ -302,7 +302,11 @@ def _read_source_inventory(
         raise GateError("source_inventory_invalid") from None
     if (
         not isinstance(value, dict)
-        or value.get("schema_version") != "phase03-source-inventory-v1"
+        or value.get("schema_version")
+        not in {
+            "phase03-source-inventory-v1",
+            "phase04-source-inventory-v1",
+        }
         or value.get("source_tree_oid") != source_tree_oid
         or "sha256:" + hashlib.sha256(canonical).hexdigest() != expected_digest
     ):
@@ -539,6 +543,21 @@ def _compose_environment(
         ),
         "BVS_GATEWAY_REQUIREMENTS_SHA256": _sha256_file(
             REPOSITORY_ROOT / "requirements.gateway.lock"
+        ),
+        "BVS_PHASE04_APPROVED_PLAN_SHA256": _sha256_file(
+            REPOSITORY_ROOT
+            / "docs"
+            / "phases"
+            / "phase-04-actor-wallet-isolation.md"
+        ),
+        "BVS_PHASE04_PRIVATE_DIRECTORY": os.fspath(
+            (
+                REPOSITORY_ROOT
+                / ".tools"
+                / "phase-04"
+                / "private"
+                / "bvs-p4-test-phase3-compat"
+            ).resolve()
         ),
     }
     payload = "".join(f"{key}={value}\n" for key, value in values.items()).encode(
@@ -899,6 +918,13 @@ def _verify_image_payload(
                 "closed_supply_150m_v1.yaml"
             ),
         )
+        wallet_policy_files = _container_archive_files(
+            container,
+            (
+                "/opt/bitcoin-village/scenarios/wallets/"
+                "actor_wallet_isolation_v1.yaml"
+            ),
+        )
         requirement_files = _container_archive_files(
             container,
             "/opt/bitcoin-village/requirements.gateway.lock",
@@ -923,6 +949,13 @@ def _verify_image_payload(
                 / "scenarios"
                 / "bootstrap"
                 / "closed_supply_150m_v1.yaml",
+            ),
+            (
+                wallet_policy_files,
+                REPOSITORY_ROOT
+                / "scenarios"
+                / "wallets"
+                / "actor_wallet_isolation_v1.yaml",
             ),
             (
                 requirement_files,
@@ -959,7 +992,7 @@ def _verify_image_payload(
             if not installed.get(path):
                 raise GateError("gateway_image_dependency_mismatch")
         return {
-            "source_file_count": len(source_expected) + 2,
+            "source_file_count": len(source_expected) + 3,
             "source_files_match_export": True,
             "dependency_file_count": len(installed),
             "dependency_files_match_verified_wheels": True,
@@ -1107,7 +1140,7 @@ def _validate_rendered_compose(value: dict[str, object]) -> dict[str, object]:
     services = value.get("services")
     networks = value.get("networks")
     volumes = value.get("volumes")
-    expected_services = {
+    base_services = {
         "bitcoin-core-init",
         "bitcoin-core",
         "bitcoin-core-probe",
@@ -1116,7 +1149,11 @@ def _validate_rendered_compose(value: dict[str, object]) -> dict[str, object]:
     }
     if (
         not isinstance(services, dict)
-        or set(services) != expected_services
+        or frozenset(services)
+        not in {
+            frozenset(base_services),
+            frozenset(base_services | {"bitcoin-gateway-adoption"}),
+        }
         or not isinstance(networks, dict)
         or set(networks) != {"bitcoin_rpc", "gateway_api"}
         or not isinstance(volumes, dict)
@@ -1125,19 +1162,18 @@ def _validate_rendered_compose(value: dict[str, object]) -> dict[str, object]:
         raise GateError("compose_topology_invalid")
     core = services["bitcoin-core"]
     gateway = services["bitcoin-gateway"]
+    adoption = services.get("bitcoin-gateway-adoption")
     initializer = services["bitcoin-gateway-init"]
     core_initializer = services["bitcoin-core-init"]
     if not all(
         isinstance(item, dict)
         for item in (core, gateway, initializer, core_initializer)
-    ):
+    ) or adoption is not None and not isinstance(adoption, dict):
         raise GateError("compose_topology_invalid")
-    assert (
-        isinstance(core, dict)
-        and isinstance(gateway, dict)
-        and isinstance(initializer, dict)
-        and isinstance(core_initializer, dict)
-    )
+    assert isinstance(core, dict)
+    assert isinstance(gateway, dict)
+    assert isinstance(initializer, dict)
+    assert isinstance(core_initializer, dict)
     core_init_environment = core_initializer.get("environment")
     core_init_command = json.dumps(
         core_initializer.get("command"),
@@ -1154,6 +1190,8 @@ def _validate_rendered_compose(value: dict[str, object]) -> dict[str, object]:
         or "ports" in gateway
         or set(core.get("networks", {})) != {"bitcoin_rpc"}
         or set(gateway.get("networks", {})) != {"bitcoin_rpc", "gateway_api"}
+        or "/run/phase-04-private"
+        in json.dumps(gateway.get("volumes"), sort_keys=True)
         or initializer.get("network_mode") != "none"
         or str(gateway.get("user", "")).split(":", 1)[0] == "0"
         or gateway.get("read_only") is not True
@@ -1171,6 +1209,14 @@ def _validate_rendered_compose(value: dict[str, object]) -> dict[str, object]:
         or "getnetworkinfo" not in core_health
         or "listwallets" in core_health
         or "/usr/local/libexec/healthcheck.sh" in core_health
+    ):
+        raise GateError("compose_isolation_invalid")
+    if adoption is not None and (
+        "ports" in adoption
+        or set(adoption.get("networks", {})) != {"bitcoin_rpc"}
+        or adoption.get("profiles") != ["phase4-adoption"]
+        or "/run/phase-04-private"
+        not in json.dumps(adoption.get("volumes"), sort_keys=True)
     ):
         raise GateError("compose_isolation_invalid")
     serialized = json.dumps(value, sort_keys=True)

@@ -185,7 +185,7 @@ def test_gpg_passphrase_is_absent_from_argv_and_environment(
     assert captured["pass_fds"]
 
 
-def test_gateway_rpc_and_http_surfaces_are_closed_and_phase4_is_absent() -> None:
+def test_gateway_rpc_and_http_surfaces_are_closed_at_phase4() -> None:
     allowed = {operation.value for operation in CoreOperation}
     for forbidden in {
         "sendtoaddress",
@@ -206,18 +206,33 @@ def test_gateway_rpc_and_http_surfaces_are_closed_and_phase4_is_absent() -> None
         if "CoreRpcClient" in path.read_text(encoding="utf-8")
     }
     assert core_client_importers == {
+        "src/bitcoin_village/bitcoin_gateway/actor_adoption.py",
+        "src/bitcoin_village/bitcoin_gateway/actor_wallets.py",
         "src/bitcoin_village/bitcoin_gateway/api.py",
         "src/bitcoin_village/bitcoin_gateway/bootstrap.py",
         "src/bitcoin_village/bitcoin_gateway/core_rpc.py",
         "src/bitcoin_village/bitcoin_gateway/service.py",
     }
-    assert not (production / "phase4").exists()
-    assert not (production / "wallets").exists()
+    assert not (production / "events").exists()
+    assert not (production / "economy").exists()
     assert not (production / "agents").exists()
 
     api = (production / "bitcoin_gateway/api.py").read_text(encoding="utf-8")
     for forbidden in ("/rpc", "/debug", "/wallet", "do_CONNECT", "do_TRACE"):
         assert forbidden not in api
+    actor_api = (production / "bitcoin_gateway/actor_api.py").read_text(
+        encoding="utf-8"
+    )
+    for forbidden in (
+        "createpsbt",
+        "walletprocesspsbt",
+        "finalizepsbt",
+        "sendrawtransaction",
+        "generatetoaddress",
+        "/rpc",
+        "/debug",
+    ):
+        assert forbidden not in actor_api
 
 
 def test_compose_has_no_provisioning_mount_host_port_or_unreviewed_network() -> None:

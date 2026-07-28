@@ -52,7 +52,7 @@ def test_project_names_are_closed() -> None:
             gate.validate_project_name(value)
 
 
-def test_tracked_compose_preserves_phase2_and_adds_only_phase3_gateway_surface() -> None:
+def test_tracked_compose_preserves_phase2_and_adds_reviewed_gateway_surfaces() -> None:
     rendered = yaml.safe_load((ROOT / "compose.yaml").read_text(encoding="utf-8"))
     assert set(rendered["services"]) == {
         "bitcoin-core-init",
@@ -60,6 +60,7 @@ def test_tracked_compose_preserves_phase2_and_adds_only_phase3_gateway_surface()
         "bitcoin-core-probe",
         "bitcoin-gateway-init",
         "bitcoin-gateway",
+        "bitcoin-gateway-adoption",
     }
     assert set(rendered["networks"]) == {"bitcoin_rpc", "gateway_api"}
     assert set(rendered["volumes"]) == {
@@ -81,10 +82,15 @@ def test_tracked_compose_preserves_phase2_and_adds_only_phase3_gateway_surface()
     assert initializer["user"] == "0:0"
     assert "simulator" not in rendered["services"]
     gateway = rendered["services"]["bitcoin-gateway"]
+    adoption = rendered["services"]["bitcoin-gateway-adoption"]
     assert "ports" not in gateway
     assert gateway["read_only"] is True
     assert gateway["cap_drop"] == ["ALL"]
     assert set(gateway["networks"]) == {"bitcoin_rpc", "gateway_api"}
+    assert adoption["profiles"] == ["phase4-adoption"]
+    assert "ports" not in adoption
+    assert set(adoption["networks"]) == {"bitcoin_rpc"}
+    assert "gateway_api" not in adoption["networks"]
 
 
 def test_phase2_compose_environment_satisfies_all_phase3_interpolations(

@@ -16,6 +16,7 @@ from urllib.parse import quote
 
 from bitcoin_village.bitcoin_gateway.errors import GatewayError
 from bitcoin_village.bitcoin_gateway.keys import deterministic_wallet_name
+from bitcoin_village.bitcoin_gateway.wallet_schemas import ActorWalletRecordV1
 from bitcoin_village.security import load_bitcoin_gateway_credentials
 
 CORE_HOST: Final = "bitcoin-core"
@@ -23,6 +24,7 @@ CORE_PORT: Final = 18443
 MAX_RESPONSE_BYTES: Final = 8 * 1024 * 1024
 RPC_TIMEOUT_SECONDS: Final = 10.0
 _WALLET_NAME_RE = re.compile(r"^w_[0-9a-f]{24}$")
+_ACTOR_WALLET_NAME_RE = re.compile(r"^p4w_[0-9a-f]{32}$")
 
 
 class CoreOperation(StrEnum):
@@ -48,7 +50,11 @@ class CoreOperation(StrEnum):
     GET_ADDRESS_INFO = "getaddressinfo"
     GET_BALANCES = "getbalances"
     LIST_UNSPENT = "listunspent"
+    LIST_TRANSACTIONS = "listtransactions"
     GET_TRANSACTION = "gettransaction"
+    RESCAN_BLOCKCHAIN = "rescanblockchain"
+    LOCK_UNSPENT = "lockunspent"
+    LIST_LOCK_UNSPENT = "listlockunspent"
     WALLET_PASSPHRASE = "walletpassphrase"
     WALLET_LOCK = "walletlock"
     GET_DESCRIPTOR_INFO = "getdescriptorinfo"
@@ -63,6 +69,8 @@ class CoreOperation(StrEnum):
     DECODE_RAW_TRANSACTION = "decoderawtransaction"
     TEST_MEMPOOL_ACCEPT = "testmempoolaccept"
     SEND_RAW_TRANSACTION = "sendrawtransaction"
+    SYNC_WITH_VALIDATION_INTERFACE_QUEUE = "syncwithvalidationinterfacequeue"
+    GET_RAW_MEMPOOL = "getrawmempool"
 
 
 @dataclass(frozen=True, slots=True)
@@ -71,10 +79,16 @@ class _WalletEndpoint:
     internal_name: str
 
     def __post_init__(self) -> None:
-        if self.identity_id not in {
+        administrative = self.identity_id in {
             "technical_mining_v1",
             "government_treasury_v1",
-        } or not _WALLET_NAME_RE.fullmatch(self.internal_name):
+        } and _WALLET_NAME_RE.fullmatch(self.internal_name)
+        actor = (
+            re.fullmatch(r"actor:[a-z0-9][a-z0-9_-]*:wallet:[0-3]", self.identity_id)
+            is not None
+            and _ACTOR_WALLET_NAME_RE.fullmatch(self.internal_name) is not None
+        )
+        if not (administrative or actor):
             raise GatewayError("authorization_denied")
 
 
@@ -82,6 +96,19 @@ def wallet_endpoint(scenario_id: str, identity_id: str) -> _WalletEndpoint:
     return _WalletEndpoint(
         identity_id=identity_id,
         internal_name=deterministic_wallet_name(scenario_id, identity_id),
+    )
+
+
+def _actor_wallet_endpoint_from_record(
+    record: ActorWalletRecordV1,
+) -> _WalletEndpoint:
+    if not isinstance(record, ActorWalletRecordV1):
+        raise GatewayError("authorization_denied")
+    return _WalletEndpoint(
+        identity_id=(
+            f"actor:{record.actor_identifier}:wallet:{record.wallet_ordinal}"
+        ),
+        internal_name=record.core_wallet_name,
     )
 
 
@@ -156,11 +183,15 @@ class CoreRpcClient:
             CoreOperation.LIST_UNSPENT,
             CoreOperation.TEST_MEMPOOL_ACCEPT,
             CoreOperation.GENERATE_TO_ADDRESS,
+            CoreOperation.LIST_TRANSACTIONS,
+            CoreOperation.LIST_LOCK_UNSPENT,
         }
+        boolean_operations = {CoreOperation.LOCK_UNSPENT}
         null_operations = {
             CoreOperation.SET_MOCK_TIME,
             CoreOperation.WALLET_PASSPHRASE,
             CoreOperation.WALLET_LOCK,
+            CoreOperation.SYNC_WITH_VALIDATION_INTERFACE_QUEUE,
         }
         if operation is CoreOperation.GET_TX_OUT and result is None:
             return None
@@ -172,9 +203,17 @@ class CoreRpcClient:
             raise GatewayError("core_protocol_invalid")
         if operation in list_operations and not isinstance(result, list):
             raise GatewayError("core_protocol_invalid")
+        if operation in boolean_operations and not isinstance(result, bool):
+            raise GatewayError("core_protocol_invalid")
         if operation in null_operations and result is not None:
             raise GatewayError("core_protocol_invalid")
-        if operation not in integer_operations | string_operations | list_operations | null_operations:
+        if operation not in (
+            integer_operations
+            | string_operations
+            | list_operations
+            | boolean_operations
+            | null_operations
+        ):
             if not isinstance(result, dict):
                 raise GatewayError("core_protocol_invalid")
         return result
@@ -413,10 +452,23 @@ class CoreRpcClient:
         *,
         minimum_confirmations: int = 1,
         addresses: list[str] | None = None,
+        include_unsafe: bool = False,
     ) -> list[dict[str, object]]:
+        if (
+            not isinstance(minimum_confirmations, int)
+            or isinstance(minimum_confirmations, bool)
+            or not 0 <= minimum_confirmations <= 9_999_999
+            or not isinstance(include_unsafe, bool)
+        ):
+            raise GatewayError("core_protocol_invalid")
         result = self._execute(
             CoreOperation.LIST_UNSPENT,
-            [minimum_confirmations, 9_999_999, addresses or []],
+            [
+                minimum_confirmations,
+                9_999_999,
+                addresses or [],
+                include_unsafe,
+            ],
             wallet=wallet,
         )
         if not all(isinstance(item, dict) for item in result):
@@ -427,6 +479,104 @@ class CoreRpcClient:
         return dict(
             self._execute(CoreOperation.GET_TRANSACTION, [txid, True], wallet=wallet)
         )
+
+    def get_actor_transaction(
+        self, wallet: _WalletEndpoint, txid: str
+    ) -> dict[str, object]:
+        return dict(
+            self._execute(
+                CoreOperation.GET_TRANSACTION,
+                [txid, False, False],
+                wallet=wallet,
+            )
+        )
+
+    def list_transactions(self, wallet: _WalletEndpoint) -> list[dict[str, object]]:
+        result = self._execute(
+            CoreOperation.LIST_TRANSACTIONS,
+            ["*", 1024, 0, False],
+            wallet=wallet,
+        )
+        if not all(isinstance(item, dict) for item in result):
+            raise GatewayError("core_protocol_invalid")
+        return [dict(item) for item in result]
+
+    def rescan_blockchain(self, wallet: _WalletEndpoint) -> dict[str, object]:
+        return dict(
+            self._execute(
+                CoreOperation.RESCAN_BLOCKCHAIN,
+                [0, 102],
+                wallet=wallet,
+            )
+        )
+
+    def lock_unspent(
+        self,
+        wallet: _WalletEndpoint,
+        *,
+        unlock: bool,
+        outpoints: list[dict[str, object]],
+    ) -> None:
+        if (
+            not isinstance(unlock, bool)
+            or not 1 <= len(outpoints) <= 64
+            or any(set(item) != {"txid", "vout"} for item in outpoints)
+        ):
+            raise GatewayError("core_protocol_invalid")
+        parameters: list[object] = [unlock, outpoints]
+        if not unlock:
+            parameters.append(True)
+        if self._execute(
+            CoreOperation.LOCK_UNSPENT,
+            parameters,
+            wallet=wallet,
+        ) is not True:
+            raise GatewayError("core_protocol_invalid")
+
+    def list_lock_unspent(
+        self, wallet: _WalletEndpoint
+    ) -> list[dict[str, object]]:
+        result = self._execute(
+            CoreOperation.LIST_LOCK_UNSPENT,
+            [],
+            wallet=wallet,
+        )
+        if not all(
+            isinstance(item, dict) and set(item) == {"txid", "vout"}
+            for item in result
+        ):
+            raise GatewayError("core_protocol_invalid")
+        return [dict(item) for item in result]
+
+    def sync_with_validation_interface_queue(self) -> None:
+        self._execute(
+            CoreOperation.SYNC_WITH_VALIDATION_INTERFACE_QUEUE,
+            [],
+        )
+
+    def get_mempool_sequence(self) -> int:
+        result = self._execute(CoreOperation.GET_RAW_MEMPOOL, [False, True])
+        if not isinstance(result, dict) or set(result) != {
+            "txids",
+            "mempool_sequence",
+        }:
+            raise GatewayError("core_protocol_invalid")
+        txids = result.get("txids")
+        sequence = result.get("mempool_sequence")
+        if (
+            not isinstance(txids, list)
+            or any(
+                not isinstance(txid, str)
+                or len(txid) != 64
+                or any(character not in "0123456789abcdef" for character in txid)
+                for txid in txids
+            )
+            or not isinstance(sequence, int)
+            or isinstance(sequence, bool)
+            or not 0 <= sequence <= 0xFFFFFFFFFFFFFFFF
+        ):
+            raise GatewayError("core_protocol_invalid")
+        return sequence
 
     def unlock_wallet(
         self, wallet: _WalletEndpoint, passphrase: str, seconds: int = 5

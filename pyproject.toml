@@ -34,4 +34,5 @@ pythonpath = ["src"]
 markers = [
     "phase2_docker: requires the live approved Phase 2 Docker foundation",
     "phase3_docker: requires the live approved Phase 3 gateway/bootstrap foundation",
+    "phase4_docker: requires the live approved Phase 4 actor-wallet foundation",
 ]
