@@ -7,7 +7,8 @@
 - Phase 2 implementation: `APPROVED`; plan `APPROVED`
 - Phase 3 implementation: `APPROVED`; plan `APPROVED`
 - Phase 4 implementation: `APPROVED`; plan `APPROVED`
-- Current phase: Phase 5 — implementation `NOT_STARTED`; phase-specific plan `NOT_STARTED`
+- Current phase: Phase 5 — implementation `NOT_STARTED`; phase-specific plan `PLAN_READY_FOR_REVIEW`
+- Phase 6 — implementation `NOT_STARTED`; phase-specific plan `NOT_STARTED`
 
 ## Research objective
 
@@ -27,7 +28,9 @@ Phase 2 adds only the approved Dockerized Bitcoin Core 30.3 regtest foundation: 
 
 Phase 3 implements the approved internal Python 3.12.13 gateway and deterministic closed-supply bootstrap. It creates only encrypted technical-mining and government-treasury administrative wallets, derives sixty final actor destinations transiently from fifteen isolated actor roots, pays them directly in one exact distribution transaction, and seals a private checkpoint at height 102 with `150,000,000` economic sats and behavioral measurement starting at height 103. The ordinary checkpoint surface remains aggregate/read-only, the provisioning root is never mounted, and no actor descriptor is imported into an administrative wallet. Phase 3 is `APPROVED`.
 
-Phase 4 implements the approved actor-wallet isolation boundary without changing that checkpoint. Fifteen deterministic bearer capabilities authorize fifteen encrypted, normally locked default P2WPKH descriptor wallets; each wallet adopts only its actor's four existing outputs. Actor identity comes only from the authenticated capability. The gateway adds neutral wallet, balance, UTXO, history, address, additional-wallet, and exact reservation operations with strict ownership, idempotency, stable unlocked-plus-locked snapshots, persistent Core locks, and no input recommendation or automatic transaction behavior. Phase 4 is `APPROVED`. Phase 5 planning and implementation, and every simulator, LLM, economy, cognition, government, evaluator, administrator, signing, transaction, and experiment runtime remain unimplemented.
+Phase 4 implements the approved actor-wallet isolation boundary without changing that checkpoint. Fifteen deterministic bearer capabilities authorize fifteen encrypted, normally locked default P2WPKH descriptor wallets; each wallet adopts only its actor's four existing outputs. Actor identity comes only from the authenticated capability. The gateway adds neutral wallet, balance, UTXO, history, address, additional-wallet, and exact reservation operations with strict ownership, idempotency, stable unlocked-plus-locked snapshots, persistent Core locks, and no input recommendation or automatic transaction behavior. Phase 4 is `APPROVED`. Phase 5 implementation, and every simulator, LLM, economy, cognition, government, evaluator, administrator, signing, transaction, and experiment runtime remain unimplemented.
+
+The Phase 5-specific event-engine and persistence plan is `PLAN_READY_FOR_REVIEW`. It freezes coordinator-derived command authority, a closed synthetic event/projection registry, deterministic clock and HMAC randomness, immutable run-creation versus current schema identities, a separately owned SQLite repository, non-circular receipt/terminal hashing, atomic event/observation/visibility/evidence/outbox commits, append-only JSONL, exact migration sidecar publication, snapshots, replay, sequence-aware causality, neutral wallet-container references, and complete Phase 4 isolation. Phase 5 implementation remains `NOT_STARTED`; Phase 6 plan and implementation remain `NOT_STARTED`.
 
 ## Locked baseline research controls
 
@@ -62,6 +65,7 @@ The future private researcher administrator is omniscient over non-secret world,
 | `docs/evidence/phase-03.md` | Phase 3 implementation, reproducibility, bootstrap, recovery, security, and validation evidence. |
 | `docs/phases/phase-04-actor-wallet-isolation.md` | Approved Phase 4 actor-wallet isolation plan. |
 | `docs/evidence/phase-04.md` | Phase 4 source, build, adoption, isolation, recovery, security, and validation evidence. |
+| `docs/phases/phase-05-event-engine-persistence.md` | Phase 5 event-engine and persistence plan ready for independent review. |
 | `scenarios/profiles/` | Versioned public, research, and private non-secret policy profiles. |
 | `requirements.in` | Direct runtime and development dependency inputs. |
 | `requirements.lock` | Exact Python 3.12 Phase 1 dependency lock. |
@@ -81,7 +85,7 @@ Execute exactly one phase from `IMPLEMENTATION_PHASES.md` per run. Each phase mu
 7. stop implementation at `READY_FOR_REVIEW`; and
 8. wait for explicit implementation approval before preparing the next phase.
 
-Phase 0 is grandfathered because it was implemented before the phase-specific planning requirement. An agent must never self-approve a plan or implementation phase. Phase 0 and the Phase 1–4 plans and implementations are `APPROVED`. Phase 5 plan and implementation are `NOT_STARTED`.
+Phase 0 is grandfathered because it was implemented before the phase-specific planning requirement. An agent must never self-approve a plan or implementation phase. Phase 0 and the Phase 1–4 plans and implementations are `APPROVED`. The Phase 5 plan is `PLAN_READY_FOR_REVIEW`; Phase 5 implementation is `NOT_STARTED`. Phase 6 plan and implementation are `NOT_STARTED`.
 
 ## Phase 1 security and configuration surface
 

@@ -2,7 +2,7 @@
 
 - Plan status: APPROVED by implementation request on 2026-07-16
 - Completed implementation phases: Phase 0 — APPROVED; Phase 1 — APPROVED; Phase 2 — APPROVED; Phase 3 — APPROVED; Phase 4 — APPROVED
-- Current planning phase: Phase 5 — NOT_STARTED; implementation NOT_STARTED
+- Current planning phase: Phase 5 — PLAN_READY_FOR_REVIEW; implementation NOT_STARTED
 Canonical owner: bitcoin-village-simulation/
 
 This is the canonical architecture and implementation plan. The root BITCOIN_VILLAGE_SIMULATION_PLAN.md is only a pointer to this file.
@@ -1131,14 +1131,14 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 
 - Objective: implement the deterministic event/persistence substrate and actor-visibility evidence needed by later cognitive records without implementing cognition early.
 - Files: domain/event and observation types, engine, migrations, visibility/evidence repositories, outbox, and JSONL writer.
-- Schemas: EventV1, ActorObservationV1, VisibilityGrantV1, EvidenceReferenceV1, and generic typed causal/correlation links.
-- Tasks: simulation clock, HMAC randomness, transactions, idempotency, actor-specific observation projections, immutable source identifiers, temporal visibility checks, and generic evidence-link integrity.
-- Tests: ordering, crash recovery, hash chain, actor observation timing, invisible/future reference rejection, link-type constraints, evidence-cycle rejection, and migration upgrade/downgrade.
-- Invariants: one writer; state/event/observation commit atomically; an observation records what a principal could see and never promotes a claim to truth.
+- Schemas: exact closed `EngineStateV1`, `SequenceHeadV1`, batch/command/request/receipt models, `CommitReceiptTerminalProjectionV1`, `EventV1`, `ActorObservationV1`, `VisibilityGrantV1`, `EvidenceReferenceV1`, and typed causal/correlation links.
+- Tasks: simulation clock; named HMAC randomness and fixed-batch principal rank; engine-derived command IDs and ordinals; a closed minimal event/payload/projection registry; immutable run-creation versus current schema identities; one-pass non-circular repository terminals; actor-specific observations; immutable sources; temporal visibility; causal ordering by time plus sequence; exact identifiers; transactional outbox/JSONL; main-file-only migration publication with strict WAL/SHM generation handling; and neutral `wallet_container_ref` compatibility without a Phase 4 adapter.
+- Tests: shuffled/reversed/concurrent ordering, forged/duplicate/missing/late/conflicting commands, multi-command principals and multi-event commands, exact registry schemas/allowlists, all identifier vectors, terminal recomputation/mismatch/idempotency, same-time causal ordering, visibility/evidence boundaries, crash recovery, hash chains, source/candidate WAL and stale-sidecar migration cases, immutable historical anchors, and migration upgrade/downgrade.
+- Invariants: one writer; callers control no authoritative ID or ordering value; state/event/observation/receipt/outbox commit atomically; the receipt terminal is non-circular; creation identities and historical anchors never change; an observation records only what a principal could see; a claim/link remains an assertion rather than truth; a wallet-container ID asserts no wallet fact.
 - Acceptance: replayed deterministic event/observation fixture hash with identical visibility and reference validation.
-- Evidence: schema/migration hashes, deterministic fixture hashes, visibility matrix, invalid-reference cases, and proof no memory, belief, LLM, or Phase 12 repository was implemented.
+- Evidence: exact schema/registry/identifier/migration hashes, creation/current identity pairs, command/ordering/terminal vectors, deterministic fixture hashes, visibility matrix, invalid-reference and same-time-causal cases, sidecar/crash matrix, immutable-anchor proof, and proof no Phase 4 adapter, memory, belief, LLM, or Phase 12 repository was implemented.
 - Recovery: migration backup and downgrade.
-- Status: NOT_STARTED; phase-specific plan NOT_STARTED.
+- Status: PLAN_READY_FOR_REVIEW in `docs/phases/phase-05-event-engine-persistence.md`; implementation NOT_STARTED.
 
 ### Phase 6 — Minimal economy kernel
 
@@ -1149,7 +1149,7 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - Invariants: no negative stock/capacity; Bitcoin is the only settlement.
 - Acceptance: deterministic scripted economic day.
 - Recovery: reset run DB.
-- Status: READY_FOR_REVIEW.
+- Status: NOT_STARTED; phase-specific plan NOT_STARTED; implementation NOT_STARTED.
 
 ### Phase 7 — PSBT, signing, broadcast, mempool, and mining
 
@@ -1429,7 +1429,9 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - Phase 3 implementation: APPROVED.
 - Phase 4 plan: APPROVED.
 - Phase 4 implementation: APPROVED.
-- Phase 5 plan: NOT_STARTED.
+- Phase 5 plan: PLAN_READY_FOR_REVIEW.
 - Phase 5 implementation: NOT_STARTED.
+- Phase 6 plan: NOT_STARTED.
+- Phase 6 implementation: NOT_STARTED.
 - Not implemented: simulator runtime and all Phase 5–23 behavior.
-- Next action: prepare the Phase 5-specific plan in a planning-only run; do not implement Phase 5.
+- Next action: independently review the Phase 5-specific plan; do not implement Phase 5 before explicit plan approval.

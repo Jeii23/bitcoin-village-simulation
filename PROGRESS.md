@@ -12,7 +12,8 @@ Last updated: 2026-07-28
 - Phase 2 implementation: `APPROVED`; plan `APPROVED`
 - Phase 3 implementation: `APPROVED`; plan `APPROVED`
 - Phase 4 implementation: `APPROVED`; plan `APPROVED`
-- Phase 5 implementation: `NOT_STARTED`; phase-specific plan `NOT_STARTED`
+- Phase 5 implementation: `NOT_STARTED`; phase-specific plan `PLAN_READY_FOR_REVIEW`
+- Phase 6 implementation: `NOT_STARTED`; phase-specific plan `NOT_STARTED`
 - Runtime implementation: Phase 1 security/configuration, the isolated Phase 2 Bitcoin Core foundation, the Phase 3 internal gateway/deterministic bootstrap, and the Phase 4 actor capability/wallet-isolation boundary; no simulator runtime
 - Review rule: phase-specific plan approval and preceding-phase approval are both required; exactly one implementation phase per run; never self-approve
 
@@ -27,8 +28,8 @@ Phase 0 created the independent project boundary, canonical documentation, depen
 | 2 | Dockerized Bitcoin Core 30.3 | `APPROVED` — plan `APPROVED` |
 | 3 | Bitcoin gateway and deterministic bootstrap | `APPROVED` — plan `APPROVED` |
 | 4 | Actor wallet isolation | `APPROVED` — plan `APPROVED` |
-| 5 | Event engine and persistence | `NOT_STARTED` — plan `NOT_STARTED` |
-| 6 | Minimal economy kernel | `PENDING` |
+| 5 | Event engine and persistence | `NOT_STARTED` — plan `PLAN_READY_FOR_REVIEW` |
+| 6 | Minimal economy kernel | `NOT_STARTED` — plan `NOT_STARTED` |
 | 7 | PSBT, signing, broadcast, mempool, and mining | `PENDING` |
 | 8 | Scripted vertical-slice E2E | `PENDING` |
 | 9 | OpenRouter adapter and action schemas | `PENDING` |
@@ -397,3 +398,23 @@ Independent review also identified two non-blocking future integration constrain
 2. Before Phase 7 exposes behavioral transaction decisions, `receive_count`, `spend_count`, `first_block_height`, and `last_block_height` must be derived or updated from factual chain history rather than remaining fixed at Phase 4 adoption/address-creation values.
 
 This approval synchronization is documentation-only. It does not alter the approved Phase 4 runtime, the Phase 3 checkpoint, Core wallets, addresses, UTXOs, reservations, locks, or the blockchain; it does not plan or implement Phase 7. Phase 5 plan and implementation remain `NOT_STARTED`.
+
+## 2026-07-28 — Phase 5 event-engine and persistence plan prepared
+
+Created `docs/phases/phase-05-event-engine-persistence.md` as the planning-only Phase 5 specification. It freezes the deterministic simulation clock, HMAC-SHA256 randomness, capability-independent principal and immutable source identifiers, the separate SQLAlchemy/Alembic SQLite repository, exact event/observation/visibility/evidence/link schemas, one-writer atomic commits, transactional outbox and append-only JSONL, logical snapshots, migration/replay recovery, read-only research projections, tests, evidence, and completion criteria.
+
+The plan keeps the Phase 4 gateway repository separately owned and forbids reading, mounting, attaching, migrating, or copying it. Phase 3 bootstrap and Phase 4 adoption remain distinct non-behavioral prehistory anchors. No raw capability or capability-derived secret may enter Phase 5 persistence or outputs, and no Phase 4 wallet, address, UTXO, reservation, Core lock, or blockchain state may change.
+
+The Phase 5 plan is `PLAN_READY_FOR_REVIEW`; Phase 5 implementation remains `NOT_STARTED`. This planning run adds no dependency, migration, database, source, test, runtime artifact, Docker resource, Core operation, Bitcoin transaction, economy, LLM, cognition, government, evaluator, administrator, Phase 6 plan, or later-phase implementation. The plan and this minimal status synchronization remain uncommitted for independent review.
+
+## 2026-07-28 — Phase 5 restricted determinism, migration, registry, and terminal-hash corrections
+
+Corrected only the still-unapproved Phase 5 planning contract. `CommitReceiptTerminalProjectionV1` now includes every immutable receipt field except the redundant `repository_terminal_after` copy, so the logical repository terminal is computed in one pass and the final receipt/head copies are stored atomically without a hash fixed point. Receipt/request/event/outbox/snapshot identities cannot feed the resulting terminal back into its own input, and exact recomputation, mutation, mismatch, and idempotent-replay tests are mandatory.
+
+The plan now separates immutable `run_creation_schema_revision` and `run_creation_migration_manifest_sha256` from mutable reviewed `current_schema_revision` and `current_schema_manifest_sha256`. Historical event/JSONL anchors and identifiers remain bound to creation identity. Migration publication is fixed to checkpoint source and candidate WAL state into their own main files, publish only a sidecar-free candidate main, reject stale destination WAL/SHM, validate database generations around the atomic replacement, and exercise every checkpoint/publication crash boundary without mixing generations.
+
+Only the engine coordinator may derive batches, command IDs, expected-set identities, per-principal command ordinals, seeded ranks, requests, and event intents; only the writer assigns insertion ordinals after complete ordering. The migration-owned Phase 5 registries are closed to seven minimal synthetic substrate events and six commands with exact payloads, state transitions, projections, visibility, evidence/link permissions, and recovery semantics. Every identifier now has a full prefix/domain/canonical-model/exclusion contract, observations bind their grant and complete content, same-time causal order uses sequence as a tie-breaker, actor links remain assertions rather than truth, and `wallet_container_ref` no longer claims to identify a time-specific wallet fact.
+
+Planning-only validation retained branch `main` at committed HEAD `076bdb0b5a88c7a94d860be066aa92ad04b72e49` and tree `7c434abbd79e47fb05064f1229124ef54b18c2d6`, with `origin/main` still `75fd82c2f3dc47958a13b1d81cacacab3c25b5b7`. The required status, whitespace, name-status, complete diff, cached diff, and tracked-file inventory commands were run and inspected. The index is empty, and the only uncommitted paths are `IMPLEMENTATION_PHASES.md`, `PROGRESS.md`, `README.md`, and `docs/phases/phase-05-event-engine-persistence.md`.
+
+Phase 4 plan and implementation remain `APPROVED`. The Phase 5 plan remains `PLAN_READY_FOR_REVIEW`; Phase 5 implementation remains `NOT_STARTED`. Phase 6 plan and implementation remain `NOT_STARTED`. These corrections create no dependency, source, test, migration, fixture, database, JSONL, snapshot, replay candidate, run artifact, Docker/Core/wallet state, stage, commit, or push.
