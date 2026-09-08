@@ -1,6 +1,6 @@
 # Phase 5 Plan — Event Engine and Persistence
 
-- Plan status: `PLAN_READY_FOR_REVIEW`
+- Plan status: `APPROVED`
 - Implementation status: `NOT_STARTED`
 - Planning date: `2026-07-28`
 - Planning base: `076bdb0b5a88c7a94d860be066aa92ad04b72e49`
@@ -13,7 +13,8 @@
 - Canonical architecture: `IMPLEMENTATION_PHASES.md`
 - Approved cognitive architecture: `docs/architecture/agent-cognitive-architecture.md`
 - Baseline runtime: CPython `3.12.13`; Bitcoin Core `30.3` regtest remains outside the Phase 5 write boundary
-- Review gate: this plan requires explicit approval before Phase 5 implementation may begin
+- Review gate: the user explicitly approved this complete amended plan on `2026-09-08` after independent external review; implementation must stop at `READY_FOR_REVIEW`
+- Amendment base: `1d030e7bd8702b11069bfb9847c43d349c85c32d` (`2026-09-08`); the complete amendment completed independent external review, including recalculation of randomness known-answer vectors, and received explicit user plan approval; implementation is not approved
 
 ## 1. Normative terminology
 
@@ -28,7 +29,7 @@ Implement the deterministic event and persistence substrate required by later ec
 The Phase 5 substrate must provide:
 
 - one authoritative deterministic simulation clock;
-- domain-separated HMAC-SHA256 randomness;
+- domain-separated HMAC-SHA256 randomness with execution provenance separated from matched experimental contexts;
 - a separately owned SQLite repository with reviewed SQLAlchemy models and Alembic migrations;
 - append-only authoritative events;
 - actor-specific immutable observations;
@@ -163,6 +164,8 @@ wallet_container_ref = "wallet_container_hmac256:" + LOWERHEX(
 ```
 
 `wallet_container_ref` identifies only the capability-independent principal-plus-wallet-ordinal container. It contains no time coordinate and is not evidence that a balance, UTXO, address, reservation, Core lock, Bitcoin transaction, or any other wallet fact existed. The private adapter may eventually map that reference to a Phase 4 wallet handle, but the capability, capability fingerprint, Core name, passphrase, descriptor, private key, and capability-derived secret never cross the adapter.
+
+The reference and principal identity contain no wallet-policy discriminator such as `core`, `sparrow`, or `manual`. Their bytes may differ between treatment executions because they remain run-scoped authoritative identities; this does not encode or assert a wallet implementation. Future economic/payment intent, assigned wallet-control policy, wallet-specific adapter, normalized result evidence, and the Bitcoin Core 30.3 regtest node remain distinct layers, as recorded in roadmap Section 10. A separately reviewed phase must version and record per-actor wallet-stack assignments as treatments and retain wallet-specific raw/provenance evidence. Phase 5 introduces no assignment mechanism, policy registry, adapter, actor-visible implementation label, or Phase 4 query or ownership change.
 
 A future wallet fact requires its own separately reviewed authoritative event, actor observation or immutable source record with an immutable ID, content hash, simulation time and sequence, visibility rule, and provenance. Phase 5 creates no Phase 4 adapter, wallet table, wallet event, wallet observation, or wallet fact.
 
@@ -304,7 +307,11 @@ Clock rules:
 8. wall-clock time, process start time, filesystem time, and SQL default timestamps are absent from authoritative tables and hashes; and
 9. operational diagnostics may use wall time only outside deterministic database, JSONL, snapshot, replay, and comparison surfaces.
 
-## 11. Run identity, HMAC randomness, and identifiers
+## 11. Execution identity, experimental contexts, HMAC randomness, and identifiers
+
+The previous derivation seeded `run_randomness_key` with `run_id_digest`, which includes `configuration_sha256`. Treatment changes therefore changed supposedly shared random draws. Run-derived `principal_id` and `schedule_id` in draw coordinates, and a principal-ID rank tie-breaker, introduced further treatment dependence. This supported deterministic independent runs but could confound a matched treatment comparison with a different exogenous realization.
+
+The amended policy is `phase05-hmac-sha256-v2`. The exact execution still binds complete provenance; experimental contexts are separate non-authorizing values. No Phase 5 runtime or persisted V1 run exists to migrate. Existing Phase 1–4 identities and evidence are unchanged. Equal exogenous draws are a deterministic substrate property, not proof of statistical identification or equal endogenous behavior.
 
 ### 11.1 Master-seed commitment and run identity
 
@@ -339,7 +346,7 @@ run_id = "run_sha256:" + LOWERHEX(run_id_digest)
 | `schema_version` | literal `simulation-run-input-v1` |
 | `scenario_schema_id` | literal `phase05-deterministic-fixture-v1` in the Phase 5 fixture |
 | `scenario_sha256` | canonical fixture-input hash |
-| `configuration_sha256` | canonical non-secret configuration hash |
+| `configuration_sha256` | complete canonical non-secret configuration hash, including the treatment definition below |
 | `source_tree_sha256` | immutable implementation source-tree identity |
 | `dependency_lock_sha256` | exact dependency-lock hash |
 | `phase3_prehistory_source_id` | immutable Phase 3 checkpoint source |
@@ -350,7 +357,10 @@ run_id = "run_sha256:" + LOWERHEX(run_id_digest)
 | `behavioral_measurement_start_height` | literal `103` |
 | `epoch_time_us` | approved Phase 3 final mock time multiplied by `1_000_000` |
 | `clock_policy_id` | literal `phase05-simulation-clock-v1` |
-| `randomness_policy_id` | literal `phase05-hmac-sha256-v1` |
+| `randomness_policy_id` | literal `phase05-hmac-sha256-v2` |
+| `matched_scenario_id` | Section 11.2 scenario/block identity |
+| `exogenous_randomness_context_id` | Section 11.2 seed/scenario/policy context identity |
+| `treatment_id` | Section 11.2 exact treatment-definition identity |
 | `canonicalization_policy_id` | literal `canonical_json_nfc_ascii_sorted_v1` |
 | `event_registry_sha256` | closed Section 12.3 event-registry hash |
 | `projection_registry_sha256` | closed Section 12.3 projection-registry hash |
@@ -365,7 +375,39 @@ The separate `current_schema_revision` and `current_schema_manifest_sha256` desc
 
 Same seed plus byte-identical `SimulationRunInputV1` produces the same run ID. A different seed produces a different commitment and run ID. An existing run directory with the same ID must verify exactly; it is never silently overwritten. `SimulationRunInputV1` contains no raw seed, current mutable schema identity, capability, capability fingerprint, or capability-derived material.
 
-### 11.2 Run keys and named randomness
+### 11.2 Experimental contexts and named randomness
+
+#### Exact typed inputs and identity boundaries
+
+The following strict frozen models use Section 9 canonical JSON. All fields shown are required; no free-form configuration dictionary or runtime extension is introduced.
+
+| Model | Exact fields |
+| --- | --- |
+| `Phase05ExogenousScenarioV1` | `schema_version="phase05-exogenous-scenario-v1"`, `epoch_time_us`, `clock_policy_id="phase05-simulation-clock-v1"`, `phase_id="phase05_fixture"`, `phase_ordinal=5`, `actor_ordinals=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]` |
+| `MatchedScenarioInputV1` | `schema_version="matched-scenario-input-v1"`, `scenario: Phase05ExogenousScenarioV1`, `block_ordinal` (integer `0..2^63-1`, explicitly selected by the researcher) |
+| `ExogenousRandomnessContextV1` | `schema_version="exogenous-randomness-context-v1"`, `matched_scenario_id`, `master_seed_commitment`, `randomness_policy_id="phase05-hmac-sha256-v2"` |
+| `TreatmentIdentityInputV1` | `schema_version="treatment-identity-input-v1"`, `treatment_schema_id="phase05-synthetic-treatment-v1"`, `condition_ordinal` (integer `0..65535`) |
+| `Phase05ConfigurationInputV1` | `schema_version="phase05-configuration-input-v1"`, `base_configuration_sha256` (SHA-256 of the complete canonical Phase 1 non-secret configuration), `treatment: TreatmentIdentityInputV1` |
+| `TreatmentRandomnessContextV1` | `schema_version="treatment-randomness-context-v1"`, `exogenous_randomness_context_id`, `treatment_id` |
+
+`configuration_sha256 = "sha256:" + LOWERHEX(SHA256(canonical_json(Phase05ConfigurationInputV1)))`. The wrapper retains the complete existing configuration commitment without modifying a Phase 1 schema. The synthetic condition is only a non-behavioral fixture label used to test identity/randomness separation; it enables no wallet, cognition, or economy behavior. The complete fixture input remains separately committed by `scenario_sha256` and must contain the same matched-scenario and treatment inputs. All redundant definitions, epoch/clock values, hashes, and seed commitments must agree before initialization.
+
+Using Section 11.3's `content_identifier` function, the exact context identifiers are:
+
+| Identifier | Prefix | Domain | Complete canonical input |
+| --- | --- | --- | --- |
+| `matched_scenario_id` | `matched_scenario_sha256:` | `bvs-phase05-matched-scenario-id-v1` | `MatchedScenarioInputV1` |
+| `exogenous_randomness_context_id` | `exogenous_context_sha256:` | `bvs-phase05-exogenous-context-id-v1` | `ExogenousRandomnessContextV1` |
+| `treatment_id` | `treatment_sha256:` | `bvs-phase05-treatment-id-v1` | `TreatmentIdentityInputV1` |
+| `treatment_randomness_context_id` | `treatment_context_sha256:` | `bvs-phase05-treatment-context-id-v1` | `TreatmentRandomnessContextV1` |
+
+The scenario/block identity excludes the seed, treatment, complete configuration/fixture hash, execution/run/principal/record IDs, source/dependency/schema/registry provenance, and Phase 3/4 record identities. It includes only the typed exogenous scenario and explicit block ordinal. The exogenous context adds the experimental seed commitment and randomness policy, still excluding treatment and execution provenance. The treatment identity includes only the explicit intervention definition, excluding the scenario/block, seed, run, source, dependencies, and authoritative record IDs. Future treatment schemas must bind the complete intervention, including versioned wallet-stack/population assignment or cognitive flags where relevant; Phase 5 defines none of those future schemas.
+
+`run_id` retains every original complete run input and adds the three context IDs in Section 11.1. It thus binds treatment, matched context, configuration, source, dependencies, registries, and creation provenance. A treatment change produces a distinct execution, principal IDs, schedule IDs, and chains, even when exogenous draws match. Replay of identical full inputs retains the same run ID. For independent unpaired runs the researcher supplies a fresh seed or explicitly distinct block ordinal; there is no implicit block selection from treatment, wall time, run ID, or invocation count.
+
+These context IDs are commitments, never runtime principals, capabilities, event/source IDs, or authorization to join records across runs. Within each run, the engine verifies a bijection between `PrincipalV1` records and the fixed semantic slots `(engine,0)` and `(actor,0..14)`. No globally shared actor ID is created. Later phases must separately review typed exogenous scenario parameters, process classification, and semantic coordinate mappings before adding shocks, initialization processes, or wallet assignments. Hashing the whole treatment-bearing scenario/configuration into the exogenous definition is forbidden.
+
+#### Domain-separated keys and draw messages
 
 ```text
 run_identity_key = HMAC-SHA256(
@@ -375,15 +417,36 @@ run_identity_key = HMAC-SHA256(
             || run_id_digest
 )
 
-run_randomness_key = HMAC-SHA256(
+exogenous_randomness_key = HMAC-SHA256(
     key=master_seed_32,
-    message=ASCII("bvs-phase05-run-randomness-key-v1")
+    message=ASCII("bvs-phase05-exogenous-randomness-key-v1")
             || NUL
-            || run_id_digest
+            || RAW_DIGEST(exogenous_randomness_context_id)
 )
 
-random_message =
-    ASCII("bvs-phase05-random-draw-v1")
+treatment_randomness_key = HMAC-SHA256(
+    key=master_seed_32,
+    message=ASCII("bvs-phase05-treatment-randomness-key-v1")
+            || NUL
+            || RAW_DIGEST(treatment_randomness_context_id)
+)
+
+exogenous_random_message =
+    ASCII("bvs-phase05-exogenous-random-draw-v1")
+    || NUL
+    || LP(ASCII(domain))
+    || U64_BE(simulation_time_us)
+    || U32_BE(day)
+    || U16_BE(phase_ordinal)
+    || U32_BE(round)
+    || U64_BE(tick)
+    || U32_BE(schedule_slot)
+    || LP(ASCII(entity_kind))
+    || U16_BE(entity_ordinal)
+    || U32_BE(draw_index)
+
+treatment_random_message =
+    ASCII("bvs-phase05-treatment-random-draw-v1")
     || NUL
     || LP(ASCII(domain))
     || U64_BE(simulation_time_us)
@@ -395,15 +458,23 @@ random_message =
     || LP(UTF8_NFC(decision_id))
     || U32_BE(draw_index)
 
-random_output_32 = HMAC-SHA256(
-    key=run_randomness_key,
-    message=random_message
-)
+exogenous_output_32 = HMAC-SHA256(exogenous_randomness_key, exogenous_random_message)
+treatment_output_32 = HMAC-SHA256(treatment_randomness_key, treatment_random_message)
 ```
 
-Every domain is a reviewed ASCII identifier and includes its owning phase. The full coordinates and lowercase 64-hex output are stored in the event's `DeterministicRandomDrawV1`; keys and seed are not.
+The closed classification is exactly `phase05_principal_rank_v1 → exogenous` and `phase05_synthetic_occurrence_v1 → treatment_specific`. It is fixed by this randomness policy, never selected by a producer or treatment. The event registry retains one synthetic occurrence draw; classifying it as treatment-specific preserves its intentionally command-dependent behavior. It is not an economic shock or a matchable world process. No new event, process registry/table, or plugin API is added.
 
-For a uniform integer in `[0, upper_bound)`, interpret the output as a big-endian unsigned 256-bit integer, accept only values below `2^256 - (2^256 mod upper_bound)`, and increment `draw_index` on rejection. Modulo reduction without rejection is forbidden.
+`ExogenousRandomCoordinatesV1` contains exactly `schema_version="exogenous-random-coordinates-v1"`, `simulation_time_us`, `day`, `phase_ordinal`, `round`, `tick`, `schedule_slot`, `entity_kind`, `entity_ordinal`, and `draw_index`, with the integer bounds of Sections 9–10; `schedule_slot` and `draw_index` are unsigned 32-bit. Entity kind/ordinal must match the semantic slots above. `TreatmentRandomCoordinatesV1` contains exactly `schema_version="treatment-random-coordinates-v1"`, `simulation_time_us`, `day`, `phase_ordinal`, `round`, `tick`, `entity_id`, `decision_id`, and `draw_index`. In the sole synthetic treatment process, those IDs are the subject principal and owning command, respectively. Schema-version literals are validated and select the message layout; they are not additional message bytes. Every domain is exact ASCII and includes its owning phase.
+
+Exogenous coordinates come from the frozen experimental schedule, independently of treatment-specific submissions or authoritative IDs. In this synthetic fixture they match the engine's frozen `BatchCoordinatesV1` and `schedule_slot`. Future matchable processes must use stable scenario entity/process slots and lifecycle coordinates whose allocation is treatment-independent; an endogenous event count, decision count, global tick, or compacted schedule slot that diverges with treatment cannot silently serve as that experimental coordinate. An absent actor/action does not renumber remaining slots. Matching guarantees the same raw draw at the same registered semantic coordinate, including any process-specific fixed interpretation inputs. It does not promise the same set of consumed draws, state trajectories, model outputs, or outcomes after interventions. A future incompatible mapping or changed interpretation must be recorded and reviewed, never disguised as a matched process.
+
+Full context IDs, class, domain, typed coordinates, and lowercase 64-hex outputs are recorded in `DeterministicRandomDrawV1`; principal ranks retain their existing schedule records. No key or seed is persisted. The authoritative `SeededPrincipalRankV1` wrapper still identifies the execution, schedule, and principal; these wrapper IDs are excluded from the exogenous HMAC input.
+
+For a uniform integer in `[0, upper_bound)`, require integer `1 <= upper_bound <= 2^63-1`, interpret the output as a big-endian unsigned 256-bit integer, accept only values below `2^256 - (2^256 mod upper_bound)`, and increment `draw_index` on rejection. The owning reviewed process must fix the bound, reserve its draw-index range, and record rejected attempts and the accepted attempt; exhaustion fails rather than wrapping. Phase 5 ranking and occurrence use raw outputs and perform no reduction. Modulo reduction without rejection is forbidden. Equal raw outputs cannot guarantee equal reduced draws under different bounds.
+
+Full 256-bit context-ID collisions, reused IDs with different canonical definitions, prefix mismatches, seed-commitment mismatch, unknown policy/class/domain, context substitution, missing/duplicate semantic slots, and forbidden run-derived coordinates fail before mutation. Duplicate evaluation of the same context/domain/coordinate must return identical bytes; contradictory outputs fail `randomness_draw_conflict`. There is no global mutable PRNG cursor and no retry reseeding. Identical random output bytes at distinct coordinates are permitted; they are not identity collisions.
+
+#### Authoritative schedules and matchable principal rank
 
 The coordinator freezes `OrderingScheduleV1` before requesting or examining command content. Its `schedule_slot` is a zero-based engine-owned slot within the exact lifecycle coordinates; slots are allocated by the deterministic schedule, never by arrival, payload values, payload validity, or retries. Retrying an uncommitted slot reuses it. The schedule ID binds only the run and these independent scheduling coordinates:
 
@@ -431,14 +502,15 @@ day                = OrderingScheduleV1.coordinates.day
 phase_ordinal      = OrderingScheduleV1.coordinates.phase_ordinal
 round              = OrderingScheduleV1.coordinates.round
 tick               = OrderingScheduleV1.coordinates.tick
-entity_id          = principal_id
-decision_id        = schedule_id
+schedule_slot      = OrderingScheduleV1.schedule_slot
+entity_kind        = PrincipalV1.principal_kind
+entity_ordinal     = PrincipalV1.principal_ordinal
 draw_index         = 0
 ```
 
-There is exactly one principal-rank draw for each distinct `(run_id, schedule_id, principal_id)`. The full 32-byte output is recorded in `SeededPrincipalRankV1`; every command from that principal in the schedule reuses that rank. Principal order is the lexicographic order of the full rank bytes with raw `principal_id` digest as the collision tie-breaker.
+The class is `exogenous`, and the context is the run's `exogenous_randomness_context_id`. There is exactly one rank record for each distinct `(run_id, schedule_id, principal_id)`; matching experimental coordinates across executions reuse the same mathematical draw, not the authoritative record. Every command from that principal in the schedule reuses the rank. Principal order is lexicographic full rank bytes with `(entity_kind_order, entity_ordinal)` as the collision tie-breaker, where `engine=0` and `actor=1`. This semantic tie-breaker replaces raw principal digest so even an injected rank collision cannot reintroduce treatment dependence. Raw-principal ordering of stored sets remains a canonical serialization convention and never controls execution order.
 
-Neither the schedule identity nor ranking consumes command payloads or their hashes, expected command content/set, content-addressed batch/command/request IDs, model output, or arrival/concurrency order. Within the same run and frozen schedule, replacing any valid payload preserves every principal's exact rank bytes and relative order. The schedule's per-principal command slots are also fixed before payload collection. Content-addressed batch, command, and request identities are derived only afterward and may change with content without changing either level of ordering. The separate synthetic event draw may remain command-dependent; it never feeds scheduler ranking or slot allocation.
+Neither the schedule identity nor ranking consumes command payloads or their hashes, expected command content/set, content-addressed batch/command/request IDs, model output, or arrival/concurrency order. Within the same run and frozen schedule, replacing any valid payload preserves every principal's exact rank bytes and relative order. The schedule's per-principal command slots are also fixed before payload collection. Content-addressed batch, command, and request identities are derived only afterward and may change with content without changing either level of ordering. The separate synthetic event draw remains command-dependent; it never feeds scheduler ranking or slot allocation.
 
 ### 11.3 Full-length identifiers
 
@@ -467,7 +539,7 @@ prehistory_source_id =
     )
 ```
 
-Run, wallet-container, principal, prehistory, and event identifiers use their explicit formulas in Sections 6.4, 11.1, 11.3, and 12.1. The remaining content identifiers use:
+Run, wallet-container, principal, prehistory, and event identifiers use their explicit formulas in Sections 6.4, 11.1, 11.3, and 12.1. The four experimental context identifiers use Section 11.2's exact table and the content-identifier function below. The remaining content identifiers use:
 
 ```text
 content_identifier(prefix, domain, canonical_model) =
@@ -531,7 +603,7 @@ All listed `V1` models use Section 9's strict rules. Every stored schema has a l
 
 ### 12.1 Required core schemas
 
-`DeterministicRandomDrawV1` contains exactly `schema_version="deterministic-random-draw-v1"`, `domain`, `simulation_time_us`, `day`, `phase_ordinal`, `round`, `tick`, `entity_id`, `decision_id`, `draw_index`, and `output_hex`. `output_hex` is exactly 64 lowercase hexadecimal characters. It contains no key, seed, reduced value, or caller-selected coordinate.
+`DeterministicRandomDrawV1` contains exactly `schema_version="deterministic-random-draw-v1"`, `randomness_class`, `randomness_context_id`, `domain`, `coordinates`, and `output_hex`. The class discriminates the exact Section 11.2 coordinate model and context prefix: `exogenous` requires `ExogenousRandomCoordinatesV1` and `exogenous_context_sha256:`, while `treatment_specific` requires `TreatmentRandomCoordinatesV1` and `treatment_context_sha256:`. The closed domain/class mapping and equality to the owning run's context are mandatory. `output_hex` is exactly 64 lowercase hexadecimal characters. It contains no key, seed, reduced value, or caller-selected coordinate. Draw tuples sort by `(randomness_class, domain, canonical_json(coordinates))`, reject duplicate coordinates, and use no authoritative-ID tie-breaker for exogenous draws. This planned schema is bound by the new randomness policy; no persisted schema is migrated.
 
 #### `EventV1`
 
@@ -880,7 +952,7 @@ Only the engine coordinator constructs `CommitRequestV1`, after the complete exp
 
 | Record | Exact responsibility |
 | --- | --- |
-| `SimulationRunV1` | immutable run ID/input, creation identities, policies, source/dependency identities, and status |
+| `SimulationRunV1` | immutable run ID/input, creation identities, policies, source/dependency identities, and status; embeds the complete Section 11.2 matched-scenario input, exogenous context, treatment input, configuration wrapper, and treatment context, with all IDs/hashes recomputed and cross-checked |
 | `PrincipalV1` | capability-independent engine/actor principal ID, kind, and ordinal |
 | `PrehistorySourceV1` | distinct Phase 3 bootstrap and Phase 4 adoption anchors |
 | `ImmutableSourceV1` | exactly `schema_version="immutable-source-v1"`, `source_id`, `run_id`, `source_type`, `created_at_sequence`, `created_at_time_us`, nullable `owner_principal_id`, `information_class`, `content_sha256`, `underlying_record_type`, and nullable `underlying_record_id` |
@@ -894,7 +966,7 @@ Only the engine coordinator constructs `CommitRequestV1`, after the complete exp
 | `ReplayManifestV1` | fixed source/target run, target transition ordinal and terminal, immutable creation identity, current source/candidate identity, replay policy, and publication result |
 | `ReplayCheckpointV1` | both schema identities, fixed replay target/source terminal, applied transition ordinal/terminal, applied event sequence/hash, state hash, and resume identity |
 
-No cognitive, economy, government, evaluator, administrator, wallet-observation, or model-response record is included.
+The embedded experimental contexts are initialized atomically in `simulation_runs` and covered by the initialization delta and full logical snapshot; no separate table, mutable assignment, runtime registry, or later-phase record is added. No cognitive, economy, government, evaluator, administrator, wallet-observation, or model-response record is included.
 
 ### 12.3 Closed Phase 5 command, event, and projection registries
 
@@ -980,7 +1052,7 @@ Only these seven event types exist in Phase 5:
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `phase05.run_initialized` | `RunInitializedPayloadV1`; `engine_control`; `public` | engine only; zero subjects | `created→active`; other state fixed except `last_committed_sequence` | none | same-sequence public grant to all 15 actors with `phase05.run-initialized.actor-projection-v1` | no evidence or links | valid only at sequence `1`; exact request replay returns its receipt |
 | `phase05.clock_advanced` | `ClockAdvancedPayloadV1`; `engine_control`; `public` | engine only; zero subjects | exact registered clock update and `last_committed_sequence` | none | same-sequence public grant to all actors with `phase05.clock-advanced.actor-projection-v1` | no evidence; engine correlation only `same_commit` or `same_simulation_step` | exact request replay returns its receipt and never applies that advance twice |
-| `phase05.synthetic_occurrence_recorded` | `SyntheticOccurrencePayloadV1`; `objective_occurrence`; `actor_private` | engine only; exactly one actor subject | only `last_committed_sequence` | exactly one `phase05_synthetic_occurrence_v1` draw with event subject as `entity_id`, command ID as `decision_id`, and draw index `0` | same-sequence subject grant with `phase05.synthetic-occurrence.actor-projection-v1`; another actor only through the explicit delayed rule | engine evidence roles `context`, `outcome`, or `provenance`; engine causal `causes`, `enables`, or `responds_to`; correlation `same_commit`, `same_command`, or `same_simulation_step` | exact request replay only |
+| `phase05.synthetic_occurrence_recorded` | `SyntheticOccurrencePayloadV1`; `objective_occurrence`; `actor_private` | engine only; exactly one actor subject | only `last_committed_sequence` | exactly one `phase05_synthetic_occurrence_v1` draw classified `treatment_specific`, using the run's treatment context, batch clock coordinates, event subject as `entity_id`, command ID as `decision_id`, and draw index `0` | same-sequence subject grant with `phase05.synthetic-occurrence.actor-projection-v1`; another actor only through the explicit delayed rule | engine evidence roles `context`, `outcome`, or `provenance`; engine causal `causes`, `enables`, or `responds_to`; correlation `same_commit`, `same_command`, or `same_simulation_step` | exact request replay only |
 | `phase05.synthetic_state_transitioned` | `SyntheticStateTransitionPayloadV1`; `objective_state_transition`; `public` | engine only; exactly the same one actor subject as its paired occurrence | set `fixture_counter=new_value`; update `last_committed_sequence` | none | same-sequence public grant to all actors with `phase05.synthetic-state-transition.actor-projection-v1` | engine evidence roles `context`, `outcome`, or `provenance`; engine causal `causes` or `enables`; correlation `same_commit`, `same_command`, or `same_simulation_step` | must be ordinal `1` of the paired command; exact replay only |
 | `phase05.synthetic_claim_recorded` | `SyntheticClaimPayloadV1`; `claim_record`; `actor_private` | actor only; exactly one actor subject | only `last_committed_sequence` | none | emitter receives `phase05.synthetic-claim.owner-projection-v1`; a distinct subject receives `phase05.synthetic-claim.recipient-projection-v1`; if equal, only the owner grant exists | actor evidence `context`, `supporting`, `contradicting`, or `provenance` and actor causal `responds_to`; endpoints must be owned observations; correlation `same_commit` or `same_simulation_step` | authoritative fact is only that the claim was recorded; exact replay never re-records it |
 | `phase05.visibility_granted` | `VisibilityGrantedPayloadV1`; `engine_control`; `actor_private` | engine only; exactly the grantee as subject | only `last_committed_sequence` | none | same-sequence self projection `phase05.visibility-granted.actor-projection-v1` and one delayed grant/observation of an earlier `phase05.synthetic_occurrence_recorded` source using only `phase05.synthetic-occurrence.actor-projection-v1` | no evidence; optional engine `enables` link from the earlier source to this event; correlation `same_commit` or `same_simulation_step` | source must not already have the identical grant; exact replay returns receipt |
@@ -1172,11 +1244,12 @@ simulation_time_us
 → tick
 → engine-owned schedule_slot
 → raw seeded_principal_rank bytes
-→ raw principal_id digest
+→ semantic entity_kind_order (engine=0, actor=1)
+→ semantic entity_ordinal
 → engine-owned command_local_ordinal
 ```
 
-The principal digest resolves a rank collision before any principal's local commands are considered. Each principal/ordinal pair is unique inside a schedule; no command ID, payload hash, schema ID, or arrival tie-breaker is needed or permitted.
+The validated semantic principal slot resolves a rank collision before any principal's local commands are considered; authoritative principal/schedule IDs never decide a rank tie. Each principal/ordinal pair is unique inside a schedule; no command ID, payload hash, schema ID, or arrival tie-breaker is needed or permitted.
 
 7. Within each command, events follow only validated `event_ordinal_within_command`.
 8. Only the writer assigns global zero-based `insertion_ordinal` to this complete command/event order. It is not an input to the order that assigns it.
@@ -1186,7 +1259,7 @@ For identical inputs, shuffled/reversed/thread/process arrivals produce byte-ide
 
 Inside one `BEGIN IMMEDIATE` database transaction the writer:
 
-1. Revalidates strict request content, the immutable run input and registry identities, seed commitment, independent schedule and command slots, complete expected set, every derived ID/rank/ordinal, event count, and request hash. Current-state handler execution is deferred until after the idempotency check.
+1. Revalidates strict request content, the immutable run input and registry identities, seed commitment, all experimental-context derivations and principal-to-semantic-slot mappings, independent schedule and command slots, complete expected set, every derived ID/rank/ordinal, event count, and request hash. Current-state handler execution is deferred until after the idempotency check.
 2. Looks up `commit_request_id`. An exact existing request verifies its original receipt against its own stored transition and the writer's already audited chain membership, then returns that byte-identical receipt and original terminal without a write. This indexed check does not reconstruct a historical repository prefix. Same ID/different content, an already committed schedule with different content, or a partial request/receipt fails closed.
 3. Reads the bounded current engine state, schema metadata, and sequence head, and requires them to match the verified writer checkpoint established by the open audit or preceding committed transition. The stored terminal must match the writer's verified terminal. No full-history serialization or hash is performed here.
 4. Reserves the contiguous event-sequence range and next repository-transition ordinal inside this transaction and checks the writer-assigned insertion ordinals.
@@ -1436,6 +1509,8 @@ Replay treats the source database as authoritative and JSONL only as a verified 
 8. at the fixed target, compares every schedule, request, transition, receipt, source, event/export hash, observation, grant, reference, link, current/creation schema identity, engine-state hash, and JSONL byte. Computes the separate full logical-state hash once at this explicit equality gate and compares it with the source snapshot/hash; and
 9. publishes the replay result only on exact equality, including the source's target logical generation/current schema and repository terminal.
 
+Replay copies the exact recorded matched-scenario, exogenous-context, treatment, and run inputs from initialization; it never infers them from a current treatment or another member of a matched block. It validates each recorded draw's class/domain/context and semantic slot against that run, preserves the original authoritative IDs, and consumes recorded outputs without new HMAC draws. Seed-dependent HMAC identifiers and outputs cannot be cryptographically re-derived without the seed. Seedless replay checks their recorded bytes, structural bindings, hash chains, and trusted retained terminal; same-seed live/vector checks separately prove HMAC derivation. Content-derived identifiers are recomputed normally. Live continuation, unlike seedless replay, requires the original seed and exact provenance/context commitments. Both matched and independent runs must reproduce their own complete committed bytes, never each other's run-specific chains.
+
 The candidate is a logical replica, not a new run or an authorization for a cross-phase migration. Historical registry reconstruction is limited to the two reviewed Phase 5 revisions, which preserve identical registry rows. Future runtime, schema, registry, or dependency changes require Section 13.2's separate provenance/run-identity review.
 
 `ReplayCheckpointV1` contains exactly its literal schema version, `replay_checkpoint_id`, `run_id`, `replay_policy_id`, fixed source target transition ordinal/repository terminal and target event sequence/hash, applied transition ordinal/repository terminal and applied event sequence/hash, `state_sha256`, candidate `database_generation_id`, and both creation/current schema revision/manifest pairs. Its complete content except its own ID is hashed:
@@ -1484,7 +1559,7 @@ Phase 5 provides query ports, not an evaluator:
 - `AuthoritativeEventProjectionV1`: complete non-secret event truth and semantic class;
 - `PrincipalObservationProjectionV1`: only one actor's grants and observations;
 - `EvidenceGraphProjectionV1`: source registry, evidence references, causal links, and correlations with truth/claim labels;
-- `RepositoryManifestProjectionV1`: run/policy/terminal identities plus `database_generation_id`, immutable `run_creation_schema_revision` and `run_creation_migration_manifest_sha256`, and current `current_schema_revision` and `current_schema_manifest_sha256`, without secrets; and
+- `RepositoryManifestProjectionV1`: run/policy/terminal identities and the complete non-secret experimental context inputs/IDs from `SimulationRunV1`, plus `database_generation_id`, immutable `run_creation_schema_revision` and `run_creation_migration_manifest_sha256`, and current `current_schema_revision` and `current_schema_manifest_sha256`, without secrets; and
 - `PrehistoryProjectionV1`: separate Phase 3/4 anchor identities and behavioral flags.
 
 Research projections use deterministic ordering and a read-only SQLAlchemy engine with SQLite `query_only=ON`. Actor projections require an engine-supplied `principal_id`; they do not accept an actor identifier, capability, or arbitrary SQL filter. There is no evaluator package, judgment schema, scoring function, administrator model, or write path.
@@ -1497,6 +1572,10 @@ At minimum:
 
 ```text
 canonicalization_invalid
+experimental_context_invalid
+randomness_coordinate_invalid
+randomness_draw_conflict
+randomness_index_exhausted
 clock_regression
 commit_batch_incomplete
 commit_batch_conflicting
@@ -1557,6 +1636,42 @@ Messages remain short and sanitized. External SQLAlchemy, Alembic, sqlite3, JSON
 - Same seed/input and independent schedule yields identical principal ranks; different seeds may change rank/order while preserving engine-owned slot semantics.
 - Every closed registry row and registry hash is byte-identical across equal runs.
 
+### 22.1.1 Matched-treatment tests and known-answer vectors
+
+These are required tests for the later approved Phase 5 implementation, not permission to create runtime/tests in this amendment. The documentation-only arithmetic check covers the derivations; full committed-run/replay behavior remains an implementation gate.
+
+| Test | Required proof |
+| --- | --- |
+| **R1 — Same treatment and experimental coordinates** | Identical seed, context definitions, relevant process inputs, and semantic coordinates reproduce every recorded draw/rank across repeated executions and retries. |
+| **R2 — Treatment change preserves exogenous draws** | Run the closed synthetic fixture with different treatment condition ordinals and corresponding complete configuration/fixture hashes while keeping the seed/scenario/block and semantic schedule fixed. Compare every exogenous draw for all 16 engine/actor slots, not only final rank order. The class mapping cannot be overridden by a treatment. |
+| **R3 — Distinct executions** | The R2 pair has different configuration/treatment/run/principal/schedule IDs and independent authoritative chains. Unchanged complete inputs replay the original execution ID; shared context never permits cross-run ownership or references. |
+| **R4 — Scenario separation** | Change only block ordinal, then independently change a valid exogenous scenario input. The scenario/context IDs and selected known-answer draws differ. Distinct mathematical draws may coincidentally share bytes, so do not assert universal output inequality. |
+| **R5 — Intentional treatment randomness** | The synthetic occurrence uses only the treatment-specific context/domain. With fixed coordinate bytes, different treatment IDs produce the expected different vector outputs; live fixtures additionally validate run-scoped subject/command references. |
+| **R6 — No authoritative-ID backdoor** | In R2, validate each run's principal-to-kind/ordinal mapping and changed principal/schedule/command IDs, then require all exogenous bytes and semantic ordering to match. Inject equal rank bytes for all principals and require identical semantic tie order across treatments. Reject authoritative IDs in exogenous coordinates, duplicate/missing/remapped semantic slots, mismatched epochs/contexts, and caller-controlled class/domain/slot substitutions. Changing source/dependency provenance alone separates run IDs without perturbing the same exogenous context/draw. |
+| **R7 — Exact recorded replay** | Capture each R2 run and an independent-block run through committed fixture snapshots. Replay each separately without the seed, including interruption/resume, later commits/idempotent requests, and the approved migration round trip. Require that run's exact initialization contexts, authoritative IDs, ranks/draws, schedules, transitions, receipts, events, JSONL, state, terminals, and final logical-state hash. No cross-treatment byte equality of authoritative records is expected; tampered context/class/coordinates/output must fail against retained trusted evidence. |
+
+Known-answer inputs are public synthetic arithmetic fixtures, never live seeds, real provenance, or runnable checkpoint evidence:
+
+- `master_seed_32` is the 32 bytes with values `0,1,...,31` in that order; the commitment is `sha256:826e6dc5bffa296ad7b32b4f403c157345f8f9520dc9d8f92b41df1f8c0bec5c`.
+- Use every literal/default structural field from Section 11.2. Set `epoch_time_us=simulation_time_us=day=round=tick=schedule_slot=draw_index=0`, `phase_ordinal=5`, and ranking entity `(actor,0)`. Zero epoch is a hash-function test value only; live inputs must match the approved Phase 3 epoch.
+- Vector A uses `(block_ordinal,condition_ordinal)=(0,0)`, B uses `(0,1)`, C uses `(1,0)`. Domains are `phase05_principal_rank_v1` and `phase05_synthetic_occurrence_v1` respectively.
+- For the isolated treatment-HMAC vector, `entity_id` is `principal_hmac256:` followed by `11` repeated 32 times; `decision_id` is `command_sha256:` followed by `22` repeated 32 times. Hold these bytes fixed to isolate treatment-key separation. They are synthetic coordinate bytes, not valid live foreign references.
+- For the execution-hash vector, use every Section 11.1 literal and derived context/seed/configuration value. `base_configuration_sha256` and each otherwise unspecified `sha256:` input use `11` repeated 32 times. Set `scenario_sha256` to `11` repeated 32 times in A/C and `22` repeated 32 times in B to represent a changed treatment-bearing fixture. The two `prehistory_sha256:` source IDs use `33` and `44` repeated 32 times respectively; the creation revision is `p05_0002_append_only_guards`. These stand-ins exercise the exact run hash formula only; end-to-end tests must instead use valid matching fixture, configuration, checkpoint, and source artifacts.
+
+The following cells contain full lowercase digest/output hex; context/run ID prefixes are exactly those in Sections 11.1–11.2. Recompute these constants independently before accepting the later implementation; never generate expected values by calling the implementation under test.
+
+| Value | A | B | C |
+| --- | --- | --- | --- |
+| `matched_scenario_id` | `2cff54b8a6fbfd9b155288138aadce9b581cead91934a715ec32ac2a69376ff1` | `2cff54b8a6fbfd9b155288138aadce9b581cead91934a715ec32ac2a69376ff1` | `c8a6212c64c894b528eec7e3c50f14436f589c88ed3e4923eee37eebdde0329f` |
+| `exogenous_randomness_context_id` | `7642e64406d2770f9d9c397f2de70163906b41df28fac0e05edbefd82a5edab1` | `7642e64406d2770f9d9c397f2de70163906b41df28fac0e05edbefd82a5edab1` | `8c992726467f139572891e8cde6c62043050348c562274935f367ec4278d609a` |
+| `treatment_id` | `b5108564e70317429011792f4d20bd4e8811c3256b3ec1080251f9f8e0e92c6f` | `048c9c932273715b81ffb72171196251d6645d3334f348a599ccc551f1e986c2` | `b5108564e70317429011792f4d20bd4e8811c3256b3ec1080251f9f8e0e92c6f` |
+| `treatment_randomness_context_id` | `12adda8bb64afb7d16ee1151c6e23d44c1071617ed62ccbdef2283915002bdb2` | `a3b5c741f535946fbbdf66ba102a04fac55d51c66f6c4e68c60d59bac4acb725` | `0b8c9b97cb24ea77c0bd2ac533dfc61f0902d55bf0ea04620de5d7540e07d1a5` |
+| `rank_output` | `4a72415cdeebe45a9d633f59bfba31c3a3dad9db86a7a1c14042e50978d1a8fb` | `4a72415cdeebe45a9d633f59bfba31c3a3dad9db86a7a1c14042e50978d1a8fb` | `b30e71204275b8dd77d9992668ef5e3021c009b72619d51891671238484115cb` |
+| `treatment_output` | `4577eb325b73b6d63f3e73d3efac1712a7d1dc9ddc79cd55da53e6e17f750003` | `04aae5a31be24bbe9717766b8021db5c17b9f6a2a66ac286eaae3b211938155c` | `d6a7297f6763023ac0920d94f9ee35a0ba50d2d758460b8a8f1d31bc069f589f` |
+| `run_id` | `02ae2e04b78db0a48ce4aa25f178b80680fba332c261ecb468906f90938601d0` | `a6ced67c975e4b3510ae1dce5232d5fb7e6f16e09637e18b9f78254ac7ed040a` | `ca5f4d3d7b4e899e1d14c18e645f4356f2e839bc27837e8acafca3d83074486a` |
+
+The same-coordinate rank output is identical in A/B; C separates the block. A/B have distinct treatment contexts, treatment outputs, and execution hashes. Required negative vectors also cover each class/domain/prefix mismatch, forbidden coordinate field, context-definition substitution, seed mismatch, index overflow, and same-coordinate conflicting output. Golden constants supplement rather than replace R1–R7 integration and failure-injection gates.
+
 ### 22.2 Ordering, atomicity, one writer, and idempotency
 
 - Shuffled command input and exactly reversed arrival produce identical batch, expected-set, command, request, insertion-ordinal, event-sequence, receipt, and terminal values.
@@ -1569,7 +1684,7 @@ Messages remain short and sanitized. External SQLAlchemy, Alembic, sqlite3, JSON
 - **C — Semantic local order:** change payload values and reverse their hash ordering across multiple commands of one principal; their preassigned semantic command slots/ordinals and execution order remain unchanged. State-dependent fixture values must remain valid in that intended order.
 - **D — Arrival independence:** shuffled, reversed, thread, and process arrival permutations preserve the complete frozen schedule, principal order, and per-principal slot order; a later schedule cannot overtake an earlier one.
 - **E — Seed sensitivity:** fixed schedule semantics with different seed vectors may produce different principal ranks/order while preserving the intended command slots, absence of payload influence, and arrival independence. Compare corresponding principal kind/ordinal when seed-derived run/principal IDs differ.
-- Equal injected rank bytes use raw principal digest before local ordinal; command IDs/payloads never become collision tie-breakers. A forged schedule/slot or changed payload for an already committed schedule fails closed.
+- Equal injected rank bytes use semantic kind/ordinal before local command ordinal, preserving matched-treatment actor order even when principal IDs differ; command IDs/payloads never become collision tie-breakers. A forged schedule/slot or changed payload for an already committed schedule fails closed.
 - The registered occurrence/transition command produces exactly two events ordered by event ordinals `0` and `1`.
 - Missing, late, unexpected, and conflicting complete command sets fail before `BEGIN IMMEDIATE`.
 - Exact contiguous sequence allocation and no gaps after rollback.
@@ -1649,6 +1764,7 @@ Messages remain short and sanitized. External SQLAlchemy, Alembic, sqlite3, JSON
 - canonical serialization and every identifier golden-vector hash, including different-grant/same-projection observations and wallet-container vectors;
 - deterministic fixture input, event-chain, observation, visibility-matrix, evidence-graph, outbox, JSONL, state, repository-terminal, snapshot, and replay hashes;
 - same-seed equality and different-seed separation results;
+- complete canonical matched-scenario/configuration/treatment/context inputs and IDs, randomness-policy identity, closed process classifications, semantic-slot mappings per run, HMAC known-answer vector outputs, and R1–R7 results; record cross-treatment equal exogenous draws alongside distinct authoritative run/principal/schedule IDs, including forced rank ties and changed-source/dependency provenance;
 - invalid/missing/future/invisible/fabricated/cross-principal/type/cycle case matrix, including same-time causal sequence tie-breaking and actor-assertion truth separation;
 - scheduling tests A–E, frozen schedule/rank/slot vectors, payload-change rank invariance, semantic multi-command order, shuffled/reversed/thread/process arrival, forged-ID/ordinal, duplicate/missing/late/unexpected/conflicting slot/set, and multi-event-command results;
 - atomicity, concurrency, one-writer, exact idempotency, rollback, current-delta-only terminal input counts, linear full-audit/replay counts, historical row/transition tampering, included-receipt mutation, and excluded-terminal-copy mismatch results;
@@ -1662,15 +1778,15 @@ Messages remain short and sanitized. External SQLAlchemy, Alembic, sqlite3, JSON
 - package/dependency, Gitleaks, pre-commit, diff, staged/history, and exact-path checks; and
 - an explicit source/schema/import inventory proving no later-phase implementation.
 
-Raw seed, HMAC keys, capability values, capability-derived secrets, private Phase 4 mappings, database rows containing restricted fixture text, and private paths are excluded from evidence.
+Raw live seed, HMAC keys, capability values, capability-derived secrets, private Phase 4 mappings, database rows containing restricted fixture text, and private paths are excluded from evidence. The public synthetic seed specified in Section 22.1.1 may appear only as a labelled test vector, never as a live experimental seed.
 
 ## 24. Exact ordered implementation tasks
 
 1. Reverify the Phase 4 approval boundary, clean worktree, tracked-artifact state, and protected project baselines.
 2. Freeze and acquire the exact SQLAlchemy/Alembic dependency artifacts and regenerate reviewed hash locks without changing existing pins.
 3. Implement canonical primitive encoders, canonical JSON validation, hash/HMAC helpers, and golden vectors.
-4. Implement strict run, schema-meta, principal, prehistory, timestamp, independent ordering-schedule/command-slot, engine-state, sequence-head, batch, command, request, receipt/projection, initialization/commit/migration-delta and transition-record, event, observation, visibility, evidence, link, outbox, snapshot, and replay schemas.
-5. Implement the authoritative clock and named HMAC randomness with bounded buffers and domain-separated vectors.
+4. Implement strict run and embedded experimental-context/coordinate models, schema-meta, principal, prehistory, timestamp, independent ordering-schedule/command-slot, engine-state, sequence-head, batch, command, request, receipt/projection, initialization/commit/migration-delta and transition-record, event, observation, visibility, evidence, link, outbox, snapshot, and replay schemas.
+5. Implement the authoritative clock, separated exogenous/treatment HMAC contexts, semantic principal-slot mapping and tie-breaking, bounded buffers, and R1–R7/domain-separated vectors.
 6. Implement the separately owned database path/security/connection boundary.
 7. Write and hash the two manual Alembic revisions, immutable-creation/current-schema identity split, exact closed registries, constraints, indexes, and append-only guards.
 8. Implement source, temporal, principal-ownership, visibility, link-type, and cycle validation.
@@ -1692,7 +1808,7 @@ Phase 5 implementation may stop at `READY_FOR_REVIEW` only when:
 
 - the authoritative clock and HMAC vectors are exact and reproducible;
 - the complete command set, batch/request IDs, command IDs/local ordinals, seeded ranks, event ordinals, and writer-only insertion ordinals are deterministic and cannot be caller-controlled;
-- independent schedule IDs and every principal rank depend only on run randomness, engine-owned lifecycle coordinates/schedule slot, and principal identity; all scheduling tests A–E pass, including payload-hash changes that preserve semantic local command order;
+- authoritative schedule IDs retain complete run identity, while principal ranks depend only on the exogenous context, named process, and stable semantic experimental coordinates, with semantic rank tie-breaking; all scheduling tests A–E and randomness tests R1–R7 pass; treatment changes preserve matched exogenous draws while separating authoritative execution identities;
 - shuffled/reversed/concurrent arrival is equal while forged, duplicate, missing, late, unexpected, or conflicting commands fail closed;
 - one writer and deterministic batch/event order are enforced;
 - every event/payload/projection/state schema and migration-owned registry value is exact, closed, and exercised by the fixture;
@@ -1740,14 +1856,14 @@ Runtime rollback:
 
 No rollback touches Core, the Phase 3 manifest/journal, Phase 4 wallets, the Phase 4 database, capabilities, reservations, locks, or the blockchain.
 
-## 27. Planning-run validation and terminal state
+## 27. Historical planning-run validation and terminal state
 
-The original Phase 5 plan is already committed in `2f3d9b8527b3620b15d549ed920b137b697705b0`, following the Phase 4 approval boundary. That planning commit does not approve the plan. This correction starts from that reviewed planning commit, preserves existing history, and must verify:
+The original plan was committed in `2f3d9b8527b3620b15d549ed920b137b697705b0` and subsequently corrected at the externally reviewed HEAD `1d030e7bd8702b11069bfb9847c43d349c85c32d`. The user reports that external review completed before this new research-design finding; the repository had not recorded plan approval. This bounded amendment starts from that exact clean HEAD, changes a material normative invariant, and therefore leaves the amended plan `PLAN_READY_FOR_REVIEW`. It must verify:
 
-- the recorded original planning base remains the committed Phase 4 approval boundary and the correction base is the existing planning commit above;
-- the correction diff contains only this Phase 5 plan and strictly necessary project-local README/PROGRESS/IMPLEMENTATION_PHASES summary synchronization;
+- the original planning/Phase 4 approval anchors remain unchanged and the amendment base is the reviewed HEAD above;
+- the amendment diff contains only this Phase 5 plan, project-local README/PROGRESS/IMPLEMENTATION_PHASES synchronization, and the directly relevant research-design clarification in `docs/architecture/agent-cognitive-architecture.md`;
 - all required objectives, schemas, versions, formulas, ordering, atomicity, visibility, evidence, recovery, replay, tests, evidence, non-goals, and Phase 4 boundaries are explicit;
-- independent schedule/rank formulas and engine-owned semantic command ordinals exclude decision content, expected command content/set, content-addressed batch/command/request IDs, model output, and arrival order; tests A–E are required;
+- exogenous keys/coordinates and rank tie-breakers exclude treatment-bearing execution identities and configuration, while run identity retains full provenance; tests R1–R7 and existing scheduling tests A–E are required;
 - repository terminals use typed initialization/commit/migration transitions, the verified previous terminal, and only the current delta; the construction is non-circular and full chain/replay validation is linear without historical-prefix recomputation;
 - separate full logical-state hashing remains available for explicit snapshots/integrity/replay gates and is absent from ordinary commit verification;
 - immutable run-creation schema identity is distinct from current schema identity and historical chain anchors cannot change;
@@ -1761,10 +1877,10 @@ The original Phase 5 plan is already committed in `2f3d9b8527b3620b15d549ed920b1
 - `wallet_container_ref` is neutral and no wallet fact or Phase 4 adapter is implemented;
 - `git diff --check` passes;
 - no source, test, dependency, configuration, migration, database, runtime artifact, Docker resource, Core state, wallet state, or ignored run artifact was created or modified;
-- existing non-Docker Python 3.12 tests and documentation-safe secret/pre-commit checks are run when available, with temporary test fixtures/caches outside project runtime state; Docker is not invoked;
+- documentation/static checks and independent formula-vector calculations are run using temporary paths outside project runtime state; documentation-safe secret/pre-commit checks run when available; Phase 5 runtime/replay tests remain requirements for later approved implementation, and Docker is not invoked;
 - Phase 6 was neither planned nor implemented;
-- exactly one documentation correction commit is created with subject `docs: correct Phase 5 event engine persistence plan`, contains only the allowed documentation paths, and leaves a clean working tree; and
-- no amendment, squash, rebase, history rewrite, or push is performed; this correction commit does not constitute Phase 5 plan approval.
+- this amendment remains an uncommitted documentation-only diff for external review; the earlier correction-commit requirement applied to the completed correction run, not this amendment; no approval commit is created; and
+- no Git commit amendment, squash, rebase, history rewrite, or push is performed; neither the prior review nor these edits approve the amended plan.
 
 Phase 4 plan — `APPROVED`
 
@@ -1779,3 +1895,7 @@ Phase 6 plan — `NOT_STARTED`
 Phase 6 implementation — `NOT_STARTED`
 
 Next action: independent review of this Phase 5-specific plan. Do not implement Phase 5 before explicit plan approval.
+
+### Explicit amended-plan approval — 2026-09-08
+
+The user explicitly approved the complete amended plan after independent external review and authorized implementation from the committed approval boundary. Section 27 above preserves the earlier planning-run record. Current states: Phase 4 plan and implementation `APPROVED`; Phase 5 plan `APPROVED`, implementation `NOT_STARTED`; Phase 6 plan and implementation `NOT_STARTED`. Execute only Phase 5 under Section 24 and stop at `READY_FOR_REVIEW`; do not self-approve implementation or begin Phase 6.

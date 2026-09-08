@@ -2,7 +2,8 @@
 
 - Plan status: APPROVED by implementation request on 2026-07-16
 - Completed implementation phases: Phase 0 — APPROVED; Phase 1 — APPROVED; Phase 2 — APPROVED; Phase 3 — APPROVED; Phase 4 — APPROVED
-- Current planning phase: Phase 5 — PLAN_READY_FOR_REVIEW; implementation NOT_STARTED
+- Current phase: Phase 5 — plan APPROVED; implementation NOT_STARTED
+- Approved normative amendment: the user explicitly approved the Phase 5 randomness separation and directly related future research requirements on 2026-09-08 after independent external review; existing Phase 0–4 approvals and the approved future cognitive architecture remain intact
 Canonical owner: bitcoin-village-simulation/
 
 This is the canonical architecture and implementation plan. The root BITCOIN_VILLAGE_SIMULATION_PLAN.md is only a pointer to this file.
@@ -33,7 +34,7 @@ Principal decisions:
 - Leave bitcoin-agent-project/ unchanged and xpub-only.
 - Use strict structured actions rather than allowing LLMs to mutate state directly.
 - Use structured, evidence-grounded cognitive state so observations, memories, beliefs, plans, actions, outcomes, reflections, behavioural revisions, and social transmission remain auditable without treating stated rationales as hidden chain-of-thought or objective truth.
-- Require inhabitants to choose every transaction input and output, including any change; deterministic Bitcoin code performs only protocol-level mechanics and never funds or repairs a transaction automatically.
+- In the approved initial manual-wallet condition, require inhabitants to choose every transaction input and output, including any change; deterministic Bitcoin code performs only protocol-level mechanics and never funds or repairs a transaction automatically. Preserve this condition alongside future separately reviewed conventional-wallet comparators.
 - Treat SQLite as transactional state, JSONL as an append-only hash-chained audit export, and private daily snapshots as the exact replay boundary.
 - Begin with a scripted and then LLM-backed three-inhabitant vertical slice.
 - Integrate the existing TxPrivScore through a read-only adapter; integrate clustering and Boltzmann only in later phases.
@@ -300,7 +301,27 @@ Bootstrap:
 
 ## 10. Wallet architecture
 
-Use one Core node with one encrypted descriptor wallet per financial identity. Per-agent nodes would introduce different chain/mempool views, high operational cost, and an unnecessary experimental factor.
+The implemented Phase 4 baseline uses one Core node with one encrypted descriptor wallet per financial identity. Per-agent nodes would introduce different chain/mempool views, high operational cost, and an unnecessary experimental factor.
+
+### Future wallet-control modularity — requirement only
+
+Economic/payment intent (for example, pay merchant X amount Y), wallet decision/transaction-construction policy, and chain/node backend are separate responsibilities. The future abstraction must support:
+
+```text
+actor/payment intent
+→ assigned wallet-control policy
+→ wallet-specific adapter
+→ common normalized transaction/result evidence
+→ Bitcoin regtest
+```
+
+Possible policies include `llm_manual`, a pinned `bitcoin_core_policy`, a pinned `sparrow_policy`, and later reviewed Electrum/Wasabi/other policies. Wallet software may affect coin selection, change, address reuse, transaction structure, fees, UTXO fragmentation/consolidation, and ownership linkability; these are treatment dimensions to measure, not implementation details assumed scientifically neutral. Wallet implementation is distinct from the node: the controlled backend remains the approved Bitcoin Core 30.3 regtest environment, and a wallet such as Sparrow may use a Core node.
+
+A later separately reviewed phase must introduce versioned wallet-stack/treatment assignments, deterministic assignment by stable actor slot, adapters, normalized transaction/result evidence, and preserved wallet-specific raw/provenance artifacts. It must support heterogeneous populations such as 60% Core and 40% Sparrow without changing economic logic, cognition, evaluator truth boundaries, or the event engine. The complete assignment and policy/software/configuration versions must be reproducible and recorded as treatment provenance. Assignment percentages are examples, not an experimental matrix or an approved assignment algorithm.
+
+Phase 5 only preserves this boundary. `wallet_container_ref` remains an opaque run-scoped principal-plus-wallet-ordinal container with no wallet-policy discriminator or asserted wallet fact. Wallet implementation does not become principal identity or an actor-visible label. No policy registry, assignment runtime, transaction event, adapter, dependency, Phase 4 query, or ownership change is introduced. Phase 4 remains an approved Core-backed baseline that a later reviewed adapter may wrap. No Sparrow GUI, RPC, library, reimplementation, or subprocess automation approach is selected or approved. The manual condition and its exact-construction/no-fallback restrictions remain available; conventional wallets are separate comparators/treatments.
+
+### Approved baseline gateway rules
 
 Gateway rules:
 
@@ -598,7 +619,7 @@ EventV1 contains:
 - visibility classification;
 - immutable actor-observation projections or observation links for every principal entitled to perceive the event;
 - validated JSON payload;
-- named randomness key/result where applicable;
+- named randomness context, coordinates, and result where applicable; no derived secret HMAC key;
 - prior-event hash and current hash;
 - wall-clock metadata excluded from deterministic comparisons.
 
@@ -606,7 +627,7 @@ The queue orders events by:
 
 day → phase ordinal → round → seeded actor rank → insertion sequence.
 
-Randomness uses HMAC-SHA256 keyed by master seed and named coordinates such as stream/day/phase/entity/decision. This avoids unrelated code changes shifting a global PRNG stream.
+Randomness uses the Phase 5 plan's versioned HMAC-SHA256 contract: complete execution identity is distinct from matched-scenario/block identity, exogenous randomness context, and treatment identity. Exogenous draws use treatment-independent semantic lifecycle/entity slots and a separate key; neither run-derived principal/decision/schedule IDs nor treatment configuration may perturb them. Treatment-specific processes use their own context/domain. Principal rank collisions use semantic kind/ordinal, while authoritative records retain run-scoped IDs. The Phase 5 plan defines exact formulas and R1–R7 gates; later process classification and coordinate mappings require separate review. This supports selected shared random streams without asserting equal endogenous trajectories or implementing experimental methodology.
 
 Evidence links among observations, memories, beliefs, insights, plans, actions, outcomes, revisions, and knowledge-sharing events use validated typed references with temporal, visibility, ownership, and acyclicity checks. These links reconstruct declared reasoning; they do not promote a statement to truth.
 
@@ -801,7 +822,8 @@ Every run manifest records:
 - Core version, official archive hash, base image digest, built image digest, and node settings.
 - Initial snapshot hash.
 - Bootstrap UTXO geometry identifier, exact values/outpoints/address set, and bootstrap-manifest hash.
-- Master seed and randomness algorithm version.
+- Master experimental seed commitment and randomness algorithm version; raw seed stays in the separately protected operator input, outside manifests/logs.
+- Complete execution provenance, matched-scenario/block and exogenous-context definitions/IDs, treatment definition/ID, explicit shared-process classifications, and semantic random coordinates; later versioned wallet-policy assignments belong to treatment provenance.
 - CognitiveConfigurationV1 feature flags, need/relationship/retrieval policy versions, context-manifest hashes, and the enabled daily decision-slot contract.
 - Model ID, provider endpoint, request parameters, prompt hashes, system fingerprint, generation IDs, token use, and actual/estimated cost.
 - Wallet-secret policy (`disabled`, `sealed_export`, and/or owner-available `inspect_plaintext`), every actual provider-exposure event, and the research data-handling profile.
@@ -923,7 +945,11 @@ Initial 2×2 matrix:
 | C2 personality | Heterogeneous/permuted | Absent | Learning, low-level tools |
 | C3 combined | Heterogeneous/permuted | Present | Learning, low-level tools |
 
-Use ten pilot seeds per cell. Estimate variance from the pilot, then preregister the confirmatory sample size and primary outcomes before running the confirmatory matrix.
+The complete simulation economy/run is the primary experimental unit for independent replication; residents, decisions, and transactions are within-run observations. Run counts and durations, including pilot allocation, remain to be determined from pilots and analysis requirements. Estimate variance from pilots and preregister confirmatory sample size, duration, and primary outcomes before the confirmatory matrix; no fixed seed count or duration is approved here.
+
+"No explicit privacy instruction" does not mean absence of pretrained Bitcoin privacy knowledge. Future claims must distinguish pretrained capability, observed behavior, articulation, adaptation, learning, social transmission, and social learning; an articulated explanation or transmitted claim alone establishes neither learning nor causal effect. Rich reflection/cognition is an experimental condition, not a scientifically neutral baseline. Manual wallet construction remains an important condition, and conventional wallet implementations and heterogeneous wallet mixes are comparators/treatments under Section 10's separate future review.
+
+The adaptive in-world government is an actor in the system and must not be the sole privacy measurement instrument. Frozen offline analysts will be planned separately with versioned definitions and causal isolation from the world; this amendment selects no analyst or evaluator implementation. Matched comparisons must explicitly select shared exogenous contexts and stable coordinates under the Phase 5 substrate, retain distinct execution/treatment identities, and record any incompatible or intentionally unmatched process. Matching does not itself establish valid statistical identification.
 
 After the full cognitive architecture exists, a separate one-factor minimum ablation matrix compares the full system against no reflection, no episodic memory, no social learning, no long-term goals, no need-based interruption, no government, and no explicit privacy motivation. These are engine-enforced CognitiveConfigurationV1 flags, not prompt-only suggestions. The first implementation need not execute every factorial combination, but every enabled component is frozen and recorded in the run manifest.
 
@@ -1131,14 +1157,14 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 
 - Objective: implement the deterministic event/persistence substrate and actor-visibility evidence needed by later cognitive records without implementing cognition early.
 - Files: domain/event and observation types, engine, migrations, visibility/evidence repositories, outbox, and JSONL writer.
-- Schemas: exact closed `OrderingScheduleV1`, `CommandScheduleSlotV1`, `EngineStateV1`, `SequenceHeadV1`, batch/command/request/receipt models, `CommitReceiptTerminalProjectionV1`, typed initialization/commit/migration deltas and `RepositoryTransitionV1`, `EventV1`, `ActorObservationV1`, `VisibilityGrantV1`, `EvidenceReferenceV1`, and typed causal/correlation links.
+- Schemas: exact closed run/experimental-context/coordinate models, `OrderingScheduleV1`, `CommandScheduleSlotV1`, `EngineStateV1`, `SequenceHeadV1`, batch/command/request/receipt models, `CommitReceiptTerminalProjectionV1`, typed initialization/commit/migration deltas and `RepositoryTransitionV1`, `EventV1`, `ActorObservationV1`, `VisibilityGrantV1`, `EvidenceReferenceV1`, and typed causal/correlation links.
 - Tasks: simulation clock; named HMAC randomness and payload-independent schedule/principal rank; engine-scheduled semantic command slots before content-addressed IDs; a closed minimal event/payload/projection registry; immutable creation identities; incremental non-circular repository-transition terminals and separate full logical-state hashes; actor-specific observations and validated source references; temporal visibility and causal ordering by time plus sequence; atomic outbox/JSONL; only the reviewed Phase 5 migration pair with main-file-only WAL/SHM publication; proportional local filesystem controls; and neutral `wallet_container_ref` compatibility without a Phase 4 adapter.
 - Tests: payload-change rank/order invariance, semantic command slots, shuffled/reversed/thread/process arrival, seed sensitivity, forged/duplicate/missing/late/conflicting slots, multi-event commands, exact registry schemas/allowlists and identifier vectors, current-delta-only terminal work, linear full-chain/replay audit, historical tampering and idempotency, visibility/evidence boundaries, crash recovery, source/candidate WAL and stale-sidecar cases, and the bounded Phase 5 downgrade/re-upgrade.
 - Invariants: one writer; callers control no authority-bearing self-ID or scheduling value, while registered existing references require type/run/ownership/visibility/time validation; schedule/request/transition/state/event/observation/receipt/outbox writes are atomic; terminal-after cannot feed its own transition; creation identities and historical hashes remain immutable; future data-bearing runtime/schema continuation requires separate provenance/registry/run-identity review; an observation records only permitted facts, a claim/link remains an assertion, and a wallet-container ID asserts no wallet fact.
-- Acceptance: replayed deterministic event/observation fixture hash with identical visibility and reference validation.
+- Acceptance: replayed deterministic event/observation fixture hash with identical visibility and reference validation; R1–R7 prove reproducible exogenous draws across matched treatments, distinct authoritative execution IDs, separate treatment randomness, semantic rank tie-breaking, and exact replay of each recorded run.
 - Evidence: exact schema/registry/identifier/migration hashes, creation/current identity pairs, schedule/slot/rank/transition vectors, delta-only and linear-audit operation counts, separate full-state hashes, deterministic fixture hashes, visibility/reference matrix, sidecar/crash matrix, immutable-anchor proof, and proof no Phase 4 adapter or later-phase runtime was implemented.
 - Recovery: migration backup and downgrade.
-- Status: PLAN_READY_FOR_REVIEW in `docs/phases/phase-05-event-engine-persistence.md`; implementation NOT_STARTED.
+- Status: plan APPROVED in `docs/phases/phase-05-event-engine-persistence.md`; implementation NOT_STARTED.
 
 ### Phase 6 — Minimal economy kernel
 
@@ -1381,12 +1407,12 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - Per-agent nodes and network-observation differences.
 - Lightning or off-chain barter conditions.
 - Local/open-weight model comparisons that keep agent-visible secrets on researcher-controlled infrastructure.
-- Automatic coin-selection wallet behavior as a named control condition, never as the primary baseline.
+- Versioned conventional-wallet control treatments alongside the preserved LLM-manual construction condition, under Section 10's separately reviewed modularity requirement.
 - Families or legally separate companies.
 - Deliberate adversarial/double-spend scenarios under a separate ethics/security design.
 - Web visualization.
 - Expert-government and no-government controls.
-- Additional wallet software baselines.
+- Deterministic heterogeneous wallet-policy assignments and wallet-specific provenance, without selecting or implementing an adapter in Phase 5.
 - Longer-term institutional change and migration.
 - Independent manuscript under a new project-specific paper directory.
 

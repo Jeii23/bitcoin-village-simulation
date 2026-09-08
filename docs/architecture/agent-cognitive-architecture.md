@@ -24,6 +24,8 @@ observation
 
 This sequence is an auditable declared-reasoning trace. It is not access to hidden model reasoning, proof that a model explanation is causally faithful, or permission to infer objective truth from fluent prose.
 
+Research-design clarification for the approved 2026-09-08 Phase 5 amendment: no explicit Bitcoin privacy instruction does not imply no pretrained privacy knowledge. Future claims must distinguish pretrained capability, observed behavior, articulation, adaptation, learning, social transmission, and social learning. A reflection, changed behavior, or communicated claim alone does not establish learning or its cause. The approved cognitive architecture remains future work; this clarification creates no cognitive schema or runtime.
+
 The deterministic engine owns world truth, visibility, identifiers, ranges, constraints, and state transitions. The LLM may choose priorities, propose actions, interpret visible evidence, state a concise rationale, and propose cognitive updates through strict schemas. An LLM never creates an authoritative event identifier, promotes a belief to truth, changes an objective need value, or writes directly to world state.
 
 ## 2. Knowledge and truth boundaries
@@ -356,7 +358,9 @@ The scientifically useful minimum one-factor ablation matrix is:
 | A6 no government | government_enabled=false |
 | A7 no explicit privacy motivation | privacy_motivation_enabled=false |
 
-The first implementation need not run every factorial combination. Pilot variance, cost, and pre-registered primary outcomes determine replication counts. Every comparison keeps unrelated model, provider, scenario, seed strategy, Core image, UTXO geometry, and call budgets fixed or records why an exact match is impossible.
+The first implementation need not run every factorial combination. Rich reflection/cognition is a treatment, not a scientifically neutral baseline. The complete simulation economy/run is the primary unit of independent replication. Pilots and analysis requirements determine run counts and durations, including pilot allocation. Every comparison keeps unrelated model, provider, scenario, Core image, UTXO geometry, and call budgets fixed or records why an exact match is impossible. Matched conditions explicitly share selected exogenous contexts and stable semantic random coordinates under the Phase 5 plan while retaining distinct execution/treatment IDs; equal seed values alone are insufficient.
+
+Economic/payment intent remains separate from wallet-control policy and the chain backend. LLM-manual construction remains an experimental condition alongside future versioned conventional Core/Sparrow/other wallet treatments, including deterministic heterogeneous per-actor assignments. Roadmap Section 10 owns this future modularity requirement; wallet assignments must not require cognition or evaluator truth-boundary redesign. No adapter, wallet-policy registry, or Sparrow automation method is specified here. The adaptive government must not be the sole privacy instrument; frozen offline analysts require a separate later plan. None of these constraints authorizes Phase 5 cognition, wallet, evaluator, or experiment behavior.
 
 ## 16. Cognitive and learning metrics
 

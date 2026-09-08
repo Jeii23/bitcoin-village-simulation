@@ -7,7 +7,7 @@
 - Phase 2 implementation: `APPROVED`; plan `APPROVED`
 - Phase 3 implementation: `APPROVED`; plan `APPROVED`
 - Phase 4 implementation: `APPROVED`; plan `APPROVED`
-- Current phase: Phase 5 — implementation `NOT_STARTED`; phase-specific plan `PLAN_READY_FOR_REVIEW`
+- Current phase: Phase 5 — implementation `NOT_STARTED`; phase-specific plan `APPROVED`
 - Phase 6 — implementation `NOT_STARTED`; phase-specific plan `NOT_STARTED`
 
 ## Research objective
@@ -30,17 +30,23 @@ Phase 3 implements the approved internal Python 3.12.13 gateway and deterministi
 
 Phase 4 implements the approved actor-wallet isolation boundary without changing that checkpoint. Fifteen deterministic bearer capabilities authorize fifteen encrypted, normally locked default P2WPKH descriptor wallets; each wallet adopts only its actor's four existing outputs. Actor identity comes only from the authenticated capability. The gateway adds neutral wallet, balance, UTXO, history, address, additional-wallet, and exact reservation operations with strict ownership, idempotency, stable unlocked-plus-locked snapshots, persistent Core locks, and no input recommendation or automatic transaction behavior. Phase 4 is `APPROVED`. Phase 5 implementation, and every simulator, LLM, economy, cognition, government, evaluator, administrator, signing, transaction, and experiment runtime remain unimplemented.
 
-The Phase 5-specific event-engine and persistence plan is `PLAN_READY_FOR_REVIEW`. It freezes payload-independent engine scheduling and semantic command slots, a closed synthetic event/projection registry, deterministic clock and HMAC randomness, immutable creation identities, a separately owned SQLite repository, incremental non-circular repository-transition hashing, atomic commits, append-only outbox-derived JSONL, separate full-state snapshot hashes, linear integrity/replay audits, the bounded Phase 5 migration pair, proportional local filesystem controls, validated reference IDs, and complete Phase 4 isolation. Future data-bearing runtime/schema changes require separate provenance and run-identity review. The committed plan and its corrections do not constitute approval. Phase 5 implementation remains `NOT_STARTED`; Phase 6 plan and implementation remain `NOT_STARTED`.
+The Phase 5-specific event-engine and persistence plan is `APPROVED`. It freezes payload-independent engine scheduling and semantic command slots, a closed synthetic event/projection registry, deterministic clock and HMAC randomness, immutable creation identities, a separately owned SQLite repository, incremental non-circular repository-transition hashing, atomic commits, append-only outbox-derived JSONL, separate full-state snapshot hashes, linear integrity/replay audits, the bounded Phase 5 migration pair, proportional local filesystem controls, validated reference IDs, and complete Phase 4 isolation. Future data-bearing runtime/schema changes require separate provenance and run-identity review. The user explicitly approved the complete amended plan on 2026-09-08 after independent external review. Phase 5 implementation remains `NOT_STARTED`; Phase 6 plan and implementation remain `NOT_STARTED`.
+
+The 2026-09-08 amendment completed independent external review and is explicitly approved by the user. It separates complete execution provenance from matched-scenario/block identity, exogenous randomness context, and treatment identity. Exogenous keys, coordinates, and rank tie-breakers exclude treatment-bearing run IDs; authoritative principal/schedule/record IDs remain run-scoped. The plan defines closed synthetic contexts and R1–R7 test requirements without implementing Phase 5.
 
 ## Locked baseline research controls
 
-- Inhabitants manually choose every transaction input and ordered output, including the existence, value, address, and position of change. The Bitcoin service may estimate, validate, serialize, sign, finalize, and broadcast, but it may not select inputs, create or modify change, repair an invalid proposal, or fall back to an automatically funded wallet transaction.
+- In the approved initial manual-wallet condition, inhabitants choose every transaction input and ordered output, including the existence, value, address, and position of change. The Bitcoin service may estimate, validate, serialize, sign, finalize, and broadcast, but it may not select inputs, create or modify change, repair an invalid proposal, or fall back to an automatically funded wallet transaction.
 - Manual construction concerns economic and observable transaction structure; the LLM does not serialize raw transactions, construct scripts, or perform cryptography.
 - The initial wallet geometry is versioned as `four_split_40_30_20_10_v1`. Its downstream effect remains a validity consideration even when bootstrap transactions are excluded from reported metrics.
 - Wallet seeds and private keys never enter prompts, memories, or routine tool responses automatically. The canonical private research baseline makes encrypted `sealed_export` and owner-only `inspect_plaintext` available, but no material is disclosed unless the owner deliberately invokes the high-risk action with ownership, actor-scoped authorization, and acknowledgement. Public or publishable scenarios may force access to `disabled`; any OpenRouter plaintext exposure is recorded in the run manifest and excluded from ordinary logs, summaries, memories, CLI output, and publishable datasets.
 - The baseline remains P2WPKH-only on Core 30.3 regtest, with an exact 1 sat/vB fee target, unconfirmed-input spending, zero-confirmation commercial acceptance after mempool evidence, no RBF or CPFP, and a closed economic supply.
 
 ## Future evidence-grounded cognition
+
+Future research must distinguish absence of explicit privacy instruction from absence of pretrained knowledge, and separate capability, observed behavior, articulation, adaptation, learning, social transmission, and social learning. Rich cognition/reflection is a treatment rather than an assumed neutral baseline. The complete economy/run is the primary replication unit; run counts and durations depend on pilots and analysis requirements. Frozen offline analysts must eventually complement the adaptive government as privacy measurement instruments. These requirements are recorded in roadmap Section 28 and add no cognition, evaluator, or experiment runtime.
+
+Future wallet-control modularity separates payment intent, assigned wallet policy, wallet-specific adapter, normalized result evidence with retained raw provenance, and the Core 30.3 regtest backend. Manual construction remains a condition alongside later pinned Core/Sparrow/other wallet comparators and deterministic heterogeneous assignments. Roadmap Section 10 records the separate review requirement; no Sparrow automation approach or dependency is approved. Phase 5 keeps `wallet_container_ref` opaque and policy-neutral, with no wallet fact, policy registry, actor-visible implementation, adapter, or Phase 4 query/ownership change.
 
 The approved general architecture now requires later agent/world phases to preserve a structured sequence from actor-visible observation through belief or hypothesis, plan, action, result, reflection, behavioural revision, and possible social transmission. Objective world truth, observed events, episodic memories, reflective insights, social/economic/blockchain beliefs, other actors' claims, government claims, and evaluator-only truth remain separate. An LLM may propose source-citing cognitive updates, but the deterministic engine validates identifiers, temporal visibility, ownership, ranges, evidence cycles, and feature flags.
 
@@ -65,7 +71,7 @@ The future private researcher administrator is omniscient over non-secret world,
 | `docs/evidence/phase-03.md` | Phase 3 implementation, reproducibility, bootstrap, recovery, security, and validation evidence. |
 | `docs/phases/phase-04-actor-wallet-isolation.md` | Approved Phase 4 actor-wallet isolation plan. |
 | `docs/evidence/phase-04.md` | Phase 4 source, build, adoption, isolation, recovery, security, and validation evidence. |
-| `docs/phases/phase-05-event-engine-persistence.md` | Phase 5 event-engine and persistence plan ready for independent review. |
+| `docs/phases/phase-05-event-engine-persistence.md` | Approved amended Phase 5 event-engine and persistence plan. |
 | `scenarios/profiles/` | Versioned public, research, and private non-secret policy profiles. |
 | `requirements.in` | Direct runtime and development dependency inputs. |
 | `requirements.lock` | Exact Python 3.12 Phase 1 dependency lock. |
@@ -85,7 +91,7 @@ Execute exactly one phase from `IMPLEMENTATION_PHASES.md` per run. Each phase mu
 7. stop implementation at `READY_FOR_REVIEW`; and
 8. wait for explicit implementation approval before preparing the next phase.
 
-Phase 0 is grandfathered because it was implemented before the phase-specific planning requirement. An agent must never self-approve a plan or implementation phase. Phase 0 and the Phase 1–4 plans and implementations are `APPROVED`. The Phase 5 plan is `PLAN_READY_FOR_REVIEW`; Phase 5 implementation is `NOT_STARTED`. Phase 6 plan and implementation are `NOT_STARTED`.
+Phase 0 is grandfathered because it was implemented before the phase-specific planning requirement. An agent must never self-approve a plan or implementation phase. Phase 0 and the Phase 1–4 plans and implementations are `APPROVED`. The Phase 5 plan is `APPROVED`; Phase 5 implementation is `NOT_STARTED`. Phase 6 plan and implementation are `NOT_STARTED`.
 
 ## Phase 1 security and configuration surface
 
