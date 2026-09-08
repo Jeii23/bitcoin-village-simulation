@@ -4,6 +4,7 @@
 - Implementation status: `NOT_STARTED`
 - Planning date: `2026-07-28`
 - Planning base: `076bdb0b5a88c7a94d860be066aa92ad04b72e49`
+- Committed planning/correction base: `2f3d9b8527b3620b15d549ed920b137b697705b0`; presence in Git is not plan approval
 - Approved predecessor: Phase 4 plan and implementation `APPROVED`
 - Approved Phase 4 runtime/source commit: `ab747675a6e37f058f386ac2d9c8d187d8b50667`
 - Approved Phase 4 implementation tree: `aaf74da634315fd03543f966462b1a97634ee075`
@@ -225,7 +226,7 @@ These files may implement only the exact Section 12.3 registries and synthetic f
 
 ## 8. Storage layout and file security
 
-The caller supplies a validated run storage root under the already ignored project-local `runs/` directory. Production code accepts no arbitrary SQLite URL.
+Storage is confined to the fixed, already ignored project-local `runs/` root. The engine derives the run directory from the validated full `run_id`; a producer cannot supply a path or SQLite URL. Path traversal and alternate final names are rejected.
 
 ```text
 runs/<run_id>/
@@ -241,7 +242,9 @@ runs/<run_id>/
 └── private-input/
 ```
 
-The run directory and subdirectories are mode `0700`; regular files are mode `0600`, owned by the effective user, non-symlink, and one-link. Process umask is `0077`. Runtime code validates every path component by descriptor and rejects links, non-directories, wrong owners, wrong modes, path traversal, and alternate final names.
+The threat model is one trusted operator on a trusted local host, using regtest with no real monetary value. Phase 5 is not a hostile multi-user service. Protected directories, including the runs root and run subdirectories, must be owned by the effective user, mode `0700`, and not symlinks. Private files must be regular files owned by that user, mode `0600`, and not symlinks. Process umask is `0077`; relevant reads enforce schema-specific size bounds. Atomic publication uses fixed temporary/final names, same-filesystem replacement, and file/directory fsync where the crash-consistency protocol requires them.
+
+General hardlink or link-count defence, descriptor-walking of every ancestor, and exhaustive FIFO/device/path-race defence are not Phase 5 requirements. Descriptor-based operations may be used locally to implement a specific lock, bounded read, atomic publication, or crash-consistency guarantee; they must not become a general filesystem security abstraction. These scoped storage rules do not alter the existing Phase 1 credential-loader implementation.
 
 The 32-byte master seed enters only through a protected anonymous input owned by the local operator. Phase 5 stores only its commitment. The raw seed and derived HMAC keys are bounded mutable buffers cleared on every exit path. Restarting live execution requires resupplying the same seed and matching the commitment. Replay consumes recorded deterministic draws and does not require the raw seed.
 
@@ -271,7 +274,7 @@ Hashed JSON bytes are:
 
 Arrays preserve schema-defined semantic order. Unordered collections are rejected rather than sorted implicitly. Persisted standalone JSON and every JSONL record add exactly one `0x0a` LF after the canonical bytes; the LF is excluded from content hashes unless a formula explicitly says `line_bytes`.
 
-Batch, command, request, receipt, event-intent, and registry hashes consume only their exact strict models. A caller object containing an authority-bearing identifier, rank, ordinal, timestamp, emitter, subject tuple, schema selector, or insertion coordinate is rejected before canonicalization rather than accepted and stripped. Stored content hashes are recomputed from the typed content; a supplied hash never substitutes for canonical bytes.
+Schedule, batch, command, request, receipt, transition, event-intent, and registry hashes consume only their exact strict models. A producer cannot supply authority-bearing self-identities or scheduling/envelope fields: schedule/batch/command/request IDs, rank, command or insertion ordinal, event sequence, emitter identity, engine scheduling coordinates, subject tuple, or an arbitrary schema selector. Such fields are rejected before canonicalization rather than accepted and stripped. A registered payload may contain existing source/reference IDs required by its exact reviewed semantics; those references confer no authority to create or redefine the referenced records and undergo Section 12.3/15 validation. Stored content hashes are recomputed from typed content; a supplied hash never substitutes for canonical bytes.
 
 Golden vectors must cover ASCII, non-ASCII NFC, rejected NFD, control characters, non-BMP text, minimum/maximum integers, booleans versus integers, key order, arrays, empty objects, and every rejected type.
 
@@ -356,9 +359,9 @@ run_id = "run_sha256:" + LOWERHEX(run_id_digest)
 | `run_creation_schema_revision` | immutable schema revision at run creation |
 | `master_seed_commitment` | Section 11.1 commitment; never the raw seed |
 
-`run_creation_migration_manifest_sha256` and `run_creation_schema_revision` participate in `run_input_sha256` and `run_id`, anchor sequence-one event and JSONL chains, and remain immutable for the run's lifetime. Every later migration must preserve them verbatim.
+`run_creation_migration_manifest_sha256` and `run_creation_schema_revision` participate in `run_input_sha256` and `run_id`, anchor sequence-one event and JSONL chains, and remain immutable for the run's lifetime. The reviewed Phase 5 migration round trip preserves them verbatim; this does not authorize continuation under future-phase runtime or schema changes.
 
-The separate `current_schema_revision` and `current_schema_manifest_sha256` describe the database currently being opened. They are stored in `SchemaMetaV1`, snapshots, replay manifests, migration journals, repository projections, and evidence, but not in `SimulationRunInputV1`. They may change only through an explicitly reviewed migration and never rewrite `run_id`, either creation identity, any chain anchor, historical event/outbox/JSONL bytes, a prior source ID, or a prior receipt.
+The separate `current_schema_revision` and `current_schema_manifest_sha256` describe the database currently being opened. They are stored in `SchemaMetaV1`, snapshots, replay manifests, migration journals, repository projections, and evidence, but not in `SimulationRunInputV1`. In Phase 5 they may change only through the reviewed `p05_0001_event_store` ↔ `p05_0002_append_only_guards` boundary in Section 13.2 and never rewrite `run_id`, either creation identity, any chain anchor, historical event/outbox/JSONL bytes, a prior source ID, or a prior receipt. Mutable current-schema metadata alone is not permission to continue a data-bearing run under new code or dependencies.
 
 Same seed plus byte-identical `SimulationRunInputV1` produces the same run ID. A different seed produces a different commitment and run ID. An existing run directory with the same ID must verify exactly; it is never silently overwritten. `SimulationRunInputV1` contains no raw seed, current mutable schema identity, capability, capability fingerprint, or capability-derived material.
 
@@ -402,21 +405,40 @@ Every domain is a reviewed ASCII identifier and includes its owning phase. The f
 
 For a uniform integer in `[0, upper_bound)`, interpret the output as a big-endian unsigned 256-bit integer, accept only values below `2^256 - (2^256 mod upper_bound)`, and increment `draw_index` on rejection. Modulo reduction without rejection is forbidden.
 
+The coordinator freezes `OrderingScheduleV1` before requesting or examining command content. Its `schedule_slot` is a zero-based engine-owned slot within the exact lifecycle coordinates; slots are allocated by the deterministic schedule, never by arrival, payload values, payload validity, or retries. Retrying an uncommitted slot reuses it. The schedule ID binds only the run and these independent scheduling coordinates:
+
+```text
+schedule_id = content_identifier(
+    "schedule_sha256:",
+    "bvs-phase05-ordering-schedule-id-v1",
+    OrderingScheduleIdentityInputV1
+)
+
+OrderingScheduleIdentityInputV1 = {
+    schema_version: "ordering-schedule-identity-input-v1",
+    run_id,
+    coordinates: BatchCoordinatesV1,
+    schedule_slot
+}
+```
+
 For `seeded_principal_rank`, the named-draw coordinates are exactly:
 
 ```text
 domain             = "phase05_principal_rank_v1"
-simulation_time_us = CommitBatchV1.coordinates.simulation_time_us
-day                = CommitBatchV1.coordinates.day
-phase_ordinal      = CommitBatchV1.coordinates.phase_ordinal
-round              = CommitBatchV1.coordinates.round
-tick               = CommitBatchV1.coordinates.tick
+simulation_time_us = OrderingScheduleV1.coordinates.simulation_time_us
+day                = OrderingScheduleV1.coordinates.day
+phase_ordinal      = OrderingScheduleV1.coordinates.phase_ordinal
+round              = OrderingScheduleV1.coordinates.round
+tick               = OrderingScheduleV1.coordinates.tick
 entity_id          = principal_id
-decision_id        = batch_id
+decision_id        = schedule_id
 draw_index         = 0
 ```
 
-There is exactly one principal-rank draw for each distinct `(run_id, batch_id, principal_id)`. The full 32-byte output is recorded in `SeededPrincipalRankV1`; repeated commands from the same principal reuse that one rank. Principal order is the lexicographic order of the full rank bytes with raw `principal_id` digest as the impossible-collision tie-breaker. Process scheduling, response arrival, command arrival, and collection iteration never determine rank.
+There is exactly one principal-rank draw for each distinct `(run_id, schedule_id, principal_id)`. The full 32-byte output is recorded in `SeededPrincipalRankV1`; every command from that principal in the schedule reuses that rank. Principal order is the lexicographic order of the full rank bytes with raw `principal_id` digest as the collision tie-breaker.
+
+Neither the schedule identity nor ranking consumes command payloads or their hashes, expected command content/set, content-addressed batch/command/request IDs, model output, or arrival/concurrency order. Within the same run and frozen schedule, replacing any valid payload preserves every principal's exact rank bytes and relative order. The schedule's per-principal command slots are also fixed before payload collection. Content-addressed batch, command, and request identities are derived only afterward and may change with content without changing either level of ordering. The separate synthetic event draw may remain command-dependent; it never feeds scheduler ranking or slot allocation.
 
 ### 11.3 Full-length identifiers
 
@@ -445,7 +467,7 @@ prehistory_source_id =
     )
 ```
 
-Except for the explicit `run_id`, `wallet_container_ref`, principal, prehistory, event, snapshot, and replay formulas in Sections 6.4 and 11, all remaining content identifiers use:
+Run, wallet-container, principal, prehistory, and event identifiers use their explicit formulas in Sections 6.4, 11.1, 11.3, and 12.1. The remaining content identifiers use:
 
 ```text
 content_identifier(prefix, domain, canonical_model) =
@@ -467,7 +489,8 @@ The exact identifier contracts are:
 | `evidence_reference_id` | `evidence_sha256:` | `bvs-phase05-evidence-reference-id-v1` | every `EvidenceReferenceV1` field except `evidence_reference_id` |
 | `causal_link_id` | `causal_link_sha256:` | `bvs-phase05-causal-link-id-v1` | every `TypedCausalLinkV1` field except `causal_link_id` |
 | `correlation_link_id` | `correlation_link_sha256:` | `bvs-phase05-correlation-link-id-v1` | every `TypedCorrelationLinkV1` field except `correlation_link_id` |
-| `batch_id` | `batch_sha256:` | `bvs-phase05-commit-batch-id-v1` | `CommitBatchIdentityInputV1`: every `CommitBatchV1` field except `batch_id` and `seeded_principal_ranks`; ranks are excluded because their fixed HMAC coordinate contains the resulting `batch_id` |
+| `schedule_id` | `schedule_sha256:` | `bvs-phase05-ordering-schedule-id-v1` | only `OrderingScheduleIdentityInputV1` from Section 11.2; excludes command slots/content, expected set, ranks, and every batch/command/request ID |
+| `batch_id` | `batch_sha256:` | `bvs-phase05-commit-batch-id-v1` | `CommitBatchIdentityInputV1`: every `CommitBatchV1` field except `batch_id`; includes the already frozen schedule/ranks and the subsequently validated expected command content |
 | `command_id` | `command_sha256:` | `bvs-phase05-command-id-v1` | `CommitCommandIdentityInputV1`: `run_id`, `batch_id`, complete batch coordinates, `producer_principal_id`, `command_schema_id`, `command_payload_sha256`, and `command_local_ordinal` |
 | `commit_request_id` | `commit_request_sha256:` | `bvs-phase05-commit-request-id-v1` | `CommitRequestContentV1`: every `CommitRequestV1` field except `commit_request_id` and `request_sha256` |
 | `receipt_id` | `commit_receipt_sha256:` | `bvs-phase05-commit-receipt-id-v1` | `CommitReceiptIdentityInputV1`: every immutable `CommitReceiptV1` field except `receipt_id` and `repository_terminal_after` |
@@ -723,19 +746,22 @@ Every committed event sets `last_committed_sequence` to its sequence. Only the r
 | `last_export_hash` | last export hash or immutable JSONL-chain anchor |
 | `last_commit_receipt_id` | latest receipt ID or `null` before the first commit |
 | `terminal_transition_kind` | `initialization`, `commit`, or `migration` |
-| `repository_terminal_sha256` | stored current logical terminal |
+| `last_transition_ordinal` | contiguous repository-transition position; initialization is `0`, independently of event sequence |
+| `repository_terminal_sha256` | stored current incremental transition-chain terminal |
 
-The logical terminal projection excludes only `SequenceHeadV1.repository_terminal_sha256`; all other sequence-head fields participate.
+`SequenceHeadTransitionProjectionV1` contains every `SequenceHeadV1` field except `repository_terminal_sha256`. Before/after head projections participate in the typed transition in Section 17.1; the terminal field is populated only after that transition is hashed.
 
 #### Coordinator-owned batch, command, and request models
 
 `BatchCoordinatesV1` contains exactly `schema_version="batch-coordinates-v1"`, `simulation_time_us`, `day`, `phase_id`, `phase_ordinal`, `round`, and `tick`. It never contains `insertion_ordinal`.
 
-`ExpectedCommandV1` contains exactly `schema_version="expected-command-v1"`, `producer_principal_id`, `command_schema_id`, `command_payload`, `command_payload_sha256`, and `command_local_ordinal`. The engine coordinator constructs it from a registered strict payload and an internally established producer principal. Exact duplicate canonical `(producer_principal_id, command_schema_id, command_payload_sha256, command_payload)` entries are rejected; they are never distinguished by arrival order.
+`CommandScheduleSlotV1` contains exactly `schema_version="command-schedule-slot-v1"`, `producer_principal_id`, `command_schema_id`, and `command_local_ordinal`. For each principal, ordinals are contiguous from zero and encode the intended semantic command order in the deterministic engine schedule. They are allocated before payload collection, independent of payload bytes/hash, model output, and arrival/concurrency. A producer cannot choose its slot, ordinal, principal, or schema; its coordinator-owned invocation context identifies the slot.
 
-For each principal, the coordinator sorts distinct expected commands by `(command_schema_id ASCII bytes, raw command_payload_sha256 digest, canonical command payload bytes)` and assigns contiguous zero-based `command_local_ordinal`. No caller may provide that ordinal.
+`OrderingScheduleV1` contains exactly `schema_version="ordering-schedule-v1"`, `schedule_id`, `run_id`, `coordinates`, `schedule_slot`, `command_slots`, and `seeded_principal_ranks`. `command_slots` is the complete non-empty tuple of `CommandScheduleSlotV1` in raw-principal-digest then command-local-ordinal order; ranks contain one entry per distinct scheduled principal in raw-principal-digest order. The engine first freezes coordinates, schedule slot, and command slots, derives `schedule_id` only from Section 11.2's identity input, then computes the independent ranks before any payload collection. The full schedule is immutable once frozen. Reusing its identity with different slot/rank/coordinate content fails closed even though the identity deliberately excludes slot contents and ranks.
 
-`SeededPrincipalRankV1` contains exactly `schema_version="seeded-principal-rank-v1"`, `run_id`, `batch_id`, `principal_id`, the complete `DeterministicRandomDrawV1`, and `rank_output_hex`. The draw must equal the Section 11.2 coordinates and `rank_output_hex` must equal its `output_hex`.
+`ExpectedCommandV1` contains exactly `schema_version="expected-command-v1"`, `producer_principal_id`, `command_schema_id`, `command_payload`, `command_payload_sha256`, and `command_local_ordinal`. The coordinator binds one strictly validated payload to each previously frozen command slot. It never sorts or assigns local ordinals by schema ID, payload hash, payload bytes, or arrival. Duplicate submissions for a slot are rejected; different content for the same slot is a conflict. Identical payloads in distinct deliberately scheduled slots are distinct intended commands, not duplicate arrivals; canonical content remains the basis for conflict checks within a slot.
+
+`SeededPrincipalRankV1` contains exactly `schema_version="seeded-principal-rank-v1"`, `run_id`, `schedule_id`, `principal_id`, the complete `DeterministicRandomDrawV1`, and `rank_output_hex`. The draw must equal the Section 11.2 coordinates and `rank_output_hex` must equal its `output_hex`. It contains no batch or command identity.
 
 `CommitBatchV1` contains exactly:
 
@@ -746,13 +772,13 @@ For each principal, the coordinator sorts distinct expected commands by `(comman
 | `run_id` | owning run |
 | `batch_kind` | literal `phase05_closed_batch_v1` |
 | `coordinates` | exact `BatchCoordinatesV1` |
+| `ordering_schedule` | complete previously frozen `OrderingScheduleV1`; run and coordinates must match |
 | `command_registry_sha256` | immutable run command-registry identity |
-| `expected_commands` | complete tuple in raw-principal/schema/payload-hash/payload order |
+| `expected_commands` | complete tuple in raw-principal-digest then engine-scheduled command-local-ordinal order, matching the frozen command slots |
 | `expected_command_count` | exact tuple length |
 | `expected_command_set_sha256` | Section 11.3 expected-set hash |
-| `seeded_principal_ranks` | one entry per distinct expected producer, ordered by raw principal digest |
 
-Only the engine coordinator creates `CommitBatchV1`. `batch_id` is computed from `CommitBatchIdentityInputV1` before principal ranks, then the exact ranks are derived from that ID and attached. A model, actor, asynchronous worker, registered command producer, or external caller cannot declare a batch ID, expected-set hash, rank, count, or coordinate.
+Only the engine coordinator creates `CommitBatchV1`, after the independent schedule and ranks are frozen and every scheduled payload is validated. `batch_id` content-addresses that completed batch and cannot feed back into scheduling. One schedule admits exactly one committed batch/request; a uniqueness constraint on the schedule identity rejects later changed-content execution under an already committed slot, while exact idempotent replay returns the original receipt. A model, actor, asynchronous worker, registered command producer, or external caller cannot declare a schedule/batch ID, slot, expected-set hash, rank, count, or coordinate.
 
 `RegisteredEventIntentV1` contains exactly:
 
@@ -791,8 +817,8 @@ The registered command handler, not its caller, creates event intents and event 
 | `command_schema_id` | exact closed registry entry |
 | `command_payload` | strict registered payload |
 | `command_payload_sha256` | canonical payload hash |
-| `command_local_ordinal` | coordinator-derived per-principal ordinal |
-| `seeded_principal_rank_hex` | exact owning-principal rank for this batch |
+| `command_local_ordinal` | exact previously frozen per-principal schedule slot ordinal |
+| `seeded_principal_rank_hex` | exact owning-principal rank from the independent ordering schedule |
 | `event_intents` | handler-created non-empty tuple |
 
 `command_id` is never accepted from a producer. Its canonical identity input is exactly the run ID, batch ID, complete coordinates, producer principal ID, registered command schema ID, canonical command payload hash, and deterministic command-local ordinal. A supplied or stored command ID is recomputed and a forged value fails before a transaction.
@@ -815,7 +841,7 @@ Only the engine coordinator creates `CommitCommandV1`, using the internally esta
 
 Only the engine coordinator constructs `CommitRequestV1`, after the complete expected set, IDs, ranks, command order, handler outputs, and event ordinals are known. `commit_request_id` itself is the idempotency key; there is no free caller-declared key. Exact replay requires byte-identical `CommitRequestContentV1`.
 
-#### Receipt and non-circular terminal projection
+#### Receipt and incremental transition projection
 
 `CommitReceiptV1` contains exactly:
 
@@ -838,16 +864,17 @@ Only the engine coordinator constructs `CommitRequestV1`, after the complete exp
 | `event_chain_terminal_after` | final event hash |
 | `export_chain_terminal_after` | final export hash |
 | `repository_terminal_before` | verified terminal before this request |
+| `repository_transition_ordinal` | exact next position in the repository-transition chain, independent of event sequence |
 | `database_generation_id` | exact published database generation under which the commit occurred |
 | `current_schema_revision` | schema revision under which the commit occurred |
 | `current_schema_manifest_sha256` | schema manifest under which the commit occurred |
-| `repository_terminal_after` | redundant stored copy of the resulting logical terminal |
+| `repository_terminal_after` | redundant stored copy of the resulting incremental chain terminal |
 
 `CommitReceiptIdentityInputV1` is every immutable receipt field except `receipt_id` and `repository_terminal_after`. Therefore `receipt_id` cannot depend on the resulting terminal.
 
-`CommitReceiptTerminalProjectionV1` is every immutable `CommitReceiptV1` field except `repository_terminal_after`. It includes `receipt_id` and every other receipt field. The logical repository snapshot includes this projection and never the full receipt. No other receipt field may be excluded from terminal computation.
+`CommitReceiptTerminalProjectionV1` is every immutable `CommitReceiptV1` field except `repository_terminal_after`. It includes `receipt_id` and every other receipt field. The current `CommitDeltaV1` includes this strict projection, never the full receipt; no other receipt field may be excluded from that transition input.
 
-`repository_terminal_after` is computed once from the logical snapshot containing `CommitReceiptTerminalProjectionV1`; the final full receipt and `SequenceHeadV1.repository_terminal_sha256` are then inserted/updated in the same SQLite transaction. No receipt ID, request ID, batch ID, command ID, event ID, outbox identity/hash, source ID, snapshot ID, or other terminal-included value may depend on `repository_terminal_after`.
+`repository_terminal_after` is computed once from the already verified previous terminal and the hash of the current typed `RepositoryTransitionV1` in Section 17.1. The full receipt, transition record, state, and sequence head are stored atomically with the commit content. No receipt ID, request ID, schedule/batch/command ID, event ID, outbox identity/hash, source ID, or other current transition input may depend on the resulting terminal. Snapshot and replay identities may record an already computed terminal because neither is an input to its transition.
 
 #### Remaining substrate records
 
@@ -860,11 +887,12 @@ Only the engine coordinator constructs `CommitRequestV1`, after the complete exp
 | `CommittedEventBundleV1` | exactly `schema_version="committed-event-bundle-v1"`, `event`, ordered `visibility_grants`, ordered `actor_observations`, ordered `evidence_references`, ordered `causal_links`, ordered `correlation_links`, `previous_export_hash`, and `export_hash` |
 | `OutboxRecordV1` | exactly `schema_version="outbox-record-v1"`, `outbox_id`, `run_id`, `event_sequence`, `event_id`, `bundle`, `bundle_sha256`, `previous_export_hash`, `export_hash`, `line_bytes_lowerhex`, `line_sha256`, `delivery_state`, `attempt_count`, `materialized_offset`, and `materialized_length` |
 | `MigrationManifestV1` | ordered revisions, script hashes, dependency versions, and manifest head |
-| `MigrationJournalV1` | `migration_operation_id`, fixed state, database generation IDs, immutable creation identities, before/after current identities, source/candidate terminals, candidate main-file hash, required sidecar set, and publication state |
+| `RepositoryTransitionV1` / `RepositoryTransitionRecordV1` | exact initialization/commit/migration delta union, transition position, before terminal, canonical transition hash, and excluded after-terminal copy defined in Section 17.1 |
+| `MigrationJournalV1` | `migration_operation_id`, fixed state, database generation IDs, immutable creation identities, before/after current identities, transition ordinal/hash, source/candidate terminals, candidate main-file hash, required sidecar set, and publication state |
 | `SnapshotManifestV1` | deterministic logical snapshot identity, both schema identities, and terminal invariants |
 | `SnapshotArtifactInventoryV1` | physical artifact checksums; integrity-only, not deterministic identity |
-| `ReplayManifestV1` | fixed source/target run and terminal, immutable creation identity, current source/candidate identity, replay policy, and publication result |
-| `ReplayCheckpointV1` | both schema identities, fixed replay target/source terminal, applied sequence/hash, state hash, and resume identity |
+| `ReplayManifestV1` | fixed source/target run, target transition ordinal and terminal, immutable creation identity, current source/candidate identity, replay policy, and publication result |
+| `ReplayCheckpointV1` | both schema identities, fixed replay target/source terminal, applied transition ordinal/terminal, applied event sequence/hash, state hash, and resume identity |
 
 No cognitive, economy, government, evaluator, administrator, wallet-observation, or model-response record is included.
 
@@ -914,7 +942,9 @@ The exact command schemas and handler outputs are:
 | `phase05.grant_visibility.command-v1` | `VisibilityGrantedPayloadV1` | one `phase05.visibility_granted` intent at ordinal `0` plus the registered delayed grant/observation side records |
 | `phase05.record_recovery.command-v1` | `RecoveryVerifiedPayloadV1` | one `phase05.recovery_verified` intent at ordinal `0` |
 
-`SyntheticOccurrenceAndTransitionCommandPayloadV1` contains exactly `schema_version="synthetic-occurrence-and-transition-command-payload-v1"`, one `SyntheticOccurrencePayloadV1`, and one `SyntheticStateTransitionPayloadV1`. All other command payloads equal their single event payload exactly. No command accepts an ID, ordinal, rank, sequence, timestamp, emitter, subject tuple, information class, semantic class, visibility rule, or arbitrary event list from its caller.
+`SyntheticOccurrenceAndTransitionCommandPayloadV1` contains exactly `schema_version="synthetic-occurrence-and-transition-command-payload-v1"`, one `SyntheticOccurrencePayloadV1`, and one `SyntheticStateTransitionPayloadV1`. All other command payloads equal their single event payload exactly. Producers never supply authority-bearing self-identities or envelope fields: schedule/batch/command/request IDs, command or insertion ordinals, rank, event sequence, emitter identity, engine scheduling coordinates, subject tuple, information/semantic class, visibility rule, or arbitrary event list.
+
+An existing reference such as `about_observation_id` or `source_event_id` is permitted only in the exact registered payload that requires it. Every reference is strictly typed and checked for existence, referenced type, owning run, principal ownership, visibility, and temporal availability under its engine/actor rule. A reference cannot create, redefine, or confer ownership of its target. The engine-only visibility command may refer to its existing grantee principal and closed projection schema only under that registered rule. Initialization, clock, visibility-control, and recovery payloads are constructed by the trusted engine handler from validated state and references; their control values do not grant external producers access to scheduling coordinates. This clarification adds no command, event, payload field, or domain behavior to the registry.
 
 The event payload schemas contain exactly:
 
@@ -997,7 +1027,7 @@ SQLAlchemy sessions use explicit transactions only; autocommit state mutation, i
 
 Phase 5 owns only its new repository. Alembic has two reviewed revisions:
 
-1. `p05_0001_event_store`: creates schema metadata; run/principal/prehistory/engine-state/sequence rows; the exact command/event/payload/projection/visibility/evidence/link registries; source, batch, command, request, event, grant, observation, evidence, link, receipt, outbox, migration-journal, snapshot, and replay tables; and every required key/check/index.
+1. `p05_0001_event_store`: creates schema metadata; run/principal/prehistory/engine-state/sequence rows; the exact command/event/payload/projection/visibility/evidence/link registries; source, ordering-schedule, batch, command, request, event, grant, observation, evidence, link, receipt, repository-transition, outbox, migration-journal, snapshot, and replay tables; and every required key/check/index.
 2. `p05_0002_append_only_guards`: creates append-only update/delete triggers and immutable-column guards.
 
 The database head is exactly `p05_0002_append_only_guards`. Autogeneration is prohibited for the reviewed migration. Revision IDs, `down_revision`, upgrade/downgrade SQL, script bytes, and SHA-256 values are frozen in `MigrationManifestV1`.
@@ -1020,11 +1050,11 @@ run_creation_schema_revision = "p05_0002_append_only_guards"
 run_creation_migration_manifest_sha256 = current_schema_manifest_sha256
 ```
 
-Those equal values immediately diverge conceptually: the `run_creation_*` values are immutable run inputs and permanent historical-chain anchors, while the `current_*` values describe the opened database generation. A later explicitly reviewed migration changes schema identity only through `current_schema_revision` and `current_schema_manifest_sha256`; it also derives a new database-generation ID and repository terminal through the fixed migration transition. It must copy both creation values unchanged through every table rebuild and verify that sequence-one event and export anchors, prior event/outbox/JSONL bytes, run/source IDs, and prior receipts remain byte-identical.
+Those equal values immediately diverge conceptually: the `run_creation_*` values are immutable run inputs and permanent historical-chain anchors, while the `current_*` values describe the opened database generation. Phase 5 permits only its reviewed `p05_0001_event_store` ↔ `p05_0002_append_only_guards` migration/recovery boundary, with unchanged runtime/source, dependency, and registry provenance. Each data-bearing direction updates current schema/generation metadata and appends exactly one typed migration transition under Section 17.1. Both creation identities, every historical transition, sequence-one event/export anchors, prior event/outbox/JSONL bytes, run/source IDs, and prior receipts remain byte-identical.
 
-This contract permits a future Phase 6 or later reviewed migration to extend the database without invalidating any Phase 5 identifier or historical hash; it does not plan or implement such a migration here.
+This does not pre-authorize migration of a data-bearing run to any future phase's behavior or schema. Such a phase requires a separate review of source-tree provenance, dependency provenance, schema/runtime generation provenance, historical registry reconstruction, and whether to retain the same `run_id` or instead clone/start a new run. A mutable `current_schema_revision` is not evidence that those requirements are satisfied. Phase 5 specifies no future-phase migration or live-run continuation protocol.
 
-Head-to-`p05_0001_event_store` downgrade removes only the append-only guards and preserves all fixture data; re-upgrade restores identical guards and logical state. Base-to-head and head-to-base are tested on an empty database. A data-bearing downgrade that would drop authoritative tables fails `migration_downgrade_would_lose_data`. Every migration journal records the immutable creation identity and the current identity before and after the operation.
+Head-to-`p05_0001_event_store` downgrade removes only the append-only guards and preserves all fixture data; re-upgrade restores identical guards, registries, and engine/application data. Ordinary event commits are allowed only at the approved head. The round trip appends two migration transitions, so the repository terminal, generation metadata, and full logical-state hash legitimately change; historical receipts and transitions do not. Base-to-head and head-to-base are tested on an empty database before run initialization, without a run transition chain. A data-bearing downgrade that would drop authoritative tables fails `migration_downgrade_would_lose_data`. Every migration journal records the immutable creation identity and the current identity before and after the operation.
 
 ### 13.3 Tables and append-only policy
 
@@ -1046,6 +1076,7 @@ evidence_role_rules
 causal_link_types
 correlation_link_types
 immutable_sources
+ordering_schedules
 commit_batches
 commit_commands
 commit_requests
@@ -1056,6 +1087,7 @@ evidence_references
 typed_causal_links
 typed_correlation_links
 commit_receipts
+repository_transitions
 event_outbox
 migration_journals
 snapshot_manifests
@@ -1063,7 +1095,7 @@ replay_manifests
 replay_checkpoints
 ```
 
-Events, grants, observations, evidence references, source-registry entries, batches, commands, requests, causal links, correlation links, commit receipts, finalized migration journals, and immutable outbox columns reject update and delete through database triggers and repository APIs. Command, event, payload, projection, visibility, evidence-role, and link-type registries are migration-owned and contain exactly Section 12.3's canonical rows; arbitrary runtime strings cannot extend them.
+Events, grants, observations, evidence references, source-registry entries, ordering schedules, batches, commands, requests, causal links, correlation links, commit receipts, repository transitions, finalized migration journals, and immutable outbox columns reject update and delete through database triggers and repository APIs. `repository_transitions` has the explicit primary key `(run_id, transition_ordinal)`; committed schedules are unique by `schedule_id`. Command, event, payload, projection, visibility, evidence-role, and link-type registries are migration-owned and contain exactly Section 12.3's canonical rows; arbitrary runtime strings cannot extend them.
 
 `schema_meta.current_schema_revision`, `schema_meta.current_schema_manifest_sha256`, and `schema_meta.database_generation_id` may change only inside the reviewed migration publication procedure. The two `run_creation_*` columns are guarded as immutable. `engine_state`, `sequence_head`, and in-progress migration-journal state are the only other mutable authoritative control rows, and their repository methods expose only the exact transitions in this plan.
 
@@ -1094,8 +1126,8 @@ The writer lock is held throughout, submissions are quiesced, and the procedure 
 1. Derive the exact source/candidate generation IDs and `migration_operation_id`, then validate or exclusively create its operation directory, `MigrationJournalV1`, and active-operation pointer. Reject any unjournaled candidate, backup, alternate final name, conflicting active pointer, or mismatched operation directory rather than choosing by mtime or enumeration.
 2. Close every ordinary source connection. Open one exclusive source connection, verify the source generation/current and creation identities and logical terminal, execute `PRAGMA wal_checkpoint(FULL)` followed by `PRAGMA wal_checkpoint(TRUNCATE)`, require `busy=0` and no uncheckpointed frames, and verify the same terminal again.
 3. Close the source connection. Require both final-name `event-engine-v1.sqlite3-wal` and `event-engine-v1.sqlite3-shm` to be absent. A remaining, stale, non-empty, zero-length, or otherwise conflicting final-name sidecar fails `migration_sidecar_conflict`; migration does not rename, truncate, unlink, or combine it.
-4. Create the mode-`0600`, one-link candidate through SQLite's backup API from the checkpointed source main file, set a new candidate `database_generation_id`, enable WAL on the candidate, and apply Alembic only to it. Candidate commits are permitted to leave pending WAL frames at this stage.
-5. Set only the reviewed schema/generation metadata and `SequenceHeadV1.terminal_transition_kind="migration"`, recompute/store the candidate repository terminal in one pass without creating or changing a receipt, then validate revision/script identities, both creation/current schema identities, foreign keys, integrity, strict tables, guards, registries, source/event/export chains, historical anchors, receipts, and expected logical-state preservation.
+4. Create the mode-`0600` private regular-file candidate through SQLite's backup API from the checkpointed source main file, validate its owner/non-symlink boundary under Section 8, enable WAL on the candidate, and apply Alembic only to it. Candidate commits are permitted to leave pending WAL frames at this stage.
+5. In one candidate transaction set the reviewed schema/generation metadata and head projection, append exactly one `RepositoryMigrationDeltaV1` transition from the verified source terminal, and store its resulting terminal without creating or changing a receipt. Validate revision/script identities, both creation/current schema identities, foreign keys, integrity, strict tables, guards, unchanged registries, source/event/export chains, historical anchors, receipts, and preserved engine/application data. Full transition-chain and logical-state verification is an explicit migration gate, not an ordinary-commit requirement. A resumed candidate with the exact completed transition verifies/reuses it rather than appending another.
 6. On the sole candidate connection execute `PRAGMA wal_checkpoint(FULL)`, then `PRAGMA wal_checkpoint(TRUNCATE)`, require `busy=0` and no uncheckpointed frames, switch the candidate to `PRAGMA journal_mode=DELETE`, and repeat logical and physical validation using the main database alone.
 7. Close every source and candidate connection. Require both candidate WAL/SHM paths to be absent. The journal records `required_candidate_sidecars=[]`; therefore the required publication sidecar set is exactly empty. Copy the closed checkpointed source main to the fixed pre-migration backup with exclusive creation, verify byte/hash equality, then fsync the candidate main file, backup, journal, and both parent directories.
 8. Recheck that no final-name WAL/SHM appeared. Atomically publish with one same-filesystem `os.replace(candidate_main, event-engine-v1.sqlite3)` and fsync the run directory. No sidecar is renamed, copied, reused, or retained across this main-file replacement.
@@ -1119,16 +1151,18 @@ An interrupted candidate is never selected by newest timestamp or filename enume
 
 The sole writer holds a POSIX advisory exclusive lock on `writer-v1.lock` for its full lifetime. The lock file contains no authoritative PID or wall time. A second writer fails immediately with `writer_already_active`. Read-only services open separate `mode=ro` connections, set `PRAGMA query_only=ON`, and expose no SQLAlchemy session capable of flush or commit.
 
-Producers submit only a strict registered command payload through an engine-owned coordinator port. The coordinator obtains `producer_principal_id` from its internal scheduling context and supplies every authority-bearing value. A producer cannot submit `batch_id`, `command_id`, `commit_request_id`, any expected-set identity, command or event ordinal, seeded rank, insertion ordinal, event sequence, timestamp, emitter, subject set, schema registry entry, or idempotency key.
+Producers return only a strict registered command payload through their coordinator-owned invocation port. Before invocation, the engine has already bound that port to a principal, command schema, and command slot. Producers cannot choose or return authority-bearing schedule/batch/command/request identities, expected-set identities, ranks, command/event/insertion ordinals, event sequences, emitter identity, engine scheduling coordinates, subject sets, schema selectors, or idempotency keys. Only the existing typed references permitted by Section 12.3 may occur inside a registered payload.
 
-Before a database transaction, the coordinator performs exactly:
+For an already committed schedule, the coordinator first compares the submitted canonical slot payloads with its stored batch through an indexed lookup. Exact content reuses the original immutable request for the idempotency check below; changed content fails closed. Old commands are never revalidated against a later engine state or re-executed merely to assemble a retry.
 
-1. Freeze one `BatchCoordinatesV1` and the complete expected producer/schema/payload multiset from the engine schedule.
-2. Strictly validate every registered command payload, reject a missing, late, unexpected, conflicting, or exact duplicate canonical command, construct the canonical `ExpectedCommandV1` tuple, assign engine-owned `command_local_ordinal`, and compute `expected_command_set_sha256` and `batch_id`.
-3. Compute every `command_id` from the exact Section 11.3 identity input. Any producer-supplied or forged ID is invalid.
-4. Compute exactly one Section 11.2 seeded principal rank for every distinct producer in the batch.
-5. Invoke the registered handlers, require their exact `RegisteredEventIntentV1` outputs, and validate every per-command event ordinal as contiguous `0..n-1`.
-6. Sort commands by this frozen total key:
+For a new schedule, before a database transaction, the coordinator and writer perform exactly:
+
+1. The coordinator freezes `BatchCoordinatesV1`, the engine-owned `schedule_slot`, and the complete intended `CommandScheduleSlotV1` tuple, including each principal's semantic command order. This occurs before requesting, receiving, validating, or hashing payload content.
+2. The coordinator derives `schedule_id` from the run/coordinates/schedule slot alone, computes one Section 11.2 principal rank per scheduled principal, and freezes the complete `OrderingScheduleV1`.
+3. Producers supply payloads only for their pre-bound invocations. The coordinator strictly validates the complete set, rejects missing/late/unexpected submissions, duplicate submissions or conflicting content for a slot, and constructs `ExpectedCommandV1` entries using the previously assigned ordinals. Neither validation nor retries allocate a new schedule slot or reorder commands.
+4. The coordinator computes `expected_command_set_sha256`, the content-addressed `batch_id`, and each `command_id`. These identities bind content for integrity/idempotency and cannot feed back into scheduling.
+5. The coordinator invokes the registered handlers in the frozen command order against a sequential tentative engine state, producing exact `RegisteredEventIntentV1` tuples and contiguous event ordinals `0..n-1`. A state-dependent command is validated against its intended preceding commands, never payload-hash order. The writer later re-runs this deterministic sequence inside the transaction.
+6. The complete command order uses exactly this total key:
 
 ```text
 simulation_time_us
@@ -1136,33 +1170,36 @@ simulation_time_us
 → phase_ordinal
 → round
 → tick
+→ engine-owned schedule_slot
 → raw seeded_principal_rank bytes
-→ command_local_ordinal
-→ raw command_id digest
+→ raw principal_id digest
+→ engine-owned command_local_ordinal
 ```
 
-7. Within each sorted command, order events only by validated `event_ordinal_within_command`.
-8. Assign global zero-based `insertion_ordinal` in that complete command/event order.
-9. Construct the exact `CommitRequestV1`, recompute its expected event count, request hash, and deterministic request ID.
+The principal digest resolves a rank collision before any principal's local commands are considered. Each principal/ordinal pair is unique inside a schedule; no command ID, payload hash, schema ID, or arrival tie-breaker is needed or permitted.
 
-`insertion_ordinal` never participates in determining the order that assigns it. It appears only in writer-created event timestamps after the order is complete. Shuffled payload input, reversed arrival, thread/process timing, and collection enumeration therefore produce the same batch, commands, request, insertion ordinals, and eventual sequences.
+7. Within each command, events follow only validated `event_ordinal_within_command`.
+8. Only the writer assigns global zero-based `insertion_ordinal` to this complete command/event order. It is not an input to the order that assigns it.
+9. The coordinator constructs the exact `CommitRequestV1`, including complete ordered commands, event count, request hash, and request ID. The writer-created insertion ordinals enter eventual event timestamps, not producer payloads.
+
+For identical inputs, shuffled/reversed/thread/process arrivals produce byte-identical schedule, batch, commands, request, insertion ordinals, and eventual sequences. For different valid payloads under the same run/schedule/principals, ranks and command slots/order remain identical; content identities, resulting events, state, and terminals may differ. The writer admits schedules only in engine-owned lifecycle-coordinate/schedule-slot order; a later ready schedule cannot overtake an earlier expected one because of arrival timing.
 
 Inside one `BEGIN IMMEDIATE` database transaction the writer:
 
-1. Revalidates the run input, immutable creation identity, current schema identity, seed commitment, registry hashes, batch coordinates, complete expected set, every coordinator-derived ID/rank/ordinal, handler output, event count, and request hash.
-2. Looks up `commit_request_id`. If the stored request content and receipt are byte-identical, it verifies the stored historical receipt and returns that original `CommitReceiptV1`, including its original `repository_terminal_after`, without a write. Same ID/different content, same request content/different ID, or a partial request/receipt fails closed.
-3. Reads `EngineStateV1` and `SequenceHeadV1`, recomputes the current logical terminal, and requires it to equal the stored sequence-head terminal.
-4. Reserves a contiguous event-sequence range only inside this transaction and verifies that the writer-assigned insertion ordinals match the complete order.
-5. Applies each registry-owned state transition, constructs and hashes each event, inserts its immutable source, and creates only the registry-authorized grants, observations, evidence references, and causal/correlation links.
-6. Constructs each exact `CommittedEventBundleV1` and inserts one immutable outbox row per event.
-7. Constructs `CommitReceiptIdentityInputV1` using the verified terminal-before value and every resulting immutable field except the receipt ID and terminal-after copy, computes `receipt_id`, and constructs `CommitReceiptTerminalProjectionV1`.
-8. Constructs the proposed logical repository snapshot with the proposed sequence head excluding its terminal, all immutable rows, all receipt terminal projections including the new one, and immutable outbox fields. It computes `repository_terminal_after` in one deterministic hash pass.
-9. Constructs the final full `CommitReceiptV1` by adding only that redundant `repository_terminal_after` copy, sets the same value on `SequenceHeadV1.repository_terminal_sha256`, inserts the receipt, updates state/head, and verifies both stored copies against the already computed result.
-10. Commits once.
+1. Revalidates strict request content, the immutable run input and registry identities, seed commitment, independent schedule and command slots, complete expected set, every derived ID/rank/ordinal, event count, and request hash. Current-state handler execution is deferred until after the idempotency check.
+2. Looks up `commit_request_id`. An exact existing request verifies its original receipt against its own stored transition and the writer's already audited chain membership, then returns that byte-identical receipt and original terminal without a write. This indexed check does not reconstruct a historical repository prefix. Same ID/different content, an already committed schedule with different content, or a partial request/receipt fails closed.
+3. Reads the bounded current engine state, schema metadata, and sequence head, and requires them to match the verified writer checkpoint established by the open audit or preceding committed transition. The stored terminal must match the writer's verified terminal. No full-history serialization or hash is performed here.
+4. Reserves the contiguous event-sequence range and next repository-transition ordinal inside this transaction and checks the writer-assigned insertion ordinals.
+5. Re-runs each registered handler in order against the verified sequential state, requires byte-identical event intents, applies its state transitions, constructs/hashes each event and immutable source, and creates only authorized grants, observations, references, and links. All newly inserted immutable source rows are included in the current delta.
+6. Constructs exact event bundles and immutable outbox projections, one per event.
+7. Constructs the new receipt identity using the verified terminal-before value and resulting fields other than receipt ID and terminal-after, computes `receipt_id`, and constructs `CommitReceiptTerminalProjectionV1`.
+8. Constructs the strictly typed `CommitDeltaV1` from only this schedule/request's new authoritative content and bounded before/after state/head/schema projections. Wraps it in `RepositoryTransitionV1`, computes its canonical hash, and derives the terminal-after once from the verified terminal-before plus that hash under Section 17.1.
+9. Stores the full receipt, append-only transition record, state, and sequence head atomically with all the new content, requiring the transition/receipt/head terminal copies to agree with the already computed value.
+10. Commits once, then advances the writer's in-memory verified checkpoint. An uncertain commit outcome triggers reopen/recovery validation; it never advances that checkpoint speculatively.
 
-The terminal result is never fed back into receipt-ID, request-ID, batch-ID, command-ID, event-ID, source-ID, outbox/hash, bundle, or terminal-projection construction. There is no iterative hashing, convergence loop, fixed-point attempt, placeholder terminal, post-commit receipt update, or second terminal definition.
+The resulting terminal never feeds its own transition, receipt ID, request ID, schedule/batch/command ID, event/source ID, bundle, or outbox hash. There is no iterative hashing, convergence attempt, placeholder terminal, post-commit receipt update, full-prefix hash, or second terminal definition.
 
-Any failure rolls back state, sequence allocation, events, observations, visibility, evidence, links, receipt, and outbox together. Rollback leaves no sequence gap. JSONL materialization happens only after database commit.
+Any failure rolls back the schedule/request, transition, state, sequence allocation, events, observations, visibility, evidence, links, receipt, and outbox together. Rollback leaves no event or transition sequence gap. JSONL materialization happens only after database commit. Operational delivery/snapshot/replay bookkeeping does not advance the authoritative transition chain.
 
 ## 15. Visibility, sources, and link validation
 
@@ -1193,7 +1230,7 @@ Historical visibility is immutable. A future revocation may constrain later retr
 
 Before insert:
 
-- both target and evidence sources must exist;
+- both target and evidence sources must exist with the exact registered source type and owning run;
 - neither source may be future relative to `created_by_event_id`;
 - an actor reference must cite an observation owned by that actor;
 - an actor cannot cite a raw event, another actor's observation, restricted researcher source, evaluator-only source, or administrator-only source;
@@ -1253,7 +1290,7 @@ line_sha256 = "sha256:" + LOWERHEX(SHA256(line_bytes))
 
 The outbox stores the exact reversible `line_bytes_lowerhex`, `line_sha256`, `bundle_sha256`, chain values, `outbox_id`, and event identity inside the same database transaction as the event. The materializer validates and decodes the lowercase hexadecimal string to exactly `line_bytes`. This keeps authoritative models inside Section 9's JSON scalar rules without losing byte equality. Its identity follows Section 11.3 and contains no receipt or repository-terminal-after value. The database is authoritative; JSONL is always derived.
 
-The creation manifest anchors every historical line for the run even after a later migration changes `current_schema_revision` or `current_schema_manifest_sha256`. Migration never rewrites an outbox row or JSONL line to mention the new current schema.
+The creation manifest anchors every historical line across the reviewed Phase 5 migration round trip. Migration never rewrites an outbox row or JSONL line to mention the new current schema; this does not authorize future-phase live-run migration.
 
 The single materializer holds a separate exclusive file lock and accepts only an exact verified JSONL prefix:
 
@@ -1268,47 +1305,86 @@ A crash after file write but before delivery-state update therefore cannot dupli
 
 ## 17. Repository terminal, snapshots, and manifests
 
-### 17.1 Logical repository terminal
+### 17.1 Incremental repository-transition chain and separate full-state hash
 
-The deterministic logical snapshot includes, in explicit order:
+The repository terminal is an append-only transition-chain commitment, not a hash of the entire repository at each commit. Transition position is independent of event sequence: initialization occupies transition ordinal `0` with no behavioral event, each ordinary commit appends one transition, and each reviewed data-bearing Phase 5 migration appends one transition without advancing event sequence. The first Phase 5 event still has sequence `1`.
 
-- current migration manifest and `SchemaMetaV1`, including both immutable run-creation identities and both current schema identities;
-- the exact migration-owned command, event, payload, projection, visibility, evidence-role, and link registries;
-- immutable run, principal, and prehistory records;
-- engine state and `SequenceHeadV1` excluding only `repository_terminal_sha256`;
-- immutable batch, command, and request records by batch/command/request ID;
-- immutable sources;
-- events by sequence;
-- grants by granting sequence, principal digest, and grant ID;
-- observations by observed sequence, principal digest, and observation ID;
-- evidence and links by their full IDs;
-- `CommitReceiptTerminalProjectionV1` rows by first sequence; and
-- immutable outbox columns by event sequence.
+The following strict projections contain all and only their listed fields. Nested records use their exact existing schemas; arbitrary dictionaries, field-exclusion lists, and unregistered row types are forbidden.
 
-For receipts, `repository_terminal_after` is the only excluded immutable receipt field. Every other receipt field, including `receipt_id`, is included through `CommitReceiptTerminalProjectionV1`. Repository-terminal code accepts that named projection type rather than a generic field-exclusion list.
+| Projection | Exact fields and content |
+| --- | --- |
+| `SequenceHeadTransitionProjectionV1` | every sequence-head field except `repository_terminal_sha256`, as defined in Section 12.2 |
+| `ImmutableOutboxProjectionV1` | every `OutboxRecordV1` field except `delivery_state`, `attempt_count`, `materialized_offset`, and `materialized_length`; includes the complete bundle and exact line bytes/hashes |
+| `ClosedRegistrySnapshotV1` | `schema_version="closed-registry-snapshot-v1"`; typed tuples `command_schemas`, `event_types`, `payload_schemas`, `projection_schemas`, `visibility_rules`, `evidence_role_rules`, `causal_link_types`, `correlation_link_types`, containing exactly the Section 12.3 rows in registered primary-key order |
+| `RepositoryInitializationDeltaV1` | `schema_version="repository-initialization-delta-v1"`; `run: SimulationRunV1`, `schema_meta: SchemaMetaV1`, `generation: DatabaseGenerationIdentityInputV1`, `migration_manifest: MigrationManifestV1`, `registries: ClosedRegistrySnapshotV1`, `principals` in raw principal-ID order, `prehistory_sources` and their `immutable_sources` in full source-ID order, initial `engine_state: EngineStateV1`, initial `sequence_head: SequenceHeadTransitionProjectionV1` |
+| `CommitDeltaV1` | `schema_version="commit-delta-v1"`; unchanged `schema_meta: SchemaMetaV1`, `engine_state_before` and `engine_state_after: EngineStateV1`, `sequence_head_before` and `sequence_head_after: SequenceHeadTransitionProjectionV1`, `request: CommitRequestV1`, `new_immutable_sources: tuple[ImmutableSourceV1]` in full source-ID order, `outbox_entries: tuple[ImmutableOutboxProjectionV1]` in event-sequence order, `receipt: CommitReceiptTerminalProjectionV1` |
+| `RepositoryMigrationDeltaV1` | `schema_version="repository-migration-delta-v1"`; `migration_operation_id`, `direction` (`upgrade` or `downgrade`), `source_generation` and `candidate_generation: DatabaseGenerationIdentityInputV1`, `schema_meta_before` and `schema_meta_after: SchemaMetaV1`, `migration_manifest_before` and `migration_manifest_after: MigrationManifestV1`, unchanged `engine_state_sha256`, `sequence_head_before` and `sequence_head_after: SequenceHeadTransitionProjectionV1` |
 
-The logical snapshot excludes SQLite bytes, row IDs, indexes, query plans, WAL/SHM bytes, paths, file metadata, writer locks, wall time, process state, the four mutable outbox delivery fields, in-progress/final migration journals, snapshot manifests and physical checksums, and replay manifests/checkpoints/working state. Snapshot and replay records are derived integrity/control records and are excluded so an ID that records a repository terminal cannot feed back into that terminal.
+The initialization delta represents exactly the run-creation rows, registry bytes, initial generation, state, and head. Generation ordinal and transition ordinal start at `0`; the head has `next_sequence=1`, `last_sequence=0`, event/export anchors, `last_commit_receipt_id=null`, and `terminal_transition_kind="initialization"`. Initialization and prehistory registration create no behavioral event.
+
+In a commit delta, the complete request contains the ordering schedule, batch, and ordered commands. Each complete outbox bundle contains its event, grants, observations, references, and causal/correlation links. Together with new immutable-source rows, the receipt projection, and bounded state/head/schema projections, these represent every new authoritative row and permitted control-row update. Canonical nested records must match their separately persisted rows exactly. Every new record appears under its registered identity; missing/extra rows, conflicting duplicates, and reused slots fail closed. Existing evidence targets remain references to previously committed content; the current delta does not copy prior history.
+
+A migration delta represents only the reviewed Section 13.2 revision pair. Generation IDs, operation ID, and manifests are recomputed from their complete inputs; runtime/source, dependency, registry, creation identities, engine state, prior receipts, and all prior immutable content must be preserved. Only current schema/generation metadata and the head's transition ordinal/kind advance. No event, receipt, outbox row, or source is created by a migration. Its publication journal, candidate-file checksum, snapshot hash, and terminal-after are excluded from the delta, since those are downstream of candidate construction.
+
+`RepositoryTransitionV1` contains exactly `schema_version="repository-transition-v1"`, `run_id`, contiguous `transition_ordinal`, `transition_kind` (`initialization`, `commit`, or `migration`), `repository_terminal_before`, and `delta`. The delta is the strict discriminated union above, matching the transition kind. The transition's run, ordinal, before-state/head, and receipt or migration coordinates must agree with its verified predecessor. This immutable canonical input has no terminal-after or transition-hash field.
+
+`RepositoryTransitionRecordV1` contains exactly `schema_version="repository-transition-record-v1"`, `transition: RepositoryTransitionV1`, `transition_sha256`, and `repository_terminal_after`. The last two are independently recomputed stored copies, not inputs to `transition_sha256`.
 
 ```text
-repository_terminal_sha256 =
+repository_chain_anchor =
     "sha256:" + LOWERHEX(
         SHA256(
-            ASCII("bvs-phase05-repository-terminal-v1")
+            ASCII("bvs-phase05-repository-chain-anchor-v1")
             || NUL
-            || canonical_json(logical_repository_snapshot)
+            || run_id_digest
+            || RAW_DIGEST(run_creation_migration_manifest_sha256)
+        )
+    )
+
+transition_sha256 =
+    "sha256:" + LOWERHEX(
+        SHA256(
+            ASCII("bvs-phase05-repository-transition-v1")
+            || NUL
+            || canonical_json(RepositoryTransitionV1)
+        )
+    )
+
+repository_terminal_after =
+    "sha256:" + LOWERHEX(
+        SHA256(
+            ASCII("bvs-phase05-repository-transition-chain-v1")
+            || NUL
+            || RAW_DIGEST(repository_terminal_before)
+            || RAW_DIGEST(transition_sha256)
         )
     )
 ```
 
-For one commit, the writer constructs all terminal-included values, including the receipt ID and terminal projection, before invoking this formula once. It then stores the result only in the excluded receipt field and excluded sequence-head field. Iterative hashing and attempted SHA-256 fixed points are forbidden.
+At ordinal `0`, `repository_terminal_before=repository_chain_anchor`; afterward it equals the verified preceding record's terminal-after. `SequenceHeadV1.repository_terminal_sha256` is the latest verified terminal-after. The same formula applies to all three typed transition kinds. A commit's receipt points to its exact transition ordinal and stores the same after-terminal; a migration preserves the prior receipt and advances the head through its own transition.
 
-Before and after every write and on open:
+Every ordinary terminal computation consumes only the verified previous terminal, the current canonical delta, and bounded current control state. It does not serialize/hash older immutable rows, historical receipt prefixes, or a full logical snapshot. Receipt, event, source, outbox, and request identities are finalized before the current transition is hashed; their inputs cannot include its result. Transition bytes never change after commit. Append-only repository APIs/guards and the single trusted writer preserve this invariant between explicit audits; this is not a claim to detect an out-of-band hostile local rewrite after every ordinary write.
 
-1. recompute the current terminal from committed rows and compare it with `SequenceHeadV1.repository_terminal_sha256`;
-2. recompute each historical receipt's terminal from the repository prefix, database generation, and current-schema identity recorded by that receipt, and compare it with that receipt's `repository_terminal_after`; and
-3. if the latest terminal transition was a migration rather than a commit, verify the journaled before/after current-schema identities and terminals without requiring the earlier last receipt to equal the post-migration current terminal.
+**Open, restart, full-integrity, and replay audit:** scan the transition chain once in ordinal order from its initialization anchor. At each transition, verify canonical bytes/hash, before-terminal continuity, permitted schema/generation and state/head changes, exact row coverage, identifiers, and any receipt's after-terminal copy; advance the accumulator once. Validate referenced immutable content against the actual persisted canonical rows, using an index/cache so each row's content hash is computed once and later references reuse the validated result. An ordered inventory pass detects orphan, missing, duplicated, or unrepresented rows. Compare the final engine state, schema metadata, head, event/export terminals, and transition count with the database. Validate the source/visibility graph and evidence/cycle constraints without replaying every historical graph prefix; a full graph traversal uses its vertices/edges once.
 
-Changing any receipt projection field changes the expected historical and all descendant terminal values. Changing only the redundant `repository_terminal_after` copy does not change the recomputed expected value, but the copy comparison detects `receipt_terminal_mismatch`. No mismatch is repaired by updating a receipt.
+The terminal/content-integrity audit is linear in total canonical transition/row bytes plus reference edges, with each receipt checked at its own transition. It never reconstructs/hashes a full repository prefix for every receipt. SQL index access and semantic reference checks remain necessary, but no normal commit or full chain audit invokes nested full-history hashing. A full open audit establishes the writer's verified checkpoint. Successful ordinary commits extend it incrementally; a mismatch or uncertain outcome fails closed and requires recovery/audit before further writes.
+
+Changing a historical transition or referenced immutable row is detected by full validation against recorded hashes, identifiers, row coverage, and chain continuity. Compare the final terminal with a retained trusted snapshot/evidence terminal when validating against a possible wholesale rewrite; an internally self-consistent rewritten history cannot authenticate itself. Changing only a stored receipt terminal-after fails `receipt_terminal_mismatch`; it never causes the expected terminal to be redefined or the receipt to be repaired.
+
+**Separate full logical-state hash:** deterministic snapshots, explicit full-integrity checks, and final replay/evidence gates additionally hash a complete canonical `LogicalRepositorySnapshotV1`. It includes exactly: the current migration manifest and schema metadata; closed registries; immutable run/principal/prehistory records; full current engine state/head; ordering schedules by schedule ID; batches/commands/requests by full ID; immutable sources by source ID; events by sequence; grants by granting sequence/principal/grant ID; observations by observed sequence/principal/observation ID; evidence and links by full ID; full receipts by first sequence; immutable outbox projections by event sequence; and complete transition records by transition ordinal. All collections use their strict record types, not generic row dictionaries.
+
+```text
+logical_state_sha256 =
+    "sha256:" + LOWERHEX(
+        SHA256(
+            ASCII("bvs-phase05-logical-state-v1")
+            || NUL
+            || canonical_json(LogicalRepositorySnapshotV1)
+        )
+    )
+```
+
+This separate full-state hash may include already computed terminal copies because it is never an input to a repository transition, receipt, event, source, or outbox identity. It excludes physical SQLite/WAL/SHM bytes, row IDs, query plans, paths, file metadata, locks, wall time, process state, operational outbox delivery fields, publication journals, snapshot manifests/artifact checksums, and replay manifests/checkpoints. These remain separately validated operational/derived records. Full logical-state hashing is never required before or after each ordinary commit, and the hash is not recomputed at every replay prefix.
 
 ### 17.2 Deterministic Phase 5 snapshot
 
@@ -1317,7 +1393,7 @@ Phase 5 snapshots cover only the Phase 5 repository and derived JSONL. They do n
 Snapshot creation:
 
 1. hold the writer lock and reject an active database transaction;
-2. quiesce submissions;
+2. quiesce submissions and freeze the target transition ordinal/terminal and corresponding event sequence while retaining the writer lock;
 3. drain/reconcile outbox through the target event sequence;
 4. verify repository, event, export, visibility, evidence, and migration chains;
 5. write canonical logical state to a fixed temporary;
@@ -1327,7 +1403,7 @@ Snapshot creation:
 9. fsync every file and directory; and
 10. atomically publish a directory named by `snapshot_id`.
 
-`SnapshotManifestV1` contains run ID/input hash, snapshot policy, immutable `run_creation_schema_revision`, immutable `run_creation_migration_manifest_sha256`, `database_generation_id`, `current_schema_revision`, `current_schema_manifest_sha256`, source tree/dependency lock hashes, prehistory source IDs, target sequence, event terminal, export terminal/count/size, engine-state hash, repository terminal, logical-state hash, and replay-policy ID.
+`SnapshotManifestV1` contains run ID/input hash, snapshot policy, immutable `run_creation_schema_revision`, immutable `run_creation_migration_manifest_sha256`, `database_generation_id`, `current_schema_revision`, `current_schema_manifest_sha256`, source tree/dependency lock hashes, prehistory source IDs, target transition ordinal, target event sequence, event terminal, export terminal/count/size, engine-state hash, repository terminal, separate `logical_state_sha256`, and replay-policy ID.
 
 ```text
 snapshot_id =
@@ -1342,53 +1418,46 @@ snapshot_id =
 
 Physical SQLite/JSONL artifact hashes are stored in `SnapshotArtifactInventoryV1` for local integrity but are excluded from deterministic snapshot identity. Replay equality uses the logical state and canonical manifest, not nondeterministic SQLite page layout.
 
-Because snapshot manifests are excluded from the repository-terminal projection, `snapshot_id` may record the already computed repository terminal without a cycle. It never becomes an input to a receipt, outbox row, historical event/export chain, or repository terminal.
+Because snapshot manifests are excluded from transition inputs and the full logical-state projection, `snapshot_id` may record the already computed repository terminal and full logical-state hash without a cycle. It never becomes an input to a receipt, outbox row, historical event/export chain, or repository transition.
 
 ## 18. Replay and recovery checkpoints
 
-`ReplayManifestV1` records exactly the source run ID, fixed target sequence/event/repository terminals, replay-policy ID, immutable `run_creation_schema_revision`, immutable `run_creation_migration_manifest_sha256`, source and candidate `database_generation_id`, source and candidate `current_schema_revision`, source and candidate `current_schema_manifest_sha256`, candidate logical terminal, candidate JSONL terminal/size, and final equality/publication status.
+`ReplayManifestV1` records exactly its literal schema version, source run ID, fixed target transition ordinal/repository terminal, target event sequence/hash, replay-policy ID, immutable `run_creation_schema_revision` and `run_creation_migration_manifest_sha256`, source and candidate generation IDs, source and candidate current schema revision/manifest pairs, candidate repository terminal, candidate full logical-state hash, candidate JSONL terminal/size, and final equality/publication status. Event sequence alone cannot identify a replay target because migrations advance transition position without creating an event.
 
 Replay treats the source database as authoritative and JSONL only as a verified derived equality target. It:
 
-1. captures a fixed source run ID, both immutable run-creation schema identities, both current schema identities, target sequence/hash, and repository terminal;
-2. creates a separately named empty candidate at the same current schema revision/manifest and logical `database_generation_id`, while copying the creation identities verbatim; replay is a logical replica, not a schema-generation migration;
-3. derives sequence-one event/export anchors only from the captured creation manifest, regardless of the current schema;
-4. validates and applies committed event bundles in sequence without rewriting any historical identifier, hash, outbox row, or JSONL line;
-5. re-runs command, event, state, source, visibility, temporal, evidence, link, receipt-projection, and terminal validation without external effects;
-6. writes deterministic `ReplayCheckpointV1` records at configured sequence intervals;
-7. materializes the candidate JSONL from its own outbox;
-8. compares every identifier, event/export hash, observation, grant, reference, link, receipt, engine-state hash, logical snapshot, JSONL byte, and terminal fingerprint; and
-9. publishes the replay result only on exact equality.
+1. captures the fixed source run, creation identities, current schema identities, target transition ordinal/terminal, and target event sequence/hash;
+2. creates a separately named empty candidate at the source's recorded creation schema and initial logical generation; it never reinterprets historical records using an unrelated runtime/schema;
+3. validates and reproduces the initialization transition and creation-anchored repository/event/export chains;
+4. walks each subsequent transition once in ordinal order. For a commit it validates the recorded independent schedule, request, handlers, event bundles, source/visibility/reference/link rows, receipt projection, and transition against its recorded before-state, then reproduces the exact state/records and expected after-terminal. For a migration it reproduces only the recorded Phase 5 revision-pair metadata/guards and generation transition, preserving all prior bytes. It does not generate an extra live migration operation or alter the recorded transition;
+5. recomputes identifiers and referenced content hashes with the single-pass indexed validation from Section 17.1. Historical graph validation uses that section's complete graph pass, not per-transition recursive walks of growing historical prefixes; temporal/ownership/visibility checks still use each record's creation coordinates. Recorded deterministic draws/ranks are replay inputs, while same-seed HMAC correctness is separately established by the live fixture/vector gates. Replay requires no seed or external effect;
+6. writes deterministic `ReplayCheckpointV1` records at configured transition boundaries. It records applied transition ordinal/terminal as well as event sequence/hash and engine-state hash; it does not serialize/hash all historical prefixes;
+7. materializes candidate JSONL from its own outbox;
+8. at the fixed target, compares every schedule, request, transition, receipt, source, event/export hash, observation, grant, reference, link, current/creation schema identity, engine-state hash, and JSONL byte. Computes the separate full logical-state hash once at this explicit equality gate and compares it with the source snapshot/hash; and
+9. publishes the replay result only on exact equality, including the source's target logical generation/current schema and repository terminal.
+
+The candidate is a logical replica, not a new run or an authorization for a cross-phase migration. Historical registry reconstruction is limited to the two reviewed Phase 5 revisions, which preserve identical registry rows. Future runtime, schema, registry, or dependency changes require Section 13.2's separate provenance/run-identity review.
+
+`ReplayCheckpointV1` contains exactly its literal schema version, `replay_checkpoint_id`, `run_id`, `replay_policy_id`, fixed source target transition ordinal/repository terminal and target event sequence/hash, applied transition ordinal/repository terminal and applied event sequence/hash, `state_sha256`, candidate `database_generation_id`, and both creation/current schema revision/manifest pairs. Its complete content except its own ID is hashed:
 
 ```text
-replay_checkpoint_id =
-    "replay_sha256:" + LOWERHEX(
-        SHA256(
-            ASCII("bvs-phase05-replay-checkpoint-v1")
-            || NUL
-            || RAW_DIGEST(run_id)
-            || U64_BE(applied_sequence)
-            || RAW_DIGEST(applied_event_hash)
-            || RAW_DIGEST(state_sha256)
-            || RAW_DIGEST(source_repository_terminal_sha256)
-            || LP(ASCII(run_creation_schema_revision))
-            || RAW_DIGEST(run_creation_migration_manifest_sha256)
-            || LP(ASCII(current_schema_revision))
-            || RAW_DIGEST(current_schema_manifest_sha256)
-        )
-    )
+replay_checkpoint_id = content_identifier(
+    "replay_sha256:",
+    "bvs-phase05-replay-checkpoint-v1",
+    ReplayCheckpointV1 excluding replay_checkpoint_id
+)
 ```
 
-An interrupted replay may resume only when the checkpoint, candidate logical state, source run, fixed target, event hash, both creation identities, both current identities, and source terminal all match. Otherwise the candidate is preserved for diagnosis and replay restarts in a new fixed candidate path. Replay never modifies the source repository.
+A checkpoint is derived recovery metadata and is excluded from the transition and full logical-state hash inputs. An interrupted replay resumes only after candidate chain validation through its applied transition, matching that checkpoint, the fixed source target, state/event/terminal values, generation, and both schema identity pairs. This is one forward audit of the candidate, not a historical-prefix audit for each receipt. Otherwise the candidate is preserved and a new candidate is used; source rows are never modified.
 
-A downgrade/re-upgrade test replays the same data-bearing run before and after the round trip and requires identical run ID, creation identities, event-chain anchor, export-chain anchor, every historical event/outbox/JSONL hash, and every source ID. Only the explicitly reviewed current schema identity, database-generation identity, and current logical repository terminal may reflect a schema transition.
+The data-bearing Phase 5 downgrade/re-upgrade fixture replays both the earlier captured terminal and the later round-trip terminal. Each replay must match its own source exactly. Across those two targets, run ID, creation identities, historical event/outbox/JSONL bytes, source IDs, and prior receipts/transitions remain identical; two appended migration transitions account for changed generation metadata, repository terminal, and full logical-state hash. No future-phase schema or runtime is involved.
 
 ## 19. Exact crash boundaries
 
 | Boundary | Authoritative result and recovery |
 | --- | --- |
 | Before `BEGIN IMMEDIATE` | No mutation or sequence allocation; retry exact request |
-| During database transaction | SQLite rollback restores all state/event/observation/visibility/evidence/link/receipt/outbox rows; no sequence gap |
+| During database transaction | SQLite rollback restores all schedule/request/transition/state/event/observation/visibility/evidence/link/receipt/outbox rows; no event or transition sequence gap |
 | After database commit, before JSONL | Database is authoritative; pending outbox line materializes on restart |
 | Partial JSONL write | Verify complete prefix, truncate only unterminated tail, write expected line once |
 | Full JSONL line, delivery row still pending | Recognize exact line at expected offset, fsync, mark delivered; do not append |
@@ -1404,9 +1473,9 @@ A downgrade/re-upgrade test replays the same data-bearing run before and after t
 | Migration crash after publication validation but before WAL re-enable | Published candidate main in DELETE mode is authoritative; validate it and continue the exact journal |
 | Stale/conflicting destination WAL or SHM | Reject publication with `migration_sidecar_conflict`; preserve every file and never combine generations |
 | Interrupted replay | Source unchanged; resume only from an exact verified checkpoint/candidate |
-| Writer process crash | POSIX lock releases; replacement writer verifies seed commitment, migration, DB integrity, terminal, chains, and outbox before accepting work |
+| Writer process crash | POSIX lock releases; replacement writer verifies seed commitment, migration, DB integrity, the transition/content chain in one forward audit, and outbox before establishing a new verified writer checkpoint |
 
-No recovery procedure deletes or rewrites an authoritative event, observation, visibility grant, evidence reference, or link.
+No recovery procedure deletes or rewrites an authoritative transition, receipt, event, observation, visibility grant, evidence reference, or link.
 
 ## 20. Read-only research/evaluator-compatible projections
 
@@ -1485,7 +1554,7 @@ Messages remain short and sanitized. External SQLAlchemy, Alembic, sqlite3, JSON
 - Exact prefix/domain/canonical-model/excluded-field golden vectors for every Section 11.3 identifier.
 - Full-digest collision and same-ID/different-content rejection for every identifier-bearing model.
 - Same source/principal/projection under different grants produces different observation IDs; same grant and different observation content cannot retain one ID.
-- Same seed/input yields identical fixed-batch principal ranks; a different seed separates rank outputs.
+- Same seed/input and independent schedule yields identical principal ranks; different seeds may change rank/order while preserving engine-owned slot semantics.
 - Every closed registry row and registry hash is byte-identical across equal runs.
 
 ### 22.2 Ordering, atomicity, one writer, and idempotency
@@ -1493,20 +1562,29 @@ Messages remain short and sanitized. External SQLAlchemy, Alembic, sqlite3, JSON
 - Shuffled command input and exactly reversed arrival produce identical batch, expected-set, command, request, insertion-ordinal, event-sequence, receipt, and terminal values.
 - Thread and process timing permutations produce identical order independently of arrival.
 - Forged batch, command, request, rank, command-local ordinal, event ordinal, insertion ordinal, emitter, subject, and expected-set values fail before mutation.
-- Duplicate canonical commands fail rather than receiving arrival-derived ordinals.
-- One principal with multiple distinct commands receives the exact canonical local ordinals and one shared fixed-batch rank.
+- Duplicate submissions or conflicting payloads for one scheduled slot fail rather than receiving arrival-derived ordinals; identical content in two intentionally distinct slots preserves both scheduled commands.
+- One principal with multiple commands receives the exact engine-scheduled local ordinals and one shared independent-schedule rank, with no payload/schema/command-ID sorting.
+- **A — Payload independence:** isolated copies of the same run/seed/schedule/principals, supplied different valid command payload contents, retain exactly the same cross-principal seeded order. Content-addressed batch/command/request IDs may differ.
+- **B — No cross-actor reshuffle:** changing only one actor's valid payload preserves every principal's exact rank bytes and relative order, not only that actor's position.
+- **C — Semantic local order:** change payload values and reverse their hash ordering across multiple commands of one principal; their preassigned semantic command slots/ordinals and execution order remain unchanged. State-dependent fixture values must remain valid in that intended order.
+- **D — Arrival independence:** shuffled, reversed, thread, and process arrival permutations preserve the complete frozen schedule, principal order, and per-principal slot order; a later schedule cannot overtake an earlier one.
+- **E — Seed sensitivity:** fixed schedule semantics with different seed vectors may produce different principal ranks/order while preserving the intended command slots, absence of payload influence, and arrival independence. Compare corresponding principal kind/ordinal when seed-derived run/principal IDs differ.
+- Equal injected rank bytes use raw principal digest before local ordinal; command IDs/payloads never become collision tie-breakers. A forged schedule/slot or changed payload for an already committed schedule fails closed.
 - The registered occurrence/transition command produces exactly two events ordered by event ordinals `0` and `1`.
 - Missing, late, unexpected, and conflicting complete command sets fail before `BEGIN IMMEDIATE`.
 - Exact contiguous sequence allocation and no gaps after rollback.
-- Atomic state/event/observation/visibility/evidence/link/receipt/outbox commit.
+- Atomic schedule/request/transition/state/event/observation/visibility/evidence/link/receipt/outbox commit.
 - Failure injection after each write step proves complete rollback.
 - A second process/thread writer is denied while read-only projections remain available.
 - Concurrent valid submissions serialize by deterministic order, not arrival.
-- The repository terminal is computed in one deterministic pass from a receipt terminal projection.
-- Recomputing the terminal from committed rows produces the stored sequence-head and receipt value.
+- Initialization, ordinary commit, and migration each use the exact typed transition and non-circular formula; every inserted authoritative row/control update is represented and validated.
+- Instrument ordinary terminal computation at history sizes `N` and `2N` with an equally sized current delta: it consumes only the verified previous terminal, bounded control projections, and current delta. A full-snapshot/history enumerator is forbidden on this path; no earlier immutable rows or historical prefixes are serialized/hashed.
+- A complete open/replay integrity audit visits transitions once, hashes each referenced immutable row once, validates each receipt at its own transition, and enumerates row coverage once. Operation-count fixtures demonstrate linear scaling in total bytes/rows/reference edges at `N` and `2N`, not nested prefix reconstruction; elapsed time alone is insufficient evidence.
+- Tamper with a historical transition, a referenced immutable row, row coverage, chain linkage, or stored terminal: full validation fails against the recorded chain and trusted captured terminal. Current stored head/schema/state mismatches fail the bounded ordinary-commit checkpoint check.
+- Full logical-state hashing runs at snapshot/full-integrity/final replay gates and is absent from ordinary before/after-commit and every-prefix replay verification.
 - Changing any included receipt field changes the expected terminal and fails identifier/terminal validation.
 - Changing only the redundant excluded `repository_terminal_after` copy leaves the recomputed expected terminal unchanged but fails `receipt_terminal_mismatch`.
-- Exact idempotent replay returns the original byte-identical receipt and original terminal without mutation; changed payload or same-ID/different-content conflicts.
+- Exact idempotent replay returns the original byte-identical receipt and original terminal without mutation, including after later commits and the reviewed migration round trip; it never applies an old state-dependent handler to the current state. Changed payload or same-ID/different-content conflicts.
 - Append-only update/delete attempts fail at repository and database-trigger levels.
 
 ### 22.3 Visibility, evidence, claims, and links
@@ -1540,12 +1618,14 @@ Messages remain short and sanitized. External SQLAlchemy, Alembic, sqlite3, JSON
 - Stale or conflicting final-name WAL and SHM files reject publication without deletion or generation mixing.
 - Failure injection immediately before and after source checkpoint, candidate checkpoint, atomic main-file publication, publication validation, and WAL re-enable follows the exact journal recovery state.
 - Invalid revision, altered migration script, interrupted candidate, before/after publication, sidecar conflict, generation mismatch, and ambiguous recovery.
-- Downgrade/re-upgrade may change only the reviewed current schema identity, database-generation identity, and current repository terminal; it never changes run ID, creation identity, event/export anchor, historical event/outbox/JSONL hash, source ID, or prior receipt.
+- The data-bearing `p05_0001_event_store` ↔ `p05_0002_append_only_guards` round trip appends exactly two typed migration transitions and changes only their corresponding current schema/generation/head metadata, terminal, and full logical-state hash. Run ID, creation identity, event/export anchors, prior event/outbox/JSONL bytes, source IDs, prior receipts/transitions, runtime/source/dependency provenance, and registry bytes remain unchanged.
+- A schema revision change does not authorize new source/dependency/runtime/registry provenance or future-phase behavior in an existing run; unsupported changes fail closed pending a separate review, with no future-phase migration fixture.
 - Snapshot interruption before/after every fsync/publication boundary.
 - Snapshot logical-state, manifest, and artifact-integrity validation records both creation and current schema identities.
 - Replay interruption/resume and altered-checkpoint rejection.
-- Replay at the same current schema preserves creation anchors and records both identity pairs.
+- Replay walks initialization/commit/migration transitions once, preserves historical creation anchors, reconstructs only the reviewed Phase 5 schema generations, and reaches the target current schema. Checkpoints distinguish migration positions sharing the same event sequence.
 - Snapshot and replay equality for repository terminal, state, event/JSONL chains, visibility matrix, evidence graph, receipts, and exact JSONL bytes.
+- Phase 5 storage checks exercise the fixed runs root/names, traversal rejection, owner and `0700`/`0600` modes, protected-file/directory symlink rejection, relevant size bounds, `0077` umask, and required same-filesystem atomic/fsync crash boundaries. General hardlink/one-link enforcement, ancestor descriptor-walking, and exhaustive FIFO/device/path-race defence are outside this phase's local threat model.
 
 ### 22.5 Phase 4 and later-phase absence
 
@@ -1563,18 +1643,18 @@ Messages remain short and sanitized. External SQLAlchemy, Alembic, sqlite3, JSON
 - approved-plan hash and implementation-base identity;
 - immutable staged source tree, canonical source inventory, runtime/source commit tree, and clean archive equality;
 - CPython, SQLite, SQLAlchemy, Alembic, Pydantic, and full dependency-lock versions/hashes;
-- JSON schema hashes for every V1 model, including exact engine state, sequence head, batch, command, request, receipt, and receipt-terminal projection models;
+- JSON schema hashes for every V1 model, including independent schedule/command slots, engine state, sequence head, batch, command, request, receipt/projection, all three typed transition deltas, transition records, and separate full logical-state projection;
 - complete closed command/event/payload/projection/visibility/evidence/link registry rows and hashes, plus proof the fixture exercises every row;
 - migration revision IDs, script hashes, immutable run-creation revision/manifest, current revision/manifest, database-generation/operation IDs, upgrade/downgrade SQL hashes, trigger inventory, and proof historical chain anchors never change;
 - canonical serialization and every identifier golden-vector hash, including different-grant/same-projection observations and wallet-container vectors;
 - deterministic fixture input, event-chain, observation, visibility-matrix, evidence-graph, outbox, JSONL, state, repository-terminal, snapshot, and replay hashes;
 - same-seed equality and different-seed separation results;
 - invalid/missing/future/invisible/fabricated/cross-principal/type/cycle case matrix, including same-time causal sequence tie-breaking and actor-assertion truth separation;
-- shuffled/reversed-arrival/thread/process ordering, forged-ID/ordinal, duplicate/missing/late/unexpected/conflicting set, same-principal multi-command, and multi-event-command results;
-- atomicity, concurrency, one-writer, exact idempotency, rollback, one-pass terminal recomputation, included-receipt mutation, and excluded-terminal-copy mismatch results;
+- scheduling tests A–E, frozen schedule/rank/slot vectors, payload-change rank invariance, semantic multi-command order, shuffled/reversed/thread/process arrival, forged-ID/ordinal, duplicate/missing/late/unexpected/conflicting slot/set, and multi-event-command results;
+- atomicity, concurrency, one-writer, exact idempotency, rollback, current-delta-only terminal input counts, linear full-audit/replay counts, historical row/transition tampering, included-receipt mutation, and excluded-terminal-copy mismatch results;
 - exact crash-boundary and recovery results;
 - JSONL retry/exactly-once materialization results;
-- migration upgrade/downgrade, non-empty source WAL, pending candidate WAL, stale destination sidecar, and every before/after checkpoint/publication result;
+- the reviewed Phase 5 revision-pair upgrade/downgrade, explicit migration-transition chain, unchanged source/dependency/registry provenance, non-empty source WAL, pending candidate WAL, stale destination sidecar, and every before/after checkpoint/publication result;
 - snapshot/replay interruption and equality results with both creation/current schema identity pairs;
 - pre/post Phase 4 repository and blockchain invariance evidence obtained through existing approved verification gates, not a Phase 5 database attachment;
 - proof that `wallet_container_ref` identifies no wallet fact and that no Phase 4 adapter or wallet observation was implemented;
@@ -1589,16 +1669,16 @@ Raw seed, HMAC keys, capability values, capability-derived secrets, private Phas
 1. Reverify the Phase 4 approval boundary, clean worktree, tracked-artifact state, and protected project baselines.
 2. Freeze and acquire the exact SQLAlchemy/Alembic dependency artifacts and regenerate reviewed hash locks without changing existing pins.
 3. Implement canonical primitive encoders, canonical JSON validation, hash/HMAC helpers, and golden vectors.
-4. Implement strict run, schema-meta, principal, prehistory, timestamp, engine-state, sequence-head, batch, command, request, receipt/projection, event, observation, visibility, evidence, link, outbox, migration, snapshot, and replay schemas.
+4. Implement strict run, schema-meta, principal, prehistory, timestamp, independent ordering-schedule/command-slot, engine-state, sequence-head, batch, command, request, receipt/projection, initialization/commit/migration-delta and transition-record, event, observation, visibility, evidence, link, outbox, snapshot, and replay schemas.
 5. Implement the authoritative clock and named HMAC randomness with bounded buffers and domain-separated vectors.
 6. Implement the separately owned database path/security/connection boundary.
 7. Write and hash the two manual Alembic revisions, immutable-creation/current-schema identity split, exact closed registries, constraints, indexes, and append-only guards.
 8. Implement source, temporal, principal-ownership, visibility, link-type, and cycle validation.
-9. Implement coordinator-owned expected-set/batch/command/request derivation, seeded rank, multi-event ordering, writer-only insertion ordinals, and the one-writer atomic commit.
+9. Implement payload-independent engine schedule/slot/rank freezing before content-addressed expected-set/batch/command/request derivation, semantic local command order, multi-event order, writer-only insertion ordinals, and the one-writer atomic commit.
 10. Implement the transactional outbox and exactly-once materializer/reconciler.
-11. Implement the non-circular receipt terminal projection, one-pass logical repository fingerprinting, consistency validation, and read-only projections.
+11. Implement the non-circular incremental transition chain, bounded ordinary-commit verification, linear full-chain audit, separate full logical-state hash for explicit snapshot/integrity/replay gates, and read-only projections.
 12. Implement deterministic Phase 5 snapshots, manifests, and physical integrity inventory.
-13. Implement main-file-only migration checkpoint/publication, sidecar rejection, replay/checkpoints, interruption recovery, immutable historical anchors, and terminal equality.
+13. Implement only the reviewed Phase 5 revision-pair migration/publication with typed transitions, sidecar rejection, forward transition replay/checkpoints, interruption recovery, immutable historical anchors, and terminal equality.
 14. Add the deterministic fixture and the complete unit/integration/security/E2E matrix.
 15. Run Phase 1–4 compatibility, repository/blockchain immutability, secret, dependency, migration, reproducibility, and source-boundary gates.
 16. Freeze the runtime/source tree and create the implementation commit only after all source tests pass.
@@ -1612,21 +1692,24 @@ Phase 5 implementation may stop at `READY_FOR_REVIEW` only when:
 
 - the authoritative clock and HMAC vectors are exact and reproducible;
 - the complete command set, batch/request IDs, command IDs/local ordinals, seeded ranks, event ordinals, and writer-only insertion ordinals are deterministic and cannot be caller-controlled;
+- independent schedule IDs and every principal rank depend only on run randomness, engine-owned lifecycle coordinates/schedule slot, and principal identity; all scheduling tests A–E pass, including payload-hash changes that preserve semantic local command order;
 - shuffled/reversed/concurrent arrival is equal while forged, duplicate, missing, late, unexpected, or conflicting commands fail closed;
 - one writer and deterministic batch/event order are enforced;
 - every event/payload/projection/state schema and migration-owned registry value is exact, closed, and exercised by the fixture;
-- every committed state change has an atomic append-only event, source registration, authorized observation/grant set, validated reference/link set, receipt, and outbox record;
+- every ordinary event commit atomically stores its schedule/request, typed transition, state/head, events, sources, authorized grants/observations, validated references/links, receipt, and outbox; initialization and migrations use their distinct typed substrate transitions without inventing behavioral events;
 - database rollback produces no partial state or sequence gap;
 - actor observations contain only contemporaneously permitted projections;
 - fabricated, invisible, future, cyclic, invalid-type, and cross-principal references fail closed;
 - claims remain claims and cannot become objective truth automatically;
 - same-time causal order uses sequence as its tie-breaker, and actor links remain actor-owned assertions rather than causal proof or truth;
 - every identifier has its exact prefix/domain/canonical model/exclusions, and observations differ across grants or schemas;
-- `CommitReceiptTerminalProjectionV1` makes terminal computation non-circular in one pass; every included-field mutation changes the expected terminal, while a changed redundant terminal copy is detected without redefining it;
+- terminal-after is derived once from the verified terminal-before plus the current typed transition hash, excluding its own result; all new authoritative content is represented and prior transition bytes are immutable;
+- operation-count tests prove ordinary terminal computation does not scan/hash historical rows and complete open/replay validation is a single linear traversal, never reconstruction of every historical receipt prefix;
+- the separate full logical-state hash is validated at snapshot/full-integrity/final replay gates without entering the ordinary commit path or terminal inputs; historical transition/content tampering and redundant receipt-terminal mismatch are detected;
 - exact idempotent replay returns the original receipt and terminal without mutation;
 - JSONL is an exact append-only materialization of the committed outbox and never a second source of truth;
 - every crash boundary recovers deterministically;
-- immutable run-creation schema identities anchor every historical chain while separately recorded current identities may change only by reviewed migration;
+- immutable run-creation schema identities anchor every historical chain; Phase 5 tests only its own reviewed revision pair, and future-phase data-bearing continuation requires separate source/dependency/schema-runtime/registry/run-identity review;
 - source/candidate WAL checkpointing, empty-sidecar main-only publication, stale-sidecar rejection, migration upgrade/downgrade, snapshot, and replay tests pass;
 - no downgrade/re-upgrade changes a run ID, creation manifest, chain anchor, historical event/outbox/JSONL hash, source ID, or prior receipt;
 - same-seed/same-input fixtures are byte/hash equal and different seeds separate;
@@ -1635,6 +1718,7 @@ Phase 5 implementation may stop at `READY_FOR_REVIEW` only when:
 - `wallet_container_ref` is neutral and no Phase 4 adapter, wallet observation, or time-specific wallet fact exists;
 - the Phase 4 repository and blockchain are unchanged;
 - no capability or secret reaches a prohibited surface;
+- filesystem controls match the trusted single-operator threat model and Section 8's proportional owner/mode/symlink/bounds/atomicity requirements;
 - no later-phase schema, module, behaviour, or claim of completion exists;
 - evidence identifies the exact source/dependency/migration/schema/test state; and
 - Phase 5 is not self-approved.
@@ -1658,22 +1742,29 @@ No rollback touches Core, the Phase 3 manifest/journal, Phase 4 wallets, the Pha
 
 ## 27. Planning-run validation and terminal state
 
-This planning-only run must verify:
+The original Phase 5 plan is already committed in `2f3d9b8527b3620b15d549ed920b137b697705b0`, following the Phase 4 approval boundary. That planning commit does not approve the plan. This correction starts from that reviewed planning commit, preserves existing history, and must verify:
 
-- the planning base is the committed Phase 4 approval boundary;
-- only this Phase 5 plan and minimal current-status documentation are uncommitted;
+- the recorded original planning base remains the committed Phase 4 approval boundary and the correction base is the existing planning commit above;
+- the correction diff contains only this Phase 5 plan and strictly necessary project-local README/PROGRESS/IMPLEMENTATION_PHASES summary synchronization;
 - all required objectives, schemas, versions, formulas, ordering, atomicity, visibility, evidence, recovery, replay, tests, evidence, non-goals, and Phase 4 boundaries are explicit;
-- the receipt terminal formula is one-pass and non-circular;
+- independent schedule/rank formulas and engine-owned semantic command ordinals exclude decision content, expected command content/set, content-addressed batch/command/request IDs, model output, and arrival order; tests A–E are required;
+- repository terminals use typed initialization/commit/migration transitions, the verified previous terminal, and only the current delta; the construction is non-circular and full chain/replay validation is linear without historical-prefix recomputation;
+- separate full logical-state hashing remains available for explicit snapshots/integrity/replay gates and is absent from ordinary commit verification;
 - immutable run-creation schema identity is distinct from current schema identity and historical chain anchors cannot change;
+- only the Phase 5 revision-pair migration/recovery boundary is specified; future data-bearing changes require a separate provenance/registry/run-identity review;
+- filesystem requirements retain the proportional trusted-local-operator controls without general hardlink or descriptor-walking requirements;
 - command IDs, command/event ordinals, ranks, and writer-assigned insertion ordinals cannot be caller-controlled;
+- registered existing reference IDs remain permitted only with exact type/run/existence/ownership/visibility/temporal validation and confer no identity-creation authority;
 - the command, event, payload, projection, visibility, evidence/link, engine-state, sequence-head, request, and receipt registries/schemas are exact and closed;
 - every Phase 5 identifier has a complete prefix/domain/hash/canonical-model/exclusion/collision contract;
 - same-time causal order uses sequence as its tie-breaker and actor links remain assertions;
 - `wallet_container_ref` is neutral and no wallet fact or Phase 4 adapter is implemented;
 - `git diff --check` passes;
 - no source, test, dependency, configuration, migration, database, runtime artifact, Docker resource, Core state, wallet state, or ignored run artifact was created or modified;
-- Phase 6 was neither planned nor implemented; and
-- no commit or push contains this plan.
+- existing non-Docker Python 3.12 tests and documentation-safe secret/pre-commit checks are run when available, with temporary test fixtures/caches outside project runtime state; Docker is not invoked;
+- Phase 6 was neither planned nor implemented;
+- exactly one documentation correction commit is created with subject `docs: correct Phase 5 event engine persistence plan`, contains only the allowed documentation paths, and leaves a clean working tree; and
+- no amendment, squash, rebase, history rewrite, or push is performed; this correction commit does not constitute Phase 5 plan approval.
 
 Phase 4 plan — `APPROVED`
 
