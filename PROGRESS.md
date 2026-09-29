@@ -1,6 +1,6 @@
 # Bitcoin Village Simulation Progress
 
-Last updated: 2026-09-08
+Last updated: 2026-09-29
 
 ## Current state
 
@@ -12,12 +12,12 @@ Last updated: 2026-09-08
 - Phase 2 implementation: `APPROVED`; plan `APPROVED`
 - Phase 3 implementation: `APPROVED`; plan `APPROVED`
 - Phase 4 implementation: `APPROVED`; plan `APPROVED`
-- Phase 5 implementation: `NOT_STARTED`; phase-specific plan `APPROVED`
+- Phase 5 implementation: `READY_FOR_REVIEW`; phase-specific plan `APPROVED`; Checkpoints A–F complete; independent final review pending
 - Phase 6 implementation: `NOT_STARTED`; phase-specific plan `NOT_STARTED`
-- Runtime implementation: Phase 1 security/configuration, the isolated Phase 2 Bitcoin Core foundation, the Phase 3 internal gateway/deterministic bootstrap, and the Phase 4 actor capability/wallet-isolation boundary; no simulator runtime
+- Runtime implementation: approved Phases 1–4 plus committed and validated Phase 5 infrastructure awaiting independent review; no later-phase runtime
 - Review rule: phase-specific plan approval and preceding-phase approval are both required; exactly one implementation phase per run; never self-approve
 
-Phase 0 created the independent project boundary, canonical documentation, dependency/test skeleton, evidence record, and nested Git repository. Phase 1 implemented the security/configuration boundary. Phase 2 implements the isolated Bitcoin Core 30.3 regtest foundation. Phase 3 implements the internal gateway and deterministic administrative bootstrap through a sealed height-102 closed-supply checkpoint. Phase 4 implements actor capabilities, isolated encrypted P2WPKH wallets, chain-neutral adoption, neutral wallet views, explicit addresses, and exact persistent reservations. Every simulator, LLM, world/event persistence, economy, cognition, government, evaluator, administrator, transaction/signing, and experiment behavior remains unimplemented.
+Phase 0 created the independent project boundary, canonical documentation, dependency/test skeleton, evidence record, and nested Git repository. Phase 1 implemented the security/configuration boundary. Phase 2 implements the isolated Bitcoin Core 30.3 regtest foundation. Phase 3 implements the internal gateway and deterministic administrative bootstrap through a sealed height-102 closed-supply checkpoint. Phase 4 implements actor capabilities, isolated encrypted P2WPKH wallets, chain-neutral adoption, neutral wallet views, explicit addresses, and exact persistent reservations. Phase 5 event-engine/persistence infrastructure is committed and `READY_FOR_REVIEW`, as recorded in `docs/evidence/phase-05.md` and the latest entry below. Later-phase LLM, economy, cognition, government, evaluator, administrator, transaction/signing, and experiment behavior remains unimplemented.
 
 ## Phase status
 
@@ -28,7 +28,7 @@ Phase 0 created the independent project boundary, canonical documentation, depen
 | 2 | Dockerized Bitcoin Core 30.3 | `APPROVED` — plan `APPROVED` |
 | 3 | Bitcoin gateway and deterministic bootstrap | `APPROVED` — plan `APPROVED` |
 | 4 | Actor wallet isolation | `APPROVED` — plan `APPROVED` |
-| 5 | Event engine and persistence | `NOT_STARTED` — plan `APPROVED` |
+| 5 | Event engine and persistence | `READY_FOR_REVIEW` — plan `APPROVED`; Checkpoints A–F complete; independent final review pending |
 | 6 | Minimal economy kernel | `NOT_STARTED` — plan `NOT_STARTED` |
 | 7 | PSBT, signing, broadcast, mempool, and mining | `PENDING` |
 | 8 | Scripted vertical-slice E2E | `PENDING` |
@@ -452,3 +452,301 @@ Only `docs/phases/phase-05-event-engine-persistence.md`, `IMPLEMENTATION_PHASES.
 The user explicitly approved the complete 2026-09-08 five-file amendment after independent external review, including independent recalculation of the published randomness known-answer vectors, and authorized Phase 5 implementation. The reviewed base is `1d030e7bd8702b11069bfb9847c43d349c85c32d`; the complete amendment diff was rechecked with an empty index and no untracked implementation. Earlier review-pending entries remain historical.
 
 Phase 4 plan and implementation remain `APPROVED`. Phase 5 plan is `APPROVED`; implementation remains `NOT_STARTED` at this documentation-only approval boundary. Phase 6 plan and implementation remain `NOT_STARTED`. The approval commit contains only the reviewed five-file amendment and minimal approval wording; implementation must follow Section 24 and stop at `READY_FOR_REVIEW`, without self-approval or Phase 6 work.
+
+## 2026-09-09 — Interrupted Checkpoint A resumed within the user’s bounded scope
+
+The latest user instruction permits completion and fresh verification of Checkpoint A only. Checkpoints B–D already contain partial uncommitted work from the interrupted execution; this continuation preserves it and uses replay/migration only as required by R7. B–D remain incomplete. E (full compatibility/security validation, source freeze and implementation commit) and F (committed-tree validation and final evidence/status commit) are not started. Phase 5 is not ready for review and is not approved; Phase 6 remains not started.
+
+Reconstruction ran `git status --short --branch`, `git log --oneline --decorate -n 15`, `git diff --check`, `git diff`, `git diff --cached`, and `git ls-files`. HEAD remains `f35c6b1e85cc574ce616f125288d8057911397ea` (`docs: approve amended Phase 5 event engine persistence plan`), tree `a07823473a3ee900695e9841f5bdee6373754631`, parent `1d030e7bd8702b11069bfb9847c43d349c85c32d`. There was no unexpected commit or staged content. The implementation and evidence commits do not exist. No commit, history rewrite or push is performed in this continuation.
+
+The interrupted tracked changes were `pyproject.toml`, `requirements.in`, and `requirements.lock`. The exact 31 untracked implementation files were:
+
+```text
+migrations/alembic.ini
+migrations/env.py
+migrations/script.py.mako
+migrations/versions/p05_0001_event_store.py
+migrations/versions/p05_0002_append_only_guards.py
+scenarios/events/phase05_deterministic_fixture_v1.yaml
+src/bitcoin_village/domain/__init__.py
+src/bitcoin_village/domain/event_schemas.py
+src/bitcoin_village/engine/__init__.py
+src/bitcoin_village/engine/clock.py
+src/bitcoin_village/engine/randomness.py
+src/bitcoin_village/engine/replay.py
+src/bitcoin_village/engine/writer.py
+src/bitcoin_village/persistence/__init__.py
+src/bitcoin_village/persistence/canonical.py
+src/bitcoin_village/persistence/database.py
+src/bitcoin_village/persistence/migrations.py
+src/bitcoin_village/persistence/models.py
+src/bitcoin_village/persistence/outbox.py
+src/bitcoin_village/persistence/repository.py
+src/bitcoin_village/persistence/snapshot.py
+tests/e2e/test_phase05_event_persistence.py
+tests/integration/test_phase05_atomic_writer.py
+tests/integration/test_phase05_migrations.py
+tests/integration/test_phase05_outbox_recovery.py
+tests/integration/test_phase05_snapshot_replay.py
+tests/unit/test_phase05_canonical.py
+tests/unit/test_phase05_clock_randomness.py
+tests/unit/test_phase05_repository.py
+tests/unit/test_phase05_schemas.py
+tests/unit/test_phase05_visibility_evidence.py
+```
+
+The correction already in the interrupted tree required the original typed fixture and Phase 1 base configuration at live initialization. Review confirmed canonical fixture hashing and the unchanged Phase 1 configuration commitment (including its explicitly set-valued mode semantics), rather than hashing YAML presentation bytes. The fixture’s matched scenario, treatment and prehistory hashes must agree with the run. The existing run-ID formula and exogenous/treatment context definitions are unchanged. No filesystem enumeration determines an input identity.
+
+Review found a second pre-mutation gap: the live randomness owner’s seed commitment and contexts were not explicitly bound to the run before storage creation. `Randomness.verify_run` now checks the execution, commitment, exogenous/treatment context IDs and epoch. `EngineWriter` validates this binding, the complete principal bijection, and the existing creation-transition provenance checks before creating paths or applying a migration. The checks release and clear live material on failure. New tests cover mismatched fixture value/configuration/prehistory, seed/block/treatment substitution, a forced full-digest principal collision, and changed source/dependency claims with no repository creation.
+
+Seedless replay remains separate. It consumes committed typed records and retained trusted terminals, requires the reviewed implementation provenance, and does not invoke live initialization or load the original mutable fixture/profile files. Tests disable those live input paths and successfully replay; eight additional cases corrupt context/class/coordinates/output in rank or occurrence records, refresh physical checksums, and demonstrate that semantic auditing rejects each copied snapshot before creating a replay candidate. Original snapshots remain unchanged. An initial version of the corruption test supplied noncanonical inventory framing and was corrected to reach the semantic audit; it was not a runtime regression.
+
+This continuation changes `engine/randomness.py`, `engine/writer.py`, the schema/randomness/repository unit tests, the atomic-writer/snapshot-replay integration tests, the matched-treatment E2E test, and this progress log. The exact identifier constants use an independent literal standard-library reference. Scheduling tests additionally cover complete semantic tie order across treatments, contradictory same-coordinate output, and rejection of producer authority fields. The supplemental collision test injects changed canonical content after identifier derivation and confirms zero writes for all populated repository record families; input/schema validation is tested separately.
+
+Fresh final validation passed under CPython `3.12.13`, SQLite `3.45.1`, SQLAlchemy `2.0.51`, Alembic `1.18.5`, Pydantic `2.11.7`, and pytest `8.4.1`. It used the exact runtime at `/tmp/bvs-phase05-runtime/venv/bin/python` with `LD_LIBRARY_PATH=/tmp/bvs-phase05-runtime/usr/local/lib`. Pytest supplies `src` through project configuration; standalone Python inspection additionally needs `PYTHONPATH=src`. The working-tree implementation inventory is `sha256:e234bdc4110c1dbbcd4bc7d76a036218f5f36a8dbf1d3d38417d436db6566701`; the dependency lock is `sha256:a3021ce0073ef54aa62de48e7776767ff26834938b9d7784552202ec6a6f1763`. These identify the tested uncommitted source, not a source freeze or implementation commit.
+
+The main fresh invocation selected the five Phase 5 unit files (canonical, clock/randomness, schemas, repository, visibility/evidence), atomic-writer and snapshot-replay integration files, and the matched-treatment E2E file, with `-q -s --tb=short --junitxml=/tmp/phase05-checkpoint-a-final.xml`: **229 passed in 1044.29 seconds; 0 failures, 0 errors, 0 skipped**. The supplemental `tests/unit/test_phase05_schemas.py -k full_identifier_reuse` invocation passed after the same final runtime correction (**1 passed in 28.12 seconds**, 132 deliberately deselected). Both temporary JUnit reports were inspected. Across these invocations, **230 distinct tests passed**, with no unavailable Checkpoint A test. Results printed before the final runtime correction do not support this completion claim. No raw experimental seed or key is recorded in this log.
+
+| Fresh validation group | Passed |
+| --- | ---: |
+| Canonical bytes, primitive bounds and rejection | 29 |
+| Clock, context/HMAC vectors, semantic mappings and rejection sampling | 27 |
+| All 117 V1 models, independent ID calculations/exclusions, 30 identifier/hash constants and collision check | 133 |
+| Initialization provenance, reopen and actual N/2N work counts | 13 |
+| Complete closed fixture registry, projections, sources and grant identity | 4 |
+| Scheduling A–E, forced semantic ties, admission failures, rollback and single writer | 13 |
+| Seedless replay, interruption/resume, original-input absence and eight draw-tampering cases | 10 |
+| Full matched-treatment R1–R7 committed fixture | 1 |
+
+R1 reproduces the complete same-input fixture and historical-request retries. R2 compares every recorded exogenous draw at all 16 relevant semantic principal slots across treatments. R3 verifies distinct configuration/treatment/run/principal/schedule/command identities and independent chains. R4 separates the independent block in committed runs and the valid scenario-input arithmetic vector. R5 verifies the treatment-context vectors with fixed mathematical coordinates and exact run-scoped subject/command ownership in live events. R6 checks source/dependency identity separation, forbidden authority coordinates, context/slot/class substitution, bijections and complete semantic ordering under forced equal ranks. R7 separately replays A, B and the independent block, each before and after the approved migration round trip, with interruption/resume, later commits and exact historical receipts; complete logical records, draws, identities, schedules, state, terminals and JSONL match each run’s own snapshot. Tampered contexts/classes/coordinates/outputs fail against retained trusted evidence.
+
+Checkpoint A is complete. The final working tree remains intentionally dirty: no staged files, four modified tracked files (`PROGRESS.md` and the three dependency/package files), and the 31 untracked Phase 5 files above. HEAD is unchanged; no implementation or evidence commit exists. `git diff --check` and separate whitespace checks for all 31 untracked files pass. This progress entry is a checkpoint report, not final Phase 5 evidence or phase approval. Execution stops here without beginning Checkpoint B.
+
+Environment and remaining boundaries: R1–R7 uses a fresh anonymous operator input and the retained sanitized approved Phase 4 verification artifact; it is not a new Core/Docker compatibility gate. There are no newly tracked debug/runtime artifacts. Private test databases, snapshots and temporary reports remain under pytest’s temporary root or `/tmp`; earlier ignored tool/runtime material is preserved. Phase 1–4 compatibility, full security/isolation, all persistence crash boundaries, and final evidence remain deferred. In particular, Checkpoint C must finish the standalone-JSON LF framing contract, and Checkpoint D must finish the operational-record/publication/crash matrices. No protected Phase 1–4 source/test, Compose/Docker file, gateway lock, wallet or capability surface is modified by this continuation.
+
+## 2026-09-10 — Checkpoint B domain semantics and bounded validation
+
+The user authorized Checkpoint B only, continuing the intentionally dirty Phase 5 tree after A. At the B start, HEAD was `f35c6b1e85cc574ce616f125288d8057911397ea`, tree `a07823473a3ee900695e9841f5bdee6373754631`, on `main` two commits ahead of cached `origin/main`. The four tracked modifications were `PROGRESS.md`, `pyproject.toml`, `requirements.in`, and `requirements.lock`; the preceding A entry lists the 31 untracked Phase 5 files. Nothing was staged. The required Git reconstruction commands, complete approved plan, and all partial Phase 5 implementation surfaces were reviewed. Existing B work supplied the closed handlers, invocation coordinator, projections and source/reference interfaces; C/D supplied partial storage, outbox, migration, snapshot and replay machinery needed to exercise those semantics.
+
+The state kernel now rejects a payload whose exact registered type does not match its event, including the three sequence-only event types. Visibility construction validates run membership, source time/sequence, grant basis, recipient and exact projection eligibility before constructing an actor projection. Source registration/resolution checks the underlying type/identifier prefix and run, and visibility also checks the principal's run. The in-memory reference interface now rejects evidence/causal cycles and repeated correlation pairs; committed graph checks retain the existing recursive CTE, and full audits retain their single full-graph traversal. Producer submission preserves stable domain/secret rejection codes and suppresses external exception text. No V1 schema, identifier formula, registry, randomness process or scheduling algorithm changed.
+
+| Area | Implemented contract and targeted evidence |
+| --- | --- |
+| B1 | Closed six-command/seven-event lifecycle, exact tentative state transitions, contiguous event ordinals/sequences, receipts, immutable sources, grants, observations and structural links; complete fixture coverage. |
+| B2 | Producers submit registered payloads only through pre-bound ports. Tests reject authoritative identifiers, coordinates, ordering fields, foreign invocation ownership and wrong emitter kind for every command schema. |
+| B3 | Claims change only sequence/state-hash bookkeeping, retain claim classification in both actor projections, and never set the objective fixture counter. Evidence and typed links remain structural assertions. |
+| B4 | All seven projections use direct field allowlists. Source-access traps reject every non-allowlisted field and any full-event/payload serialization before an actor projection can be built. |
+| B5 | Existence, source type, run, principal ownership, information class, future-reference and grant/observation agreement checks; private observations and raw events cannot be cited by unauthorized actors. |
+| B6 | Causal order uses simulation time then authoritative sequence. Equal endpoints, reversed sequence/time, future references and evidence/causal cycles fail; correlation endpoints are canonical and unique per typed pair, while correlation cycles remain permitted. |
+| B7 | Two nonbehavioral prehistory anchors remain at sequence zero and the epoch. Initialization creates the first behavioral event at sequence one; no Phase 3/4 behavioral history is fabricated. |
+| B8 | B consumes A's frozen schedules. Three valid committed payload variants preserve mixed-schema semantic order against alphabetical sorting, and A–E exercise payload/hash reversals and shuffled/reversed/thread/process arrival. |
+| B9 | Exact historical retries return the original receipt and terminal without running handlers or inserting rows, including after later commits/reopen. Valid changed content for the same committed schedule and forged reuse of an existing request ID fail before insertion. |
+| B10 | Missing, malformed, unauthorized, late, duplicate, conflicting, invalid-reference and impossible-transition failures remain distinct fixed codes. Rejected decisions remain unchanged in their pending invocation/request; no repair or synthetic success is inserted. |
+| B11 | The entire closed fixture runs with Phase 4 imports/private-file reads, database attachment and network connections forbidden. Static imports remain free of the gateway, wallet adapters and behavioral runtimes. |
+| B12 | Wallet containers remain opaque, distinct by run/principal/wallet ordinal, with no wallet software or policy in principal identity and no Core/Sparrow/manual policy runtime. |
+
+Changes made during B are limited to `src/bitcoin_village/engine/clock.py`, `src/bitcoin_village/engine/writer.py`, the `SourceView` domain interface in `src/bitcoin_village/persistence/repository.py`, `tests/unit/test_phase05_visibility_evidence.py`, `tests/integration/test_phase05_atomic_writer.py`, new `tests/security/test_phase05_isolation.py`, and this log. The grant-identity test now compares two permitted explicit grants, rather than constructing a grant to an actor excluded by the granting event. The earlier baseline comparison verified 47 schema/randomness/Phase 4/C/D/scenario/test files byte-for-byte and verified that `repository.py` is unchanged outside `SourceView`. No standalone-JSON framing, migration, outbox, transition, snapshot or replay implementation was extended.
+
+Fresh validation completed against source inventory `sha256:bbeceb92133f09b95ecbf6249fda0faf5423d8b1a44b4e4f0158d7c8af7c7af6` and unchanged dependency lock `sha256:a3021ce0073ef54aa62de48e7776767ff26834938b9d7784552202ec6a6f1763`. A session reset removed the earlier `/tmp` runtime, baseline copy and reports and invalidated the running R7 handle; that interrupted execution is not counted as fresh completion evidence. The approved Python OCI manifest/layers were verified again and only `usr/local` was restored under ignored `.tools/phase-05/checkpoint-b-runtime/`; all 26 packages were installed offline from the exact hash-locked wheels. Current reports and a tested-file inventory are retained under ignored `.tools/phase-05/checkpoint-b-validation/` so completed evidence survives a session reset. This is local checkpoint validation, not the final implementation source freeze or Phase 5 evidence artifact.
+
+The current `b.xml` report records **87 passed in 55.22 seconds**, comprising 76 visibility/reference/event-domain cases, eight invocation/idempotency/ordering cases and three isolation/neutrality cases. The current `a-foundations.xml` report records **65 passed in 56.34 seconds**, comprising 29 canonicalization cases, 27 clock/randomness/vector cases and nine scheduling A–E, semantic-tie and draw-conflict cases. Both reports have zero failures, errors or skips. These are fresh results from the restored runtime; the interrupted execution's reports are not included. `pip check`, `git diff --check`, untracked Python parsing and whitespace checks passed. CPython is `3.12.13`, SQLite `3.45.1`, SQLAlchemy `2.0.51`, Alembic `1.18.5`, Pydantic `2.11.7`, PyYAML `6.0.2`, and pytest `8.4.1`.
+
+The current `a-r7.xml` report records **10 passed in 851.63 seconds**, with zero failures, errors or skips: one complete matched-treatment R1–R7 fixture plus nine seedless-replay/tampering cases. A, B and the independent block each replay their own complete state, identifiers, draws, schedules, events, transitions, receipts, terminals, logical state and JSONL before and after the reviewed migration round trip. Exact retries remain unchanged after later commits and migration; interrupted replay resumes. Same-input reproduction matches, matched treatments retain identical exogenous draws at all 16 semantic slots and distinct authoritative identities/chains, and the independent block separates its exogenous context. The eight context/class/coordinate/output corruptions fail against trusted retained terminals; seedless replay succeeds with original mutable fixture/configuration access disabled.
+
+Across the three final reports, **162 distinct tests passed: 87 B tests and 75 A regressions; zero failures, errors, skips or unavailable required B/A regression tests**. Earlier interrupted/development results are excluded. Report SHA-256 values are `7ed425d837643d3d7e04dbf5f6aa70f85de3c2a74c1e4461bb71a3d84a572c95` (`b.xml`), `ea2f521ed63a516f2ef19821a9034beb268df57d370bbc4b8b00011df4836c2f` (`a-foundations.xml`), and `e219ac8e903f1fac304a9be9a026e6b3da0553341b6955d95dfe3b10cb190d7a` (`a-r7.xml`). The inspected local `results.json` deduplicates test identities and records these report hashes. The final file inventory proves all tested runtime/test inputs stayed byte-identical; only this progress entry changed after test capture.
+
+All three invocations used `LD_LIBRARY_PATH=.tools/phase-05/checkpoint-b-runtime/usr/local/lib .tools/phase-05/checkpoint-b-runtime/venv/bin/python -m pytest`, with separate local cache basetemps, `--tb=short`, and the named JUnit reports. B selected visibility/evidence, isolation and atomic-writer files with `-k 'not test_every_atomic and not test_one_writer and not test_d_arrival and not test_a_b_c and not test_e_seed and not test_r6 and not test_same_coordinate'` (11 unrelated/regression cases deselected). A foundations selected canonical, clock/randomness and atomic-writer files with `-k 'not test_b_ and not test_every_atomic and not test_one_writer and not test_missing_duplicate and not test_payload_port'` (10 cases deselected). R7 selected the E2E and snapshot-replay files with `-k r7` (one broader replay case deselected). No Docker command or expensive unrelated full-suite gate ran. Phase 2/3/4 Docker/Compose compatibility, complete persistence/crash matrices, full Gitleaks/pre-commit and final committed-tree gates remain deferred to their checkpoints; no historical Docker result is counted as fresh validation.
+
+Checkpoint B is complete. Ground truth, allowlist-built observations, actor claims and nonbehavioral prehistory remain separate; availability introduces no claim that a future LLM saw the information. No Phase 4 repository access, actor-wallet adapter, Core/Sparrow/manual wallet policy, transaction construction or later behavioral runtime was added. C remains partial and still needs standalone-JSON LF framing and its complete persistence gates; D remains partial and still needs its operational/publication/crash matrices; E's complete compatibility/security/Docker gates and F's source freeze, implementation commit, committed-tree validation and evidence/status commit remain unstarted. Phase 5 implementation is not `READY_FOR_REVIEW`.
+
+Final Git state remains intentionally dirty: HEAD and its tree are unchanged, no files are staged, the same four tracked files are modified, and there are 32 untracked Phase 5 files (the prior 31 plus `tests/security/test_phase05_isolation.py`). No implementation/evidence commit, history rewrite, push, phase self-approval or Phase 6 work occurred. This execution stops after Checkpoint B.
+
+## 2026-09-10 — Checkpoint C persistence and transactional publication
+
+The user authorized Checkpoint C only from the existing dirty implementation. Reconstruction independently confirmed HEAD `f35c6b1e85cc574ce616f125288d8057911397ea`, tree `a07823473a3ee900695e9841f5bdee6373754631`, parent `1d030e7bd8702b11069bfb9847c43d349c85c32d`, `main` two commits ahead of cached `origin/main`, four tracked modifications (`PROGRESS.md`, `pyproject.toml`, `requirements.in`, `requirements.lock`), 32 untracked Phase 5 files and an empty index. The required Git commands and complete 1,901-line approved phase-specific plan were reviewed. A C-start inventory and exact file copies were retained in ignored `.tools/phase-05/checkpoint-c-start/` to check scope. No temporary/debug file was present among tracked or untracked project inputs.
+
+Existing C work already provided typed SQLite storage, the complete atomic writer, transition/audit machinery, two manual Alembic migrations, SQL guards, a transactional outbox and persistence helpers. Existing partial D work included private migration journals/candidates/backups and generation publication, snapshot publication, and resumable recorded replay. Those workflows remain in place. C changes their standalone JSON framing and minimum persistence validation only; the broader D operational/publication/crash matrices remain deferred.
+
+`canonical_json` and every content/identifier hash retain their existing bytes without LF. New `standalone_json` and `parse_standalone_json` require exactly those canonical bytes plus one `0x0a` LF. Snapshot logical files, manifests/inventories, migration journals/active pointers and replay checkpoints/manifests/attempt pointers now use that framing. JSONL retains one exact canonical bundle plus LF per row. Artifact byte lengths/checksums include the physical LF; logical/content hashes exclude it unless their formula explicitly hashes line bytes. No V1 schema, registry, identity formula or dependency changed.
+
+Outbox materialization rejects an active SQLite transaction without rolling it back. It validates every committed outbox payload, sequence, export-chain link and acknowledgement before modifying an existing file. Only an exact incomplete prefix of the next pending append is truncated and republished; malformed bytes, extra tails, missing records and missing LF from acknowledged history fail while preserving the file and delivery rows. A complete unacknowledged line is recognized without duplication. Repeated delivery leaves an acknowledged row unchanged. An absent JSONL file is rebuilt from SQLite after transactionally resetting its derived delivery bookkeeping, so an interrupted regeneration can resume. Explicit trusted rebuild preserves the damaged materialization under its digest before recreating it.
+
+SQLite backup remains the source of snapshots/candidates, including committed frames still present in WAL. Main-only snapshot validation now requires no sidecars and a persisted DELETE-mode header before an immutable read. Migration publication checks the expected DELETE/WAL header at the existing persistence boundaries. A SQLite connection also closes cleanly when a fixed-code validation error occurs during setup. Broader journal/crash algorithms were not extended.
+
+| Requirement | Implemented contract and validation scope |
+| --- | --- |
+| C1 | SQLite alone owns authoritative state; JSONL is derived from committed rows. |
+| C2 | Event outbox entries are inserted inside the event transaction; an injected publication attempt during that transaction sees no committed event/outbox through a reader and publishes nothing. |
+| C3 | Exact standalone JSON/LF framing; empty, single/multiple, missing-LF, truncated, malformed and corrupted-tail cases, including real snapshot read boundaries. |
+| C4 | Existing typed initialization, commit and migration deltas/records retain their non-circular terminal construction; independent standard-library hash assertions verify it. |
+| C5 | Normal commits consume the cached terminal, three current control projections and current delta. History enumeration and full logical hashing are forbidden in the operation-count test. |
+| C6 | One transition traversal, one inventory coverage pass and one graph pass; actual N/2N counters are retained in the C JUnit report. |
+| C7 | Explicit logical snapshots/hashes remain separate from transitions, receipts and ordinary open/commit work; delivery bookkeeping does not alter the logical hash. |
+| C8 | Fault injection covers every insertion/control-write stage in a mixed engine/actor commit, checking zero partial rows across every table before retry. |
+| C9 | A competing process cannot acquire the writer; projections set SQLite `query_only` and reject even operational-field writes. |
+| C10 | Exact retries preserve the original receipt, rows and terminal without handlers/inserts, including after reopen; changed content fails before insertion; uncertain post-commit results require reopen. |
+| C11 | All 26 append-only tables reject SQL UPDATE/DELETE/REPLACE and ORM mutation. Outbox/control identity guards and completed-journal guards are tested separately from permitted operational bookkeeping. |
+| C12 | Only manual `p05_0001_event_store` and `p05_0002_append_only_guards` exist. Revision graph, exact script/SQL manifest hashes, empty upgrades/downgrades and data-loss rejection are checked. |
+| C13 | The reviewed data-bearing downgrade/re-upgrade appends migration transitions, preserves history and creation identity, and replays afterward; ordinary commits require the guarded head. |
+| C14 | Tests leave committed events in WAL while main bytes remain unchanged, then verify backup/snapshot inclusion; immutable live-WAL reads and stale final-name sidecars fail. |
+| C15 | Committed-but-unpublished, complete-but-unacknowledged, incomplete-pending-tail, historical-corruption and absent-materialization recovery cases are exercised. |
+| C16 | Published bytes must exactly equal canonical committed bundle bytes, stored line bytes and line hashes; platform newline/format variations fail. |
+| C17 | Existing open audit validates schema, provenance, run, chain, control heads and complete row coverage before continuation, without full logical-state hashing. |
+| C18 | Event, included receipt fields, excluded receipt terminal copy, transition, outbox, heads, run/request and migration-provenance mutations are rejected after exact SQL guards are restored. JSONL corruption is independently rejected. |
+| C19 | Explicit Phase 4 import/file/attachment/network isolation checks and the tested source inventory preserve the independent Phase 5 repository. |
+| C20 | Wallet containers remain opaque and policy-neutral; no wallet adapter, transaction/PSBT/signing/broadcast or future behavioral runtime is added. |
+
+C changes are limited to six runtime files (`persistence/canonical.py`, `database.py`, `outbox.py`, `snapshot.py`, `migrations.py`, and `engine/replay.py`), six existing test files (`test_phase05_canonical.py`, `test_phase05_repository.py`, `test_phase05_atomic_writer.py`, `test_phase05_migrations.py`, `test_phase05_outbox_recovery.py`, `test_phase05_snapshot_replay.py`), new `tests/integration/test_phase05_persistence_contract.py`, and this log. Both migration scripts, A/B runtime code, closed schemas/registries, dependency inputs/lock, and all tracked Phase 1–4 inputs remain byte-identical to the C start. The snapshot tamper helper's physical inventory framing was updated so its existing R7 negative tests still reach semantic verification.
+
+Development validation first passed 39 existing canonical/outbox tests. The next run passed 101 cases and found one new test setup error: its request-tamper case named a nonexistent field. The case now mutates the actual committed expected-command-set hash. A subsequent migration/persistence/snapshot/audit run passed 58 selected cases. These development runs are not counted as the final fresh C/A/B results.
+
+Fresh final `c.xml` records **98 passed in 319.61 seconds**, and `regression-ab.xml` records **149 passed in 110.68 seconds**, both with zero failures, errors or skips. The C run includes 144 injected atomic failure stages and all 26 append-only tables through each of four mutation paths. The A/B run covers canonicalization, clock/randomness, scheduling A–E, semantic retries, claims, observations and visibility/reference boundaries. Report SHA-256 values are `8139fb1ba33d70d39ab18dfb7bffc134002beb0fff62d315daa4460521527a92` (`c.xml`) and `abed2bc4892cb386c197d997c5ec97477935f68732554470972ac609cb4bcbee` (`regression-ab.xml`).
+
+The final coverage review added one focused test for retrying the exact uncertain request after SQLite commit and before caller acknowledgement. After restart it returns the stored receipt without a handler, insertion, sequence allocation, duplicate JSONL or terminal advance; conflicting content fails without mutation. `c-retry.xml` records **1 passed in 4.05 seconds**, SHA-256 `2a7ecda9aeed354fac9edc1559b2f24f04fc5e84e9d3ec653ee99c8b6258c4e1`. Existing test definitions were byte-preserved when this single test was appended; no runtime input changed during validation.
+
+`regression-r7.xml` records **10 passed in 867.83 seconds**, SHA-256 `39280bd4b0e46e29991bf8488245860d2d28c347f9412e2cab965e626d8683ff`. The matched-treatment fixture verifies same-input reproduction, matched exogenous draws with distinct authoritative identities, an independent block, seedless interrupted/resumed replay, and exact replay before/after the reviewed migration round trip. The nine further R7 cases cover recorded draw corruption and replay without loading original mutable inputs. The retained sanitized approved Phase 4 verification artifact is the only Phase 4 runtime artifact read; no Phase 4 database, capability bundle or wallet data is accessed/copied.
+
+The four inspected reports contain **258 distinct passing tests: 99 C tests and 159 A/B regressions; zero failures, errors, skips or unavailable required tests**. `results.json` checks unique test identities and report hashes. Invocations use `LD_LIBRARY_PATH=.tools/phase-05/checkpoint-b-runtime/usr/local/lib .tools/phase-05/checkpoint-b-runtime/venv/bin/python -m pytest`, separate C/A/B/R7 basetemps, `--tb=short`, `-o junit_family=xunit1`, and the named JUnit reports. C selects its new persistence contract/outbox tests, the three standalone-framing functions, initialization/N2N audit tests, atomic rollback/one-writer tests, minimum migration/sidecar cases, interrupted snapshot replay, and isolation checks. A/B selects canonical, clock/randomness, visibility/evidence and atomic-writer files with `-k 'not standalone and not test_every_atomic and not test_one_writer'`; R7 selects the E2E and snapshot-replay files with `-k r7`. The supplemental invocation selects only `test_retry_of_uncertain_committed_request_after_restart`. No broader D journal-boundary test or Checkpoint E compatibility matrix is included.
+
+The measured full-audit counters use N=3 and 2N=6 additional ordinary occurrence commits after the same initialization baseline. The complete baseline/N/2N values are:
+
+| Actual operation counter | Baseline | N=3 | 2N=6 |
+| --- | ---: | ---: | ---: |
+| Authoritative rows | 137 | 491 | 845 |
+| Transitions | 2 | 5 | 8 |
+| Receipts checked | 1 | 4 | 7 |
+| Reference edges | 0 | 87 | 174 |
+| Canonical row bytes | 348,339 | 2,005,677 | 3,664,115 |
+| Canonical transition bytes | 158,825 | 868,838 | 1,579,342 |
+| SHA calls | 254 | 878 | 1,499 |
+| Bytes actually hashed | 1,091,974 | 4,319,138 | 7,547,668 |
+
+After subtracting fixed initialization work, rows, transitions, receipts and edges double exactly; byte/hash counters meet the test's 1.9–2.1 ratio tolerance. The plan requires measured linear scaling and does not specify this numerical tolerance. Each audit has one coverage pass and zero full logical hashes. Equally sized ordinary commits at N and 2N both consume 118 new rows, three current control projections and 953 SHA calls, with zero historical rows serialized and zero full logical hashes. They hash 1,586,987 and 1,588,270 bytes respectively; the small difference is current coordinate/sequence encoding, within the tested 0.98–1.02 ratio bound. Complete counters remain machine-readable JUnit properties.
+
+The pinned environment is CPython `3.12.13`, SQLite `3.45.1`, SQLAlchemy `2.0.51`, Alembic `1.18.5`, Pydantic `2.11.7`, PyYAML `6.0.2`, pytest `8.4.1`; all 26 installed package versions match the approved artifact manifest, and `pip check` passed. Tested runtime source inventory: `sha256:188194e929d18ac5bc6bcf798693061c7af45e4cd0e29d2abc5a2505d083d23c`. Unchanged dependency lock: `sha256:a3021ce0073ef54aa62de48e7776767ff26834938b9d7784552202ec6a6f1763`. Local JUnit reports, environment and tested-file inventory are retained in ignored `.tools/phase-05/checkpoint-c-validation/`; these are checkpoint validation records, not final Phase 5 evidence or a committed source freeze.
+
+The current schema manifest is `sha256:3efe3193273749bbe45fca3b51f083eb58015a27894670a7467089eaa0228707`. The unchanged manual migration hashes are:
+
+| Revision | Script SHA-256 | Upgrade SQL SHA-256 | Downgrade SQL SHA-256 |
+| --- | --- | --- | --- |
+| `p05_0001_event_store` (parent: base) | `4330467c6b116afa106cd2dd3377aa5836db7bc4bd56d270feee87e8c145307f` | `89ac946a5928a1d6282e4ad4e37cc9d0c91a96b367c5f572e801e88289e4c645` | `20acb545df24fe6a6ab5a3bbe5ecd0f8cfeb6981c53770c54959d691c28b683c` |
+| `p05_0002_append_only_guards` (parent: 0001) | `d27c43f82d73d58e38c22eb72cab77d3bcdb4a637189165a1967e35943121b06` | `8acad4f43d63ab8233dff973202fa27e731c917f0012230217bd8a4a3409d556` | `2ef1e338b4666181580d1fb864f4907a2f7c2821db8df45c2be47c11e8974fb2` |
+
+Final Git/source checks confirm the same HEAD/tree, no staged files, the same four tracked modifications, and 33 untracked Phase 5 files (the prior 32 plus the new persistence-contract test). All runtime/migration/dependency/fixture inputs stayed byte-identical during the final tests; only this log and the separately tested appended retry case changed afterward. Untracked Python syntax/whitespace checks and `git diff --check` passed. The A/B implementation and all tracked Phase 1–4 files remain unchanged from the C-start inventory.
+
+Checkpoint C is complete. No Docker command, complete project compatibility matrix, D journal-boundary matrix, implementation/evidence commit, staging, history rewrite, push or final Phase 5 evidence has been performed. D remains partial; E's complete compatibility/security/Docker gates and F's source freeze, implementation commit, committed-tree validation and evidence/status commit remain unstarted. The implementation is not `READY_FOR_REVIEW`. This execution stops after C.
+
+## 2026-09-16 — Phase 5 Checkpoint D complete
+
+The user authorized only Checkpoint D: the operational snapshot, backup, restore, replay, continuation, crash, publication, private-filesystem and isolation contracts in the complete approved Phase 5 plan. A–C are preserved; E/F, final evidence, staging, commits and push remain outside this execution.
+
+The verified start was HEAD `f35c6b1e85cc574ce616f125288d8057911397ea`, tree `a07823473a3ee900695e9841f5bdee6373754631`, four tracked modifications (`PROGRESS.md`, `pyproject.toml`, `requirements.in`, `requirements.lock`), 33 untracked Phase 5 files and nothing staged. All 150 tracked/untracked files matched C's retained final inventory. The start copies and diff are retained only in ignored `.tools/phase-05/checkpoint-d-start/`. No premature E work or untracked debug artifacts were found.
+
+Existing partial D code already contained SQLite backup, deterministic logical snapshots, recorded replay/checkpoints and the fixed migration journal/candidate protocol. D adds durable JSONL acknowledgement ordering, fsync on retained matching temporaries, snapshot prepublication verification and postpublication registration recovery, fixed separate restore candidates, replay from restored SQLite, serialized recovery operations, replay publication cleanup, and deterministic fault hooks. Snapshot IDs were already checked by the strict schema's content-identity validator; no schema or identifier formula changed. The two manual migrations, domain/registry definitions, randomness and clock algorithms, repository transition/audit code, dependencies and existing tests remain byte-preserved.
+
+Four new D test files exercise operational recovery, real process crashes, private filesystem rules and operational isolation. Intermediate validation passed 200 distinct D tests and all 258 retained A–C tests. A durability review then exposed a missing fsync for the parent entry of newly allocated recovery roots: three regression cases failed before the correction, and all six parent-durability/failure-and-retry cases passed after adding the required fsync calls. The final 206 D tests and the same 258 A–C tests all passed on the unchanged corrected source. Earlier intermediate reports are retained as development records, not final Phase 5 evidence.
+
+The first smoke invocation also reported four setup errors because its new `--basetemp` parent did not yet exist; no fixture ran. Creating the validation parent and rerunning produced four passes. That setup report and the three deliberately exposed parent-durability failures remain retained; they are not counted as successful final validation.
+
+The restored local runtime is CPython `3.12.13`, SQLAlchemy `2.0.51`, Alembic `1.18.5`, Pydantic `2.11.7`, PyYAML `6.0.2` and pytest `8.4.1`, with all 26 hash-locked dependencies installed offline and `pip check` passing. This host loads SQLite `3.51.2`, whereas C used `3.45.1`; fresh tests create their own version-bound run and migration provenance. No historical run is silently continued under the changed SQLite version. No Docker-dependent D check has been needed.
+
+### D contract and validation scope
+
+| Requirement | Implemented behavior and direct checks |
+| --- | --- |
+| D1 | Canonical logical bytes and snapshot identity bind the run, creation/current schema, generation, control heads, source/dependencies, terminal and logical-state hash. Equivalent runs and publication-only changes preserve them. |
+| D2 | Full logical hashing stays an explicit snapshot/replay equality operation; ordinary commits and forward audits retain zero full logical hashes. Publication bookkeeping does not change scientific state. |
+| D3 | Recorded replay reproduces every logical table, committed draw, schedule, request, transition, event, observation, grant, reference, link, receipt and final JSONL byte, including the reviewed migration round trip. |
+| D4 | Seedless replay validates recorded bindings and the supplied retained terminal without HMAC generation or original mutable fixture/config files. It does not claim to prove the raw seed. |
+| D5 | Continued live generation still requires the original seed and exact fixture/configuration, contexts, source, dependencies and schema provenance. Wrong/missing inputs fail before repository mutation. |
+| D6 | Five continuation patterns, including repeated clean interruptions, and process-crash cases compare exact logical bytes, terminal/hash and JSONL with uninterrupted execution. |
+| D7 | Real process exits cover SQLite, JSONL, snapshots, restore, replay and migration/backup boundaries; outcomes are absent, committed/recoverably unpublished, exactly published, or explicit integrity failure with artifacts preserved. |
+| D8 | Multiple pending lines, restart, missing materialization, partial append, acknowledgement loss, repeated publication and damaged-history rejection remain SQLite-authoritative. |
+| D9 | Snapshot files and directory are verified/fsynced before atomic publication; postpublication retry verifies the bundle and finishes matching SQLite manifest registration. |
+| D10 | Snapshot recovery databases use SQLite's backup API and include committed WAL frames. The existing artifact inventory binds the approved physical files separately from logical identity. |
+| D11 | Initialized, committed, WAL-backed and backlogged repositories restore into a separate fixed candidate, pass chain/logical checks, and replay from that restored SQLite while preserving the source. |
+| D12 | Expected live/candidate WAL works; checkpointed copies work; stale/unexpected sidecars, missing required WAL and journal-mode mismatches fail closed without discarding artifacts. |
+| D13 | Fixed project-local `runs/` paths remain engine-derived. Caller path strings/traversal and protected directory/file symlinks are rejected. |
+| D14 | Private directories/files use `0700`/`0600`, expected effective owner and `0077` umask; reads are bounded. Owner-mismatch logic is tested by changing the expected UID, without privileged chown. |
+| D15 | Fixed temporary/final files and directory publication stay on one filesystem; tests cover replacement order, EXDEV, actual file/directory fsync failures and newly allocated recovery-parent durability. |
+| D16 | A fresh anonymous live seed and derived keys are checked against active SQLite/WAL/SHM, JSONL, snapshots, restores, replay artifacts and diagnostics, then buffers are verified cleared. Public known-answer test seeds remain distinct. |
+| D17 | Historical scientific corruption, snapshot tampering, terminal/provenance mismatch and ambiguous candidates cannot be repaired into authority. Known incomplete publication may resume; invalid candidates remain preserved. |
+| D18 | Restore retains the same run and is only a separate recovery candidate. It neither promotes over the source nor creates/authorizes a new run or future-version continuation. |
+| D19 | Restart and scheduling regressions preserve deterministic scientific bytes. Recovery uses fixed names and explicit attempt counters, not PID, wall time or filesystem ordering. |
+| D20 | Snapshot/restore read only the five approved bundle files. Private Phase 4 DB/WAL/SHM, wallet, seed, capability and credential sibling canaries are never opened/collected; network and recursive-copy traps remain active. |
+| D21 | Wallet references remain opaque run-scoped HMAC identifiers; no wallet stack, policy, assignment, adapter, signing or broadcast semantics enter operational artifacts. |
+| D22 | Snapshot, backup, restore, replay, outbox, migration and I/O failure paths expose fixed sanitized errors and no injected private payloads. |
+
+The 32 separately enumerated D validation categories are mapped to actual collected test functions in ignored `checkpoint-d-validation/requirements-map.json`. The bounded regression selection is the same 258 distinct cases retained by C: canonical encodings, randomness R1–R7, scheduling A–E, visibility/ground truth, semantic/persistence retries, atomic writes, SQL guards, SQLite/outbox authority, terminals/full-hash separation, historical JSONL corruption and Phase 4 isolation. This is not the repository-wide E compatibility/security suite.
+
+### Crash/publication matrix
+
+The D process tests use `os._exit(71)` in a child, without context-manager or SQLite cleanup; recovery occurs in the surviving process. These are process-crash and injected I/O tests, not a physical power-cut experiment.
+
+| Workflow | Boundaries exercised | Accepted recovery |
+| --- | --- | --- |
+| SQLite — 4 cases | Before BEGIN, after authoritative writes, before COMMIT, immediately after COMMIT | Precommit: exact old state. Postcommit: whole new transition and pending outbox. The retained C test also injects rollback after each of 144 individual write stages. |
+| JSONL — 24 cases | With existing and missing JSONL: before/after open, before write, mid-append, full append before fsync, before/after file fsync, before/after directory fsync, before acknowledgement, before acknowledgement COMMIT, after acknowledgement | Reopen verifies the committed chain, reconciles only the exact pending prefix and publishes five expected lines once. Three repeated recoveries leave bytes and delivered rows unchanged. |
+| Snapshot — 24 cases | Logical file open/mid-write/full-write/file-fsync/directory-fsync; logical completion; SQLite backup start/copy/completion/file-fsync/directory-fsync; partial JSONL/manifest/inventory; full inventory; pending-directory fsync; before rename, after rename, before parent fsync, after publication; before/after manifest-registration COMMIT | Verified complete work resumes to the same snapshot and registration. Partial or unverifiable files are preserved and rejected; no partial final snapshot is accepted. |
+| Restore — 11 cases | Database copy open/mid-write/full-write/file-fsync/directory-fsync; partial inventory; pending-directory fsync; before rename, after rename, before parent fsync, after publication | Source remains byte-identical. Complete candidate resumes; partial candidate remains non-authoritative and is preserved. |
+| Replay — 11 cases | Before/after initialization COMMIT and checkpoint; before/after transition COMMIT and checkpoint; before rename, after rename, after parent fsync, after manifest publication, after active-pointer removal | Resume only an audited exact checkpoint, otherwise retain the failed attempt and reconstruct separately. Published result is reverified and matching pointer cleanup is idempotent. |
+| Migration/backup — 21 cases | Before source close; prepared/source-checkpointed; candidate backup copy; after Alembic revision, before candidate COMMIT, after candidate COMMIT with live WAL; candidate validated/checkpointed; backup mid-write/full-write/file-fsync/directory-fsync; publication-ready; before replacement, after replacement before fsync, after replacement; published-validated; during WAL re-enable; WAL-reenabled; complete | Journal-proven states finish exactly once. Partial backup/candidate, schema-without-transition and unjournaled WAL-mode windows fail closed with source/candidate/journal artifacts preserved. No sidecars are attached across generations. |
+| Fixed atomic files — 14 cases plus I/O checks | Temporary open/mid-write/full-write/file-fsync/directory-fsync; retained temporary fsync; before/after replace and parent fsync; actual file/directory fsync errors; EXDEV | Old or exact new final bytes only. Matching temporaries are fsynced before retry; conflicting partial temporaries remain preserved. Six additional checks cover recovery-root parent fsync order and failed-fsync retry. |
+
+### Files and boundaries
+
+D changes only `PROGRESS.md`, `src/bitcoin_village/engine/{writer,replay}.py`, `src/bitcoin_village/persistence/{canonical,database,outbox,snapshot,migrations}.py`, and four new files: `tests/integration/test_phase05_operational_recovery.py`, `tests/integration/test_phase05_operational_crashes.py`, `tests/integration/test_phase05_filesystem_contract.py`, and `tests/security/test_phase05_operational_isolation.py`. Existing test definitions and all other D-start files are preserved.
+
+Restored bundles use the fixed `phase-05/replay/<retained-terminal-digest>/restore-v1` candidate; restored replay has its own `restored-replay-v1` result namespace. Recovery never overwrites the live run or recursively collects sibling runtime data. The bundle contains only `event-engine-v1.sqlite3`, `events-v1.jsonl`, `logical-state-v1.json`, `snapshot-manifest-v1.json` and `snapshot-artifacts-v1.json`. Physical SQLite page checksums remain outside deterministic snapshot identity. Promotion/removal of material recovery artifacts and future clone/cross-version continuation remain separately review-gated.
+
+The filesystem model remains one trusted operator on a trusted local host. No general hardlink-count enforcement, ancestor descriptor-walking, device/FIFO framework or exhaustive race defence was added.
+
+### Final validation and Git state
+
+| Fresh final report | Distinct passes | Seconds | Report SHA-256 |
+| --- | ---: | ---: | --- |
+| `final-d.xml` | 206 | 1978.970 | `1ff9e975e1e192471c1aa668e8ddcef6ec2e210722319c9bce4a7f3d4574a0f1` |
+| `final-regression.xml` | 248 | 485.841 | `1a2c5794be474cc8e0f9bfcf38c1937d2711b1a07e02792135fb29142e9409dc` |
+| `final-regression-r7.xml` | 10 | 1011.888 | `c6f1753f20db3b59bcdf9e69bddde59144ddacaddaf001a17d1ba9250eac7ae6` |
+
+There are **464 distinct final passes: 206 D and 258 A–C regressions**, with **zero final failures, errors, skips or unavailable required tests**. Final reports use the compatible JUnit `xunit1` format so the retained quantitative `record_property` checks remain available without format warnings. No prior-checkpoint result or repeated smoke/development run is included in those counts. All D1–D22 requirements and all 32 required validation categories have corresponding passing cases; the local index verifies that the final reported node IDs exactly equal the selected 464 cases.
+
+All runtime, dependency, migration, fixture and test files stayed byte-identical throughout final validation. The final runtime source inventory is `sha256:64e048bd7e8ded9e15493fd590187ceefbc91f8a7d5d69275934ef385c7312a1`; the unchanged dependency lock is `sha256:a3021ce0073ef54aa62de48e7776767ff26834938b9d7784552202ec6a6f1763`. The current runtime's migration manifest is `sha256:da78692cf6f2faf72cf5bbe14bb8d358bcd2d1ec7bfa45567f7081ed180e2787`; its SQLite version is explicitly `3.51.2`. Both reviewed migration script/SQL hashes remain those recorded under C. `pip check`, Python parsing/whitespace checks and `git diff --check` pass. Environment, input inventory, reports and requirement mapping are retained in ignored `.tools/phase-05/checkpoint-d-validation/`, as checkpoint-local records only.
+
+HEAD/tree remain unchanged from D start, with nothing staged, the same four modified tracked files, and 37 untracked Phase 5 files (the prior 33 plus four D tests). Of the 150 D-start files, 142 are byte-preserved; only the seven listed operational modules and this progress log changed. There are no new commits, no implementation/evidence commit, no history rewrite and no push. No Docker command, full repository compatibility/security suite, final Gitleaks/pre-commit gate, source freeze or final Phase 5 evidence was performed.
+
+Checkpoint D is complete; this execution stops at D. E remains `NOT_STARTED` and owns the complete compatibility/security/Docker gates. F remains `NOT_STARTED` and owns the later source freeze, implementation commit, committed-tree validation and evidence/status commit. Phase 5 remains `IN_PROGRESS`, not `READY_FOR_REVIEW` and not self-approved.
+
+## 2026-09-21 — Phase 5 Checkpoint E validation; live compatibility unavailable
+
+The user authorized Checkpoint E only from the accepted post-D dirty tree. Independently verified HEAD is `f35c6b1e85cc574ce616f125288d8057911397ea`, with exactly four modified tracked files, 37 untracked Phase 5 files, and nothing staged. The retained D virtual environment supplies CPython `3.12.13`, SQLite `3.51.2`, SQLAlchemy `2.0.51`, Alembic `1.18.5`, Pydantic `2.11.7`, PyYAML `6.0.2`, and pytest `8.4.1`; E uses that single runtime without dependency installation or network repair.
+
+Docker client and Compose commands return command-not-found in this execution environment; the Docker socket is also absent. Consequently required live Phase 2/3/4 compatibility and sanitized Phase 4 pre/post repository, wallet, and blockchain invariants cannot be freshly reproduced. Historical sanitized Phase 4 prehistory is an input to offline fixture validation only, never a fresh compatibility pass. Checkpoint E is `INCOMPLETE`, and Checkpoint F is not ready or authorized.
+
+The fresh offline validation records, exact commands, dependency/migration provenance, complete collection and JUnit results, source-scope audit, security scans, and before/after validation-input inventories are retained under ignored `.tools/phase-05/checkpoint-e-validation/`. This entry is written before freezing E inputs so the progress file itself can remain covered by final inventory equality. Consult the local result index for completed gate counts and failures; no earlier A–D result is counted as an E pass. The existing Phase 1–4 tests remain unchanged, including historical absence assertions that may conflict with the now-approved Phase 5 migration/persistence surfaces.
+
+These are checkpoint-local validation records, not the Checkpoint F staged source freeze or final Phase 5 evidence. No implementation or evidence commit, staging, push, Phase 6 work, or `READY_FOR_REVIEW` transition is authorized or performed.
+
+## 2026-09-23 — Checkpoint E historical test-contract remediation; Docker still unavailable
+
+Resumed from the existing dirty Phase 5 tree at `f35c6b1e85cc574ce616f125288d8057911397ea`, with no staged content or implementation/evidence commit. The approved Phase 5 plan requires `migrations/` and `src/bitcoin_village/persistence/`, so the historical absence test in `tests/security/test_secret_hygiene.py` no longer forbids exactly those two paths. It still forbids the root `Dockerfile`, `wallets/`, `src/bitcoin_village/economy/`, and `src/bitcoin_village/agents/`; its name now describes unapproved future surfaces. The Phase 5 isolation test now fixes the exact eight approved persistence module filenames and rejects future economy, LLM, and wallet-policy imports. The existing migration test already requires exactly `p05_0001_event_store` and `p05_0002_append_only_guards` and rejects later revision names. No Phase 1–4 runtime, Compose, Core, gateway, actor-wallet, migration, or wallet-scenario file changed.
+
+Before any new final E input freeze or matrix run, `docker --version`, `docker compose version`, `docker info`, and `docker compose config` each failed with exit `127` (`docker: command not found`). The required Docker client, server, and Compose versions therefore cannot be recorded. Under the user's explicit Docker-first stop rule, this run did not create a new final E input inventory, run a partial final E matrix, claim live Phase 2/3/4 compatibility or Phase 4 pre/post invariance, or reuse earlier E pass counts. The GnuPG short temporary-root policy was not frozen for a final matrix. E remains `INCOMPLETE`; `CHECKPOINT_F_NOT_READY`. No staging, implementation commit, final Phase 5 evidence, `READY_FOR_REVIEW` transition, push, or Phase 6 work occurred.
+
+## 2026-09-23 — Checkpoint E retry; Phase 4 live PRE baseline absent
+
+The new host Docker installation was checked through normal command-level escalation while retaining the normal sandbox. Docker client/server `29.8.1`, Compose `5.5.1`, Buildx `0.37.1`, active context `default`, and the approved Phase 2 doctor all passed; doctor reported CPython `3.12.13`, Linux `amd64`, and subnet `172.30.30.0/29` available. A sandbox-only Docker socket denial was not classified as compatibility failure. The candidate runtime reports SQLite `3.51.2`, SQLAlchemy `2.0.51`, Alembic `1.18.5`, Pydantic `2.11.7`, PyYAML `6.0.2`, pytest `8.4.1`, and `pip check` with no broken requirements. Full 26-artifact installed-content provenance was not rerun.
+
+The required live Phase 4 PRE baseline could not be captured. The active Docker daemon reported zero containers and no project volumes; the approved read-only `phase04_actor_wallet_gate.py verify --project-name bvs-p4-test-e2e-33c0d9-a` returned `service "bitcoin-gateway" is not running`. Its saved sanitized Phase 4 verification JSON is historical evidence, not a fresh live PRE capture. Under the explicit Checkpoint E stop rule, no Phase 4 state was regenerated or repaired, no live Phase 2/3/4 workflow or complete final E matrix was started, and no new final E input inventory or PRE/POST equality claim was made. The corrected historical test contract and Phase 5 scope guard remain in the dirty tree. Checkpoint E remains `INCOMPLETE`; `CHECKPOINT_F_NOT_READY`. Nothing was staged or committed, no Phase 5 evidence/status was created, and Phase 6 was not begun.
+
+## 2026-09-29 — Phase 5 Checkpoints E/F complete; ready for independent review
+
+The user accepted final Checkpoint E and authorized Checkpoint F. The earlier interrupted E entries above remain historical. Accepted E reports **657 passed** (618 Phase 5 plus 39 observer-support cases) and **1093 passed** for the complete repository, with normal pytest import mode and zero failures, errors or skips. Its 285-path PRE/POST source-input inventory is byte-identical, SHA-256 `07674ac8bfeeea466908ff3c08969c8b73a68d380eb1e916a1a2cee475c89422`. Protected Phase 4 state satisfies `PRE == POST == AFTER_REBOOT`. The host reboot on 2026-09-29 followed successful E POST; the same containers and persistent volumes were reused, and the fresh read-only capture matched both accepted captures. It was not an E failure.
+
+F verified the expected `main` start at `f35c6b1e85cc574ce616f125288d8057911397ea`, five modified tracked files, 40 untracked source files and an empty index. All 157 repository inputs matched E before staging. Exactly 44 implementation paths were explicitly staged, excluding this progress log, then committed as `3458486bbe38c8a31eacb73413e68f7b279800b4` (`infrastructure: implement Phase 5 event engine persistence`). The frozen staged/committed tree is `13520d8ad04c13401826e13adbb5edc6d3747e70`; no source changed after the freeze.
+
+Under CPython `3.12.13` and SQLite `3.51.2`, the exact committed archive passes `pip check`, compilation, normal **1093-test collection** with exact E node-ID equality, package discovery for domain/engine/persistence, and migration/source/dependency provenance equality; migration head remains `p05_0002_append_only_guards`. All 156 non-status source inputs match E, HEAD and the archive. F did not rerun either full test execution, rerun Phase 2/3/4 compatibility, invoke Docker or recreate its isolated daemon. The staged implementation Gitleaks gate passed with zero findings.
+
+Sanitized A–F evidence, exact source/schema/registry/dependency/migration identities, accepted E report hashes, deterministic/crash boundaries and limitations are recorded in [docs/evidence/phase-05.md](docs/evidence/phase-05.md). Only that document and this progress log belong to the separate evidence/status commit. Private captures, runtime state and local validation outputs remain ignored and outside Git.
+
+Checkpoints A–F are complete; Phase 5 is **`READY_FOR_REVIEW`**, not finally approved. No push was performed. Phase 6 plan and implementation remain `NOT_STARTED`; the next step is independent final ZIP/repository review. Older approved planning documents retain their planning-boundary implementation wording; this current-state section and Phase 5 evidence are the implementation-status record.
