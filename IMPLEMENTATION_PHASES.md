@@ -1,8 +1,8 @@
 # Bitcoin Village Simulation — Approved Implementation Plan
 
 - Plan status: APPROVED by implementation request on 2026-07-16
-- Completed implementation phases: Phase 0 — APPROVED; Phase 1 — APPROVED; Phase 2 — APPROVED; Phase 3 — APPROVED; Phase 4 — APPROVED
-- Current phase: Phase 5 — plan APPROVED; implementation NOT_STARTED
+- Completed implementation phases: Phase 0 — APPROVED; Phase 1 — APPROVED; Phase 2 — APPROVED; Phase 3 — APPROVED; Phase 4 — APPROVED; Phase 5 — APPROVED
+- Next phase: Phase 6 — plan NOT_STARTED; implementation NOT_STARTED; separate planning-only run permitted
 - Approved normative amendment: the user explicitly approved the Phase 5 randomness separation and directly related future research requirements on 2026-09-08 after independent external review; existing Phase 0–4 approvals and the approved future cognitive architecture remain intact
 Canonical owner: bitcoin-village-simulation/
 
@@ -1164,7 +1164,7 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - Acceptance: replayed deterministic event/observation fixture hash with identical visibility and reference validation; R1–R7 prove reproducible exogenous draws across matched treatments, distinct authoritative execution IDs, separate treatment randomness, semantic rank tie-breaking, and exact replay of each recorded run.
 - Evidence: exact schema/registry/identifier/migration hashes, creation/current identity pairs, schedule/slot/rank/transition vectors, delta-only and linear-audit operation counts, separate full-state hashes, deterministic fixture hashes, visibility/reference matrix, sidecar/crash matrix, immutable-anchor proof, and proof no Phase 4 adapter or later-phase runtime was implemented.
 - Recovery: migration backup and downgrade.
-- Status: plan APPROVED in `docs/phases/phase-05-event-engine-persistence.md`; implementation NOT_STARTED.
+- Status: plan APPROVED in `docs/phases/phase-05-event-engine-persistence.md`; implementation APPROVED after independent final technical review and explicit operator approval on 2026-09-29; evidence in `docs/evidence/phase-05.md`.
 
 ### Phase 6 — Minimal economy kernel
 
@@ -1445,7 +1445,7 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 ## Current terminal state
 
 - Canonical planning document: this file.
-- Implemented: Phase 0 project skeleton, the Phase 1 security/configuration foundation, the isolated Phase 2 Bitcoin Core foundation, the Phase 3 internal gateway/deterministic bootstrap, and the Phase 4 actor capability/wallet-isolation boundary.
+- Implemented: Phase 0 project skeleton, the Phase 1 security/configuration foundation, the isolated Phase 2 Bitcoin Core foundation, the Phase 3 internal gateway/deterministic bootstrap, the Phase 4 actor capability/wallet-isolation boundary, and the Phase 5 event-engine/persistence substrate.
 - Phase 0 implementation: APPROVED.
 - Phase 1 plan: APPROVED.
 - Phase 1 implementation: APPROVED.
@@ -1455,9 +1455,9 @@ Before Phase 1 or any later implementation begins, a planning-only run creates `
 - Phase 3 implementation: APPROVED.
 - Phase 4 plan: APPROVED.
 - Phase 4 implementation: APPROVED.
-- Phase 5 plan: PLAN_READY_FOR_REVIEW.
-- Phase 5 implementation: NOT_STARTED.
+- Phase 5 plan: APPROVED.
+- Phase 5 implementation: APPROVED.
 - Phase 6 plan: NOT_STARTED.
 - Phase 6 implementation: NOT_STARTED.
-- Not implemented: simulator runtime and all Phase 5–23 behavior.
-- Next action: independently review the Phase 5-specific plan; do not implement Phase 5 before explicit plan approval.
+- Not implemented: Phase 6–23 behavior, including economy, LLM decisions, Bitcoin payment execution, cognition, government, evaluator, administrator, and experiments.
+- Next action: a separate Phase 6 planning-only run is permitted; Phase 6 implementation still requires explicit plan approval.

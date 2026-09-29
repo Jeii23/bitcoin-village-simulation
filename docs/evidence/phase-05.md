@@ -1,7 +1,8 @@
 # Phase 5 — Event engine and persistence evidence
 
 - Evidence date: `2026-09-29`
-- Implementation status: `READY_FOR_REVIEW`; Checkpoints A–F complete
+- Implementation status at evidence commit `bbb1986ac4c5095e9b65e5e37b2904b3a55a4294`: `READY_FOR_REVIEW`; Checkpoints A–F complete
+- Current implementation status: `APPROVED` after independent final technical review and explicit operator approval on `2026-09-29`
 - Phase-specific plan: `APPROVED` by the user on `2026-09-08` after independent external review
 - Implementation base: `f35c6b1e85cc574ce616f125288d8057911397ea` (`docs: approve amended Phase 5 event engine persistence plan`)
 - Implementation commit: `3458486bbe38c8a31eacb73413e68f7b279800b4` (`infrastructure: implement Phase 5 event engine persistence`)
@@ -535,8 +536,10 @@ Phase 5 does not yet implement economic behavior, an LLM decision loop, Bitcoin 
 
 Replay proves consistency with recorded data and retained commitments; seedless verification does not prove possession or correctness of a raw experimental seed. Process-crash tests do not establish physical power-loss durability on every filesystem. The local filesystem security scope assumes the reviewed trusted-host/single-operator model. The lock and exercised environment target CPython 3.12.13 on Linux x86_64. A future source/dependency/schema change requires separate provenance/run-identity review and its own validation.
 
-Local private/raw validation artifacts are intentionally excluded from Git. The public record contains source identities, report hashes, sanitized counts and reproducible test definitions; it does not distribute private captures, live capability material or runtime databases. The older README/roadmap/plan implementation-status text remains at its approved planning boundary; this evidence and the updated project-local PROGRESS.md record the current implementation state.
+Local private/raw validation artifacts are intentionally excluded from Git. The public record contains source identities, report hashes, sanitized counts and reproducible test definitions; it does not distribute private captures, live capability material or runtime databases. The approved Phase 5 plan retains its historical planning-boundary implementation wording; this evidence and the current project status documents record the subsequent approval.
 
 ## Status
 
-Checkpoints A–F are complete. Phase 5 is `READY_FOR_REVIEW`, not finally approved. Phase 6 plan and implementation remain `NOT_STARTED`. No push was performed. The next step is independent final ZIP/repository review.
+At the reviewed evidence/status commit `bbb1986ac4c5095e9b65e5e37b2904b3a55a4294`, Checkpoints A–F were complete and Phase 5 implementation was `READY_FOR_REVIEW`. The later independent final technical review found no blocking issue. On `2026-09-29`, the operator explicitly approved the Phase 5 implementation represented by implementation commit `3458486bbe38c8a31eacb73413e68f7b279800b4` and the reviewed evidence/status commit. This external approval occurred after that evidence commit; it does not revise its historical status.
+
+Phase 5 plan: `APPROVED`. Phase 5 implementation: `APPROVED`. Phase 6 plan and implementation: `NOT_STARTED`. The next permitted activity is a separate Phase 6 planning-only run. No push was performed.

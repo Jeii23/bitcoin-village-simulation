@@ -12,12 +12,12 @@ Last updated: 2026-09-29
 - Phase 2 implementation: `APPROVED`; plan `APPROVED`
 - Phase 3 implementation: `APPROVED`; plan `APPROVED`
 - Phase 4 implementation: `APPROVED`; plan `APPROVED`
-- Phase 5 implementation: `READY_FOR_REVIEW`; phase-specific plan `APPROVED`; Checkpoints A–F complete; independent final review pending
+- Phase 5 implementation: `APPROVED`; phase-specific plan `APPROVED`; Checkpoints A–F complete; independent final technical review found no blocking issue; explicit operator approval received on 2026-09-29
 - Phase 6 implementation: `NOT_STARTED`; phase-specific plan `NOT_STARTED`
-- Runtime implementation: approved Phases 1–4 plus committed and validated Phase 5 infrastructure awaiting independent review; no later-phase runtime
+- Runtime implementation: approved Phases 1–5; no later-phase runtime
 - Review rule: phase-specific plan approval and preceding-phase approval are both required; exactly one implementation phase per run; never self-approve
 
-Phase 0 created the independent project boundary, canonical documentation, dependency/test skeleton, evidence record, and nested Git repository. Phase 1 implemented the security/configuration boundary. Phase 2 implements the isolated Bitcoin Core 30.3 regtest foundation. Phase 3 implements the internal gateway and deterministic administrative bootstrap through a sealed height-102 closed-supply checkpoint. Phase 4 implements actor capabilities, isolated encrypted P2WPKH wallets, chain-neutral adoption, neutral wallet views, explicit addresses, and exact persistent reservations. Phase 5 event-engine/persistence infrastructure is committed and `READY_FOR_REVIEW`, as recorded in `docs/evidence/phase-05.md` and the latest entry below. Later-phase LLM, economy, cognition, government, evaluator, administrator, transaction/signing, and experiment behavior remains unimplemented.
+Phase 0 created the independent project boundary, canonical documentation, dependency/test skeleton, evidence record, and nested Git repository. Phase 1 implemented the security/configuration boundary. Phase 2 implements the isolated Bitcoin Core 30.3 regtest foundation. Phase 3 implements the internal gateway and deterministic administrative bootstrap through a sealed height-102 closed-supply checkpoint. Phase 4 implements actor capabilities, isolated encrypted P2WPKH wallets, chain-neutral adoption, neutral wallet views, explicit addresses, and exact persistent reservations. Phase 5 event-engine/persistence infrastructure is committed and `APPROVED` after independent final technical review and explicit operator approval, as recorded in `docs/evidence/phase-05.md` and the latest entry below. Later-phase LLM, economy, cognition, government, evaluator, administrator, transaction/signing, and experiment behavior remains unimplemented.
 
 ## Phase status
 
@@ -28,7 +28,7 @@ Phase 0 created the independent project boundary, canonical documentation, depen
 | 2 | Dockerized Bitcoin Core 30.3 | `APPROVED` — plan `APPROVED` |
 | 3 | Bitcoin gateway and deterministic bootstrap | `APPROVED` — plan `APPROVED` |
 | 4 | Actor wallet isolation | `APPROVED` — plan `APPROVED` |
-| 5 | Event engine and persistence | `READY_FOR_REVIEW` — plan `APPROVED`; Checkpoints A–F complete; independent final review pending |
+| 5 | Event engine and persistence | `APPROVED` — plan `APPROVED`; Checkpoints A–F complete; independent final technical review found no blocking issue; operator approved on 2026-09-29 |
 | 6 | Minimal economy kernel | `NOT_STARTED` — plan `NOT_STARTED` |
 | 7 | PSBT, signing, broadcast, mempool, and mining | `PENDING` |
 | 8 | Scripted vertical-slice E2E | `PENDING` |
@@ -750,3 +750,9 @@ Under CPython `3.12.13` and SQLite `3.51.2`, the exact committed archive passes 
 Sanitized A–F evidence, exact source/schema/registry/dependency/migration identities, accepted E report hashes, deterministic/crash boundaries and limitations are recorded in [docs/evidence/phase-05.md](docs/evidence/phase-05.md). Only that document and this progress log belong to the separate evidence/status commit. Private captures, runtime state and local validation outputs remain ignored and outside Git.
 
 Checkpoints A–F are complete; Phase 5 is **`READY_FOR_REVIEW`**, not finally approved. No push was performed. Phase 6 plan and implementation remain `NOT_STARTED`; the next step is independent final ZIP/repository review. Older approved planning documents retain their planning-boundary implementation wording; this current-state section and Phase 5 evidence are the implementation-status record.
+
+## 2026-09-29 — Phase 5 implementation explicitly approved
+
+The operator explicitly approved the complete reviewed Phase 5 event-engine and persistence implementation on 2026-09-29. This approval covers implementation commit `3458486bbe38c8a31eacb73413e68f7b279800b4` and reviewed evidence/status commit `bbb1986ac4c5095e9b65e5e37b2904b3a55a4294`. The phase-specific plan approved at `f35c6b1e85cc574ce616f125288d8057911397ea` remains unchanged. Checkpoints A–F are complete, and the independent final technical review found no blocking issue. The Phase 5 plan and implementation are now `APPROVED`. Earlier `READY_FOR_REVIEW` entries remain valid dated chronology and do not describe the current state.
+
+This synchronization changes documentation status only. It does not alter Phase 5 runtime/source, tests, migrations, dependencies, fixtures, or Git history; it neither plans nor implements Phase 6. Phase 6 plan and implementation remain `NOT_STARTED`. A separate Phase 6 planning-only run is now permitted. No push was performed.
