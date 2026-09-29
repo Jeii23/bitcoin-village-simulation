@@ -1,0 +1,26 @@
+schema_version: phase05-deterministic-fixture-v1
+matched_scenario:
+  schema_version: matched-scenario-input-v1
+  block_ordinal: 0
+  scenario:
+    schema_version: phase05-exogenous-scenario-v1
+    epoch_time_us: 1767286800000000
+    clock_policy_id: phase05-simulation-clock-v1
+    phase_id: phase05_fixture
+    phase_ordinal: 5
+    actor_ordinals: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+treatment:
+  schema_version: treatment-identity-input-v1
+  treatment_schema_id: phase05-synthetic-treatment-v1
+  condition_ordinal: 0
+# The matched, sanitized checkpoint/adoption verification retained by approved
+# Phase 4 evidence. The Phase 5 runtime receives only these anchor hashes.
+prehistory:
+  schema_version: phase05-prehistory-fixture-v1
+  phase3_source_sha256: sha256:0d3638c7a1f64a2538366de70310f7c530b798cc9b6e17bfd99995c71431a65a
+  phase4_source_sha256: sha256:541abac6ccd2314abdad1f8b68f808f503089a4df05a4ae128d0f602771fec91
+  verification_artifact_sha256: sha256:fd9e59744e4e104976eb967b7a01f6f9175a2a0a925be2e22cabe34d2482df38
+occurrence_public_value: 23
+counter_delta: 1
+claim_value: 17
+clock_delta_us: 86400000000

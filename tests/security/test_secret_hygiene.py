@@ -96,13 +96,11 @@ def test_security_modules_do_not_import_legacy_agent_or_network_clients() -> Non
     [
         "Dockerfile",
         "wallets",
-        "migrations",
         "src/bitcoin_village/economy",
         "src/bitcoin_village/agents",
-        "src/bitcoin_village/persistence",
     ],
 )
-def test_phase_four_and_later_runtime_surfaces_do_not_exist(forbidden_path: str) -> None:
+def test_unapproved_future_runtime_surfaces_do_not_exist(forbidden_path: str) -> None:
     assert not (PROJECT_ROOT / forbidden_path).exists()
 
 
