@@ -3,7 +3,9 @@ from __future__ import annotations
 import os
 import sqlite3
 import stat
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Event, get_ident
 
 import pytest
 
@@ -168,6 +170,51 @@ def test_repository_modes_schema_terminal_and_adoption_prefix(tmp_path: Path) ->
     directory_mode = stat.S_IMODE(os.lstat(repository.directory).st_mode)
     assert database_mode == 0o600
     assert directory_mode == 0o700
+
+
+def test_terminal_check_uses_one_snapshot_across_concurrent_commit(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repository = _repository(tmp_path)
+    original_terminal = repository.repository_terminal_fingerprint()
+    original_snapshot = ActorWalletRepository._repository_snapshot
+    terminal_read = Event()
+    resume_reader = Event()
+    reader_ident: int | None = None
+    interrupted = False
+
+    def snapshot_after_stored_terminal(
+        self: ActorWalletRepository, connection: sqlite3.Connection
+    ) -> dict[str, object]:
+        nonlocal interrupted
+        if get_ident() == reader_ident and not interrupted:
+            interrupted = True
+            terminal_read.set()
+            assert resume_reader.wait(timeout=10)
+        return original_snapshot(self, connection)
+
+    def check_terminal() -> str:
+        nonlocal reader_ident
+        reader_ident = get_ident()
+        return repository.repository_terminal_fingerprint()
+
+    monkeypatch.setattr(
+        ActorWalletRepository, "_repository_snapshot", snapshot_after_stored_terminal
+    )
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        reader = executor.submit(check_terminal)
+        assert terminal_read.wait(timeout=10)
+        try:
+            repository.set_adoption_state(
+                ActorWalletAdoptionStateV1.NOT_ADOPTED,
+                ActorWalletAdoptionStateV1.ADOPTING,
+            )
+        finally:
+            resume_reader.set()
+        assert reader.result(timeout=10) == original_terminal
+
+    assert repository.adoption_state() is ActorWalletAdoptionStateV1.ADOPTING
+    assert repository.repository_terminal_fingerprint() != original_terminal
 
 
 def test_operation_sequence_audit_and_exact_replay_do_not_allocate_twice(

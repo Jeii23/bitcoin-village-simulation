@@ -12,6 +12,7 @@ Last updated: 2026-09-29
 - Phase 2 implementation: `APPROVED`; plan `APPROVED`
 - Phase 3 implementation: `APPROVED`; plan `APPROVED`
 - Phase 4 implementation: `APPROVED`; plan `APPROVED`
+- Phase 4 repository concurrency correction: `APPROVED`; independent review confirmed the race and correction; explicit operator approval received on 2026-09-29
 - Phase 5 implementation: `APPROVED`; phase-specific plan `APPROVED`; Checkpoints A–F complete; independent final technical review found no blocking issue; explicit operator approval received on 2026-09-29
 - Phase 6 implementation: `NOT_STARTED`; phase-specific plan `NOT_STARTED`
 - Runtime implementation: approved Phases 1–5; no later-phase runtime
@@ -756,3 +757,19 @@ Checkpoints A–F are complete; Phase 5 is **`READY_FOR_REVIEW`**, not finally a
 The operator explicitly approved the complete reviewed Phase 5 event-engine and persistence implementation on 2026-09-29. This approval covers implementation commit `3458486bbe38c8a31eacb73413e68f7b279800b4` and reviewed evidence/status commit `bbb1986ac4c5095e9b65e5e37b2904b3a55a4294`. The phase-specific plan approved at `f35c6b1e85cc574ce616f125288d8057911397ea` remains unchanged. Checkpoints A–F are complete, and the independent final technical review found no blocking issue. The Phase 5 plan and implementation are now `APPROVED`. Earlier `READY_FOR_REVIEW` entries remain valid dated chronology and do not describe the current state.
 
 This synchronization changes documentation status only. It does not alter Phase 5 runtime/source, tests, migrations, dependencies, fixtures, or Git history; it neither plans nor implements Phase 6. Phase 6 plan and implementation remain `NOT_STARTED`. A separate Phase 6 planning-only run is now permitted. No push was performed.
+
+## 2026-09-29 — Phase 4 repository snapshot race correction ready for review
+
+The nested repository started clean at HEAD `083536329a785d0d9310c5c08bba537f2e0ec57a`, tree `41949474e475da72f804637bd4e7e2f5ce06189c`; Phase 5 implementation was already `APPROVED`. A controlled read of the stored terminal followed by a legitimate committed adoption-state transition reproduced a false `wallet_repository_invalid`, while a fresh check passed. The cause was autocommit read statements in `_require_stored_terminal()` observing different WAL snapshots.
+
+The correction opens a read transaction only when integrity verification does not already have a caller-owned transaction. It compares the stored terminal and every fingerprint input in that one snapshot, then commits or rolls back the read transaction. Existing `BEGIN IMMEDIATE` write transactions keep ownership of their transaction. A synchronized regression test demonstrated the failure before the correction and now verifies both the old reader snapshot and a later fresh committed view. The existing genuine-corruption test still fails closed.
+
+Validation under the approved CPython 3.12.13 with SQLite 3.51.2: 157 affected Phase 4 unit, gateway, non-Docker integration, and actor-security tests passed; the two targeted concurrency/corruption tests passed; both Phase 5 isolation suites passed (4 and 10 tests); normal collection found 1094 tests with no collection errors; and the disposable Phase 4 read-only observer/capture suite passed 3 tests. A synthetic before/after comparison with the approved source produced identical initial and adopted SQLite database bytes, repository terminals, and capability identity.
+
+The Phase 4 Docker E2E was attempted but could not create its fixed-subnet test networks while the approved baseline remained running on those subnets; no test service started. The security/gateway run reported 15 passes and one failure: its gateway image metadata case stopped at `docker history` because the historical `bitcoin-village-gateway:phase03-amd64` image is absent. The existing Phase 4 baseline containers remained healthy, and the test's ignored Compose environment was restored to the baseline project. Historical Phase 4 baseline hashes and Phase 5 fixtures/prehistory anchors were not edited; the current source hash necessarily changes with this source correction. No Phase 5 source, schema, runtime, evidence, plan, dependency, or Docker image was changed. No Phase 6 work, staging, commit, or push occurred.
+
+The correction is `READY_FOR_REVIEW` as an uncommitted working-tree change. Phase 4 and Phase 5 implementation approvals remain `APPROVED`.
+
+## 2026-09-29 — Phase 4 repository concurrency correction explicitly approved
+
+Independent review reproduced the pre-fix race and verified that the reviewed correction establishes one SQLite read snapshot while preserving caller-owned write transactions. The operator explicitly approved the correction on 2026-09-29 and authorized committing exactly this progress log, the reviewed repository implementation, and its deterministic regression test. The correction is now `APPROVED`; the earlier `READY_FOR_REVIEW` entry remains truthful review chronology. Phase 4 implementation and the Phase 5 plan and implementation remain `APPROVED`; Phase 6 plan and implementation remain `NOT_STARTED`.

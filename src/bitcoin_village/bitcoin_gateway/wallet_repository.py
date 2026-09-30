@@ -1438,13 +1438,23 @@ class ActorWalletRepository:
             return self._require_stored_terminal(connection)
 
     def _require_stored_terminal(self, connection: sqlite3.Connection) -> str:
-        stored = str(self._meta(connection)["terminal_fingerprint"])
-        expected = phase04_repository_terminal_fingerprint(
-            self._repository_snapshot(connection)
-        )
-        if stored != expected:
-            raise _repository_error()
-        return stored
+        owns_snapshot = not connection.in_transaction
+        if owns_snapshot:
+            connection.execute("BEGIN")
+        try:
+            stored = str(self._meta(connection)["terminal_fingerprint"])
+            expected = phase04_repository_terminal_fingerprint(
+                self._repository_snapshot(connection)
+            )
+            if stored != expected:
+                raise _repository_error()
+            if owns_snapshot:
+                connection.commit()
+            return stored
+        except Exception:
+            if owns_snapshot:
+                connection.rollback()
+            raise
 
     def _update_terminal(self, connection: sqlite3.Connection) -> str:
         fingerprint = phase04_repository_terminal_fingerprint(
