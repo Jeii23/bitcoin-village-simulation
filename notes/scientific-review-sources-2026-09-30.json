@@ -1,0 +1,180 @@
+{
+  "review_date": "2026-09-30",
+  "review_file": "scientific-review-2026-09-30.md",
+  "status": "advisory; no experiments executed; no roadmap amendment adopted",
+  "literature_scope": "Targeted primary-source search, not a systematic review or priority certification. Publication/version dates were read from sources, not inferred from search crawl dates. Full source texts are not redistributed.",
+  "search_topics": [
+    "Bitcoin LLM autonomous wallet agents privacy coin selection",
+    "Bitcoin autonomous agents regtest",
+    "Bitcoin transaction simulator ownership ground truth privacy",
+    "LLM agent economy simulation",
+    "Bitcoin address clustering and change detection ground truth",
+    "coin selection intertemporal privacy",
+    "Sparrow official coin-selection and privacy modes",
+    "LLM explanation faithfulness",
+    "randomized block experimental design"
+  ],
+  "local_basis": {
+    "project_git_head_before_review": "e4eb54f68d7ac6530a86488078c65a905cba3c5d",
+    "initial_project_worktree": "clean",
+    "objective_attachment_sha256": "94f347a95207cc1caaf263eaff85a78e984130ab3c802547e06afadf7d335d73",
+    "project_readme_sha256": "d0505d21872958cc5196b0db4802227bc3a832d1519ae24e71a8ae81914e7d0e",
+    "project_implementation_phases_sha256": "e362c2fa48cbc135fc9ad40836d8b923926add01da275186dc4472102990ac05",
+    "workspace_documents": ["README.md", "PROJECTS.md", "PROGRESS.md", "paper/WRITING_GUIDE.md"],
+    "project_documents": [
+      "README.md",
+      "PROGRESS.md current state and latest approval entries",
+      "IMPLEMENTATION_PHASES.md Sections 1-5.1, 10, 13, 24, 28-31 and relevant future phase definitions"
+    ],
+    "additional_read_only_context": [
+      "analysis/txprivscore/README.md release boundary",
+      "create-bitcoin-village-review.sh purpose and packaging scope"
+    ]
+  },
+  "sources": [
+    {
+      "id": "androulaki",
+      "title": "Evaluating User Privacy in Bitcoin",
+      "authors": "Androulaki et al.",
+      "url": "https://eprint.iacr.org/2012/596.pdf",
+      "version": "IACR ePrint 2012/596 PDF accessed 2026-09-30",
+      "used_for": "Bitcoin economy simulation and ownership-ground-truth privacy evaluation predate this project.",
+      "scope_limit": "Historical simulator; not evidence about LLM agent behavior."
+    },
+    {
+      "id": "meiklejohn",
+      "title": "A Fistful of Bitcoins: Characterizing Payments Among Men with No Names",
+      "authors": "Meiklejohn et al.",
+      "url": "https://conferences.sigcomm.org/imc/2013/papers/imc182-meiklejohnA.pdf",
+      "version": "IMC 2013 conference paper",
+      "used_for": "Prior clustering and empirical entity attribution.",
+      "scope_limit": "Does not identify current wallet or LLM treatment effects."
+    },
+    {
+      "id": "abramova_bohme",
+      "title": "Your Money or Your Privacy: A Systematic Approach to Coin Selection",
+      "authors": "Svetlana Abramova and Rainer Böhme",
+      "url": "https://assets.pubpub.org/dwq1f9g6/71581340076503.pdf",
+      "version": "Author paper PDF accessed 2026-09-30; publication year not required for this review's claim",
+      "used_for": "Prior intertemporal coin-selection fee/linkability modeling.",
+      "scope_limit": "Its historical Core description is not used to describe Core 30.3."
+    },
+    {
+      "id": "moser_narayanan",
+      "title": "Resurrecting Address Clustering in Bitcoin",
+      "authors": "Malte Möser and Arvind Narayanan",
+      "url": "https://fc22.ifca.ai/preproceedings/87.pdf",
+      "version": "FC 2022 preproceedings PDF",
+      "used_for": "Change-label evaluation and cluster-collapse risks.",
+      "scope_limit": "Its heuristic-derived labels have limitations; they are not equivalent to independently complete simulator ownership."
+    },
+    {
+      "id": "muller",
+      "title": "How Reliable Is the Multi-Input Heuristic for Bitcoin Address Clustering in Law Enforcement Contexts?",
+      "authors": "Müller et al.",
+      "url": "https://arxiv.org/abs/2607.07414v3",
+      "version": "arXiv v3, 2026-09-03; preprint",
+      "used_for": "Recent ownership-label evaluation and sensitivity to aggregation/metric choice.",
+      "scope_limit": "Service-reported ground truth; not a complete controlled agent economy or a universal forensic-accuracy estimate."
+    },
+    {
+      "id": "park",
+      "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+      "authors": "Park et al.",
+      "url": "https://arxiv.org/abs/2304.03442v2",
+      "version": "arXiv v2, 2023",
+      "used_for": "Prior memory/planning/social generative-agent environments.",
+      "scope_limit": "Believability does not validate human Bitcoin wallet behavior."
+    },
+    {
+      "id": "econagent",
+      "title": "EconAgent: Large Language Model-Empowered Agents for Simulating Macroeconomic Activities",
+      "authors": "Nian Li et al.",
+      "url": "https://arxiv.org/abs/2310.10436v4",
+      "version": "arXiv v4, 2024-05-24; ACL 2024",
+      "used_for": "Prior LLM economic agents and multi-period simulation.",
+      "scope_limit": "No claimed UTXO ownership-linkability evaluation based on this source."
+    },
+    {
+      "id": "econgym",
+      "title": "EconGym: A Scalable AI Testbed with Diverse Economic Tasks",
+      "authors": "Mi et al.",
+      "url": "https://papers.nips.cc/paper_files/paper/2025/file/40d45b1e23d00d5895e65778e85cf8ee-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "version": "NeurIPS 2025 Datasets and Benchmarks paper",
+      "used_for": "Prior multi-agent AI economic testbeds.",
+      "scope_limit": "Generic economy/environment novelty cannot carry the Bitcoin Village paper."
+    },
+    {
+      "id": "lightning_labs",
+      "title": "The Agents Are Here and They Want to Transact: Powering the AI Economy with Lightning",
+      "authors": "Lightning Labs",
+      "url": "https://lightning.engineering/posts/2026-02-11-ln-agent-tools/",
+      "version": "Developer announcement 2026-02-11, accessed 2026-09-30",
+      "used_for": "Existing practical autonomous Bitcoin payment tooling.",
+      "scope_limit": "Developer source, not an empirical privacy study; Lightning differs from on-chain UTXO analysis."
+    },
+    {
+      "id": "core",
+      "title": "Bitcoin Core coinselection.cpp",
+      "url": "https://github.com/bitcoin/bitcoin/blob/v30.3/src/wallet/coinselection.cpp",
+      "version": "v30.3 tag; execution study must also record resolved commit and binary/image hashes",
+      "used_for": "Pinned implementation source for future policy definition.",
+      "scope_limit": "Coin-selection file alone does not define the full wallet's construction/settings behavior."
+    },
+    {
+      "id": "sparrow_features",
+      "title": "Sparrow Wallet Features",
+      "url": "https://www.sparrowwallet.com/features/",
+      "version": "Mutable official documentation, accessed 2026-09-30",
+      "used_for": "Official description of Branch and Bound/Knapsack selection.",
+      "scope_limit": "Future experiments must pin a tested executable/version/settings, not infer one from this page."
+    },
+    {
+      "id": "sparrow_private",
+      "title": "Sparrow Wallet Spending Privately",
+      "url": "https://sparrowwallet.com/docs/spending-privately.html",
+      "version": "Mutable official documentation, accessed 2026-09-30",
+      "used_for": "Optional privacy construction means Sparrow is not a single treatment level.",
+      "scope_limit": "No guarantee of universal privacy or claimed fidelity of a project-local adapter."
+    },
+    {
+      "id": "blocksci",
+      "title": "BlockSci project wiki",
+      "url": "https://github.com/citp/BlockSci/wiki",
+      "version": "Mutable developer documentation, accessed 2026-09-30",
+      "used_for": "Documented common-input and change-clustering mechanisms.",
+      "scope_limit": "The recommended village analyst remains a proposed instrument, not an executed BlockSci evaluation."
+    },
+    {
+      "id": "turpin",
+      "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+      "authors": "Turpin et al.",
+      "url": "https://arxiv.org/abs/2305.04388",
+      "version": "2023 research paper, accessed 2026-09-30",
+      "used_for": "Stated explanations cannot be presumed causally faithful.",
+      "scope_limit": "Not a direct test of Bitcoin Village rationales."
+    },
+    {
+      "id": "human_surrogates",
+      "title": "Take caution in using LLMs as human surrogates",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12184514/",
+      "version": "PNAS 2025; DOI 10.1073/pnas.2501660122",
+      "used_for": "Human-behavior generalization requires separate validation.",
+      "scope_limit": "Does not invalidate studying LLM software agents as the target population."
+    },
+    {
+      "id": "nist",
+      "title": "NIST/SEMATECH e-Handbook: Randomized block designs",
+      "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm",
+      "version": "Official methodological guidance accessed 2026-09-30",
+      "used_for": "Blocking matched nuisance variation in experimental design.",
+      "scope_limit": "Does not certify the proposed agent study, its sample size or absence of interference."
+    }
+  ],
+  "additional_search_limits": [
+    "No exact prior study was verified for the proposed permission-by-guidance interaction; this is not evidence that none exists.",
+    "A 2022 Bitcoin simulation sensitivity paper was found in search, but its publisher page did not open; it is not relied on for a specific claim.",
+    "Bitcoin monetary-preference elicitation material was inspected as adjacent context but was not used as evidence of actual wallet execution.",
+    "No current model price, paid experiment cost, conference deadline or acceptance probability was asserted."
+  ]
+}

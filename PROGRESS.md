@@ -1,6 +1,6 @@
 # Bitcoin Village Simulation Progress
 
-Last updated: 2026-09-29
+Last updated: 2026-09-30
 
 ## Current state
 
@@ -773,3 +773,70 @@ The correction is `READY_FOR_REVIEW` as an uncommitted working-tree change. Phas
 ## 2026-09-29 — Phase 4 repository concurrency correction explicitly approved
 
 Independent review reproduced the pre-fix race and verified that the reviewed correction establishes one SQLite read snapshot while preserving caller-owned write transactions. The operator explicitly approved the correction on 2026-09-29 and authorized committing exactly this progress log, the reviewed repository implementation, and its deterministic regression test. The correction is now `APPROVED`; the earlier `READY_FOR_REVIEW` entry remains truthful review chronology. Phase 4 implementation and the Phase 5 plan and implementation remain `APPROVED`; Phase 6 plan and implementation remain `NOT_STARTED`.
+
+## 2026-09-30 — Scientific research-direction review
+
+Completed the requested pre-experiment scientific review in [notes/scientific-review-2026-09-30.md](notes/scientific-review-2026-09-30.md), with a dated primary-source register in [notes/scientific-review-sources-2026-09-30.json](notes/scientific-review-sources-2026-09-30.json). The advisory verdict is `PROMISING BUT NEEDS A SHARPER QUESTION`. The review covers all 36 requested topics and recommends a matched coin-control-permission × explicit-privacy-guidance pilot, scripted comparators, independently labeled ownership recovery alongside payment completion, and run/block-level inference. It identifies prior Bitcoin ground-truth simulation, bundled manual/wallet-assisted interfaces and public-bootstrap recoverability as material scientific constraints.
+
+These are recommendations, not adopted research decisions or a phase-specific execution plan. The review records differences from the approved emergence/trait/surveillance framing and separates literature/design requirements from advisory preferences. Phase approvals, canonical roadmap, manual baseline, scenarios and runtime remain unchanged; Phase 6 plan and implementation remain `NOT_STARTED`. No experiment, paid model call, runtime test, commit or push was performed for this documentation-only review. Document coverage, local links, JSON syntax, stated pilot arithmetic and Git diff hygiene were checked.
+
+## 2026-09-30 — Paper 01 protocol revised after independent review
+
+Revised [docs/research/paper-01-experimental-design.md](docs/research/paper-01-experimental-design.md) against the operator-supplied independent protocol review R1–R9 (2026-09-30). The protocol remains **PROVISIONAL / READY_FOR_REVIEW**. D1–D19 remain open: D19 jointly covers the transaction template and primary observer; D1/D7 record default-policy randomness and the proposed consolidation-setting comparison; D6 requires an explicit uncertain-observer linking rule; D11 requires one primary Stage 0 screening metric and lists an optional static-only no-privacy-objective cell outside the factorial. Nothing in this revision is approved or adopted.
+
+Preflight confirmed branch `main`, HEAD `e4eb54f68d7ac6530a86488078c65a905cba3c5d`, tree `bc9381e881cdb404d88383f51708c2ac66513b69`, only modified tracked `PROGRESS.md`, the expected three untracked protocol/review files, and an empty index. Default Git status groups the untracked directories; expanded file status matches the requested paths. Phase 4 implementation and correction and Phase 5 plan/implementation remain `APPROVED`; Phase 6 plan/implementation remain `NOT_STARTED`.
+
+Core v30.3 source facts were **VERIFIED BY AGENT by static source reading; execution NOT REPRODUCED**. File:line links and source hashes are in protocol Section 11. Offline arithmetic from Phase 3 Section 5.3 independently reproduced all supplied bootstrap values and posterior-threshold guard outcomes; the calculation, assumptions and cross-actor disambiguation caveat are in protocol Section 10. The revised metric companions include per-actor cohort component merges and component headroom.
+
+Documentation validation confirms unchanged pinned note hashes (`3d5d424db0a38eb6611aac527526ce6df060ca7fd6fab0f9d19c3914f024359a` and `49253bf30d38d1c2874c8970ea984174b62b1e06ff6e11d34f373179f4f4b505`), resolved relative links, exact agreement between inline open decisions and the D1–D19 register, unchanged untracked paths, an empty index and only `PROGRESS.md` in the tracked diff. Protocol SHA-256: `65e24d739b67c353b8dce5a5fdc19e22f227b2039542411de7b17f926ddfc407`; line count: **693**. Section 11 now qualifies the available-coin shuffle as conditional on avoid-partial-spends and the coin-count threshold, and Section 18 makes complete-reference counts follow D1, with one execution per block per deterministic policy and replicated fresh draws for stochastic `D`. This entry is the sole append to the pre-existing progress log. No experiment, paid model call, Docker/runtime operation, runtime test, test suite, staging, commit or push occurred.
+
+
+## 2026-09-30 — Paper 01 operator decisions recorded for provisional planning
+
+Recorded the explicit operator decisions O1–O6 (2026-09-30) in [docs/research/paper-01-experimental-design.md](docs/research/paper-01-experimental-design.md), including matching inline and Section 30 status labels. The decisions are recorded as supplied:
+
+- O1 Adoption: the protocol is adopted as the PROVISIONAL WORKING PROTOCOL for planning Stage -1 and Stage 0 only. It does not amend IMPLEMENTATION_PHASES.md, README.md, the Section 28 matrix or any phase status, and it authorizes no implementation, experiment, paid model call, Docker/configuration change or new phase. Items labelled PROVISIONAL DECISION remain revisable working choices.
+- O2 D1: option (b) - a named deterministic Core-derived default policy with documented deviations, plus a Stage -1 fidelity check against untouched Core 30.3. Implementing it, and any adapter or funding RPC outside the manual baseline, requires a separate plan, review and approval. Policy name, deviations and fidelity criteria remain to be specified.
+- O3 D7: Stage -1 compares consolidation settings 10 and 1 sat/vB at the unchanged 1 sat/vB fee as a documented parameter of the Core-derived policy; the approved Core image and bitcoin.conf are unchanged. The primary setting is chosen by written argument before any LLM result is seen; it is NOT chosen now. Fidelity against untouched Core is checked at Core's effective default; any Core test configuration with another consolidatefeerate needs separate approval.
+- O4 D19: option (a) - exogenously keyed random change position identical across arms (assisted arms), non-round obligation amounts, declared recipient-address reuse rate, H_std primary. A change-known/lineage observer is a MANDATORY sensitivity, to be defined and validated before the Stage -1 analyst freeze. The reuse-rate value is fixed from no-LLM Stage -1 evidence before any LLM outcome. Receipt-source construction is NOT decided and remains an open D19 sub-item.
+- O5 D6 (linking rule only): the half-unlinked guard for non-deterministic/posterior observers uses the inclusive rule P>=0.5, preregistered, with results also reported at P=1 and P>0.5. Record the consequence: at t0 under the geometry-aware observer, didac, jordi, marc and nuria fail, which per Section 10 blocks confirmation for that observer until mitigation or an explicitly narrower threat-model decision. List without choosing: (i) predeclared baseline-only exclusion of failing actors from the reduced active population before assignment; (ii) receipt-cohort estimand with disclosed bootstrap saturation; (iii) separately approved alternative prehistory/geometry fixture. Cohort size, enrollment cutoff, eligibility floor and resolution remain open (Stage -1 outputs).
+- O6 Sequencing: the next step is a separate, planning-only Stage -1 instrument plan (analyst, D/P policies, workload generator, fixtures) subject to its own review and approval. It is not roadmap Phase 6; Phase 6 plan and implementation remain NOT_STARTED. Do not create that plan in this task.
+
+Preflight matched `main` (`## main...origin/main [ahead 6]`), HEAD `e4eb54f68d7ac6530a86488078c65a905cba3c5d`, tree `bc9381e881cdb404d88383f51708c2ac66513b69`, an empty index, exactly ` M PROGRESS.md`, and the three expected untracked files: `docs/research/paper-01-experimental-design.md`, `notes/scientific-review-2026-09-30.md` and `notes/scientific-review-sources-2026-09-30.json`. The input protocol SHA-256 was `65e24d739b67c353b8dce5a5fdc19e22f227b2039542411de7b17f926ddfc407`.
+
+Protocol SHA-256: `07a8c7723e8a26097c6c7961e7cf86b1ab1ff8574ee414ebd100623aa2a40cf9`; line count: **695**. Documentation validation confirms D1–D19 appear inline and in Section 30 with identical status labels; exactly four decisions have non-OPEN labels (D1, D6, D7, D19), and all other register decision contents are preserved. All nine relative links, including the local section anchor, resolve. Pinned review-note hashes remain `3d5d424db0a38eb6611aac527526ce6df060ca7fd6fab0f9d19c3914f024359a` and `49253bf30d38d1c2874c8970ea984174b62b1e06ff6e11d34f373179f4f4b505`. All other tracked files and the untracked set are unchanged; the tracked diff remains only `PROGRESS.md`, and the index is empty.
+
+This is exactly one appended dated entry; all pre-existing progress bytes are preserved. Nothing was staged or committed. No experiment, paid model call, Docker/configuration or runtime change, phase plan, runtime test, test suite or push occurred. No text grants implementation, experiment or configuration authority. Phase 6 plan and implementation remain `NOT_STARTED`. **PAPER01_DECISIONS_RECORDED_READY_FOR_REVIEW**.
+
+
+## 2026-09-30 — Paper 01 revised operator decisions recorded (second round)
+
+Revised [docs/research/paper-01-experimental-design.md](docs/research/paper-01-experimental-design.md) to record O2′, O3′, O5′, O4+ and O7 exactly as supplied, following both the operator-supplied independent scientific review (2026-09-30, advisory verdict `NOT APPROVED`, not in this repository) and independent protocol review. The pinned earlier scientific-direction note is a distinct review record. O1 and O6 are unchanged: adoption remains provisional Stage -1/0 planning only; the next step remains a separately reviewed planning-only Stage -1 instrument plan, which was not created here. The earlier same-day progress entries are preserved byte-for-byte.
+
+Preflight outputs matched every required value:
+
+```text
+$ git status --short --branch --untracked-files=all
+## main...origin/main [ahead 6]
+ M PROGRESS.md
+?? docs/research/paper-01-experimental-design.md
+?? notes/scientific-review-2026-09-30.md
+?? notes/scientific-review-sources-2026-09-30.json
+$ git rev-parse HEAD
+e4eb54f68d7ac6530a86488078c65a905cba3c5d
+$ git rev-parse 'HEAD^{tree}'
+bc9381e881cdb404d88383f51708c2ac66513b69
+$ git diff --cached --name-status
+```
+
+Input protocol SHA-256: `07a8c7723e8a26097c6c7961e7cf86b1ab1ff8574ee414ebd100623aa2a40cf9`. The revised decisions and their consequences are:
+
+- O2′ / D1 `PARTIALLY DECIDED`: untouched Core 30.3 selection for Stage -1/0; one draw cached/shared for each identical state/intent/settings key in Stage 0 and matched comparisons; replicated Stage -1 complete histories measure Core outcome variance and structural distributions. The dynamic contract is deferred until that measurement and chosen before dynamic LLM runs; no Core-derived reimplementation is planned now. Funding RPC outside the manual baseline requires a separately approved plan.
+- O3′ / D7 `OPERATOR DECISION`: primary consolidatefeerate=10 at unchanged 1 sat/vB, justified by stock-default relevance; mandatory preregistered =1 sensitivity decomposes dependence of any ON effect on the low-fee consolidation incentive. The =1 runtime flag requires a separately approved test configuration; approved image/configuration are unchanged, and neither setting supports general default-wallet claims.
+- O5′ / D6 `PARTIALLY DECIDED`: withdraw marginal thresholding as the guard; use expected linked same-owner pairs under valid complete ownership partitions, explicitly assuming uniform consistent partitions without probability calibration. Report certain links and per-actor partition-level guard violation probabilities. Independently reproduced from Phase 3 allocations: direct P>=0.5 gives 40 true / 32 false links; closure gives 43 true / 69 false links, including 28 posterior-zero pairs and three components of size 8. Expected linked pairs are 3.5 of 6 for didac, jordi, marc and nuria (FAIL), exactly 3.0 for biel and paula (boundary). Their sampled-partition violation probabilities are respectively 1/4 and 1/6; every actor's expectation, certain-link count and violation probability are recorded in Section 10. Thresholded closure is not posterior inference. Dynamic pilot/confirmation on this checkpoint remain blocked until mitigation is chosen. The Stage -1 plan must evaluate disclosed baseline-only exclusion and at least one alternative fixture; the four restored candidates include their risks and require baseline tests, supply accounting, versioned manifests and separate approval. Stage 0 is bootstrap-independent; cohort size, cutoff, floor and resolution remain Stage -1 outputs.
+- O4+ / D19 remains `OPERATOR DECISION`: lineage sensitivity states its knowledge source; evaluator change labels define ORACLE-CHANGE, while heuristic lineage needs separate definition/validation. If lineage sensitivity removes/reverses recovery benefit, restrict the conclusion to reduced recovery by H_std. Independently justify recipient-reuse rate/rule before Stage -1 results; Stage -1 may reject, not tune; retain screened alternatives, a small prespecified sensitivity and confirmed-history applicability. Receipt-source construction remains open.
+- O7 / D9 and D14 remain `OPEN DECISION`, without chosen values: report OFF forbidden-override attempts, quota exhaustion and abandonment by cell; missed value and late/high-value/merge-forcing strata with a descriptive post-treatment completion-cost counterfactual. Enumerate all confirmatory claims, including simple effects and benefit conjunctions, and their error allocations; an interaction is not an executable policy contrast.
+
+Dependent passages were reconciled, including every requested section; Stage 0 and Sections 18/20/21 no longer depend on a Core-derived deterministic D. D1/D6 are `PARTIALLY DECIDED`, D7/D19 are `OPERATOR DECISION`, all other decisions are `OPEN DECISION`, with identical inline/register labels and identical revised decision text. All nine relative links, including the local heading anchor, resolve. Offline arithmetic and documentation checks passed; no Core runtime, experiment, paid call or test suite was executed. No text grants implementation, experiment or configuration authority; Phase 6 plan/implementation remain `NOT_STARTED`.
+
+New protocol SHA-256: `23f156ffa5e2953d6a1a6e95c0fd821e093dfcb5af6808d28117a539b8208400`; line count: **725**. Before commit, after independent review, two sentences of the D6 decision text (inline and Section 30) were reworded from agent-instruction phrasing to declarative text; no decision content changed. The review-note hashes remain `3d5d424db0a38eb6611aac527526ce6df060ca7fd6fab0f9d19c3914f024359a` and `49253bf30d38d1c2874c8970ea984174b62b1e06ff6e11d34f373179f4f4b505`. The untracked set is unchanged, tracked diff is only `PROGRESS.md`, and the index is empty. This is exactly one new dated entry; nothing was staged or committed, and no stash/reset/push occurred. Only the protocol and this appended entry changed. **PAPER01_DECISIONS_REVISED_READY_FOR_REVIEW**.
