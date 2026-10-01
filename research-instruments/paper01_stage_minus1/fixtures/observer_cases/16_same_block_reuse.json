@@ -1,5 +1,5 @@
 {
-  "schema_version": "paper01_observer_development_v2",
+  "schema_version": "paper01_observer_development_v3",
   "case_id": "16_same_block_reuse",
   "status": "development",
   "provenance": "Hand-derived ordered transaction, edge, partition and metric-count tables under O14; serialization and rational arithmetic only. No observer labels generated or checked by observer code. Not an acceptance holdout.",
@@ -891,5 +891,9 @@
       }
     }
   },
-  "derivation": "u precedes t in the same block. t r is seen from u:0 while c is fresh. A block-level history implementation sees both as fresh and abstains, yielding no a-c H_std edge; expected TP=1 becomes 0."
+  "derivation": "u precedes t in the same block. t r is seen from u:0 while c is fresh. A block-level history implementation sees both as fresh and abstains, yielding no a-c H_std edge; expected TP=1 becomes 0.",
+  "reporting": {
+    "b3": false,
+    "named_checkpoints": {}
+  }
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": "paper01_observer_development_v2",
+  "schema_version": "paper01_observer_development_v3",
   "case_id": "11_transitive_false_merge",
   "status": "development",
   "provenance": "hand-derived from protocol Section 12 and plan I.2; no observer code run",
@@ -1174,5 +1174,9 @@
   "derivation": "The false a-b edge combines later true b-e and a-c CIOH. Closure yields ac, be (TP=2) and ab, ae, bc, ce (FP=4). Each of four cohort nodes has 2/4 purity and captures 2/2 of its owner: B3 P=1/2,R=1,F1=2/3. Including singleton C address r gives full-history B3 P=(4/2+1)/5=3/5,R=1,F1=3/4. Oracle v repeats already implied a-c; the edge is retained.",
   "discriminates": [
     "counts only direct false edges or truncates contaminated closure"
-  ]
+  ],
+  "reporting": {
+    "b3": true,
+    "named_checkpoints": {}
+  }
 }

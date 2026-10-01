@@ -1,5 +1,5 @@
 {
-  "schema_version": "paper01_observer_development_v2",
+  "schema_version": "paper01_observer_development_v3",
   "case_id": "05_fresh_recipient_reused_change",
   "status": "development",
   "provenance": "hand-derived from protocol Section 12 and plan I.2; no observer code run",
@@ -948,5 +948,9 @@
   "derivation": "H_std incorrectly calls fresh recipient b change, adding false a-b. Later true b-d CIOH also creates false a-d through closure: TP=1, FP=2. The oracle uses actual reused change c, producing a-c and b-d without contamination.",
   "discriminates": [
     "corrects public false-positive predictions using private truth or omits propagated false links"
-  ]
+  ],
+  "reporting": {
+    "b3": false,
+    "named_checkpoints": {}
+  }
 }

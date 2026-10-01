@@ -3,6 +3,9 @@ from dataclasses import asdict, dataclass
 import hashlib
 import json
 
+# Shared observer/runtime boundary identity; the existing exported shape is unchanged.
+PUBLIC_EXPORT_CONTRACT_VERSION = "paper01_public_export_v1"
+
 
 def canonical_json(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True) + "\n"

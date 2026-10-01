@@ -1,5 +1,5 @@
 {
-  "schema_version": "paper01_observer_development_v2",
+  "schema_version": "paper01_observer_development_v3",
   "case_id": "13_empty_unreachable_pairs",
   "status": "development",
   "provenance": "hand-derived from protocol Section 12 and plan I.2; no observer code run",
@@ -686,5 +686,9 @@
   "derivation": "Primary empty view F_A={a} has |E_A|=0: recall and recovery undefined, never zero-filled. Separate prospectively enrolled future view {a,f} has conceptual singleton f, |E_A|=1, zero recovery, and unreachable opportunity because no spend or receipt is scheduled. Zero realized recovery is defined for that view but is not proof of usable opportunity. f never appeared and remains a conceptual node.",
   "discriminates": [
     "zero-fills an undefined denominator or makes a conceptual singleton public"
-  ]
+  ],
+  "reporting": {
+    "b3": false,
+    "named_checkpoints": {}
+  }
 }

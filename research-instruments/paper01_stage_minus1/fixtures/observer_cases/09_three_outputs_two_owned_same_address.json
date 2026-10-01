@@ -1,5 +1,5 @@
 {
-  "schema_version": "paper01_observer_development_v2",
+  "schema_version": "paper01_observer_development_v3",
   "case_id": "09_three_outputs_two_owned_same_address",
   "status": "development",
   "provenance": "hand-derived from protocol Section 12 and plan I.2; no observer code run",
@@ -858,5 +858,9 @@
   "derivation": "Output count=3, distinct scripts=2, all P2WPKH. c is fresh for both outputs against preceding history; it does not become seen within the transaction. H_std fails only the output-count predicate. Oracle joins a-c once; the duplicate output is not a third address.",
   "discriminates": [
     "uses distinct address count instead of output count, or mutates freshness within a transaction"
-  ]
+  ],
+  "reporting": {
+    "b3": false,
+    "named_checkpoints": {}
+  }
 }

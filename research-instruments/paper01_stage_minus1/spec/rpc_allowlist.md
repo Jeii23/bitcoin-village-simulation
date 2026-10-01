@@ -1,6 +1,6 @@
 # RPC method and option proposal — request 4
 
-Status: revised specification READY_FOR_REVIEW; request 4 DEFERRED under O14; static v30.3 source reading only, execution NOT REPRODUCED. No method is authorized by this specification. Bind every request to the literal resources in [isolation inventory](isolation_inventory.md). Source file digests are in [source evidence](source_evidence.md); references below are v30.3 file:line locations. Controllers and P use typed sanitized adapter results, never RPC credentials/handles.
+Status: revised specification READY_FOR_REVIEW; request 4 approved as design only under O15/O16; no configuration or execution authority; static v30.3 source reading only, execution NOT REPRODUCED. No method is authorized by this specification. Bind every request to the literal resources in [isolation inventory](isolation_inventory.md). Source file digests are in [source evidence](source_evidence.md); references below are v30.3 file:line locations. Controllers and P use typed sanitized adapter results, never RPC credentials/handles.
 
 ## Method roles and exact resource binding
 

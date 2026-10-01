@@ -1,5 +1,5 @@
 {
-  "schema_version": "paper01_observer_development_v2",
+  "schema_version": "paper01_observer_development_v3",
   "case_id": "15_saturation",
   "status": "development",
   "provenance": "hand-derived from protocol Section 12 and plan I.2; no observer code run",
@@ -832,5 +832,9 @@
   "derivation": "t belongs to baseline, so a-b is already recovered before assignment. A k0=kT=1: zero headroom, |E_A|=0, component fraction and R undefined. Final pair recall is 1, but the primary remaining pair range is exhausted. No later outcome is zero-filled.",
   "discriminates": [
     "treats full recall as new recovery despite baseline saturation"
-  ]
+  ],
+  "reporting": {
+    "b3": false,
+    "named_checkpoints": {}
+  }
 }

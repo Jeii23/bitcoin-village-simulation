@@ -1,5 +1,5 @@
 {
-  "schema_version": "paper01_observer_development_v2",
+  "schema_version": "paper01_observer_development_v3",
   "case_id": "14_no_predictions",
   "status": "development",
   "provenance": "hand-derived from protocol Section 12 and plan I.2; no observer code run",
@@ -750,5 +750,9 @@
   "derivation": "Coinbase is not a co-spend. All three nodes are singletons: TP=FP=0, predicted pairs=0, precision/FDR undefined, coverage=0, recall=0/1. One A join remains possible but no transaction realizes it.",
   "discriminates": [
     "reports precision/FDR as zero with no predictions"
-  ]
+  ],
+  "reporting": {
+    "b3": false,
+    "named_checkpoints": {}
+  }
 }

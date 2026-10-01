@@ -1,5 +1,5 @@
 {
-  "schema_version": "paper01_observer_development_v2",
+  "schema_version": "paper01_observer_development_v3",
   "case_id": "19_observer_baseline_exclusions",
   "status": "development",
   "provenance": "Hand-derived ordered transaction, edge, partition and metric-count tables under O14; serialization and rational arithmetic only. No observer labels generated or checked by observer code. Not an acceptance holdout.",
@@ -1042,5 +1042,9 @@
       }
     }
   },
-  "derivation": "Prehistory t gives H_std false a-b, CIOH none, oracle true a-c. H_std and CIOH E={ac,bd}; oracle E={bd}. u recovers bd. Own-baseline R_run=1/2,1/2,1. Common-H_std final-link recovery for oracle=1; one of those two pairs was already oracle-linked at baseline, separately disclosed."
+  "derivation": "Prehistory t gives H_std false a-b, CIOH none, oracle true a-c. H_std and CIOH E={ac,bd}; oracle E={bd}. u recovers bd. Own-baseline R_run=1/2,1/2,1. Common-H_std final-link recovery for oracle=1; one of those two pairs was already oracle-linked at baseline, separately disclosed.",
+  "reporting": {
+    "b3": false,
+    "named_checkpoints": {}
+  }
 }

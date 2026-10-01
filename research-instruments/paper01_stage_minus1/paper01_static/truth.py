@@ -1,5 +1,5 @@
 """Independent truth validation and restricted own-output export (application boundary)."""
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 import json
 from .public import canonical_json, require_public
 
@@ -30,6 +30,8 @@ class ValidatedTruth:
     own_outputs: VerifiedOwnOutputs
     _validation: object = field(repr=False, compare=False)
 
+    validation_level: str = "structural_ownership"
+
     def __post_init__(self):
         if self._validation is not _TOKEN:
             raise ValueError("metrics require independently validated truth")
@@ -46,8 +48,8 @@ def require_truth(public, truth):
     return truth
 
 
-def validate_truth(public, truth, cohort):
-    """Validate all labels and enrollment before releasing oracle facts or metrics."""
+def validate_ownership(public, truth, cohort):
+    """Validate structural ownership and first appearances; no protocol certification."""
     require_public(public)
     if set(truth) != {"owner_classes", "addresses", "outputs", "transactions"}:
         raise ValueError("invalid truth fields")
@@ -65,6 +67,8 @@ def validate_truth(public, truth, cohort):
         ps = label["purpose"]
         if not isinstance(ps, list) or not ps or len(set(ps)) != len(ps) or not set(ps) <= PURPOSES:
             raise ValueError("invalid address purposes")
+        if "precommitted" in label and type(label["precommitted"]) is not bool:
+            raise ValueError("invalid precommitted flag")
         owners[address], purposes[address] = label["owner"], tuple(sorted(ps))
     first, bypoint, own = {}, {}, []
     txids = {tx.id for tx in public.transactions}
@@ -125,16 +129,117 @@ def validate_truth(public, truth, cohort):
     baseline_public = {o.address for tx in public.transactions[:baseline_index + 1] for o in tx.outputs}
     if set(cohort.get("conceptual_future_addresses", [])) != enrolled - baseline_public:
         raise ValueError("incorrect conceptual future addresses")
-    if cohort["kind"] == "protocol_enrollment":
-        if cohort.get("alternate_cohorts"):
-            raise ValueError("protocol enrollment cannot be unreachable")
-        for address in enrolled:
-            ps = set(purposes[address])
-            if not ps <= {"bootstrap", "receipt"} or len(ps) != 1:
-                raise ValueError("protocol cohort includes change/invoice/payment or non-enrollment purpose")
-            slot = first[address]
-            if ps == {"bootstrap"} and next(i for i, tx in enumerate(public.transactions) if tx.id == slot["transaction"]) > baseline_index:
-                raise ValueError("bootstrap after baseline")
     own_export = VerifiedOwnOutputs(public.digest, tuple(own), _TOKEN)
     return ValidatedTruth(public.digest, tuple(sorted(owners.items())), tuple(sorted(classes.items())),
                           tuple(sorted(purposes.items())), canonical_json(cohort), own_export, _TOKEN)
+
+
+def certify_protocol_enrollment(public, validated, address_truth):
+    """Certify separately declared prospective enrollment evidence, after ownership."""
+    require_truth(public, validated)
+    cohort = validated.cohort
+    manifest = cohort.get("enrollment_manifest")
+    if not isinstance(manifest, dict) or set(manifest) != {"bootstrap", "receipts", "t_E", "T"}:
+        raise ValueError("protocol enrollment requires complete enrollment_manifest")
+    if cohort.get("alternate_cohorts"):
+        raise ValueError("protocol enrollment cannot be unreachable")
+    transactions = {tx.id: tx for tx in public.transactions}
+    order = {tx.id: i for i, tx in enumerate(public.transactions)}
+    t0 = order[cohort["baseline_after_transaction"]]
+    def endpoint(value, name):
+        if (not isinstance(value, dict) or set(value) != {"after_transaction", "height"}
+                or not isinstance(value["after_transaction"], str)
+                or value["after_transaction"] not in transactions
+                or type(value["height"]) is not int
+                or transactions[value["after_transaction"]].height != value["height"]):
+            raise ValueError(f"invalid declared {name} checkpoint")
+        return order[value["after_transaction"]]
+    cutoff, end = endpoint(manifest["t_E"], "t_E"), endpoint(manifest["T"], "T")
+    if cutoff >= end:
+        raise ValueError("enrollment requires t_E < T")
+    if len(public.transactions) - 1 > end:
+        raise ValueError("history extends beyond T")
+    owners, purposes = dict(validated.owners), dict(validated.address_purposes)
+    slots = cohort["enrollment_slots"]
+    points = {(tx.id, out.vout): out for tx in public.transactions for out in tx.outputs}
+    bootstrap, receipts = manifest["bootstrap"], manifest["receipts"]
+    if not isinstance(bootstrap, dict) or not isinstance(receipts, list):
+        raise ValueError("invalid enrollment manifest membership")
+    declared, used_addresses, used_sources, used_points = {}, set(), set(), set()
+    def member(actor, address, purpose):
+        if not isinstance(address, str) or address in used_addresses:
+            raise ValueError("reused enrollment/receipt address")
+        if dict(validated.owner_classes).get(actor) != "actor" or owners.get(address) != actor:
+            raise ValueError("manifest actor/address ownership mismatch")
+        ps = set(purposes[address])
+        if not ps <= {"bootstrap", "receipt"} or len(ps) != 1:
+            raise ValueError("protocol cohort includes change/invoice/payment or non-enrollment purpose")
+        if ps != {purpose}:
+            raise ValueError("manifest enrollment purpose mismatch")
+        used_addresses.add(address)
+        declared.setdefault(actor, []).append(address)
+    # Reject forbidden namespace purposes even if manifest membership is incomplete.
+    for aa in cohort["actors"].values():
+        for address in aa:
+            ps = set(purposes[address])
+            if not ps <= {"bootstrap", "receipt"} or len(ps) != 1:
+                raise ValueError("protocol cohort includes change/invoice/payment or non-enrollment purpose")
+    for actor, addresses in bootstrap.items():
+        if not isinstance(addresses, list) or not addresses:
+            raise ValueError("invalid prelisted bootstrap addresses")
+        for address in addresses:
+            member(actor, address, "bootstrap")
+            if address not in slots or order[slots[address]["transaction"]] > t0:
+                raise ValueError("bootstrap address after t0")
+    for record in receipts:
+        if not isinstance(record, dict) or set(record) != {"actor", "address", "scheduled_slot", "source_outpoint", "committed", "unconditional"}:
+            raise ValueError("invalid receipt manifest record")
+        actor, address = record["actor"], record["address"]
+        member(actor, address, "receipt")
+        if record["committed"] is not True or record["unconditional"] is not True:
+            raise ValueError("receipt must be committed in advance and unconditional")
+        if address_truth[address].get("precommitted", True) is not True:
+            raise ValueError("receipt precommitted flag contradicts manifest")
+        if sum(out.address == address for out in points.values()) != 1:
+            raise ValueError("reused receipt address in confirmed history")
+        slot = record["scheduled_slot"]
+        if (not isinstance(slot, dict) or set(slot) != {"block_height", "in_block_position", "transaction", "vout"}
+                or any(type(slot[k]) is not int for k in ("block_height", "in_block_position", "vout"))
+                or not isinstance(slot["transaction"], str) or slot != slots.get(address)):
+            raise ValueError("receipt does not occur at scheduled first-appearance slot")
+        tx = transactions[slot["transaction"]]
+        if order[tx.id] > cutoff:
+            raise ValueError("receipt after t_E")
+        source = record["source_outpoint"]
+        if (not isinstance(source, dict) or set(source) != {"transaction", "vout"}
+                or not isinstance(source["transaction"], str)
+                or type(source["vout"]) is not int or (source["transaction"], source["vout"]) not in points):
+            raise ValueError("invalid declared receipt source outpoint")
+        point = (source["transaction"], source["vout"])
+        if tx.coinbase or len(tx.inputs) != 1:
+            raise ValueError("receipt must spend exactly one input")
+        if (tx.inputs[0].transaction, tx.inputs[0].vout) != point:
+            raise ValueError("receipt input differs from dedicated source outpoint")
+        output = points[point]
+        if dict(validated.owner_classes)[owners[output.address]] != "source":
+            raise ValueError("receipt source principal must have class source")
+        if order[source["transaction"]] > t0:
+            raise ValueError("receipt source outpoint created after t0")
+        if (point in used_points or output.address in used_sources
+                or sum(out.address == output.address for out in points.values()) != 1):
+            raise ValueError("reused receipt source address/outpoint")
+        used_sources.add(output.address)
+        used_points.add(point)
+        if len(tx.outputs) != 1 or tx.outputs[0].address != address or slot["vout"] != 0:
+            raise ValueError("receipt must pay exactly one fresh cohort output with no change")
+    expected = {actor: sorted(aa) for actor, aa in cohort["actors"].items()}
+    if {actor: sorted(aa) for actor, aa in declared.items()} != expected:
+        raise ValueError("enrollment manifest/actor mismatch")
+    return replace(validated, validation_level="protocol_enrollment")
+
+
+def validate_truth(public, truth, cohort):
+    validated = validate_ownership(public, truth, cohort)
+    if cohort["kind"] == "protocol_enrollment":
+        return certify_protocol_enrollment(public, validated, truth["addresses"])
+    return validated

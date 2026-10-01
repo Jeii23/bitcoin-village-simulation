@@ -1,5 +1,5 @@
 {
-  "schema_version": "paper01_observer_development_v2",
+  "schema_version": "paper01_observer_development_v3",
   "case_id": "24_noncohort_connector",
   "status": "development",
   "provenance": "Hand-derived ordered transaction, edge, partition and metric-count tables under O14; serialization and rational arithmetic only. No observer labels generated or checked by observer code. Not an acceptance holdout.",
@@ -1026,5 +1026,11 @@
       }
     }
   },
-  "derivation": "t links cohort a to non-cohort fresh owned change c under H_std and oracle. u co-spends c and cohort b. H_std/oracle recover a-b via c. CIOH links only b-c: cohort pair recall=0, yet b is non-singleton in full graph. Cohort B3 for CIOH P=1,R=1/2,F1=2/3; full observed B3 P=1,R=2/3,F1=4/5."
+  "derivation": "t links cohort a to non-cohort fresh owned change c under H_std and oracle. u co-spends c and cohort b. H_std/oracle recover a-b via c. CIOH links only b-c: cohort pair recall=0, yet b is non-singleton in full graph. Cohort B3 for CIOH P=1,R=1/2,F1=2/3; full observed B3 P=1,R=2/3,F1=4/5.",
+  "reporting": {
+    "b3": true,
+    "named_checkpoints": {
+      "after_t_partitions": "t"
+    }
+  }
 }

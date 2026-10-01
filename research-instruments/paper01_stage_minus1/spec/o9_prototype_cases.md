@@ -1,6 +1,6 @@
 # Bounded O9 development prototype proposal — requests 5–6
 
-Status: revised specification READY_FOR_REVIEW. O14 accepts request 5 encoding only; request 6 remains DEFERRED. No execution, configuration, implementation or Core funding draw is authorized. [O13/request 1](../../../docs/research/paper-01-stage-minus-1-plan.md) approves only the scientific plan; the [inventory](isolation_inventory.md) and [allowlist](rpc_allowlist.md) require separate approval. These are four development states, not an acceptance holdout or a proposed large bank. Zero model/provider/paid calls; no dynamic receipt fixture, bootstrap mitigation or Stage -1b matrix.
+Status: revised specification READY_FOR_REVIEW. O14 accepts request 5 encoding only; request 6 approved as design only under O15/O16; no configuration or execution authority. No execution, configuration, implementation or Core funding draw is authorized. [O13/request 1](../../../docs/research/paper-01-stage-minus-1-plan.md) approves only the scientific plan; O16 approves the [inventory](isolation_inventory.md) design only, and O15 approves the [allowlist](rpc_allowlist.md) design only; actual runtime enforcement and execution require separate authorization. These are four development states, not an acceptance holdout or a proposed large bank. Zero model/provider/paid calls; no dynamic receipt fixture, bootstrap mitigation or Stage -1b matrix.
 
 ## Settings, isolation and preparation
 

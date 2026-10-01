@@ -57,7 +57,7 @@ class DevelopmentConformance(unittest.TestCase):
     def test_expectations_never_enter_computation(self):
         case = load(25)
         inputs = remove_expectations(case)
-        self.assertEqual(set(inputs), {"blocks", "truth", "cohort"})
+        self.assertEqual(set(inputs), {"blocks", "truth", "cohort", "reporting"})
         self.assertNotIn('"expectation', canonical_json(inputs))
         original = compute(**inputs)
         case["expectations"] = {"invented": "untrusted"}
@@ -108,7 +108,7 @@ class DevelopmentConformance(unittest.TestCase):
 
 class ExportAndTruth(unittest.TestCase):
     def test_public_exports_allowlisted_for_all_cases(self):
-        prohibited = {"truth", "owner", "payer", "purpose", "cohort", "expectation", "expectations"}
+        prohibited = {"truth", "owner", "payer", "purpose", "cohort", "expectation", "expectations", "reporting", "enrollment_manifest", "precommitted", "t_E", "T"}
         def visit(value):
             if isinstance(value, dict):
                 self.assertFalse(prohibited & set(value))
@@ -130,7 +130,7 @@ class ExportAndTruth(unittest.TestCase):
 
     def test_nested_truth_and_expectation_injection_rejected(self):
         _, public, _ = prepared(23)
-        for key in ["truth", "owner", "purpose", "cohort", "expectation", "expectations"]:
+        for key in ["truth", "owner", "purpose", "cohort", "expectation", "expectations", "reporting", "enrollment_manifest", "t_E", "T"]:
             for level in ["export", "transaction", "input", "output"]:
                 with self.subTest(key=key, level=level):
                     data = public.to_mapping()
@@ -183,7 +183,7 @@ class ExportAndTruth(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     validate_truth(public, t, c)
                 with self.assertRaises(ValueError):
-                    compute(inputs["blocks"], t, c)
+                    compute(inputs["blocks"], t, c, inputs["reporting"])
                 with self.assertRaises(ValueError):
                     oracle_own_output(public, None)
                 with self.assertRaises(ValueError):
@@ -230,7 +230,8 @@ class MetamorphicAndDeterministic(unittest.TestCase):
             mapping.update({o.script_id: "script_" + mapping[o.address] for tx in public.transactions for o in tx.outputs})
             def rename(value):
                 if isinstance(value, dict):
-                    return {rename(k): (deepcopy(v) if k == "purpose" else rename(v)) for k, v in value.items()}
+                    return {(k if set(value) == {"bootstrap", "receipts", "t_E", "T"} else rename(k)):
+                            (deepcopy(v) if k == "purpose" else rename(v)) for k, v in value.items()}
                 if isinstance(value, list):
                     return [rename(v) for v in value]
                 if isinstance(value, str):
@@ -313,7 +314,7 @@ class MutationDetection(unittest.TestCase):
         with patch.object(evaluate, "h_std", mutant["h_std"]), \
              patch.object(evaluate, "cioh_only", mutant["cioh_only"]), \
              patch.object(evaluate, "oracle_own_output", mutant["oracle_own_output"]):
-            actual = compute(**inputs, compute_b3=False)
+            actual = compute(**inputs)
         differences = compare(case["expectations"], actual["expectations"], "/expectations")
         for block in case["blocks"]:
             for tx in block["transactions"]:
@@ -342,7 +343,7 @@ class MutationDetection(unittest.TestCase):
                                          '"R_run": ratio(sum(linked.values()), sum(eligible.values())),')])
         inputs = remove_expectations(load(18))
         with patch.object(metrics, "recovery", mutant["recovery"]):
-            actual = compute(**inputs, compute_b3=False)
+            actual = compute(**inputs)
         self.assertEqual(actual["expectations"]["metrics"]["H_std"]["R_run"], "1/4")
         self.assertTrue(compare(load(18)["expectations"], actual["expectations"]))
 
@@ -352,7 +353,7 @@ class MutationDetection(unittest.TestCase):
             h_baseline = h_std(public).at(truth.cohort["baseline_after_transaction"])
             return original(public, truth, actors, h_baseline, current, compute_b3)
         with patch.object(evaluate, "cohort_metrics", shared):
-            actual = compute(**remove_expectations(load(19)), compute_b3=False)
+            actual = compute(**remove_expectations(load(19)))
         self.assertEqual(actual["expectations"]["metrics"]["ORACLE_OWN_OUTPUT"]["eligible_pairs_by_actor"]["A"], 1)
         self.assertTrue(compare(load(19)["expectations"], actual["expectations"]))
 
@@ -388,11 +389,6 @@ class MutationDetection(unittest.TestCase):
         self.assertTrue(compare(load(24)["expectations"], actual["expectations"]))
 
     def test_enrolling_change_or_payment_detected_by_case25(self):
-        mutant = clone_module(truth_module, [
-            ('if not ps <= {"bootstrap", "receipt"} or len(ps) != 1:', 'if False:')])
-        mutant["validate_truth"].__globals__.update({"VerifiedOwnOutputs": truth_module.VerifiedOwnOutputs,
-                                                   "ValidatedTruth": truth_module.ValidatedTruth,
-                                                   "_TOKEN": truth_module._TOKEN})
         for address, owner, vout in [("c", "A", 1), ("p", "B", 0)]:
             inputs = remove_expectations(load(25))
             cohort = inputs["cohort"]
@@ -400,7 +396,7 @@ class MutationDetection(unittest.TestCase):
             cohort["conceptual_future_addresses"].append(address)
             cohort["enrollment_slots"][address] = {"block_height": 4, "in_block_position": 0,
                                                     "transaction": "t", "vout": vout}
-            with patch.object(evaluate, "validate_truth", mutant["validate_truth"]):
+            with patch.object(evaluate, "validate_truth", truth_module.validate_ownership):
                 actual = compute(**inputs)
             self.assertEqual(actual["expectations"]["metrics"]["H_std"]["cohort_addresses"], 7)
             self.assertTrue(compare(load(25)["expectations"], actual["expectations"]))

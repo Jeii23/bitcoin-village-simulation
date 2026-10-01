@@ -10,9 +10,11 @@ COMMON_DEFINITION = ("Final linkage evaluated on H_std baseline eligible pairs; 
                      "by a compared observer at baseline. Separate observer-incremental count is also retained.")
 
 
-def compute(blocks, truth, cohort, *, compute_b3=True):
+def compute(blocks, truth, cohort, reporting):
     """Compute from independent graph/labels/cohort and explicit reporting policy only."""
     public = export_blocks(blocks)
+    validate_reporting(reporting, {tx.id for tx in public.transactions})
+    compute_b3 = reporting["b3"]
     truth = validate_truth(public, truth, cohort)
     results = {"H_std": h_std(public), "CIOH_only": cioh_only(public),
                "ORACLE_OWN_OUTPUT": oracle_own_output(public, truth.own_outputs)}
@@ -52,8 +54,11 @@ def compute(blocks, truth, cohort, *, compute_b3=True):
     e["observer_diagnostics"] = diagnostics
     # Structural confirmed graphs do not contain obligations, deadlines or mempool completion evidence.
     e["operational_completion"] = {"C_run": None, "null_reasons": {"C_run": "not_applicable"}}
-    if "t" in views:
-        e["after_t_partitions"] = views["t"]
+    for label, transaction in reporting["named_checkpoints"].items():
+        if label in e:
+            raise ValueError("named checkpoint conflicts with report field")
+        e[label] = views[transaction]
+    e["validation"] = {"level": truth.validation_level}
     full_counts = {"universe": universe}
     all_full = []
     for name in OBSERVERS:
@@ -70,7 +75,7 @@ def compute(blocks, truth, cohort, *, compute_b3=True):
         full_counts[name] = full
         all_full.append(full)
         full_counts.update({k: full[k] for k in ("total_pairs", "true_pairs", "cross_owner_pairs")})
-        g = lookup(pt)
+        g = lookup(complete(pt, declared))
         cohort_nodes = sorted(a for aa in actors.values() for a in aa)
         predicted = [list(pair) for pair in combinations(cohort_nodes, 2) if pair[1] in g[pair[0]]]
         e["closure_pairs"][name] = {"true": [p for p in predicted if owners[p[0]] == owners[p[1]]],
@@ -100,14 +105,14 @@ def compute(blocks, truth, cohort, *, compute_b3=True):
                 if subset:
                     destination[owner] = subset
         receipt_nodes = sorted(a for aa in receipts.values() for a in aa)
-        slots = cohort["enrollment_slots"]
-        cutoff = max((slots[a] for a in receipt_nodes), key=lambda s: (s["block_height"], s["in_block_position"], s["vout"]))
+        manifest = cohort["enrollment_manifest"]
         base_nodes = set(lookup(results["H_std"].at(baseline)))
         e["cohort_membership"] = {"bootstrap": bootstrap, "receipts": receipts,
                                    "change_namespace": sorted(a for a, ps in purposes.items() if "change" in ps),
                                    "invoice_namespace": sorted(a for a, ps in purposes.items() if set(ps) & {"payment", "recipient", "invoice"}),
-                                   "enrollment_cutoff": {"after_transaction": cutoff["transaction"], "height": cutoff["block_height"]},
-                                   "measurement_end_height": public.transactions[-1].height,
+                                   "enrollment_cutoff": manifest["t_E"],
+                                   "measurement_end_height": manifest["T"]["height"],
+                                   "t_E": manifest["t_E"], "T": manifest["T"],
                                    "receipt_completed_before_t0": sorted(set(receipt_nodes) & base_nodes),
                                    "precommitted_future_receipts_at_t0": sorted(set(receipt_nodes) - base_nodes)}
         subsets, shared = {}, {}
@@ -118,6 +123,9 @@ def compute(blocks, truth, cohort, *, compute_b3=True):
                 selected = {k: m[k] for k in ("total_pairs", "true_pairs", "TP", "FP", "eligible_pairs_by_actor",
                                              "newly_linked_eligible_pairs_by_actor", "R_run", "R_micro")}
                 selected["addresses"] = sorted(a for aa in subset.values() for a in aa)
+                null_reasons(selected)
+                if not subset:
+                    selected["null_reasons"] = {k: "not_applicable" for k, v in selected.items() if v is None}
                 values[name] = selected
             subsets[label] = values
             if all(m == values["H_std"] for m in values.values()):
@@ -125,3 +133,17 @@ def compute(blocks, truth, cohort, *, compute_b3=True):
         e["cohort_subsets"] = subsets
         e["cohort_subsets_all_observers"] = shared
     return {"annotations": annotations, "expectations": e, "checkpoint_views": views}
+
+
+def validate_reporting(reporting, transaction_ids):
+    if not isinstance(reporting, dict) or set(reporting) != {"b3", "named_checkpoints"}:
+        raise ValueError("invalid reporting metadata fields")
+    if type(reporting["b3"]) is not bool or not isinstance(reporting["named_checkpoints"], dict):
+        raise ValueError("invalid reporting metadata types")
+    for label, transaction in reporting["named_checkpoints"].items():
+        if not isinstance(label, str) or not label or not label.endswith("_partitions"):
+            raise ValueError("invalid named checkpoint report label")
+        if label in {"baseline_partitions", "final_partitions"}:
+            raise ValueError("named checkpoint conflicts with built-in report field")
+        if not isinstance(transaction, str) or transaction not in transaction_ids:
+            raise ValueError("unknown reporting checkpoint transaction")

@@ -1,5 +1,5 @@
 {
-  "schema_version": "paper01_observer_development_v2",
+  "schema_version": "paper01_observer_development_v3",
   "case_id": "25_protocol_enrollment",
   "status": "development",
   "provenance": "Hand-derived ordered transaction, edge, partition and metric-count tables under O14; serialization and rational arithmetic only. No observer labels generated or checked by observer code. Not an acceptance holdout.",
@@ -675,7 +675,61 @@
         "vout": 3
       }
     },
-    "exclusions": "Public history includes non-cohort nodes; only declared cohort addresses enter cohort denominators."
+    "exclusions": "Public history includes non-cohort nodes; only declared cohort addresses enter cohort denominators.",
+    "enrollment_manifest": {
+      "bootstrap": {
+        "A": [
+          "a",
+          "b"
+        ],
+        "B": [
+          "g",
+          "h"
+        ]
+      },
+      "receipts": [
+        {
+          "actor": "A",
+          "address": "e",
+          "scheduled_slot": {
+            "block_height": 2,
+            "in_block_position": 0,
+            "transaction": "receipt0",
+            "vout": 0
+          },
+          "source_outpoint": {
+            "transaction": "cb",
+            "vout": 1
+          },
+          "committed": true,
+          "unconditional": true
+        },
+        {
+          "actor": "A",
+          "address": "f",
+          "scheduled_slot": {
+            "block_height": 3,
+            "in_block_position": 0,
+            "transaction": "receipt1",
+            "vout": 0
+          },
+          "source_outpoint": {
+            "transaction": "cb",
+            "vout": 2
+          },
+          "committed": true,
+          "unconditional": true
+        }
+      ],
+      "t_E": {
+        "after_transaction": "receipt1",
+        "height": 3
+      },
+      "T": {
+        "after_transaction": "t",
+        "height": 4
+      }
+    }
   },
   "expectations": {
     "baseline_partitions": {
@@ -1541,5 +1595,9 @@
       }
     }
   },
-  "derivation": "Section 10 membership is prelisted bootstrap a,b,g,h plus committed fresh receipts e,f, disjoint from c change and p invoice. e completed before t0; f appears after t0 before fixed t_E. Baseline evaluator adds singleton f, public baseline has eight nodes. t CIOH joins A cohort a,b,e,f; oracle also joins owned c. Cohort B3 is P=1,R=5/6,F1=10/11. Full H/CIOH R=(17/5+1+1)/11=27/55,F1=27/41; full oracle R=(5+1+1)/11=7/11,F1=7/9. Structural enrollment example only, not acceptance of the deferred runnable D19-Q1 fee/receipt fixture."
+  "derivation": "Section 10 membership is prelisted bootstrap a,b,g,h plus committed fresh receipts e,f, disjoint from c change and p invoice. e completed before t0; f appears after t0 before fixed t_E. Baseline evaluator adds singleton f, public baseline has eight nodes. t CIOH joins A cohort a,b,e,f; oracle also joins owned c. Cohort B3 is P=1,R=5/6,F1=10/11. Full H/CIOH R=(17/5+1+1)/11=27/55,F1=27/41; full oracle R=(5+1+1)/11=7/11,F1=7/9. Structural enrollment example only, not acceptance of the deferred runnable D19-Q1 fee/receipt fixture.",
+  "reporting": {
+    "b3": true,
+    "named_checkpoints": {}
+  }
 }

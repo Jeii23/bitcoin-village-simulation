@@ -1,5 +1,5 @@
 {
-  "schema_version": "paper01_observer_development_v2",
+  "schema_version": "paper01_observer_development_v3",
   "case_id": "01_same_owner_cospend",
   "status": "development",
   "provenance": "hand-derived from protocol Section 12 and plan I.2; no observer code run",
@@ -813,5 +813,9 @@
   "derivation": "Coinbase adds no edge. Two distinct A inputs create a-b; the one-output payment adds no change. Of three cohort pairs, only a-b is true and predicted. A has one possible join and recovers it.",
   "discriminates": [
     "omits the exact a-b CIOH edge and resulting same-owner pair/component recovery"
-  ]
+  ],
+  "reporting": {
+    "b3": false,
+    "named_checkpoints": {}
+  }
 }

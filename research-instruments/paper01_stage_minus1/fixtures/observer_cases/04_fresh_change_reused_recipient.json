@@ -1,5 +1,5 @@
 {
-  "schema_version": "paper01_observer_development_v2",
+  "schema_version": "paper01_observer_development_v3",
   "case_id": "04_fresh_change_reused_recipient",
   "status": "development",
   "provenance": "hand-derived from protocol Section 12 and plan I.2; no observer code run",
@@ -834,5 +834,9 @@
   "derivation": "r appeared in cb:1 strictly before t; c did not. Neither output equals input a. H_std predicts c and adds a-c. The oracle independently adds the same true edge; CIOH has one input and adds none.",
   "discriminates": [
     "ignores preceding output reuse"
-  ]
+  ],
+  "reporting": {
+    "b3": false,
+    "named_checkpoints": {}
+  }
 }

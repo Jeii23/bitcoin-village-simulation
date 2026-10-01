@@ -1,5 +1,5 @@
 {
-  "schema_version": "paper01_observer_development_v2",
+  "schema_version": "paper01_observer_development_v3",
   "case_id": "03_two_fresh_outputs",
   "status": "development",
   "provenance": "hand-derived from protocol Section 12 and plan I.2; no observer code run",
@@ -802,5 +802,9 @@
   "derivation": "All structural predicates pass, but both outputs are fresh. H_std and CIOH leave a-c unlinked. The independently owned change c gives the oracle exactly a-c, one of three cohort pairs.",
   "discriminates": [
     "predicts change with two fresh outputs"
-  ]
+  ],
+  "reporting": {
+    "b3": false,
+    "named_checkpoints": {}
+  }
 }

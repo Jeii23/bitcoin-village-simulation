@@ -1,5 +1,5 @@
 {
-  "schema_version": "paper01_observer_development_v2",
+  "schema_version": "paper01_observer_development_v3",
   "case_id": "23_distinct_input_star",
   "status": "development",
   "provenance": "Hand-derived ordered transaction, edge, partition and metric-count tables under O14; serialization and rational arithmetic only. No observer labels generated or checked by observer code. Not an acceptance holdout.",
@@ -1006,5 +1006,9 @@
       }
     }
   },
-  "derivation": "Input order is a,a,b,c: three distinct addresses, four outpoints. Exact CIOH star is a-b,a-c; H_std additionally a-d. r seen, d fresh, neither output equals an input. Closure has six A pairs for H_std/oracle and three for CIOH. Discriminators test canonical edge-trace conformance. Alternative connected edge representations (an adjacent chain, or change attached to another already-connected input) leave partitions and metrics unchanged."
+  "derivation": "Input order is a,a,b,c: three distinct addresses, four outpoints. Exact CIOH star is a-b,a-c; H_std additionally a-d. r seen, d fresh, neither output equals an input. Closure has six A pairs for H_std/oracle and three for CIOH. Discriminators test canonical edge-trace conformance. Alternative connected edge representations (an adjacent chain, or change attached to another already-connected input) leave partitions and metrics unchanged.",
+  "reporting": {
+    "b3": false,
+    "named_checkpoints": {}
+  }
 }

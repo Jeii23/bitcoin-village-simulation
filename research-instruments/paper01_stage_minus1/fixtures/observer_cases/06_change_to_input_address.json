@@ -1,5 +1,5 @@
 {
-  "schema_version": "paper01_observer_development_v2",
+  "schema_version": "paper01_observer_development_v3",
   "case_id": "06_change_to_input_address",
   "status": "development",
   "provenance": "hand-derived from protocol Section 12 and plan I.2; no observer code run",
@@ -819,5 +819,9 @@
   "derivation": "All three structural predicates pass and r is the only fresh output. Output a equals the current input address, so H_std must abstain rather than falsely predict r. Oracle own-output a is an identity a-a, recorded as suppressed_identity_edges, not a new distinct-address union. No same-owner cohort pair exists.",
   "discriminates": [
     "omits output-equals-input abstention or invents an identity merge"
-  ]
+  ],
+  "reporting": {
+    "b3": false,
+    "named_checkpoints": {}
+  }
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": "paper01_observer_development_v2",
+  "schema_version": "paper01_observer_development_v3",
   "case_id": "02_separate_owners",
   "status": "development",
   "provenance": "hand-derived from protocol Section 12 and plan I.2; no observer code run",
@@ -860,5 +860,9 @@
   "derivation": "A and B never co-spend. t has two outputs and two scripts but is mixed P2TR/P2WPKH; H_std abstains. No payer-owned output exists, so the oracle adds nothing. The only cohort pair is cross-owner; recall and primary recovery have empty denominators.",
   "discriminates": [
     "uses shared funding or truth ownership to merge separate owners"
-  ]
+  ],
+  "reporting": {
+    "b3": false,
+    "named_checkpoints": {}
+  }
 }

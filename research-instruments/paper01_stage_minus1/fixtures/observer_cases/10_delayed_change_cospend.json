@@ -1,5 +1,5 @@
 {
-  "schema_version": "paper01_observer_development_v2",
+  "schema_version": "paper01_observer_development_v3",
   "case_id": "10_delayed_change_cospend",
   "status": "development",
   "provenance": "hand-derived from protocol Section 12 and plan I.2; no observer code run",
@@ -937,5 +937,11 @@
   "derivation": "t alone provides no H_std change edge. Only the explicit later co-spend u creates c-d; a remains separate under H_std/CIOH. Oracle first joins a-c, then u joins d, recovering all three A pairs. No lifetime inference is assigned to t in isolation.",
   "discriminates": [
     "assigns future co-spend links to the immediate checkpoint"
-  ]
+  ],
+  "reporting": {
+    "b3": false,
+    "named_checkpoints": {
+      "after_t_partitions": "t"
+    }
+  }
 }

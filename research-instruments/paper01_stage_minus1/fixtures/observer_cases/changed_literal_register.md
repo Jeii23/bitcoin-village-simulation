@@ -979,3 +979,62 @@ For each named document, the exact deleted and inserted source lines are recorde
 +
 +The CLI removes all expectations before computation, compares every supplied expectation afterward (partitions as sets of sets; ordered edge traces exactly), and reports every mismatch at its JSON pointer. Reports default to /tmp; repository destinations are refused. Cases 11, 24 and protocol_enrollment cases request cohort/full-history B³; other fixture conformance views explicitly report it as not_computed. The metrics API can compute B³ on any validated evaluation universe. It also reports incremental true/false links, equal actor weights, the component-merge run mean and observer applicability/prediction coverage. C_run is not_applicable for structural fixtures, which supply no obligation/deadline/mempool completion evidence. Additional computed diagnostics have no fixture literal and are identified separately in the conformance report.
 ```
+
+
+## O16 slice 2R — prospective schema v3 enrollment and reporting contracts (2026-10-01)
+
+All 25 schema versions change prospectively. Reporting policy moves from code identities to declared evaluator-only metadata. Case 25 adds independently declared bootstrap/receipt membership, dedicated confirmed source outpoints, unconditional advance commitment and t_E/T checkpoints. No existing graph, truth, cohort membership, expectation or metric literal changes. This is development evidence, not freeze or acceptance. Every JSON change follows.
+
+| File | JSON pointer | Old | New | Reason |
+| --- | --- | --- | --- | --- |
+| 01_same_owner_cospend.json | `/reporting` | `"<absent>"` | `{"b3": false, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 01_same_owner_cospend.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 02_separate_owners.json | `/reporting` | `"<absent>"` | `{"b3": false, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 02_separate_owners.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 03_two_fresh_outputs.json | `/reporting` | `"<absent>"` | `{"b3": false, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 03_two_fresh_outputs.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 04_fresh_change_reused_recipient.json | `/reporting` | `"<absent>"` | `{"b3": false, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 04_fresh_change_reused_recipient.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 05_fresh_recipient_reused_change.json | `/reporting` | `"<absent>"` | `{"b3": false, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 05_fresh_recipient_reused_change.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 06_change_to_input_address.json | `/reporting` | `"<absent>"` | `{"b3": false, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 06_change_to_input_address.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 07_no_change.json | `/reporting` | `"<absent>"` | `{"b3": false, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 07_no_change.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 08_extra_owned_outputs.json | `/reporting` | `"<absent>"` | `{"b3": false, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 08_extra_owned_outputs.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 09_three_outputs_two_owned_same_address.json | `/reporting` | `"<absent>"` | `{"b3": false, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 09_three_outputs_two_owned_same_address.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 10_delayed_change_cospend.json | `/reporting` | `"<absent>"` | `{"b3": false, "named_checkpoints": {"after_t_partitions": "t"}}` | declared reporting policy, preserving expectations |
+| 10_delayed_change_cospend.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 11_transitive_false_merge.json | `/reporting` | `"<absent>"` | `{"b3": true, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 11_transitive_false_merge.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 12_technical_source_bootstrap.json | `/reporting` | `"<absent>"` | `{"b3": false, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 12_technical_source_bootstrap.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 13_empty_unreachable_pairs.json | `/reporting` | `"<absent>"` | `{"b3": false, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 13_empty_unreachable_pairs.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 14_no_predictions.json | `/reporting` | `"<absent>"` | `{"b3": false, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 14_no_predictions.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 15_saturation.json | `/reporting` | `"<absent>"` | `{"b3": false, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 15_saturation.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 16_same_block_reuse.json | `/reporting` | `"<absent>"` | `{"b3": false, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 16_same_block_reuse.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 17_same_block_chained_spend.json | `/reporting` | `"<absent>"` | `{"b3": false, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 17_same_block_chained_spend.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 18_macro_versus_pooled.json | `/reporting` | `"<absent>"` | `{"b3": false, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 18_macro_versus_pooled.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 19_observer_baseline_exclusions.json | `/reporting` | `"<absent>"` | `{"b3": false, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 19_observer_baseline_exclusions.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 20_script_type_gate.json | `/reporting` | `"<absent>"` | `{"b3": false, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 20_script_type_gate.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 21_duplicate_output_address.json | `/reporting` | `"<absent>"` | `{"b3": false, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 21_duplicate_output_address.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 22_zero_fresh_outputs.json | `/reporting` | `"<absent>"` | `{"b3": false, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 22_zero_fresh_outputs.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 23_distinct_input_star.json | `/reporting` | `"<absent>"` | `{"b3": false, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 23_distinct_input_star.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 24_noncohort_connector.json | `/reporting` | `"<absent>"` | `{"b3": true, "named_checkpoints": {"after_t_partitions": "t"}}` | declared reporting policy, preserving expectations |
+| 24_noncohort_connector.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+| 25_protocol_enrollment.json | `/cohort/enrollment_manifest` | `"<absent>"` | `{"T": {"after_transaction": "t", "height": 4}, "bootstrap": {"A": ["a", "b"], "B": ["g", "h"]}, "receipts": [{"actor": "A", "address": "e", "committed": true, "scheduled_slot": {"block_height": 2, "in_block_position": 0, "transaction": "receipt0", "vout": 0}, "source_outpoint": {"transaction": "cb", "vout": 1}, "unconditional": true}, {"actor": "A", "address": "f", "committed": true, "scheduled_slot": {"block_height": 3, "in_block_position": 0, "transaction": "receipt1", "vout": 0}, "source_outpoint": {"transaction": "cb", "vout": 2}, "unconditional": true}], "t_E": {"after_transaction": "receipt1", "height": 3}}` | separate protocol-enrollment evidence declaration; reviewed graph unchanged |
+| 25_protocol_enrollment.json | `/reporting` | `"<absent>"` | `{"b3": true, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
+| 25_protocol_enrollment.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
