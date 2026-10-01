@@ -1,4 +1,4 @@
-from .rejection import Paper01Rejection
+from .rejection import Paper01Rejection, token
 """Offline evaluator orchestration. Inputs contain no fixture expectations."""
 from itertools import combinations
 from .public import export_blocks
@@ -11,9 +11,11 @@ COMMON_DEFINITION = ("Final linkage evaluated on H_std baseline eligible pairs; 
                      "by a compared observer at baseline. Separate observer-incremental count is also retained.")
 
 
-def compute(blocks, truth, cohort, reporting):
+def compute(blocks=None, truth=None, cohort=None, reporting=None, **extra):
     """Compute from independent graph/labels/cohort and explicit reporting policy only."""
-    public = export_blocks(blocks)
+    if extra or any(type(v) is not dict for v in (truth, cohort, reporting)) or type(blocks) is not list:
+        raise Paper01Rejection('case_contract', 'ENTRY_ENVELOPE', '', 'compute requires blocks, truth, cohort and reporting')
+    public = export_blocks(blocks, location="/blocks")
     truth = validate_truth(public, truth, cohort)
     validate_reporting(reporting, {tx.id for tx in public.transactions}, cohort.get("alternate_cohorts", {}))
     compute_b3 = reporting["b3"]
@@ -148,7 +150,7 @@ def validate_reporting(reporting, transaction_ids, alternates=None):
     labels = set(BUILTIN_LABELS)
     for namespace, entries in (("named_checkpoints", named), ("alternate_cohorts", alternates or {})):
         for label in sorted(entries):
-            location = "/reporting/" + namespace + "/" + label
+            location = ("/reporting/named_checkpoints/" if namespace == "named_checkpoints" else "/cohort/alternate_cohorts/") + token(label)
             if label in labels:
                 raise Paper01Rejection("reporting", "REPORT_LABEL_COLLISION", location, "report label conflicts with built-in or declared report field")
             labels.add(label)

@@ -1,1 +1,329 @@
-{"acceptance_runner":"research-instruments/paper01_stage_minus1/paper01_static/acceptance.py","baseline_commit":"514b0f963adcabbbb3c26f89638da93c9df709a2","baseline_tree":"5dccdce33bf03e5062cf348d10187c13fada6280","case_timeout_seconds":10,"command_working_directory":"repository root, wherever checkout is relocated; no fixed repository absolute path","commands":{"conformance":"env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONPATH=research-instruments/paper01_stage_minus1 python3.12 -B -s -m paper01_static --report /EXTERNAL/NEW-CONFORMANCE.json","freeze_record_seal_after_separate_authorization":"SHA-256(exact external record bytes), lowercase hex plus newline in adjacent record.json.sha256; operator-sealed evidence, never this draft","holdout_acceptance_after_separate_authorization":"env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONPATH=research-instruments/paper01_stage_minus1 python3.12 -B -s -m paper01_static.acceptance --panel /EXTERNAL/SEALED-PANEL --freeze-record /EXTERNAL/APPROVED-RECORD.json --report /EXTERNAL/NEW-ACCEPTANCE.json","tests":"env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 python3.12 -B -s -m unittest discover -s research-instruments/paper01_stage_minus1/tests -t research-instruments/paper01_stage_minus1"},"content_addressed_development_evidence":{"conformance":{"path":"/tmp/paper01-2r2-evidence-go43iaoi/a482dc6bfc2d426dc7e851b3753d4d9f9153fc125ee301652fc4cba5343f49c1.json","sha256":"a482dc6bfc2d426dc7e851b3753d4d9f9153fc125ee301652fc4cba5343f49c1"},"conformance_cli_log":{"path":"/tmp/paper01-2r2-evidence-go43iaoi/5d2c4c197a38c01cb9ea426da8bab50274e8fa5debda18cf381f6423a2aaba17.log","sha256":"5d2c4c197a38c01cb9ea426da8bab50274e8fa5debda18cf381f6423a2aaba17"},"static_validation":{"path":"/tmp/paper01-2r2-evidence-go43iaoi/81c735d6a06f27875b4bdb1e803b981c7cee00c407d1966d0e5926d39bef675b.json","sha256":"81c735d6a06f27875b4bdb1e803b981c7cee00c407d1966d0e5926d39bef675b"},"test_summary":{"elapsed_seconds":12.426,"errors":0,"failures":0,"generated_arithmetic_graphs":240,"generated_container_type_mutations":576,"generated_enrollment_invalid_variants":593,"generated_protocol_enrollment_graphs":120,"generated_seed_ranges":["701000\u2013701239","702000\u2013702119"],"generated_valid_graphs":360,"hash_seed_determinism":["0","1","random"],"log":{"path":"/tmp/paper01-2r2-evidence-go43iaoi/790284b06bf4ebaedc52552a417c402cd2485a3787059c18e20bb3cc163180f9.log","sha256":"790284b06bf4ebaedc52552a417c402cd2485a3787059c18e20bb3cc163180f9"},"passed":91,"scope":"complete offline observer suite only; synthetic panels are not holdouts","skips":0,"tests_run":91},"tests":{"path":"/tmp/paper01-2r2-evidence-go43iaoi/b479901defe3ba9dbc6a6b4cc8449deafcc4c955bebc57af471532e8427e798c.json","sha256":"b479901defe3ba9dbc6a6b4cc8449deafcc4c955bebc57af471532e8427e798c"}},"decision":"O17; freeze declined; candidate only; no acceptance claim","environment_controls":{"PYTHONDONTWRITEBYTECODE":"1","PYTHONHASHSEED":"0","PYTHONNOUSERSITE":"1","clean_environment":"env -i; only declared PATH, LANG, LC_ALL, PYTHONHASHSEED, PYTHONDONTWRITEBYTECODE, PYTHONNOUSERSITE and project-relative PYTHONPATH for CLI; workers reconstructed with these keys","locale":"C.UTF-8","network":"none; offline standard library only","observer_worker":"application interfaces plus sys.setprofile observer/metric call instrumentation; no security claim against malicious same-domain code","python_flags":["-B","-s"]},"evidence_persistence":"/tmp evidence content is pinned by SHA-256; preserve/copy to separately approved external durable archive at freeze; no holdout acceptance evidence exists","excluded_paths":["research-instruments/paper01_stage_minus1/FREEZE_CANDIDATE_MANIFEST.json","PROGRESS.md","research-instruments/paper01_stage_minus1/spec/*","src/*","tests/* (project root)","scripts/*","migrations/*","docker/*","compose.yaml","pyproject.toml","requirements*","scenarios/*","notes/scientific-review-*"],"exit_status":{"acceptance":{"0":"all cases pass","1":"valid mismatch, accepted invalid payload, wrong rejection, evaluation before rejection, uncontrolled exception, crash or timeout","2":"usage/refusal, draft record or repository input/output destination","3":"record/checkout/interpreter/panel integrity failure before evaluation"},"conformance":{"0":"exactly 25 cases; zero mismatches","1":"mismatch/validation/uncontrolled failure","2":"usage or repository report refusal"},"tests":"unittest status 0 only if all offline tests pass; nonzero is failure"},"failure_handling":{"adjudication":"any failure blocks acceptance; retain all case diagnostics; no valid mismatch waiver; exposed-result-guided changes require a new blind panel","crash":"nonzero subprocess exit/signal; outcome crash with exit status and stderr digest; exit 1","integrity":"verify external record seal, normal-commit tree and every frozen file/checkout hash, interpreter/platform and panel inventory/seal before any case; each worker rechecks frozen record","timeout":"subprocess timeout; kill/wait; outcome timeout, acceptance exit 1","uncontrolled_exception":"never recoded as controlled rejection; explicit worker failure; exit 1","worker_output":"strict JSON; malformed output or missing outcome is uncontrolled_worker_output failure"},"file_hashes":{"docs/research/paper-01-experimental-design.md":"cfbc07029d9dd606964582248007dd52349108fe0d71fb7a731f399ece212a9c","docs/research/paper-01-stage-minus-1-plan.md":"218395cd102af7fc3f951eb2eecd1d7b9b902ca86cf74c38ceb81601f324245f","research-instruments/paper01_stage_minus1/README.md":"c532af2d8029fda1e746fe3b0262279ee8added794f4a341022a44873e9c4840","research-instruments/paper01_stage_minus1/fixtures/observer_cases/01_same_owner_cospend.json":"5296f1684c80f5ca4bdaf59489891fcd14909881ac34a3862db422ac6dd5a47e","research-instruments/paper01_stage_minus1/fixtures/observer_cases/02_separate_owners.json":"2533684c8ec6cd106e1a61f4d765d264d0d33f36781a01998dab97d98da0f099","research-instruments/paper01_stage_minus1/fixtures/observer_cases/03_two_fresh_outputs.json":"8c468286fdd0a548cdc0c533205cfc56c7d4418e0f710269463f126d2bc384cf","research-instruments/paper01_stage_minus1/fixtures/observer_cases/04_fresh_change_reused_recipient.json":"9c2a7a9c322a64d1e3ab546d367cdf54e911af6fb77e16783c3fe8b25b65c245","research-instruments/paper01_stage_minus1/fixtures/observer_cases/05_fresh_recipient_reused_change.json":"ecb7086308d83d73bac40f085aca1f6f4361d9c4afd16b61035af5956465e865","research-instruments/paper01_stage_minus1/fixtures/observer_cases/06_change_to_input_address.json":"dacbc8b8f579b1eac067d723997ddd0c01f1a6b6ad5f599cec6c2047c4dbaa3c","research-instruments/paper01_stage_minus1/fixtures/observer_cases/07_no_change.json":"69948f51a3591cebe3daf9da8b3c322cc0ec2a92cd1ba41573286352bb9b04df","research-instruments/paper01_stage_minus1/fixtures/observer_cases/08_extra_owned_outputs.json":"f9fc91a3bc8d38b5256e015cd8b07bb6da31a72cbb973c33f381db7042bcf595","research-instruments/paper01_stage_minus1/fixtures/observer_cases/09_three_outputs_two_owned_same_address.json":"448e91b03f611a93ff7c7010e8a160fd34144f7957ad5e4d9bfcbb6f4f6ba6d6","research-instruments/paper01_stage_minus1/fixtures/observer_cases/10_delayed_change_cospend.json":"e58d193563cb94e97f50883dbe1af20865dfc70f4bb465c515bda10c5203b503","research-instruments/paper01_stage_minus1/fixtures/observer_cases/11_transitive_false_merge.json":"64e3016e47192813e107d8b573e2ab6a993e4f4d6eec68c05c44e3823cb1cc73","research-instruments/paper01_stage_minus1/fixtures/observer_cases/12_technical_source_bootstrap.json":"9779546647bd2e9c0c6796bd0c0e11d8e51bf9bc38ef328788b2e8bfcca41423","research-instruments/paper01_stage_minus1/fixtures/observer_cases/13_empty_unreachable_pairs.json":"51bb31ee442f557e53bf2c772a86677a8fd77872d224e7338499e6603a37a306","research-instruments/paper01_stage_minus1/fixtures/observer_cases/14_no_predictions.json":"73f2bc3642f71175b340c814d54c19fcae24a00188d98e98e5a2bdaa51b0590d","research-instruments/paper01_stage_minus1/fixtures/observer_cases/15_saturation.json":"fec18c6c4a8af258a2be021f4f8ef3ee64f0388ac6fe4a87c361a10e77ba4716","research-instruments/paper01_stage_minus1/fixtures/observer_cases/16_same_block_reuse.json":"1e9846371cd5f80f7745c11b4b82a4e5300bde8ed7a30d0d33d5afad1995dfb8","research-instruments/paper01_stage_minus1/fixtures/observer_cases/17_same_block_chained_spend.json":"9a8c2b842070e0a80b909b0d2c58a6442463e500fae0f69bd31a01f00c15d7c5","research-instruments/paper01_stage_minus1/fixtures/observer_cases/18_macro_versus_pooled.json":"805562ac77b0a711d6ed6abb6af20f393dc2cba8e5743c20c9a66ebc31b1a63b","research-instruments/paper01_stage_minus1/fixtures/observer_cases/19_observer_baseline_exclusions.json":"16e35e75b8d0b7fbcc628e6c5ea994e177fb6467216e73f672735cc57c5b5e64","research-instruments/paper01_stage_minus1/fixtures/observer_cases/20_script_type_gate.json":"71d2e24198a6b7e056ff3f7a22b74b71258c431db40c01a13092edbb3ea6fa8e","research-instruments/paper01_stage_minus1/fixtures/observer_cases/21_duplicate_output_address.json":"99e94dd4fbad16fae2961a054e06d74677f7b15cd57a9b85c20c6aaf53b7737b","research-instruments/paper01_stage_minus1/fixtures/observer_cases/22_zero_fresh_outputs.json":"8c3260952e449d54a326edda5c618ea61836a4ce7ddc756ef453b2c0f418ba6a","research-instruments/paper01_stage_minus1/fixtures/observer_cases/23_distinct_input_star.json":"49a4efaa70e192a13f003f5cf59bc72f42fe1fd17c52b97fc7b8916a2b6be9d5","research-instruments/paper01_stage_minus1/fixtures/observer_cases/24_noncohort_connector.json":"e7f2d6bc18eb4aafe6f1d41948c466bc0d590f66f4af037222767890dc340d1a","research-instruments/paper01_stage_minus1/fixtures/observer_cases/25_protocol_enrollment.json":"c93e4bfac7fc4eabcd232eba56cc5115e0f63952a331f1d3e32032cf3a473c20","research-instruments/paper01_stage_minus1/fixtures/observer_cases/DEVELOPMENT_NOTES.md":"26809239884cedbe9f1b71f856458d47f3a270e2c53d5a74757136d457a075df","research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md":"6e31d2488958c6b1942fd65e37a9e6ae911bf950fc729716fe082a47c1353807","research-instruments/paper01_stage_minus1/fixtures/observer_cases/changed_literal_register.md":"d7284ca2b0b8fa7f6c2b104d76c13668cbac5ff696dd09b5045bebf50b2d8460","research-instruments/paper01_stage_minus1/holdout_author_materials/coverage_and_rejection_contract.md":"3749f096d97c00cce8a5f08e40bfdce3df5a4dd9af5a353b0d01f98dd98a6b61","research-instruments/paper01_stage_minus1/holdout_author_materials/materials_manifest.json":"9636679a636eae19a876e99ccf5ac2685fce6fb2f98969b9fa1d8a410ec00de2","research-instruments/paper01_stage_minus1/holdout_author_materials/protocol_extracts.md":"d8cee2e19050010c2fe6fa90941ce3f65894e99574a3b0db3e08221f3e093e6f","research-instruments/paper01_stage_minus1/paper01_static/__init__.py":"2672d40e82419d871224061398d86cc20b1dd21087d8dc679a434f6b68a2b3d0","research-instruments/paper01_stage_minus1/paper01_static/__main__.py":"9e749f97476c7fe7768de50be46a557f28108770a6e34e19cb78bb59b64d1216","research-instruments/paper01_stage_minus1/paper01_static/acceptance.py":"85d83dcd98c51f900dea1a2bc91c98e8fb53a0419da7c272761810d06889e9e4","research-instruments/paper01_stage_minus1/paper01_static/conformance.py":"42c884e9fc5a75eaf703764cb4d5dbd705e746e5ea85f5ee3b2507c87577e1da","research-instruments/paper01_stage_minus1/paper01_static/contracts.py":"b96684f65144565ad82ea64e37356230925d827d927dc16d291a93ff2c255006","research-instruments/paper01_stage_minus1/paper01_static/evaluate.py":"afc7088d319a51d6ba893ac44440f28aa11f7e3f00335ed2ebcc99fd8907e419","research-instruments/paper01_stage_minus1/paper01_static/metrics.py":"8989c94c2afb846713bc1c92c69616e59ce39d9b391782818e7b8852da512752","research-instruments/paper01_stage_minus1/paper01_static/observers.py":"ca8a590ff6ede26a890a7fabe92b934cf69106b9dfc3d957e07222beb5260a2b","research-instruments/paper01_stage_minus1/paper01_static/public.py":"1cb733dcedce8482a2264c4306562e744c1264a287aa444957dafa454e38bfb2","research-instruments/paper01_stage_minus1/paper01_static/rejection.py":"f60fefeead9e07437ab38b1672363a81ab73b328f13ab67347ccbc4c47ee9763","research-instruments/paper01_stage_minus1/paper01_static/rejection_contract.json":"3fe90122ca566aa7828b09b0ca3571f0efd81d3b7a33b65afd5a7683201aa939","research-instruments/paper01_stage_minus1/paper01_static/truth.py":"da82f593f14daf29939a5228cd82231591996302912154f8fafffab1e31a6f2d","research-instruments/paper01_stage_minus1/tests/__init__.py":"4e59dd2871e838fdb168aa9dc7b37891b1718a1a5a91071160adfd7f8b1045e4","research-instruments/paper01_stage_minus1/tests/test_contracts.py":"0b811a36c7a477879eb00542db9ebba706918dbb5e141eb3fc6178e9f671bbdd","research-instruments/paper01_stage_minus1/tests/test_instrument.py":"050d71b45475909a4e2208976fe23ed42acc81cec4c089abf6c63c88f2959826","research-instruments/paper01_stage_minus1/tests/test_o17.py":"f6390d55ec8779f680876e31d6cc09965f97991bd150c060cc3a128c90fa17eb"},"freeze_identity":{"commit":"PLACEHOLDER_NORMAL_FREEZE_COMMIT","tree":"PLACEHOLDER_FREEZE_TREE"},"interpreter":{"executable_sha256":"3d585b127a6fc88525560c544348226a8d96a026672e399146d604d27dbb6658","implementation":"CPython","libpython_sha256":"5fc77810923339733798abd1e9c08bd41cf77b0872a7b5c5ef71acc651b3d197","machine":"x86_64","platform":"Linux-7.2.5-200.fc44.x86_64-x86_64-with-glibc2.43","release":"7.2.5-200.fc44.x86_64","stdlib_py_count":557,"stdlib_py_digest":"072712f38048f36feeb5dd624ce5d3cc0df5985e8b6d978ebb7f41e4ec95df71","system":"Linux","version":"3.12.14"},"interpreter_identity_method":{"executable":"SHA-256 of resolved sys.executable","libpython":"SHA-256 of LIBDIR/LDLIBRARY or versioned INSTSONAME when dynamically linked; null only if not shared","platform":"implementation, Python version, platform string, OS/system/release/architecture; all must match","stdlib":"all .py files below sysconfig stdlib, excluding site-packages/dist-packages/__pycache__; sorted relative POSIX path + SHA-256 pairs serialized by canonical_json then SHA-256"},"manifest_version":"paper01_observer_freeze_record_v2","operator_approval":"PLACEHOLDER_SEPARATELY_APPROVED_FREEZE_ONLY","output_policy":{"allowed":["/tmp for development/synthetic evidence","operator-owned external durable evidence directory for separately authorized acceptance"],"canonical_json":{"allow_nan":false,"encoding":"UTF-8","ensure_ascii":true,"separators":[",",":"],"sort_keys":true,"trailing_newline":true},"invalid_case":"only controlled intended stage/code, zero observer/metric calls, no computed report","required":"explicit new paths outside repository; exclusive creation; no overwrites or raced output symlinks","valid_case":"all target comparisons, computed digest retained"},"panel_allocation":{"invalid":12,"valid_composite":6,"valid_focused":24},"panel_counts":{"invalid":12,"valid":30},"permitted_inputs":{"blind_author":"only three sealed material files after separately approved normal freeze commit; no code, fixtures, tests or results","development_conformance":"exact 25 hashed local development fixtures; schema/status/file-stem and complete recursive contracts; no CLI holdout enable switch","holdout_acceptance":"separately authorized external panel only: strict inventory.json, adjacent inventory.json.sha256, case payloads, independent valid golden expectation/annotation files and invalid rejection-oracle sidecars; exact valid30/invalid12 counts; no extra files or symlinks; independent pre-evaluation verification/provenance/blindness statement","offline_tests":"hashed fixture mutations, fixed-seed generated development graphs and small synthetic panels/freeze-gate scaffolding only; never actual holdouts","prohibited":["runtime execution","Core","Docker","network","provisioning","model calls","Stage 0","Stage -1b","private keys","seeds","wallet material","credentials"]},"public_export_contract_version":"paper01_public_export_v1","rejection_contract":"paper01_rejection_contract_v1","rejection_contract_file":"research-instruments/paper01_stage_minus1/paper01_static/rejection_contract.json","schema_version":"paper01_observer_development_v4","scope":{"blindness":"later author copies only protocol_extracts.md (includes verbatim schema), coverage_and_rejection_contract.md, materials_manifest.json; none copied externally now","frozen_paths":"exact file_hashes inventory; observer/truth/public/metrics/contracts/conformance/acceptance, normative schema/rejection contract/author materials, all 25 development fixtures, tests, README, commentary/register, protocol and plan","future_freeze":"normal commit, no amend; then independently operator-seal a complete record outside repository with exact commit/tree identity and a separate record.json.sha256; manifest itself excluded to avoid recursive hashing","runtime_exclusion":"research-instruments/paper01_stage_minus1/spec/* and every runtime track; separate later authorization; never modify frozen paths"},"status":"draft_for_review_not_frozen","strict_json":"utf8_duplicate_keys_nonfinite_surrogates_rejected_exact_types_rationals","utc_timestamp":"PLACEHOLDER_UTC_AT_APPROVED_FREEZE"}
+{
+  "acceptance_runner": "research-instruments/paper01_stage_minus1/paper01_static/acceptance.py",
+  "baseline_commit": "ac5d899a6532c040b84775ff4004fa73bd974f2a",
+  "baseline_tree": "cca32c19e79239ccd95b8344a8eacb37309a702b",
+  "case_timeout_seconds": 10,
+  "command_working_directory": "repository root, wherever checkout is relocated; no fixed repository absolute path",
+  "commands": {
+    "conformance": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONPATH=research-instruments/paper01_stage_minus1 python3.12 -B -s -m paper01_static --report /EXTERNAL/NEW-CONFORMANCE.json",
+    "freeze_record_seal_after_separate_authorization": "SHA-256(exact external record bytes), lowercase hex plus newline in adjacent record.json.sha256; operator-sealed evidence, never this draft",
+    "holdout_acceptance_after_separate_authorization": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONPATH=research-instruments/paper01_stage_minus1 python3.12 -B -s -m paper01_static.acceptance --panel /EXTERNAL/SEALED-PANEL --freeze-record /EXTERNAL/APPROVED-RECORD.json --report /EXTERNAL/NEW-ACCEPTANCE.json",
+    "tests": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 python3.12 -B -s -m unittest discover -s research-instruments/paper01_stage_minus1/tests -t research-instruments/paper01_stage_minus1"
+  },
+  "content_addressed_development_evidence": {
+    "adversarial": {
+      "path": "/tmp/paper01-2r3-evidence/e1e76ca41a5a2771d35fc50b00794e2b89bc884c4908b169b67f7794cf5d84cf.json",
+      "sha256": "e1e76ca41a5a2771d35fc50b00794e2b89bc884c4908b169b67f7794cf5d84cf"
+    },
+    "baseline": {
+      "path": "/tmp/paper01-2r3-evidence/5109a501ec9be848176120b88ef8af31665dcb9a86cc7d2ed4a6ede09d581cd1.json",
+      "sha256": "5109a501ec9be848176120b88ef8af31665dcb9a86cc7d2ed4a6ede09d581cd1"
+    },
+    "byte-identity": {
+      "path": "/tmp/paper01-2r3-evidence/191a958a5fae5e767d0f06ed8a6a2382499373ee612391f1de708effe1605742.json",
+      "sha256": "191a958a5fae5e767d0f06ed8a6a2382499373ee612391f1de708effe1605742"
+    },
+    "conformance": {
+      "path": "/tmp/paper01-2r3-evidence/a482dc6bfc2d426dc7e851b3753d4d9f9153fc125ee301652fc4cba5343f49c1.json",
+      "sha256": "a482dc6bfc2d426dc7e851b3753d4d9f9153fc125ee301652fc4cba5343f49c1"
+    },
+    "final-tests": {
+      "path": "/tmp/paper01-2r3-evidence/8c3d23e7c0841f13735792dd7901ee4c97079acbf467c1e7b5b934eededf46f6.log",
+      "sha256": "8c3d23e7c0841f13735792dd7901ee4c97079acbf467c1e7b5b934eededf46f6"
+    },
+    "identity-timing": {
+      "path": "/tmp/paper01-2r3-evidence/c2aa1316d0968140b99a5d25ec4fb153c87f82af801e23508feddde32569d3a0.json",
+      "sha256": "c2aa1316d0968140b99a5d25ec4fb153c87f82af801e23508feddde32569d3a0"
+    },
+    "isolated-modules": {
+      "path": "/tmp/paper01-2r3-evidence/9aa83f73b14a9366c71b6e7699939a6aa61d47aba940656febfc4e46c3e167d8.json",
+      "sha256": "9aa83f73b14a9366c71b6e7699939a6aa61d47aba940656febfc4e46c3e167d8"
+    },
+    "precedence": {
+      "path": "/tmp/paper01-2r3-evidence/688b5e182722a42a8baad3f72a439d76b1036db411a42155856af002792962a8.json",
+      "sha256": "688b5e182722a42a8baad3f72a439d76b1036db411a42155856af002792962a8"
+    },
+    "registry-exercised": {
+      "path": "/tmp/paper01-2r3-evidence/cfa491caaca77dd5cc52d3a4b1b088e436dd2afeaa4d9028d61d155c41f364a2.json",
+      "sha256": "cfa491caaca77dd5cc52d3a4b1b088e436dd2afeaa4d9028d61d155c41f364a2"
+    },
+    "registry-static": {
+      "path": "/tmp/paper01-2r3-evidence/ad8aa8326baec9253a1b64236acb4a42e6fa1ea16c00caee40788de9589a1231.json",
+      "sha256": "ad8aa8326baec9253a1b64236acb4a42e6fa1ea16c00caee40788de9589a1231"
+    },
+    "sweep-final": {
+      "path": "/tmp/paper01-2r3-evidence/5894aefd9124e7392f1401d9997f9b0e683a38f9cf994fec4947b9eed96a213c.log",
+      "sha256": "5894aefd9124e7392f1401d9997f9b0e683a38f9cf994fec4947b9eed96a213c"
+    }
+  },
+  "decision": "O18; slice 2R3 pre-freeze hardening only; no freeze or acceptance claim",
+  "environment_controls": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0",
+    "PYTHONNOUSERSITE": "1",
+    "clean_environment": "env -i; only declared PATH, LANG, LC_ALL, PYTHONHASHSEED, PYTHONDONTWRITEBYTECODE, PYTHONNOUSERSITE and project-relative PYTHONPATH for CLI; workers reconstructed with these keys",
+    "locale": "C.UTF-8",
+    "network": "none; offline standard library only",
+    "observer_worker": "application interfaces plus sys.setprofile observer/metric call instrumentation; no security claim against malicious same-domain code",
+    "python_flags": [
+      "-I",
+      "-B"
+    ],
+    "hash_seed": "CLI tests use declared hash seeds. -I workers ignore Python environment variables; serialized results and traversal are seed-independent by test."
+  },
+  "evidence_persistence": "/tmp evidence content is pinned by SHA-256; preserve/copy to separately approved external durable archive at freeze; no holdout acceptance evidence exists",
+  "excluded_paths": [
+    "research-instruments/paper01_stage_minus1/FREEZE_CANDIDATE_MANIFEST.json",
+    "PROGRESS.md",
+    "research-instruments/paper01_stage_minus1/spec/*",
+    "src/*",
+    "tests/* (project root)",
+    "scripts/*",
+    "migrations/*",
+    "docker/*",
+    "compose.yaml",
+    "pyproject.toml",
+    "requirements*",
+    "scenarios/*",
+    "notes/scientific-review-*"
+  ],
+  "exit_status": {
+    "acceptance": {
+      "0": "all cases pass",
+      "1": "valid mismatch, accepted invalid payload, wrong rejection, evaluation before rejection, uncontrolled exception, crash or timeout",
+      "2": "usage/refusal, draft record or repository input/output destination",
+      "3": "record/checkout/interpreter/panel integrity failure before evaluation"
+    },
+    "conformance": {
+      "0": "exactly 25 cases; zero mismatches",
+      "1": "mismatch/validation/uncontrolled failure",
+      "2": "usage or repository report refusal"
+    },
+    "tests": "unittest status 0 only if all offline tests pass; nonzero is failure"
+  },
+  "failure_handling": {
+    "adjudication": "any failure blocks acceptance; retain all case diagnostics; no valid mismatch waiver; exposed-result-guided changes require a new blind panel",
+    "crash": "nonzero subprocess exit/signal; outcome crash with exit status and stderr digest; exit 1",
+    "integrity": "verify external record seal, normal-commit tree and every frozen file/checkout hash, interpreter/platform and panel inventory/seal before any case; each worker rechecks frozen record",
+    "timeout": "subprocess timeout; kill/wait; outcome timeout, acceptance exit 1",
+    "uncontrolled_exception": "never recoded as controlled rejection; explicit worker failure; exit 1",
+    "worker_output": "strict JSON; malformed output or missing outcome is uncontrolled_worker_output failure"
+  },
+  "file_hashes": {
+    "docs/research/paper-01-experimental-design.md": "d941d8df19292fe897c87bcc79948402cb9ca9e5ca7a0484490fc284f1b32476",
+    "docs/research/paper-01-stage-minus-1-plan.md": "1948348724187b6f2170dbcaf2682e6116babc8488dffe6710b200d11f85c8bd",
+    "research-instruments/paper01_stage_minus1/README.md": "d7f3f2e88819a7e67cbb6980325f38b26df68ae62c566db26c5c1da9a0583f92",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/01_same_owner_cospend.json": "5296f1684c80f5ca4bdaf59489891fcd14909881ac34a3862db422ac6dd5a47e",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/02_separate_owners.json": "2533684c8ec6cd106e1a61f4d765d264d0d33f36781a01998dab97d98da0f099",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/03_two_fresh_outputs.json": "8c468286fdd0a548cdc0c533205cfc56c7d4418e0f710269463f126d2bc384cf",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/04_fresh_change_reused_recipient.json": "9c2a7a9c322a64d1e3ab546d367cdf54e911af6fb77e16783c3fe8b25b65c245",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/05_fresh_recipient_reused_change.json": "ecb7086308d83d73bac40f085aca1f6f4361d9c4afd16b61035af5956465e865",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/06_change_to_input_address.json": "dacbc8b8f579b1eac067d723997ddd0c01f1a6b6ad5f599cec6c2047c4dbaa3c",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/07_no_change.json": "69948f51a3591cebe3daf9da8b3c322cc0ec2a92cd1ba41573286352bb9b04df",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/08_extra_owned_outputs.json": "f9fc91a3bc8d38b5256e015cd8b07bb6da31a72cbb973c33f381db7042bcf595",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/09_three_outputs_two_owned_same_address.json": "448e91b03f611a93ff7c7010e8a160fd34144f7957ad5e4d9bfcbb6f4f6ba6d6",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/10_delayed_change_cospend.json": "e58d193563cb94e97f50883dbe1af20865dfc70f4bb465c515bda10c5203b503",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/11_transitive_false_merge.json": "64e3016e47192813e107d8b573e2ab6a993e4f4d6eec68c05c44e3823cb1cc73",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/12_technical_source_bootstrap.json": "9779546647bd2e9c0c6796bd0c0e11d8e51bf9bc38ef328788b2e8bfcca41423",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/13_empty_unreachable_pairs.json": "51bb31ee442f557e53bf2c772a86677a8fd77872d224e7338499e6603a37a306",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/14_no_predictions.json": "73f2bc3642f71175b340c814d54c19fcae24a00188d98e98e5a2bdaa51b0590d",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/15_saturation.json": "fec18c6c4a8af258a2be021f4f8ef3ee64f0388ac6fe4a87c361a10e77ba4716",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/16_same_block_reuse.json": "1e9846371cd5f80f7745c11b4b82a4e5300bde8ed7a30d0d33d5afad1995dfb8",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/17_same_block_chained_spend.json": "9a8c2b842070e0a80b909b0d2c58a6442463e500fae0f69bd31a01f00c15d7c5",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/18_macro_versus_pooled.json": "805562ac77b0a711d6ed6abb6af20f393dc2cba8e5743c20c9a66ebc31b1a63b",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/19_observer_baseline_exclusions.json": "16e35e75b8d0b7fbcc628e6c5ea994e177fb6467216e73f672735cc57c5b5e64",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/20_script_type_gate.json": "71d2e24198a6b7e056ff3f7a22b74b71258c431db40c01a13092edbb3ea6fa8e",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/21_duplicate_output_address.json": "99e94dd4fbad16fae2961a054e06d74677f7b15cd57a9b85c20c6aaf53b7737b",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/22_zero_fresh_outputs.json": "8c3260952e449d54a326edda5c618ea61836a4ce7ddc756ef453b2c0f418ba6a",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/23_distinct_input_star.json": "49a4efaa70e192a13f003f5cf59bc72f42fe1fd17c52b97fc7b8916a2b6be9d5",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/24_noncohort_connector.json": "e7f2d6bc18eb4aafe6f1d41948c466bc0d590f66f4af037222767890dc340d1a",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/25_protocol_enrollment.json": "c93e4bfac7fc4eabcd232eba56cc5115e0f63952a331f1d3e32032cf3a473c20",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/DEVELOPMENT_NOTES.md": "c3dafc97663881c37ae6397517c445b2cdbbe2c01c5d6e151a7a9fda9810cc58",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md": "9842acbadb8a851ac5124d8992c977675ecc9100e188e20aaa325e309bcf3e4a",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/changed_literal_register.md": "d7284ca2b0b8fa7f6c2b104d76c13668cbac5ff696dd09b5045bebf50b2d8460",
+    "research-instruments/paper01_stage_minus1/holdout_author_materials/coverage_and_rejection_contract.md": "0277a103635f7083256a3d3737cff8be2c3df065cd7c86c69d969f77436e138f",
+    "research-instruments/paper01_stage_minus1/holdout_author_materials/materials_manifest.json": "71af1df5002eaaaede60cca4834f080fb60c396b31e7b0c115d6bf7a65f4caf8",
+    "research-instruments/paper01_stage_minus1/holdout_author_materials/protocol_extracts.md": "19c169a572b15721728fc764225b058b0d95421f171fd111ed76d14412a0f19d",
+    "research-instruments/paper01_stage_minus1/paper01_static/__init__.py": "2672d40e82419d871224061398d86cc20b1dd21087d8dc679a434f6b68a2b3d0",
+    "research-instruments/paper01_stage_minus1/paper01_static/__main__.py": "9e749f97476c7fe7768de50be46a557f28108770a6e34e19cb78bb59b64d1216",
+    "research-instruments/paper01_stage_minus1/paper01_static/acceptance.py": "89fd85a5e5cf650adf59c01598a8a9ad0f50199b2be5bc1f2531135e5deeafc9",
+    "research-instruments/paper01_stage_minus1/paper01_static/conformance.py": "3836864dd6a8491f8cd17327d567f37d126cedc270466a529ef9665cc4c251bc",
+    "research-instruments/paper01_stage_minus1/paper01_static/contracts.py": "212c5cba88e036c4e14dcb80ec55b6f71d48baa40d893491dc25c171dbc8f422",
+    "research-instruments/paper01_stage_minus1/paper01_static/coverage_contract.json": "1a159cfaaf746b5db68442b22aa876276adeb69648ca67c4c11c40c888aab362",
+    "research-instruments/paper01_stage_minus1/paper01_static/evaluate.py": "1ccadc84e318138397850fd2ac519156df11ba7ccfa1e248d4b48ef0a9a9de30",
+    "research-instruments/paper01_stage_minus1/paper01_static/metrics.py": "8989c94c2afb846713bc1c92c69616e59ce39d9b391782818e7b8852da512752",
+    "research-instruments/paper01_stage_minus1/paper01_static/observers.py": "ca8a590ff6ede26a890a7fabe92b934cf69106b9dfc3d957e07222beb5260a2b",
+    "research-instruments/paper01_stage_minus1/paper01_static/public.py": "355e3946c6d02ff1f8aeedb90dcf6904e1d28709099829c275fb56033793ea49",
+    "research-instruments/paper01_stage_minus1/paper01_static/rejection.py": "ce05fc9961c2f9d4bcbbaf9818ab766bd8db4e16bcf5a04733ab006a6c95b2a0",
+    "research-instruments/paper01_stage_minus1/paper01_static/rejection_change_register.json": "fff69d6ca01afcd269aab87f8827bc497b218c65b6b8ed90ec7aa5147a258010",
+    "research-instruments/paper01_stage_minus1/paper01_static/rejection_contract.json": "9a7728cc88a1b66a54b13dd42cf8d32235335bed90fafe0b185da9c24578f272",
+    "research-instruments/paper01_stage_minus1/paper01_static/truth.py": "27e46553e5076100393b066703a80855db0875f489926d766f637282fb768a2d",
+    "research-instruments/paper01_stage_minus1/tests/__init__.py": "4e59dd2871e838fdb168aa9dc7b37891b1718a1a5a91071160adfd7f8b1045e4",
+    "research-instruments/paper01_stage_minus1/tests/test_contracts.py": "0b811a36c7a477879eb00542db9ebba706918dbb5e141eb3fc6178e9f671bbdd",
+    "research-instruments/paper01_stage_minus1/tests/test_instrument.py": "050d71b45475909a4e2208976fe23ed42acc81cec4c089abf6c63c88f2959826",
+    "research-instruments/paper01_stage_minus1/tests/test_o17.py": "538586fa4e32d58666020093a1e0e23a9f18b9ffc2699d6fd4d12f54a5408386",
+    "research-instruments/paper01_stage_minus1/tests/test_o18.py": "bf9be1a564d95fac1de317623cd87e4e4b1de63af4086445e4160b534d781356"
+  },
+  "freeze_identity": {
+    "commit": "PLACEHOLDER_NORMAL_FREEZE_COMMIT",
+    "tree": "PLACEHOLDER_FREEZE_TREE"
+  },
+  "interpreter": {
+    "implementation": "CPython",
+    "version": "3.12.14",
+    "executable_sha256": "3d585b127a6fc88525560c544348226a8d96a026672e399146d604d27dbb6658",
+    "libpython_sha256": "5fc77810923339733798abd1e9c08bd41cf77b0872a7b5c5ef71acc651b3d197",
+    "stdlib_py_digest": "072712f38048f36feeb5dd624ce5d3cc0df5985e8b6d978ebb7f41e4ec95df71",
+    "stdlib_native_digest": "86dc261db8b63994de052806f0d92b8f6fb33cef5d96b0415145463dd8b79588",
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "interpreter_identity_method": {
+    "gating": "implementation, version, executable SHA-256, libpython SHA-256, standard-library Python-source digest, native standard-library-extension digest, system, machine",
+    "diagnostic": "platform.platform() and kernel release never gate",
+    "native": "sorted native extension filenames and SHA-256 in the standard-library native-extension directory, canonical JSON then SHA-256",
+    "worker": "-I -B with explicit standard-library, native-extension and frozen-instrument sys.path; all loaded modules audited against those roots; no user site or bytecode writes"
+  },
+  "manifest_version": "paper01_observer_freeze_record_v3",
+  "operator_approval": "PLACEHOLDER_SEPARATELY_APPROVED_FREEZE_ONLY",
+  "output_policy": {
+    "allowed": [
+      "/tmp for development/synthetic evidence",
+      "operator-owned external durable evidence directory for separately authorized acceptance"
+    ],
+    "canonical_json": {
+      "allow_nan": false,
+      "encoding": "UTF-8",
+      "ensure_ascii": true,
+      "separators": [
+        ",",
+        ":"
+      ],
+      "sort_keys": true,
+      "trailing_newline": true
+    },
+    "invalid_case": "only controlled intended stage/code, zero observer/metric calls, no computed report",
+    "required": "explicit new paths outside repository; exclusive creation; no overwrites or raced output symlinks",
+    "valid_case": "all target comparisons, computed digest retained"
+  },
+  "panel_allocation": {
+    "invalid": 12,
+    "valid_composite": 6,
+    "valid_focused": 24
+  },
+  "panel_counts": {
+    "invalid": 12,
+    "valid": 30
+  },
+  "permitted_inputs": {
+    "blind_author": "only three sealed material files after separately approved normal freeze commit; no code, fixtures, tests or results",
+    "development_conformance": "exact 25 hashed local development fixtures; schema/status/file-stem and complete recursive contracts; no CLI holdout enable switch",
+    "holdout_acceptance": "separately authorized external panel only: strict inventory.json, adjacent inventory.json.sha256, case payloads, independent valid golden expectation/annotation files and invalid rejection-oracle sidecars; exact valid30/invalid12 counts; no extra files or symlinks; independent pre-evaluation verification/provenance/blindness statement",
+    "offline_tests": "hashed fixture mutations, fixed-seed generated development graphs and small synthetic panels/freeze-gate scaffolding only; never actual holdouts",
+    "prohibited": [
+      "runtime execution",
+      "Core",
+      "Docker",
+      "network",
+      "provisioning",
+      "model calls",
+      "Stage 0",
+      "Stage -1b",
+      "private keys",
+      "seeds",
+      "wallet material",
+      "credentials"
+    ]
+  },
+  "public_export_contract_version": "paper01_public_export_v1",
+  "rejection_contract": "paper01_rejection_contract_v2",
+  "rejection_contract_file": "research-instruments/paper01_stage_minus1/paper01_static/rejection_contract.json",
+  "schema_version": "paper01_observer_development_v4",
+  "scope": {
+    "blindness": "later author copies only protocol_extracts.md (includes verbatim schema), coverage_and_rejection_contract.md, materials_manifest.json; none copied externally now",
+    "frozen_paths": "exact file_hashes inventory; observer/truth/public/metrics/contracts/conformance/acceptance, normative schema/rejection contract/author materials, all 25 development fixtures, tests, README, commentary/register, protocol and plan",
+    "future_freeze": "normal commit, no amend; then independently operator-seal a complete record outside repository with exact commit/tree identity and a separate record.json.sha256; manifest itself excluded to avoid recursive hashing",
+    "runtime_exclusion": "research-instruments/paper01_stage_minus1/spec/* and every runtime track; separate later authorization; never modify frozen paths"
+  },
+  "status": "draft_for_review_not_frozen",
+  "strict_json": "utf8_duplicate_keys_nonfinite_surrogates_rejected_exact_types_rationals",
+  "utc_timestamp": "PLACEHOLDER_UTC_AT_APPROVED_FREEZE",
+  "required_record_fields": [
+    "manifest_version",
+    "status",
+    "operator_approval",
+    "utc_timestamp",
+    "freeze_identity",
+    "file_hashes",
+    "interpreter",
+    "diagnostic_environment",
+    "worker_sys_path",
+    "strict_json",
+    "case_timeout_seconds",
+    "panel_counts"
+  ],
+  "frozen_scope": [
+    "docs/research/paper-01-experimental-design.md",
+    "docs/research/paper-01-stage-minus-1-plan.md",
+    "research-instruments/paper01_stage_minus1/README.md",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/01_same_owner_cospend.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/02_separate_owners.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/03_two_fresh_outputs.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/04_fresh_change_reused_recipient.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/05_fresh_recipient_reused_change.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/06_change_to_input_address.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/07_no_change.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/08_extra_owned_outputs.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/09_three_outputs_two_owned_same_address.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/10_delayed_change_cospend.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/11_transitive_false_merge.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/12_technical_source_bootstrap.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/13_empty_unreachable_pairs.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/14_no_predictions.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/15_saturation.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/16_same_block_reuse.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/17_same_block_chained_spend.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/18_macro_versus_pooled.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/19_observer_baseline_exclusions.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/20_script_type_gate.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/21_duplicate_output_address.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/22_zero_fresh_outputs.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/23_distinct_input_star.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/24_noncohort_connector.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/25_protocol_enrollment.json",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/DEVELOPMENT_NOTES.md",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/changed_literal_register.md",
+    "research-instruments/paper01_stage_minus1/holdout_author_materials/coverage_and_rejection_contract.md",
+    "research-instruments/paper01_stage_minus1/holdout_author_materials/materials_manifest.json",
+    "research-instruments/paper01_stage_minus1/holdout_author_materials/protocol_extracts.md",
+    "research-instruments/paper01_stage_minus1/paper01_static/__init__.py",
+    "research-instruments/paper01_stage_minus1/paper01_static/__main__.py",
+    "research-instruments/paper01_stage_minus1/paper01_static/acceptance.py",
+    "research-instruments/paper01_stage_minus1/paper01_static/conformance.py",
+    "research-instruments/paper01_stage_minus1/paper01_static/contracts.py",
+    "research-instruments/paper01_stage_minus1/paper01_static/coverage_contract.json",
+    "research-instruments/paper01_stage_minus1/paper01_static/evaluate.py",
+    "research-instruments/paper01_stage_minus1/paper01_static/metrics.py",
+    "research-instruments/paper01_stage_minus1/paper01_static/observers.py",
+    "research-instruments/paper01_stage_minus1/paper01_static/public.py",
+    "research-instruments/paper01_stage_minus1/paper01_static/rejection.py",
+    "research-instruments/paper01_stage_minus1/paper01_static/rejection_change_register.json",
+    "research-instruments/paper01_stage_minus1/paper01_static/rejection_contract.json",
+    "research-instruments/paper01_stage_minus1/paper01_static/truth.py",
+    "research-instruments/paper01_stage_minus1/tests/__init__.py",
+    "research-instruments/paper01_stage_minus1/tests/test_contracts.py",
+    "research-instruments/paper01_stage_minus1/tests/test_instrument.py",
+    "research-instruments/paper01_stage_minus1/tests/test_o17.py",
+    "research-instruments/paper01_stage_minus1/tests/test_o18.py"
+  ],
+  "diagnostic_environment": {
+    "platform": "Linux-7.2.5-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "kernel_release": "7.2.5-200.fc44.x86_64"
+  },
+  "worker_sys_path": [
+    "stdlib",
+    "stdlib/lib-dynload",
+    "research-instruments/paper01_stage_minus1"
+  ]
+}

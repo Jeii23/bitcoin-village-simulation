@@ -1,0 +1,1373 @@
+{
+  "status": "O18 slice 2R3 draft for review",
+  "changes": [
+    {
+      "old_stage": "json_input",
+      "old_code": "DUPLICATE_KEY",
+      "new_class": "normative",
+      "new_stage": "json_input",
+      "new_code": "DUPLICATE_KEY",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "json_input",
+      "old_code": "JSON_SYNTAX",
+      "new_class": "normative",
+      "new_stage": "json_input",
+      "new_code": "JSON_SYNTAX",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "json_input",
+      "old_code": "JSON_TEXT",
+      "new_class": "internal",
+      "new_stage": "json_input",
+      "new_code": "JSON_TEXT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "json_input",
+      "old_code": "NONFINITE",
+      "new_class": "normative",
+      "new_stage": "json_input",
+      "new_code": "NONFINITE",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "json_input",
+      "old_code": "UNICODE_SCALAR",
+      "new_class": "normative",
+      "new_stage": "json_input",
+      "new_code": "UNICODE_SCALAR",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "json_input",
+      "old_code": "UTF8",
+      "new_class": "normative",
+      "new_stage": "json_input",
+      "new_code": "UTF8",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "ARRAY",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "ARRAY",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "CASE_ID_DIFFERS_FROM_FILE_STEM",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "CASE_ID_DIFFERS_FROM_FILE_STEM",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "CASE_OBJECT",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "OBJECT",
+      "reason": "Removed an unreachable or unused construction; the preceding exact grammar owns this failure."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "EDGE_TRIPLE",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "EDGE_TRIPLE",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "ELIGIBLE_ACTOR",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "ELIGIBLE_ACTOR",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "EXACT_TYPE",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "EXACT_TYPE",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "FRESHNESS_STATUS",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "FRESHNESS_STATUS",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "INTEGER_RANGE",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "INTEGER_RANGE",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "INVALID_CASE_ID",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "EXACT_TYPE",
+      "reason": "Removed an unreachable or unused construction; the preceding exact grammar owns this failure."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "INVALID_DUPLICATE_CASE_ID",
+      "new_class": "internal",
+      "new_stage": "case_contract",
+      "new_code": "INVALID_DUPLICATE_CASE_ID",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "INVALID_METRIC_COHORT",
+      "new_class": "internal",
+      "new_stage": "case_contract",
+      "new_code": "INVALID_METRIC_COHORT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "INVALID_PARTITION",
+      "new_class": "internal",
+      "new_stage": "case_contract",
+      "new_code": "INVALID_PARTITION",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "INVALID_SCHEMA_VERSION",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "INVALID_SCHEMA_VERSION",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "NULL_REASON",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "NULL_REASON",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "OBJECT",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "OBJECT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "OUTPUT_FRESHNESS_LENGTH",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "OUTPUT_FRESHNESS_LENGTH",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "PAIR_SHAPE",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "PAIR_SHAPE",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "PARTITION_DISJOINT",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "PARTITION_DISJOINT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "RATIONAL",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "RATIONAL",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "REQUIRED_KEYS",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "REQUIRED_KEYS",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "STATUS_MUST_BE_DEVELOPMENT_HOLDOUT_EVALUATION_DISABLED",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "CASE_STATUS",
+      "reason": "Curated stable name."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "UNIQUE_ARRAY",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "UNIQUE_ARRAY",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "case_contract",
+      "old_code": "UNKNOWN_KEYS",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "UNKNOWN_KEYS",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "ADDRESS_SCRIPT_INCONSISTENCY",
+      "new_class": "normative",
+      "new_stage": "public_history",
+      "new_code": "ADDRESS_SCRIPT_INCONSISTENCY",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "ARRAY",
+      "new_class": "normative",
+      "new_stage": "public_history",
+      "new_code": "ARRAY",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "CHAIN_ORDER_OR_DUPLICATE_TRANSACTION",
+      "new_class": "normative",
+      "new_stage": "public_history",
+      "new_code": "CHAIN_ORDER_OR_DUPLICATE_TRANSACTION",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "DUPLICATE_BLOCK_HEIGHT",
+      "new_class": "normative",
+      "new_stage": "public_history",
+      "new_code": "BLOCKS_ASCENDING",
+      "reason": "Removed an unreachable or unused construction; the preceding exact grammar owns this failure."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "EXACT_TYPE",
+      "new_class": "normative",
+      "new_stage": "public_history",
+      "new_code": "EXACT_TYPE",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "EXPECTED_BLOCK_LIST_NOT_A_FIXTURE_TRUTH_OBJECT",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "ENTRY_ENVELOPE",
+      "reason": "Removed an unreachable or unused construction; the preceding exact grammar owns this failure."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "INPUT_NOT_STRICTLY_PRIOR_OR_ALREADY_SPENT",
+      "new_class": "normative",
+      "new_stage": "public_history",
+      "new_code": "INPUT_NOT_STRICTLY_PRIOR_OR_ALREADY_SPENT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "INTEGER_RANGE",
+      "new_class": "normative",
+      "new_stage": "public_history",
+      "new_code": "INTEGER_RANGE",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "INVALID_CHAIN_SLOT",
+      "new_class": "internal",
+      "new_stage": "public_history",
+      "new_code": "INVALID_CHAIN_SLOT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "INVALID_COINBASE_INPUT_STRUCTURE",
+      "new_class": "normative",
+      "new_stage": "public_history",
+      "new_code": "INVALID_COINBASE_INPUT_STRUCTURE",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "INVALID_INPUT",
+      "new_class": "internal",
+      "new_stage": "public_history",
+      "new_code": "INVALID_INPUT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "INVALID_LOGICAL_IDENTIFIER",
+      "new_class": "normative",
+      "new_stage": "public_history",
+      "new_code": "INVALID_LOGICAL_IDENTIFIER",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "INVALID_ORDERED_VOUT",
+      "new_class": "normative",
+      "new_stage": "public_history",
+      "new_code": "INVALID_ORDERED_VOUT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "INVALID_OUTPUT_VALUE",
+      "new_class": "internal",
+      "new_stage": "public_history",
+      "new_code": "INVALID_OUTPUT_VALUE",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "INVALID_PUBLIC_TRANSACTION_STRUCTURE",
+      "new_class": "internal",
+      "new_stage": "public_history",
+      "new_code": "INVALID_PUBLIC_TRANSACTION_STRUCTURE",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "INVALID_PUBLIC_TRANSACTION_TYPE",
+      "new_class": "internal",
+      "new_stage": "public_history",
+      "new_code": "INVALID_PUBLIC_TRANSACTION_TYPE",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "INVALID_TRANSACTION_SEQUENCE",
+      "new_class": "internal",
+      "new_stage": "public_history",
+      "new_code": "INVALID_TRANSACTION_SEQUENCE",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "NONPOSITIVE_ILLUSTRATIVE_FEE",
+      "new_class": "normative",
+      "new_stage": "public_history",
+      "new_code": "NONPOSITIVE_ILLUSTRATIVE_FEE",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "OBJECT",
+      "new_class": "normative",
+      "new_stage": "public_history",
+      "new_code": "OBJECT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "OBSERVER_REQUIRES_PUBLICEXPORT_RAW_FIXTURE_TRUTH_INPUT_REFUSED",
+      "new_class": "internal",
+      "new_stage": "public_history",
+      "new_code": "OBSERVER_REQUIRES_PUBLICEXPORT_RAW_FIXTURE_TRUTH_INPUT_REFUSED",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "ORACLE_REQUIRES_SEPARATE_TRUTH_VALIDATED_OWN_OUTPUT_EXPORT",
+      "new_class": "internal",
+      "new_stage": "public_history",
+      "new_code": "ORACLE_REQUIRES_SEPARATE_TRUTH_VALIDATED_OWN_OUTPUT_EXPORT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "PUBLIC_FIELDS",
+      "new_class": "internal",
+      "new_stage": "public_history",
+      "new_code": "PUBLIC_FIELDS",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "PUBLIC_OBSERVERS_REFUSE_ORACLE_INPUT",
+      "new_class": "internal",
+      "new_stage": "public_history",
+      "new_code": "PUBLIC_OBSERVERS_REFUSE_ORACLE_INPUT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "PUBLIC_SEQUENCES",
+      "new_class": "internal",
+      "new_stage": "public_history",
+      "new_code": "PUBLIC_SEQUENCES",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "REQUIRED_KEYS",
+      "new_class": "normative",
+      "new_stage": "public_history",
+      "new_code": "REQUIRED_KEYS",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "SCRIPT_ADDRESS_INCONSISTENCY",
+      "new_class": "normative",
+      "new_stage": "public_history",
+      "new_code": "SCRIPT_ADDRESS_INCONSISTENCY",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "TRANSACTIONS_MUST_BE_IMMUTABLE",
+      "new_class": "internal",
+      "new_stage": "public_history",
+      "new_code": "TRANSACTIONS_MUST_BE_IMMUTABLE",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "UNIQUE_ARRAY",
+      "new_class": "normative",
+      "new_stage": "public_history",
+      "new_code": "EXACT_TYPE",
+      "reason": "Removed an unreachable or unused construction; the preceding exact grammar owns this failure."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "UNKNOWN_CHECKPOINT",
+      "new_class": "internal",
+      "new_stage": "public_history",
+      "new_code": "UNKNOWN_CHECKPOINT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "UNKNOWN_KEYS",
+      "new_class": "normative",
+      "new_stage": "public_history",
+      "new_code": "UNKNOWN_KEYS",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "UNKNOWN_OBSERVER",
+      "new_class": "internal",
+      "new_stage": "public_history",
+      "new_code": "UNKNOWN_OBSERVER",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "ARRAY",
+      "new_class": "normative",
+      "new_stage": "truth_ownership",
+      "new_code": "ARRAY",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "EXACT_TYPE",
+      "new_class": "normative",
+      "new_stage": "truth_ownership",
+      "new_code": "EXACT_TYPE",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "INTEGER_RANGE",
+      "new_class": "normative",
+      "new_stage": "truth_ownership",
+      "new_code": "EXACT_TYPE",
+      "reason": "Removed an unreachable or unused construction; the preceding exact grammar owns this failure."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "INVALID_ADDRESS_PURPOSES",
+      "new_class": "normative",
+      "new_stage": "truth_ownership",
+      "new_code": "INVALID_ADDRESS_PURPOSES",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "INVALID_ADDRESS_TRUTH_FIELDS",
+      "new_class": "normative",
+      "new_stage": "truth_ownership",
+      "new_code": "UNKNOWN_KEYS",
+      "reason": "Removed an unreachable or unused construction; the preceding exact grammar owns this failure."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "INVALID_COHORT_KIND",
+      "new_class": "normative",
+      "new_stage": "truth_ownership",
+      "new_code": "INVALID_COHORT_KIND",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "INVALID_OUTPUT_TRUTH_FIELDS_ADDRESS",
+      "new_class": "normative",
+      "new_stage": "truth_ownership",
+      "new_code": "INVALID_OUTPUT_TRUTH_FIELDS_ADDRESS",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "INVALID_OWNER_CLASS",
+      "new_class": "normative",
+      "new_stage": "truth_ownership",
+      "new_code": "INVALID_OWNER_CLASS",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "INVALID_OWNER_IDENTIFIER",
+      "new_class": "normative",
+      "new_stage": "truth_ownership",
+      "new_code": "INVALID_OWNER_IDENTIFIER",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "INVALID_PAYER_FIELDS",
+      "new_class": "normative",
+      "new_stage": "truth_ownership",
+      "new_code": "UNKNOWN_KEYS",
+      "reason": "Removed an unreachable or unused construction; the preceding exact grammar owns this failure."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "INVALID_PRECOMMITTED_FLAG",
+      "new_class": "normative",
+      "new_stage": "truth_ownership",
+      "new_code": "EXACT_TYPE",
+      "reason": "Removed an unreachable or unused construction; the preceding exact grammar owns this failure."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "INVALID_TRUTH_FIELDS",
+      "new_class": "normative",
+      "new_stage": "truth_ownership",
+      "new_code": "UNKNOWN_KEYS",
+      "reason": "Removed an unreachable or unused construction; the preceding exact grammar owns this failure."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "METRICS_REQUIRE_INDEPENDENTLY_VALIDATED_TRUTH",
+      "new_class": "internal",
+      "new_stage": "truth_ownership",
+      "new_code": "METRICS_REQUIRE_INDEPENDENTLY_VALIDATED_TRUTH",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "MISSING_ADDRESS_OWNER_CLASS",
+      "new_class": "normative",
+      "new_stage": "truth_ownership",
+      "new_code": "MISSING_ADDRESS_OWNER_CLASS",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "MISSING_EXTRA_OUTPUT_TRUTH",
+      "new_class": "normative",
+      "new_stage": "truth_ownership",
+      "new_code": "MISSING_EXTRA_OUTPUT_TRUTH",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "MISSING_EXTRA_TRANSACTION_PAYER",
+      "new_class": "normative",
+      "new_stage": "truth_ownership",
+      "new_code": "MISSING_EXTRA_TRANSACTION_PAYER",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "MISSING_INVALID_PAYER",
+      "new_class": "normative",
+      "new_stage": "truth_ownership",
+      "new_code": "MISSING_INVALID_PAYER",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "MISSING_MISMATCHED_VALIDATED_TRUTH",
+      "new_class": "internal",
+      "new_stage": "truth_ownership",
+      "new_code": "MISSING_MISMATCHED_VALIDATED_TRUTH",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "OBJECT",
+      "new_class": "normative",
+      "new_stage": "truth_ownership",
+      "new_code": "OBJECT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "OUTPUT_OWNER_PURPOSE_INCONSISTENT_WITH_ADDRESS",
+      "new_class": "normative",
+      "new_stage": "truth_ownership",
+      "new_code": "OUTPUT_OWNER_PURPOSE_INCONSISTENT_WITH_ADDRESS",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "OWN_OUTPUTS_REQUIRE_TRUTH_VALIDATION",
+      "new_class": "internal",
+      "new_stage": "truth_ownership",
+      "new_code": "OWN_OUTPUTS_REQUIRE_TRUTH_VALIDATION",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "PAYER_INPUT_OWNERSHIP_INCONSISTENCY",
+      "new_class": "normative",
+      "new_stage": "truth_ownership",
+      "new_code": "PAYER_INPUT_OWNERSHIP_INCONSISTENCY",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "REQUIRED_KEYS",
+      "new_class": "normative",
+      "new_stage": "truth_ownership",
+      "new_code": "REQUIRED_KEYS",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "UNIQUE_ARRAY",
+      "new_class": "normative",
+      "new_stage": "truth_ownership",
+      "new_code": "UNIQUE_ARRAY",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "truth_ownership",
+      "old_code": "UNKNOWN_KEYS",
+      "new_class": "normative",
+      "new_stage": "truth_ownership",
+      "new_code": "UNKNOWN_KEYS",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "cohort_structure",
+      "old_code": "ARRAY",
+      "new_class": "normative",
+      "new_stage": "cohort_structure",
+      "new_code": "ARRAY",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "cohort_structure",
+      "old_code": "COHORT_ADDRESS_OWNERSHIP_CONFLICT",
+      "new_class": "normative",
+      "new_stage": "cohort_structure",
+      "new_code": "COHORT_ADDRESS_OWNERSHIP_CONFLICT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "cohort_structure",
+      "old_code": "DUPLICATE_EMPTY_COHORT",
+      "new_class": "normative",
+      "new_stage": "cohort_structure",
+      "new_code": "COHORT_DISJOINT",
+      "reason": "Removed an unreachable or unused construction; the preceding exact grammar owns this failure."
+    },
+    {
+      "old_stage": "cohort_structure",
+      "old_code": "ENROLLMENT_IS_NOT_FIRST_OUTPUT_SLOT",
+      "new_class": "normative",
+      "new_stage": "cohort_structure",
+      "new_code": "ENROLLMENT_IS_NOT_FIRST_OUTPUT_SLOT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "cohort_structure",
+      "old_code": "EXACT_TYPE",
+      "new_class": "normative",
+      "new_stage": "cohort_structure",
+      "new_code": "EXACT_TYPE",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "cohort_structure",
+      "old_code": "INCORRECT_CONCEPTUAL_FUTURE_ADDRESSES",
+      "new_class": "normative",
+      "new_stage": "cohort_structure",
+      "new_code": "INCORRECT_CONCEPTUAL_FUTURE_ADDRESSES",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "cohort_structure",
+      "old_code": "INTEGER_RANGE",
+      "new_class": "normative",
+      "new_stage": "cohort_structure",
+      "new_code": "INTEGER_RANGE",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "cohort_structure",
+      "old_code": "INVALID_ACTOR_COHORT",
+      "new_class": "normative",
+      "new_stage": "cohort_structure",
+      "new_code": "INVALID_ACTOR_COHORT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "cohort_structure",
+      "old_code": "INVALID_BASELINE_CHECKPOINT",
+      "new_class": "normative",
+      "new_stage": "cohort_structure",
+      "new_code": "INVALID_BASELINE_CHECKPOINT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "cohort_structure",
+      "old_code": "INVALID_UNREACHABLE_ENROLLMENT",
+      "new_class": "normative",
+      "new_stage": "cohort_structure",
+      "new_code": "INVALID_UNREACHABLE_ENROLLMENT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "cohort_structure",
+      "old_code": "MISSING_EXTRA_ENROLLMENT_SLOT",
+      "new_class": "normative",
+      "new_stage": "cohort_structure",
+      "new_code": "MISSING_EXTRA_ENROLLMENT_SLOT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "cohort_structure",
+      "old_code": "OBJECT",
+      "new_class": "normative",
+      "new_stage": "cohort_structure",
+      "new_code": "OBJECT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "cohort_structure",
+      "old_code": "PROTOCOL_ENROLLMENT_REQUIRES_COMPLETE_ENROLLMENT_MANIFEST",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "REQUIRED_KEYS",
+      "reason": "Removed an unreachable or unused construction; the preceding exact grammar owns this failure."
+    },
+    {
+      "old_stage": "cohort_structure",
+      "old_code": "REQUIRED_KEYS",
+      "new_class": "normative",
+      "new_stage": "cohort_structure",
+      "new_code": "REQUIRED_KEYS",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "cohort_structure",
+      "old_code": "UNIQUE_ARRAY",
+      "new_class": "normative",
+      "new_stage": "cohort_structure",
+      "new_code": "UNIQUE_ARRAY",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "cohort_structure",
+      "old_code": "UNKNOWN_KEYS",
+      "new_class": "normative",
+      "new_stage": "cohort_structure",
+      "new_code": "UNKNOWN_KEYS",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "cohort_structure",
+      "old_code": "UNREGISTERED_OR_EXTRA_ADDRESS_TRUTH",
+      "new_class": "normative",
+      "new_stage": "cohort_structure",
+      "new_code": "UNREGISTERED_OR_EXTRA_ADDRESS_TRUTH",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "ARRAY",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "ARRAY",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "BASELINE_BEFORE_END",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "BASELINE_BEFORE_END",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "BOOTSTRAP_ADDRESS_AFTER_T0",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "BOOTSTRAP_ADDRESS_AFTER_T0",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "BOOTSTRAP_BY_ENROLLMENT_CUTOFF",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "BOOTSTRAP_BY_ENROLLMENT_CUTOFF",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "CERTIFICATION_KIND",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "CERTIFICATION_KIND",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "CERTIFICATION_TRUTH_BINDING",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "CERTIFICATION_TRUTH_BINDING",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "ENROLLMENT_ENDPOINT",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "ENROLLMENT_ENDPOINT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "ENROLLMENT_MANIFEST_ACTOR_MISMATCH",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "ENROLLMENT_MANIFEST_ACTOR_MISMATCH",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "ENROLLMENT_REQUIRES_T_E_T",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "ENROLLMENT_REQUIRES_T_E_T",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "EXACT_TYPE",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "EXACT_TYPE",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "HISTORY_EXTENDS_BEYOND_T",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "HISTORY_EXTENDS_BEYOND_T",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "INTEGER_RANGE",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "INTEGER_RANGE",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "INVALID_DECLARED_RECEIPT_SOURCE_OUTPOINT",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "INVALID_DECLARED_RECEIPT_SOURCE_OUTPOINT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "INVALID_ENROLLMENT_MANIFEST_MEMBERSHIP",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "OBJECT",
+      "reason": "Removed an unreachable or unused construction; the preceding exact grammar owns this failure."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "INVALID_PRELISTED_BOOTSTRAP_ADDRESSES",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "ARRAY",
+      "reason": "Removed an unreachable or unused construction; the preceding exact grammar owns this failure."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "INVALID_RECEIPT_MANIFEST_RECORD",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "UNKNOWN_KEYS",
+      "reason": "Removed an unreachable or unused construction; the preceding exact grammar owns this failure."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "MANIFEST_ACTOR_ADDRESS_OWNERSHIP_MISMATCH",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "MANIFEST_MEMBERSHIP",
+      "reason": "Removed an unreachable or unused construction; the preceding exact grammar owns this failure."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "MANIFEST_ENROLLMENT_PURPOSE_MISMATCH",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "MANIFEST_ENROLLMENT_PURPOSE_MISMATCH",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "OBJECT",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "OBJECT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "PROTOCOL_COHORT_INCLUDES_CHANGE_INVOICE_PAYMENT_OR_NON_ENROLLMENT_PURPOSE",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "ENROLLMENT_PURPOSE",
+      "reason": "Curated stable name."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "PROTOCOL_ENROLLMENT_CANNOT_BE_UNREACHABLE",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "PROTOCOL_ENROLLMENT_CANNOT_BE_UNREACHABLE",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "RECEIPT_AFTER_T_E",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "RECEIPT_AFTER_T_E",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "RECEIPT_DOES_NOT_OCCUR_AT_SCHEDULED_FIRST_APPEARANCE_SLOT",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "RECEIPT_FIRST_SLOT",
+      "reason": "Curated stable name."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "RECEIPT_INPUT_DIFFERS_FROM_DEDICATED_SOURCE_OUTPOINT",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "RECEIPT_INPUT_DIFFERS_FROM_DEDICATED_SOURCE_OUTPOINT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "RECEIPT_MUST_BE_COMMITTED_IN_ADVANCE_AND_UNCONDITIONAL",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "RECEIPT_COMMITMENT",
+      "reason": "Curated stable name."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "RECEIPT_MUST_PAY_EXACTLY_ONE_FRESH_COHORT_OUTPUT_WITH_NO_CHANGE",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "RECEIPT_SINGLE_DESTINATION",
+      "reason": "Curated stable name."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "RECEIPT_MUST_SPEND_EXACTLY_ONE_INPUT",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "RECEIPT_MUST_SPEND_EXACTLY_ONE_INPUT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "RECEIPT_PRECOMMITTED_FLAG_CONTRADICTS_MANIFEST",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "RECEIPT_PRECOMMITTED_FLAG_CONTRADICTS_MANIFEST",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "RECEIPT_SOURCE_OUTPOINT_CREATED_AFTER_T0",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "RECEIPT_SOURCE_OUTPOINT_CREATED_AFTER_T0",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "RECEIPT_SOURCE_PRINCIPAL_MUST_HAVE_CLASS_SOURCE",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "RECEIPT_SOURCE_PRINCIPAL_MUST_HAVE_CLASS_SOURCE",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "REQUIRED_KEYS",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "REQUIRED_KEYS",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "REUSED_ENROLLMENT_RECEIPT_ADDRESS",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "REUSED_ENROLLMENT_RECEIPT_ADDRESS",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "REUSED_RECEIPT_ADDRESS_IN_CONFIRMED_HISTORY",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "REUSED_RECEIPT_ADDRESS_IN_CONFIRMED_HISTORY",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "REUSED_RECEIPT_SOURCE_ADDRESS_OUTPOINT",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "REUSED_RECEIPT_SOURCE_ADDRESS_OUTPOINT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "UNIQUE_ARRAY",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "UNIQUE_ARRAY",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "protocol_enrollment",
+      "old_code": "UNKNOWN_KEYS",
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "UNKNOWN_KEYS",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "reporting",
+      "old_code": "ALTERNATE_DECLARATION",
+      "new_class": "normative",
+      "new_stage": "reporting",
+      "new_code": "ALTERNATE_DECLARATION",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "reporting",
+      "old_code": "ARRAY",
+      "new_class": "normative",
+      "new_stage": "reporting",
+      "new_code": "EXACT_TYPE",
+      "reason": "Removed an unreachable or unused construction; the preceding exact grammar owns this failure."
+    },
+    {
+      "old_stage": "reporting",
+      "old_code": "B3_DECLARATION",
+      "new_class": "normative",
+      "new_stage": "reporting",
+      "new_code": "B3_DECLARATION",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "reporting",
+      "old_code": "CHECKPOINT_LABEL_SUFFIX",
+      "new_class": "normative",
+      "new_stage": "reporting",
+      "new_code": "CHECKPOINT_LABEL_SUFFIX",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "reporting",
+      "old_code": "EXACT_TYPE",
+      "new_class": "normative",
+      "new_stage": "reporting",
+      "new_code": "EXACT_TYPE",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "reporting",
+      "old_code": "INTEGER_RANGE",
+      "new_class": "normative",
+      "new_stage": "reporting",
+      "new_code": "EXACT_TYPE",
+      "reason": "Removed an unreachable or unused construction; the preceding exact grammar owns this failure."
+    },
+    {
+      "old_stage": "reporting",
+      "old_code": "OBJECT",
+      "new_class": "normative",
+      "new_stage": "reporting",
+      "new_code": "OBJECT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "reporting",
+      "old_code": "REPORTING_B3_REASON_INCONSISTENT_WITH_EXPECTATIONS",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "FIELD_NULLABILITY",
+      "reason": "Removed an unreachable or unused construction; the preceding exact grammar owns this failure."
+    },
+    {
+      "old_stage": "reporting",
+      "old_code": "REPORTING_FULL_HISTORY_B3_REASON_INCONSISTENT",
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "FIELD_NULLABILITY",
+      "reason": "Removed an unreachable or unused construction; the preceding exact grammar owns this failure."
+    },
+    {
+      "old_stage": "reporting",
+      "old_code": "REPORTING_NAMED_CHECKPOINTS_INCONSISTENT_WITH_EXPECTATIONS",
+      "new_class": "normative",
+      "new_stage": "reporting",
+      "new_code": "CHECKPOINT_TARGET_DECLARATION",
+      "reason": "Curated stable name."
+    },
+    {
+      "old_stage": "reporting",
+      "old_code": "REPORT_CHECKPOINT",
+      "new_class": "normative",
+      "new_stage": "reporting",
+      "new_code": "REPORT_CHECKPOINT",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "reporting",
+      "old_code": "REPORT_LABEL_COLLISION",
+      "new_class": "normative",
+      "new_stage": "reporting",
+      "new_code": "REPORT_LABEL_COLLISION",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "reporting",
+      "old_code": "REQUIRED_KEYS",
+      "new_class": "normative",
+      "new_stage": "reporting",
+      "new_code": "REQUIRED_KEYS",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "reporting",
+      "old_code": "UNIQUE_ARRAY",
+      "new_class": "normative",
+      "new_stage": "reporting",
+      "new_code": "EXACT_TYPE",
+      "reason": "Removed an unreachable or unused construction; the preceding exact grammar owns this failure."
+    },
+    {
+      "old_stage": "reporting",
+      "old_code": "UNKNOWN_KEYS",
+      "new_class": "normative",
+      "new_stage": "reporting",
+      "new_code": "UNKNOWN_KEYS",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "public_history",
+      "old_code": "BLOCKS_ASCENDING",
+      "new_class": "normative",
+      "new_stage": "public_history",
+      "new_code": "BLOCKS_ASCENDING",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": "cohort_structure",
+      "old_code": "ARITHMETIC_MANIFEST",
+      "new_class": "normative",
+      "new_stage": "cohort_structure",
+      "new_code": "ARITHMETIC_MANIFEST",
+      "reason": "Identity retained; API class, reachability and payload location now explicit."
+    },
+    {
+      "old_stage": null,
+      "old_code": null,
+      "new_class": "normative",
+      "new_stage": "json_input",
+      "new_code": "INPUT_SIZE",
+      "reason": "Previously omitted construction or new bounded-input/envelope/nullability invariant."
+    },
+    {
+      "old_stage": null,
+      "old_code": null,
+      "new_class": "normative",
+      "new_stage": "json_input",
+      "new_code": "INTEGER_DIGITS",
+      "reason": "Previously omitted construction or new bounded-input/envelope/nullability invariant."
+    },
+    {
+      "old_stage": null,
+      "old_code": null,
+      "new_class": "normative",
+      "new_stage": "json_input",
+      "new_code": "NESTING_DEPTH",
+      "reason": "Previously omitted construction or new bounded-input/envelope/nullability invariant."
+    },
+    {
+      "old_stage": null,
+      "old_code": null,
+      "new_class": "internal",
+      "new_stage": "case_contract",
+      "new_code": "ACTOR_COHORT_EMPTY",
+      "reason": "Previously omitted construction or new bounded-input/envelope/nullability invariant."
+    },
+    {
+      "old_stage": null,
+      "old_code": null,
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "COHORT_DISJOINT",
+      "reason": "Previously omitted construction or new bounded-input/envelope/nullability invariant."
+    },
+    {
+      "old_stage": null,
+      "old_code": null,
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "EMPTY_TARGET",
+      "reason": "Previously omitted construction or new bounded-input/envelope/nullability invariant."
+    },
+    {
+      "old_stage": null,
+      "old_code": null,
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "ENTRY_ENVELOPE",
+      "reason": "Previously omitted construction or new bounded-input/envelope/nullability invariant."
+    },
+    {
+      "old_stage": null,
+      "old_code": null,
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "FIELD_NULLABILITY",
+      "reason": "Previously omitted construction or new bounded-input/envelope/nullability invariant."
+    },
+    {
+      "old_stage": null,
+      "old_code": null,
+      "new_class": "normative",
+      "new_stage": "case_contract",
+      "new_code": "RATIONAL_DIGITS",
+      "reason": "Previously omitted construction or new bounded-input/envelope/nullability invariant."
+    },
+    {
+      "old_stage": null,
+      "old_code": null,
+      "new_class": "normative",
+      "new_stage": "cohort_structure",
+      "new_code": "ACTOR_COHORT_EMPTY",
+      "reason": "Previously omitted construction or new bounded-input/envelope/nullability invariant."
+    },
+    {
+      "old_stage": null,
+      "old_code": null,
+      "new_class": "normative",
+      "new_stage": "cohort_structure",
+      "new_code": "COHORT_DISJOINT",
+      "reason": "Previously omitted construction or new bounded-input/envelope/nullability invariant."
+    },
+    {
+      "old_stage": null,
+      "old_code": null,
+      "new_class": "normative",
+      "new_stage": "cohort_structure",
+      "new_code": "UNREACHABLE_SLOT",
+      "reason": "Previously omitted construction or new bounded-input/envelope/nullability invariant."
+    },
+    {
+      "old_stage": null,
+      "old_code": null,
+      "new_class": "internal",
+      "new_stage": "protocol_enrollment",
+      "new_code": "ACTOR_COHORT_EMPTY",
+      "reason": "Previously omitted construction or new bounded-input/envelope/nullability invariant."
+    },
+    {
+      "old_stage": null,
+      "old_code": null,
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "COHORT_DISJOINT",
+      "reason": "Previously omitted construction or new bounded-input/envelope/nullability invariant."
+    },
+    {
+      "old_stage": null,
+      "old_code": null,
+      "new_class": "normative",
+      "new_stage": "protocol_enrollment",
+      "new_code": "MANIFEST_MEMBERSHIP",
+      "reason": "Previously omitted construction or new bounded-input/envelope/nullability invariant."
+    },
+    {
+      "old_stage": null,
+      "old_code": null,
+      "new_class": "internal",
+      "new_stage": "protocol_enrollment",
+      "new_code": "UNREACHABLE_SLOT",
+      "reason": "Previously omitted construction or new bounded-input/envelope/nullability invariant."
+    }
+  ]
+}

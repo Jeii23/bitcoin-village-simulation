@@ -76,7 +76,7 @@ class Regressions(unittest.TestCase):
         try:
             with self.assertRaises(Paper01Rejection) as caught:callable_()
         finally:sys.setprofile(old)
-        self.assertEqual((caught.exception.stage,caught.exception.code),(stage,code));self.assertTrue(caught.exception.location);self.assertEqual(calls,[])
+        self.assertEqual((caught.exception.stage,caught.exception.code),(stage,code));self.assertIsInstance(caught.exception.location,str);self.assertEqual(calls,[])
 
     def test_bootstrap_after_cutoff(self):
         i=remove_expectations(load(25));m=i['cohort']['enrollment_manifest'];m['t_E']={'after_transaction':'cb','height':0}
@@ -145,7 +145,7 @@ class Regressions(unittest.TestCase):
                     (lambda x:x['cohort']['actors'].update(actor='bad'),'cohort_structure','ARRAY'),
                     (lambda x:next(iter(x['cohort']['enrollment_slots'].values())).update(vout=True),'cohort_structure','EXACT_TYPE'),
                     (lambda x:x['reporting']['named_checkpoints'].update(metrics=x['cohort']['baseline_after_transaction']),'reporting','REPORT_LABEL_COLLISION'),
-                    (lambda x:x['cohort']['enrollment_manifest']['receipts'][0].update(unconditional=False),'protocol_enrollment','RECEIPT_MUST_BE_COMMITTED_IN_ADVANCE_AND_UNCONDITIONAL')]:
+                    (lambda x:x['cohort']['enrollment_manifest']['receipts'][0].update(unconditional=False),'protocol_enrollment','RECEIPT_COMMITMENT')]:
                     bad=deepcopy(i);mutation(bad);self.assert_rejected(lambda:compute(**bad),stage,code)
                 if len(i['blocks'])>1:
                     i['blocks'].reverse();self.assert_rejected(lambda:compute(**i),'public_history','BLOCKS_ASCENDING')
@@ -201,16 +201,18 @@ class SyntheticPanels(unittest.TestCase):
                 for t in b['transactions']:t.pop('expectation')
             target={'expectations':c['expectations'],'annotations':{t['id']:t['expectation'] for b in c['blocks'] for t in b['transactions']}}
             if mismatch:target['expectations']['metrics']['H_std']['TP']=999
-            kind='valid';targetname='golden.json'
+            kind='focused';targetname='golden.json'
         for name,data in [('payload.json',payload),(targetname,target)]: (p/name).write_text(canonical_json(data))
-        row={'case_id':'synthetic','kind':kind,'payload':'payload.json','oracle' if invalid else 'golden':targetname}
-        inv={'schema_version':'paper01_sealed_panel_v1','files':{name:acceptance.sha((p/name).read_bytes()) for name in ('payload.json',targetname)},'cases':[row],'provenance':'synthetic unittest panel; never acceptance holdout','blindness':True}
+        row={'case_id':'synthetic','kind':kind,'family':'invalid_03' if invalid else 'CIOH','payload':'payload.json','oracle' if invalid else 'golden':targetname}
+        if not invalid:row['mandatory_targets']=acceptance.coverage_contract()['focused']['CIOH']['mandatory_targets']
+        inv={'schema_version':'paper01_sealed_panel_v2','files':{name:acceptance.sha((p/name).read_bytes()) for name in ('payload.json',targetname)},'cases':[row],'provenance':'synthetic unittest panel; never acceptance holdout','blindness':True}
         (p/'inventory.json').write_text(canonical_json(inv));(p/'inventory.json.sha256').write_text(acceptance.sha((p/'inventory.json').read_bytes())+'\n')
         return row
 
     def synthetic_run(self,**kwargs):
         with tempfile.TemporaryDirectory(dir='/tmp') as tmp:
-            p=Path(tmp);row=self.panel(p,**kwargs);acceptance.verify_panel(p)
+            p=Path(tmp);row=self.panel(p,**kwargs)
+            with patch.object(acceptance,'validate_allocation'):acceptance.verify_panel(p)
             return acceptance.subprocess_case(p,row,2,command=[sys.executable,'-B','-s','-c',SYNTHETIC_WORKER])
 
     def test_valid_pass(self):self.assertEqual(self.synthetic_run()['outcome'],'pass')
@@ -248,13 +250,11 @@ class SyntheticPanels(unittest.TestCase):
     def test_frozen_hash_gate_with_synthetic_record(self):
         from types import SimpleNamespace
         repo=acceptance.REPOSITORY;prefix=acceptance.INSTRUMENT
-        names={p.relative_to(repo).as_posix() for p in (repo/prefix/'paper01_static').glob('*.py')}
-        names|={p.relative_to(repo).as_posix() for p in (repo/prefix/'fixtures/observer_cases').glob('*.json')}
-        names|={prefix+'/paper01_static/rejection_contract.json',prefix+'/fixtures/observer_cases/SCHEMA.md'}
-        names|={prefix+'/holdout_author_materials/'+n for n in ('protocol_extracts.md','coverage_and_rejection_contract.md','materials_manifest.json')}
+        candidate=json.loads((repo/prefix/'FREEZE_CANDIDATE_MANIFEST.json').read_bytes())
+        names=set(candidate.get('frozen_scope',candidate['file_hashes']))
         synthetic={'status':'frozen','operator_approval':True,'utc_timestamp':'2026-10-01T00:00:00Z','freeze_identity':{'commit':'1'*40,'tree':'2'*40},
                    'interpreter':{'synthetic':True},'file_hashes':{n:acceptance.sha((repo/n).read_bytes()) for n in names},
-                   'strict_json':'utf8_duplicate_keys_nonfinite_surrogates_rejected_exact_types_rationals','case_timeout_seconds':10,'panel_counts':{'valid':30,'invalid':12}}
+                   'strict_json':'utf8_duplicate_keys_nonfinite_surrogates_rejected_exact_types_rationals','case_timeout_seconds':10,'panel_counts':{'valid':30,'invalid':12},'manifest_version':'paper01_observer_freeze_record_v3','diagnostic_environment':{'synthetic':True},'worker_sys_path':['stdlib','stdlib/lib-dynload',prefix]}
         def git(args,**kwargs):
             if args[1]=='rev-parse':return SimpleNamespace(returncode=0,stdout='2'*40+'\n')
             return SimpleNamespace(returncode=0,stdout=(repo/args[-1].split(':',1)[1]).read_bytes())
@@ -277,7 +277,7 @@ class SyntheticPanels(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir='/tmp') as tmp:
             p=Path(tmp);self.panel(p);record=p/'fake-record'
             # Mock only the freeze gate in this explicitly synthetic unit test; no actual freeze exists.
-            with patch.object(acceptance,'verify_record',return_value={'case_timeout_seconds':2,'freeze_identity':{'synthetic':True},'panel_counts':{'valid':1,'invalid':0}}),patch.object(acceptance,'subprocess_case',synthetic):
+            with patch.object(acceptance,'verify_record',return_value={'case_timeout_seconds':2,'freeze_identity':{'synthetic':True},'panel_counts':{'valid':1,'invalid':0}}),patch.object(acceptance,'subprocess_case',synthetic),patch.object(acceptance,'validate_allocation'):
                 record.write_text('synthetic record')
                 # Record is separate from sealed panel.
                 panel=p/'panel';panel.mkdir();self.panel(panel)

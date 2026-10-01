@@ -7,6 +7,9 @@ import platform
 import subprocess
 import sys
 import sysconfig
+import time
+import fnmatch
+import re
 
 from .rejection import Paper01Rejection, strict_load, strict_loads
 from .public import canonical_json
@@ -40,8 +43,9 @@ def interpreter_identity():
     return {'implementation':platform.python_implementation(), 'version':platform.python_version(),
             'executable_sha256':sha(executable.read_bytes()),
             'libpython_sha256':sha(lib.read_bytes()) if lib.is_file() else None,
-            'stdlib_py_digest':sha(canonical_json(entries).encode()),'stdlib_py_count':len(entries),
-            'platform':platform.platform(),'system':platform.system(),'release':platform.release(),
+            'stdlib_py_digest':sha(canonical_json(entries).encode()),
+            'stdlib_native_digest':sha(canonical_json([[p.name, sha(p.read_bytes())] for p in sorted((stdlib/'lib-dynload').glob('*')) if p.is_file()]).encode()),
+            'system':platform.system(),
             'machine':platform.machine()}
 
 
@@ -68,6 +72,10 @@ def verify_record(path, checkout=REPOSITORY):
     if type(record) is not dict:raise IntegrityFailure('freeze record must be an object')
     if record.get('status')!='frozen' or record.get('operator_approval') is not True or not record.get('utc_timestamp') or not record.get('freeze_identity'):
         raise PermissionError('record is a draft or lacks separately approved freeze identity')
+    candidate=strict_load(checkout/INSTRUMENT/'FREEZE_CANDIDATE_MANIFEST.json')
+    if set(record) != set(candidate['required_record_fields']):raise IntegrityFailure('freeze record field set differs from preregistered scope')
+    if set(record.get('file_hashes', {})) != set(candidate['frozen_scope']):raise IntegrityFailure('incomplete or extra frozen scope hashes')
+    if record['manifest_version']!='paper01_observer_freeze_record_v3':raise IntegrityFailure('freeze record version mismatch')
     if not sys.flags.no_user_site or not sys.dont_write_bytecode or os.environ.get('PYTHONHASHSEED')!='0':
         raise PermissionError('freeze commands require -B -s and PYTHONHASHSEED=0')
     import datetime
@@ -80,16 +88,11 @@ def verify_record(path, checkout=REPOSITORY):
     if not all(type(identity[k]) is str and len(identity[k])==40 and all(c in '0123456789abcdef' for c in identity[k]) for k in identity):raise IntegrityFailure('freeze identity hash')
     result=subprocess.run(['git','rev-parse',identity['commit']+'^{tree}'],cwd=checkout,capture_output=True,text=True)
     if result.returncode or result.stdout.strip()!=identity['tree']:raise IntegrityFailure('unknown/mismatched frozen commit tree')
+    if record.get('worker_sys_path')!=['stdlib','stdlib/lib-dynload',INSTRUMENT]:raise IntegrityFailure('unregistered worker path roots')
     if record.get('interpreter')!=interpreter_identity():raise IntegrityFailure('interpreter/standard-library/platform mismatch')
     if record.get('panel_counts')!={'valid':30,'invalid':12}:raise IntegrityFailure('unregistered holdout allocation')
     expected=record.get('file_hashes')
     if type(expected) is not dict or not expected:raise IntegrityFailure('missing observer scope hashes')
-    required={p.relative_to(checkout).as_posix() for p in (checkout/INSTRUMENT/'paper01_static').glob('*.py')}
-    required|={INSTRUMENT+'/paper01_static/rejection_contract.json'}
-    required|={INSTRUMENT+'/fixtures/observer_cases/SCHEMA.md'}
-    required|={p.relative_to(checkout).as_posix() for p in (checkout/INSTRUMENT/'fixtures/observer_cases').glob('*.json')}
-    required|={INSTRUMENT+'/holdout_author_materials/'+n for n in ('protocol_extracts.md','coverage_and_rejection_contract.md','materials_manifest.json')}
-    if not required<=set(expected):raise IntegrityFailure('incomplete observer/author/runner scope')
     for name,digest in sorted(expected.items()):
         p=safe_relative(checkout,name)
         if sha(p.read_bytes())!=digest:raise IntegrityFailure('checkout hash mismatch: '+name)
@@ -101,35 +104,54 @@ def verify_record(path, checkout=REPOSITORY):
 
 
 def verify_panel(panel):
-    inventory_path=panel/'inventory.json'; seal=verify_seal(inventory_path); inventory=strict_load(inventory_path)
-    if type(inventory) is not dict or set(inventory)!={'schema_version','files','cases','provenance','blindness'} or inventory['schema_version']!='paper01_sealed_panel_v1':raise IntegrityFailure('invalid panel inventory')
+    inventory_path=panel/'inventory.json'
+    inventory_bytes=inventory_path.read_bytes(); seal=sha(inventory_bytes)
+    if inventory_path.with_name('inventory.json.sha256').read_text(encoding='ascii').strip()!=seal:raise IntegrityFailure('inventory/record seal mismatch')
+    inventory=strict_loads(inventory_bytes)
+    if type(inventory) is not dict or set(inventory)!={'schema_version','files','cases','provenance','blindness'} or inventory['schema_version']!='paper01_sealed_panel_v2':raise IntegrityFailure('invalid panel inventory')
     files=inventory['files']; cases=inventory['cases']
     if type(files) is not dict or type(cases) is not list or not cases:raise IntegrityFailure('empty or malformed panel')
     if type(inventory['provenance']) is not str or not inventory['provenance'] or inventory['blindness'] is not True:raise IntegrityFailure('missing panel provenance/blindness declaration')
     actual={p.relative_to(panel).as_posix() for p in panel.rglob('*') if p.is_file()}
     if actual!=set(files)|{'inventory.json','inventory.json.sha256'}:raise IntegrityFailure('extra/missing sealed panel files')
+    verified_bytes={}
     for name,digest in sorted(files.items()):
-        if type(digest) is not str or sha(safe_relative(panel,name).read_bytes())!=digest:raise IntegrityFailure('tampered panel file: '+name)
+        data=safe_relative(panel,name).read_bytes()
+        if type(digest) is not str or sha(data)!=digest:raise IntegrityFailure('tampered panel file: '+name)
+        verified_bytes[name]=data
+    if set(files)&{'inventory.json','inventory.json.sha256'}:raise IntegrityFailure('reserved inventory files cannot be case inputs')
     ids=set(); referenced=set()
     for row in cases:
-        if type(row) is not dict or row.get('kind') not in {'valid','invalid'}:raise IntegrityFailure('invalid case inventory')
-        keys={'case_id','kind','payload','golden' if row['kind']=='valid' else 'oracle'}
+        if type(row) is not dict or type(row.get('kind')) is not str or row.get('kind') not in {'focused','composite','invalid'}:raise IntegrityFailure('invalid case inventory')
+        keys={'case_id','kind','family','payload','oracle' if row['kind']=='invalid' else 'golden'}
+        if row['kind']!='invalid':keys|={'mandatory_targets'}
+        if row['kind']=='composite':keys|={'mechanisms'}
         if set(row)!=keys or type(row['case_id']) is not str or not row['case_id'] or row['case_id'] in ids:raise IntegrityFailure('invalid/duplicate panel case identity')
         ids.add(row['case_id'])
-        for k in keys-{'case_id','kind'}:
+        for k in ('payload','oracle' if row['kind']=='invalid' else 'golden'):
             if type(row[k]) is not str or row[k] not in files:raise IntegrityFailure('unsealed case input')
             referenced.add(row[k])
-        if row['kind']=='invalid':validate_oracle(strict_load(safe_relative(panel,row['oracle'])))
+        if type(row['family']) is not str:raise IntegrityFailure('invalid family identity')
+        if row['kind']=='invalid':validate_oracle(strict_loads(verified_bytes[row['oracle']]), row['family'])
+        else:validate_targets(strict_loads(verified_bytes[row['golden']]), row['mandatory_targets'])
     if referenced!=set(files):raise IntegrityFailure('unreferenced panel inputs')
+    validate_allocation(cases)
+    inventory["verified_bytes"]=verified_bytes
     return inventory,seal
 
 
-def validate_oracle(oracle):
+def validate_oracle(oracle, family=None):
     keys={'entry_point','primary_invariant','location','expected_stage','expected_code','acceptance_rule','valid_companion_or_minimal_change'}
-    if type(oracle) is not dict or set(oracle)!=keys or any(type(v) is not str or not v for v in oracle.values()):raise IntegrityFailure('invalid external rejection oracle')
+    if type(oracle) is not dict or set(oracle)!=keys or any(type(v) is not str or (not v and k!='location') for k,v in oracle.items()):raise IntegrityFailure('invalid external rejection oracle')
+    if oracle['location'] and (not oracle['location'].startswith('/') or re.search(r'~(?![01])',oracle['location'])):raise IntegrityFailure('oracle location must be an RFC 6901 pointer')
     from .rejection import STAGES
     taxonomy=strict_load(Path(__file__).with_name('rejection_contract.json'))
-    identities={(r['stage'],r['code']) for r in taxonomy['codes']}
+    identities={(r['stage'],r['code']) for r in taxonomy['codes'] if r['class']=='normative' and oracle['entry_point'] in r['entry_points']}
+    if family is not None:
+        coverage=coverage_contract()
+        if family not in coverage['invalid'] or oracle['entry_point'] not in coverage['invalid'][family]['entry_points']:raise IntegrityFailure('entry point incompatible with invariant family')
+        allowed=taxonomy['invalid_family_identities'][family]
+        if [oracle['expected_stage'],oracle['expected_code']] not in allowed:raise IntegrityFailure('identity incompatible with invariant family')
     if (oracle['expected_stage'],oracle['expected_code']) not in identities:raise IntegrityFailure('unknown rejection stage/code')
     if oracle['entry_point'] not in ENTRY_POINTS or oracle['expected_stage'] not in STAGES or not oracle['expected_code'].isupper() or oracle['acceptance_rule']!='controlled_rejection_before_evaluation_no_report':raise IntegrityFailure('invalid rejection oracle identity/rule')
 
@@ -153,6 +175,18 @@ def evaluate_payload(payload_bytes, golden=None, oracle=None, expected_case_id=N
             if type(case) is not dict or 'expectations' in case:raise IntegrityFailure('valid targets must be supplied only in the golden sidecar')
             if expected_case_id is not None and (type(case) is not dict or case.get('case_id')!=expected_case_id):raise IntegrityFailure('payload/inventory case identity mismatch')
             if type(golden) is not dict or set(golden)!={'expectations','annotations'}:raise IntegrityFailure('invalid golden format')
+            from .contracts import obj, sequence, scalar
+            obj(case, {'schema_version','case_id','status','provenance','blocks','truth','cohort','reporting','derivation','discriminates'}, '')
+            sequence(case['blocks'], '/blocks', 'public_history', True)
+            txids=[]
+            for bi,b in enumerate(case['blocks']):
+                obj(b, {'height','transactions'}, f'/blocks/{bi}', 'public_history', {'id'})
+                sequence(b['transactions'], f'/blocks/{bi}/transactions', 'public_history', True)
+                for ti,t in enumerate(b['transactions']):
+                    obj(t, {'id','coinbase','inputs','outputs'}, f'/blocks/{bi}/transactions/{ti}', 'public_history')
+                    scalar(t['id'], str, f'/blocks/{bi}/transactions/{ti}/id')
+                    txids.append(t['id'])
+            if type(golden['annotations']) is not dict or set(golden['annotations']) != set(txids):raise IntegrityFailure('golden annotations must equal transaction identity set exactly')
             case['expectations']=golden['expectations']
             for b in case['blocks']:
                 for tx in b['transactions']:
@@ -161,13 +195,14 @@ def evaluate_payload(payload_bytes, golden=None, oracle=None, expected_case_id=N
             computed,mismatches=conformance.check_case(case,allow_holdout=True)
             return {'outcome':'pass' if not mismatches else 'valid_mismatch','mismatches':mismatches,'calls':calls,'computed_sha256':sha(canonical_json(computed).encode())}
         entry=oracle['entry_point']
+        validate_entry_envelope(entry, payload)
         if entry=='check_case':computed=conformance.check_case(payload,allow_holdout=True)
         elif entry=='compute':computed=evaluate.compute(**payload)
         elif entry=='export_blocks':computed=public.export_blocks(payload)
         elif entry=='validate_truth':
-            p=public.export_blocks(payload['blocks']);computed=truth.validate_truth(p,payload['truth'],payload['cohort'])
+            p=public.export_blocks(payload['blocks'], location='/blocks');computed=truth.validate_truth(p,payload['truth'],payload['cohort'])
         elif entry=='certify_protocol_enrollment':
-            p=public.export_blocks(payload['blocks']);v=truth.validate_ownership(p,payload['truth'],payload['cohort'])
+            p=public.export_blocks(payload['blocks'], location='/blocks');v=truth.validate_ownership(p,payload['truth'],payload['cohort'])
             computed=truth.certify_protocol_enrollment(p,v,payload.get('certification_address_truth'))
         elif entry=='strict_json':computed=payload
         else:raise IntegrityFailure('unknown entry point')
@@ -176,20 +211,30 @@ def evaluate_payload(payload_bytes, golden=None, oracle=None, expected_case_id=N
         intended=(oracle is not None and (error.stage,error.code)==(oracle['expected_stage'],oracle['expected_code']))
         before=not any(calls.values()) and computed is None
         return {'outcome':'pass' if intended and before else 'evaluation_before_rejection' if not before else 'wrong_rejection',
-                'stage':error.stage,'code':error.code,'location':error.location,'calls':calls,'report_produced':computed is not None}
+                'stage':error.stage,'code':error.code,'location':error.location,'location_agrees':oracle is not None and error.location==oracle['location'],'calls':calls,'report_produced':computed is not None}
+    except IntegrityFailure as error:
+        return {'outcome':'integrity_failure','detail':str(error),'calls':calls,'report_produced':computed is not None}
     except Exception as error:
         return {'outcome':'uncontrolled_exception','exception':type(error).__name__,'detail':str(error),'calls':calls,'report_produced':computed is not None}
     finally:sys.setprofile(previous)
 
 
-def subprocess_case(panel,row,timeout,*,freeze_record=None,command=None):
-    request={'expected_case_id':row['case_id'],'freeze_record':str(freeze_record) if freeze_record else None,'payload_hex':safe_relative(panel,row['payload']).read_bytes().hex(),
-             'golden':strict_load(safe_relative(panel,row['golden'])) if row['kind']=='valid' else None,
-             'oracle':strict_load(safe_relative(panel,row['oracle'])) if row['kind']=='invalid' else None}
+def subprocess_case(panel,row,timeout,*,freeze_record=None,command=None,verified_bytes=None):
+    if verified_bytes is None:
+        # Direct calls are synthetic diagnostics only; production supplies verified bytes.
+        verified_bytes={k:safe_relative(panel,k).read_bytes() for k in (row['payload'], row.get('golden', row.get('oracle')))}
+    request={'expected_case_id':row['case_id'],'freeze_record':str(freeze_record) if freeze_record else None,
+             'payload_hex':verified_bytes[row['payload']].hex(),
+             'golden':strict_loads(verified_bytes[row['golden']]) if row['kind']!='invalid' else None,
+             'oracle':strict_loads(verified_bytes[row['oracle']]) if row['kind']=='invalid' else None,
+             'mandatory_targets':row.get('mandatory_targets', [])}
     env={'PATH':str(Path(sys.executable).resolve().parent),'LANG':'C.UTF-8','LC_ALL':'C.UTF-8',
-         'PYTHONHASHSEED':'0','PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1','PYTHONPATH':str(Path(__file__).resolve().parents[1])}
+         'PYTHONHASHSEED':'0','PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1'}
+    roots=worker_roots()
+    bootstrap='import sys;sys.path[:]=%r;from paper01_static.acceptance import main;raise SystemExit(main(["--worker"]))' % roots
+    if command is not None:env['PYTHONPATH']=str(Path(__file__).resolve().parents[1])
     try:
-        run=subprocess.run(command or [str(Path(sys.executable).resolve()),'-B','-s','-m','paper01_static.acceptance','--worker'],input=canonical_json(request),capture_output=True,text=True,env=env,timeout=timeout,cwd='/tmp')
+        run=subprocess.run(command or [str(Path(sys.executable).resolve()),'-I','-B','-c',bootstrap],input=canonical_json(request),capture_output=True,text=True,env=env,timeout=timeout,cwd='/tmp')
     except subprocess.TimeoutExpired:return {'outcome':'timeout'}
     if run.returncode:return {'outcome':'crash','exit_status':run.returncode,'stderr_sha256':sha(run.stderr.encode())}
     try:result=strict_loads(run.stdout)
@@ -203,16 +248,93 @@ def run_panel(panel,freeze_record,destination):
     for path in (destination,panel,freeze_record):
         if path==REPOSITORY or REPOSITORY in path.parents:raise PermissionError('holdout inputs/record/output must be outside repository')
     record=verify_record(freeze_record);inventory,seal=verify_panel(panel)
-    if {kind:sum(r['kind']==kind for r in inventory['cases']) for kind in ('valid','invalid')}!=record['panel_counts']:raise IntegrityFailure('panel allocation mismatch')
+    if {kind:sum((r['kind']!='invalid' if kind=='valid' else r['kind']=='invalid') for r in inventory['cases']) for kind in ('valid','invalid')}!=record['panel_counts']:raise IntegrityFailure('panel allocation mismatch')
     cases=[]
     for row in inventory['cases']:
-        result=subprocess_case(panel,row,record['case_timeout_seconds'],freeze_record=freeze_record);cases.append({'case_id':row['case_id'],**result})
+        result=subprocess_case(panel,row,record['case_timeout_seconds'],freeze_record=freeze_record,verified_bytes=inventory['verified_bytes']);cases.append({'case_id':row['case_id'],**result})
     result={'schema_version':'paper01_acceptance_report_v1','freeze_record_sha256':sha(freeze_record.read_bytes()),
             'freeze_identity':record['freeze_identity'],'panel_inventory_sha256':seal,
             'timeout_seconds':record['case_timeout_seconds'],'cases':cases,
             'pass':all(c['outcome']=='pass' for c in cases)}
     with destination.open('x',encoding='utf-8') as handle:handle.write(canonical_json(result))
     return 0 if result['pass'] else 1
+
+
+def coverage_contract():
+    return strict_load(Path(__file__).with_name('coverage_contract.json'))
+
+
+def validate_allocation(cases):
+    contract=coverage_contract()
+    focused={f:0 for f in contract['focused']};invalid={f:0 for f in contract['invalid']};composites=0
+    for row in cases:
+        family=row['family'];kind=row['kind']
+        if kind=='focused':
+            if family not in focused:raise IntegrityFailure('unknown focused family')
+            focused[family]+=1;targets=contract['focused'][family]['mandatory_targets']
+        elif kind=='composite':
+            if family!='composite' or type(row['mechanisms']) is not list or any(type(f) is not str for f in row['mechanisms']) or len(set(row['mechanisms']))<3 or not set(row['mechanisms'])<=set(focused):raise IntegrityFailure('invalid composite mechanism coverage')
+            composites+=1
+            targets=sorted(set(contract['composite']['mandatory_targets']).union(*(contract['focused'][f]['mandatory_targets'] for f in row['mechanisms'])))
+        else:
+            if family not in invalid:raise IntegrityFailure('unknown invalid family')
+            invalid[family]+=1;continue
+        if row['mandatory_targets']!=targets:raise IntegrityFailure('mandatory target coverage map differs from family contract')
+    if focused!={f:v['count'] for f,v in contract['focused'].items()} or composites!=6 or set(invalid.values())!={1}:raise IntegrityFailure('exact 24 focused / 6 composite / 12 invalid allocation required')
+
+
+def validate_targets(golden, targets):
+    def walk(value, path=''):
+        yield path,value
+        if type(value) is dict:
+            from .rejection import pointer
+            for key,child in value.items():yield from walk(child,pointer(path,key))
+        elif type(value) is list:
+            for i,child in enumerate(value):yield from walk(child,path+'/'+str(i))
+    nodes=list(walk(golden))
+    if type(targets) is not list or any(type(p) is not str for p in targets):raise IntegrityFailure('malformed mandatory target array')
+    for target in targets:
+        matches=[v for p,v in nodes if len(p.split('/'))==len(target.split('/')) and all(fnmatch.fnmatchcase(a,b) for a,b in zip(p.split('/'),target.split('/')))]
+        if not matches:raise IntegrityFailure('missing mandatory golden target: '+target)
+        # Empty edge/prior-output lists and explicitly permitted freshness-evidence
+        # maps carry a comparison. Empty mechanism/report objects do not.
+        if any(type(v) is dict and not v for v in matches) and not target.endswith('strictly_preceding_output_evidence'):raise IntegrityFailure('empty mandatory comparison object: '+target)
+
+
+def validate_entry_envelope(entry, payload):
+    if entry in {'compute','validate_truth','certify_protocol_enrollment'}:
+        keys={'blocks','truth','cohort'}|({'reporting'} if entry=='compute' else set())
+        optional={'reporting'} if entry=='validate_truth' else {'certification_address_truth'} if entry=='certify_protocol_enrollment' else set()
+        if type(payload) is not dict or set(payload)-keys-optional or not keys<=set(payload):
+            raise Paper01Rejection('case_contract','ENTRY_ENVELOPE','','entry point requires its declared fields')
+        for k in ('truth','cohort'):
+            if type(payload[k]) is not dict:
+                raise Paper01Rejection('case_contract','ENTRY_ENVELOPE','/'+k,'entry point requires object fields')
+        if type(payload['blocks']) is not list or ('reporting' in payload and type(payload['reporting']) is not dict) or ('certification_address_truth' in payload and type(payload['certification_address_truth']) is not dict):
+            raise Paper01Rejection('case_contract','ENTRY_ENVELOPE','','entry point requires declared container types')
+    elif entry=='check_case':
+        if type(payload) is not dict:
+            raise Paper01Rejection('case_contract','ENTRY_ENVELOPE','','case entry point requires object')
+    elif entry=='export_blocks':
+        if type(payload) is not list:
+            raise Paper01Rejection('case_contract','ENTRY_ENVELOPE','','block entry point requires array')
+
+
+def worker_roots():
+    stdlib=Path(sysconfig.get_path('stdlib')).resolve()
+    return [str(stdlib),str(stdlib/'lib-dynload'),str(Path(__file__).resolve().parents[1])]
+
+
+def loaded_modules():
+    roots=[Path(p).resolve() for p in worker_roots()];result=[]
+    for name,module in sorted(sys.modules.items()):
+        filename=getattr(module,'__file__',None)
+        if filename is None:continue
+        path=Path(filename).resolve()
+        if not any(path==root or root in path.parents for root in roots):raise IntegrityFailure('module outside frozen execution roots: '+name)
+        if 'site-packages' in path.parts or 'dist-packages' in path.parts:raise IntegrityFailure('site module in isolated worker')
+        result.append({'name':name,'file':str(path),'sha256':sha(path.read_bytes())})
+    return result
 
 
 def main(argv=None):
@@ -225,8 +347,13 @@ def main(argv=None):
         request=strict_loads(sys.stdin.buffer.read())
         if not request.get('freeze_record'):
             print('worker refusal: sealed freeze record required',file=sys.stderr);return 2
+        started=time.monotonic()
         verify_record(Path(request['freeze_record']))
+        identity_wall=time.monotonic()-started
+        if sys.path != worker_roots() or not sys.flags.isolated:raise IntegrityFailure('worker isolation/path mismatch')
+        if request['golden'] is not None:validate_targets(request['golden'], request['mandatory_targets'])
         result=evaluate_payload(bytes.fromhex(request['payload_hex']),request['golden'],request['oracle'],request.get('expected_case_id'))
+        result['execution']={'sys_path':list(sys.path),'loaded_modules':loaded_modules(),'identity_verification_seconds':identity_wall,'case_timeout_seconds':10,'diagnostic_environment':{'platform':platform.platform(),'kernel_release':platform.release()}}
         sys.stdout.write(canonical_json(result));return 0
     if not all((args.panel,args.freeze_record,args.report)):parser.error('explicit sealed panel, freeze record and external report required')
     try:return run_panel(args.panel,args.freeze_record,args.report)

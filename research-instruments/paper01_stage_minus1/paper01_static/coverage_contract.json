@@ -1,0 +1,185 @@
+{
+  "schema_version": "paper01_coverage_contract_v2",
+  "focused": {
+    "CIOH": {
+      "count": 3,
+      "mandatory_targets": [
+        "/annotations/*/CIOH_only/union_edges",
+        "/expectations/final_partitions"
+      ]
+    },
+    "Freshness": {
+      "count": 4,
+      "mandatory_targets": [
+        "/annotations/*/freshness",
+        "/annotations/*/output_freshness",
+        "/annotations/*/H_std/predicted_change"
+      ]
+    },
+    "Count_type_input_address_gates": {
+      "count": 4,
+      "mandatory_targets": [
+        "/annotations/*/predicates",
+        "/annotations/*/H_std/applicable"
+      ]
+    },
+    "Oracle_own_outputs": {
+      "count": 3,
+      "mandatory_targets": [
+        "/annotations/*/ORACLE_OWN_OUTPUT/union_edges",
+        "/annotations/*/ORACLE_OWN_OUTPUT/verified_payer_owned_outpoints"
+      ]
+    },
+    "Temporal_history_closure": {
+      "count": 3,
+      "mandatory_targets": [
+        "/annotations/*/strictly_preceding_output_evidence",
+        "/expectations/baseline_partitions",
+        "/expectations/final_partitions"
+      ]
+    },
+    "Metric_denominators_universes": {
+      "count": 4,
+      "mandatory_targets": [
+        "/expectations/metrics",
+        "/expectations/baseline_metrics",
+        "/expectations/full_history_B3",
+        "/expectations/final_observed_universe"
+      ]
+    },
+    "Enrollment": {
+      "count": 3,
+      "mandatory_targets": [
+        "/expectations/cohort_membership",
+        "/expectations/cohort_subsets*"
+      ]
+    }
+  },
+  "composite": {
+    "count": 6,
+    "minimum_mechanisms": 3,
+    "mandatory_targets": [
+      "/annotations",
+      "/expectations/metrics",
+      "/expectations/final_partitions"
+    ]
+  },
+  "invalid": {
+    "invalid_01": {
+      "invariant_class": "JSON input and preregistered bounds",
+      "count": 1,
+      "entry_points": [
+        "strict_json"
+      ]
+    },
+    "invalid_02": {
+      "invariant_class": "Entry-point envelope",
+      "count": 1,
+      "entry_points": [
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
+    },
+    "invalid_03": {
+      "invariant_class": "Case-contract target shape and nullability",
+      "count": 1,
+      "entry_points": [
+        "check_case"
+      ]
+    },
+    "invalid_04": {
+      "invariant_class": "Public-history spend validity",
+      "count": 1,
+      "entry_points": [
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
+    },
+    "invalid_05": {
+      "invariant_class": "Public-history value, vout and address/script consistency",
+      "count": 1,
+      "entry_points": [
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
+    },
+    "invalid_06": {
+      "invariant_class": "Truth completeness",
+      "count": 1,
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
+    },
+    "invalid_07": {
+      "invariant_class": "Truth consistency (owner/purpose, payer/input ownership)",
+      "count": 1,
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
+    },
+    "invalid_08": {
+      "invariant_class": "Cohort structure (membership, ownership, first-appearance slot, duplicate identity)",
+      "count": 1,
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
+    },
+    "invalid_09": {
+      "invariant_class": "Enrollment-manifest membership and purpose",
+      "count": 1,
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
+    },
+    "invalid_10": {
+      "invariant_class": "Receipt construction and source outpoint",
+      "count": 1,
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
+    },
+    "invalid_11": {
+      "invariant_class": "Enrollment commitment, unconditionality and temporal checkpoints (t0, t_E, T)",
+      "count": 1,
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
+    },
+    "invalid_12": {
+      "invariant_class": "Reporting consistency",
+      "count": 1,
+      "entry_points": [
+        "check_case",
+        "compute"
+      ]
+    }
+  },
+  "acceptance_required": "Registered mandatory targets plus every supplied golden literal; optional development diagnostics are separate."
+}

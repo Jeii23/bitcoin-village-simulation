@@ -1,5 +1,5 @@
 {
-  "schema_version": "paper01_rejection_contract_v1",
+  "schema_version": "paper01_rejection_contract_v2",
   "stage_precedence": [
     "json_input",
     "case_contract",
@@ -9,772 +9,2372 @@
     "protocol_enrollment",
     "reporting"
   ],
-  "within_stage": "canonical shape-then-semantic traversal in SCHEMA.md; supplied list order and lexical map keys",
+  "within_stage": "Executable passes and traversal specified in SCHEMA.md. Stage order precedes within-stage order.",
   "codes": [
     {
       "stage": "json_input",
       "code": "DUPLICATE_KEY",
-      "invariant": "'duplicate JSON key'"
+      "class": "normative",
+      "invariant": "Object member names must be unique within their enclosing object.",
+      "location_rule": "Pointer to the repeated member in its complete enclosing object path, with RFC 6901 escaping.",
+      "entry_points": [
+        "strict_json",
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
+    },
+    {
+      "stage": "json_input",
+      "code": "INPUT_SIZE",
+      "class": "normative",
+      "invariant": "Encoded input must not exceed the registered byte limit.",
+      "location_rule": "Root JSON pointer (empty string).",
+      "entry_points": [
+        "strict_json",
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
+    },
+    {
+      "stage": "json_input",
+      "code": "INTEGER_DIGITS",
+      "class": "normative",
+      "invariant": "An integer literal must not exceed the registered digit limit.",
+      "location_rule": "Root JSON pointer (empty string).",
+      "entry_points": [
+        "strict_json",
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "json_input",
       "code": "JSON_SYNTAX",
-      "invariant": "'invalid JSON syntax'"
+      "class": "normative",
+      "invariant": "The input must be syntactically valid JSON.",
+      "location_rule": "Root JSON pointer (empty string).",
+      "entry_points": [
+        "strict_json",
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "json_input",
       "code": "JSON_TEXT",
-      "invariant": "'input must be JSON bytes or text'"
+      "class": "internal",
+      "invariant": "The strict parser accepts byte strings or text strings only.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
+    },
+    {
+      "stage": "json_input",
+      "code": "NESTING_DEPTH",
+      "class": "normative",
+      "invariant": "Container nesting must not exceed the registered depth limit.",
+      "location_rule": "Root JSON pointer (empty string).",
+      "entry_points": [
+        "strict_json",
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "json_input",
       "code": "NONFINITE",
-      "invariant": "'NaN/Infinity prohibited'"
+      "class": "normative",
+      "invariant": "All parsed numbers must be finite.",
+      "location_rule": "Root JSON pointer (empty string).",
+      "entry_points": [
+        "strict_json",
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "json_input",
       "code": "UNICODE_SCALAR",
-      "invariant": "'unpaired Unicode surrogate'"
+      "class": "normative",
+      "invariant": "Text and member names must contain Unicode scalar values.",
+      "location_rule": "Pointer to the invalid scalar or member name; text decoding failures use the root pointer.",
+      "entry_points": [
+        "strict_json",
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "json_input",
       "code": "UTF8",
-      "invariant": "'input must be UTF-8'"
+      "class": "normative",
+      "invariant": "Byte input must be valid UTF-8.",
+      "location_rule": "Root JSON pointer (empty string).",
+      "entry_points": [
+        "strict_json",
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
+    },
+    {
+      "stage": "case_contract",
+      "code": "ACTOR_COHORT_EMPTY",
+      "class": "internal",
+      "invariant": "An actor cohort requiring membership must contain at least one actor.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "case_contract",
       "code": "ARRAY",
-      "invariant": "array shape and declared nonempty requirement"
+      "class": "normative",
+      "invariant": "The value must be an array, nonempty when the field requires members.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case"
+      ]
     },
     {
       "stage": "case_contract",
       "code": "CASE_ID_DIFFERS_FROM_FILE_STEM",
-      "invariant": "'case_id differs from file stem'"
+      "class": "normative",
+      "invariant": "When filename validation is requested, the case identifier must equal the filename stem.",
+      "location_rule": "/case_id.",
+      "entry_points": [
+        "check_case"
+      ]
     },
     {
       "stage": "case_contract",
-      "code": "CASE_OBJECT",
-      "invariant": "f'{location}: expected object'"
+      "code": "CASE_STATUS",
+      "class": "normative",
+      "invariant": "Case status must be development, or holdout through the separately authorized entry point.",
+      "location_rule": "/status.",
+      "entry_points": [
+        "check_case"
+      ]
+    },
+    {
+      "stage": "case_contract",
+      "code": "COHORT_DISJOINT",
+      "class": "normative",
+      "invariant": "Address membership must be disjoint across actors in a cohort map.",
+      "location_rule": "Pointer to the enclosing actor map containing repeated address membership; the second encountered occurrence determines failure.",
+      "entry_points": [
+        "check_case"
+      ]
     },
     {
       "stage": "case_contract",
       "code": "EDGE_TRIPLE",
-      "invariant": "'edge must be a triple'"
+      "class": "normative",
+      "invariant": "An edge must contain exactly two address strings and one rule string.",
+      "location_rule": "Pointer to the enclosing edge array containing a non-triple.",
+      "entry_points": [
+        "check_case"
+      ]
     },
     {
       "stage": "case_contract",
       "code": "ELIGIBLE_ACTOR",
-      "invariant": "'unknown eligible actor'"
+      "class": "normative",
+      "invariant": "Eligible actor identifiers must belong to the applicable actor cohort.",
+      "location_rule": "Pointer to the eligible-actor array containing an unregistered actor.",
+      "entry_points": [
+        "check_case"
+      ]
+    },
+    {
+      "stage": "case_contract",
+      "code": "EMPTY_TARGET",
+      "class": "normative",
+      "invariant": "A selected comparison object must contain at least one comparison field.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case"
+      ]
+    },
+    {
+      "stage": "case_contract",
+      "code": "ENTRY_ENVELOPE",
+      "class": "normative",
+      "invariant": "The selected entry point must receive precisely its declared fields and container types.",
+      "location_rule": "Root pointer for a missing or extra envelope field or wrong root type; /truth, /cohort or /reporting for a known wrong object member.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "case_contract",
       "code": "EXACT_TYPE",
-      "invariant": "exact scalar type, bool never int"
+      "class": "normative",
+      "invariant": "The value must have its declared exact scalar type; booleans cannot replace integers.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case"
+      ]
+    },
+    {
+      "stage": "case_contract",
+      "code": "FIELD_NULLABILITY",
+      "class": "normative",
+      "invariant": "Only explicitly nullable fields may be null, with the reason permitted for that field.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case"
+      ]
     },
     {
       "stage": "case_contract",
       "code": "FRESHNESS_STATUS",
-      "invariant": "'invalid freshness status'"
+      "class": "normative",
+      "invariant": "A freshness status must use one of the two registered labels.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case"
+      ]
     },
     {
       "stage": "case_contract",
       "code": "INTEGER_RANGE",
-      "invariant": "declared integer lower bound"
-    },
-    {
-      "stage": "case_contract",
-      "code": "INVALID_CASE_ID",
-      "invariant": "'invalid case_id'"
+      "class": "normative",
+      "invariant": "An integer must meet the declared lower bound.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case"
+      ]
     },
     {
       "stage": "case_contract",
       "code": "INVALID_DUPLICATE_CASE_ID",
-      "invariant": "'invalid/duplicate case_id'"
+      "class": "internal",
+      "invariant": "Development file identifiers must be valid and unique across the report.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "case_contract",
       "code": "INVALID_METRIC_COHORT",
-      "invariant": "'invalid metric cohort'"
+      "class": "internal",
+      "invariant": "The metric API requires a well-formed actor cohort.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "case_contract",
       "code": "INVALID_PARTITION",
-      "invariant": "'invalid partition'"
+      "class": "internal",
+      "invariant": "The metric API requires a nonempty disjoint partition.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "case_contract",
       "code": "INVALID_SCHEMA_VERSION",
-      "invariant": "'invalid schema_version'"
+      "class": "normative",
+      "invariant": "The case must use the registered schema identity.",
+      "location_rule": "/schema_version.",
+      "entry_points": [
+        "check_case"
+      ]
     },
     {
       "stage": "case_contract",
       "code": "NULL_REASON",
-      "invariant": "'missing or invalid null_reason'"
+      "class": "normative",
+      "invariant": "A null-valued metric needs a local registered reason; reasons cannot label non-null values.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case"
+      ]
     },
     {
       "stage": "case_contract",
       "code": "OBJECT",
-      "invariant": "object with string keys"
+      "class": "normative",
+      "invariant": "The value must be an object with nonempty string member names.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case"
+      ]
     },
     {
       "stage": "case_contract",
       "code": "OUTPUT_FRESHNESS_LENGTH",
-      "invariant": "'incomplete per-output freshness annotations'"
+      "class": "normative",
+      "invariant": "Per-output freshness annotations must cover every output exactly once.",
+      "location_rule": "Pointer to the per-output freshness array with incorrect length.",
+      "entry_points": [
+        "check_case"
+      ]
     },
     {
       "stage": "case_contract",
       "code": "PAIR_SHAPE",
-      "invariant": "'pair must have two strings'"
+      "class": "normative",
+      "invariant": "A pair must contain exactly two address strings.",
+      "location_rule": "Pointer to the enclosing actor pair-array or true/false pair-array containing a non-pair.",
+      "entry_points": [
+        "check_case"
+      ]
     },
     {
       "stage": "case_contract",
       "code": "PARTITION_DISJOINT",
-      "invariant": "'partition groups must be disjoint'"
+      "class": "normative",
+      "invariant": "Partition components must contain distinct addresses and share no address.",
+      "location_rule": "Pointer to the enclosing partition; the later overlapping component or repeated address determines failure.",
+      "entry_points": [
+        "check_case"
+      ]
     },
     {
       "stage": "case_contract",
       "code": "RATIONAL",
-      "invariant": "'expected exact rational string or null'"
+      "class": "normative",
+      "invariant": "A rational target must use the registered exact string grammar.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case"
+      ]
+    },
+    {
+      "stage": "case_contract",
+      "code": "RATIONAL_DIGITS",
+      "class": "normative",
+      "invariant": "Each rational numerator and denominator must stay within its registered digit limit.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case"
+      ]
     },
     {
       "stage": "case_contract",
       "code": "REQUIRED_KEYS",
-      "invariant": "'missing required keys expectation'"
-    },
-    {
-      "stage": "case_contract",
-      "code": "STATUS_MUST_BE_DEVELOPMENT_HOLDOUT_EVALUATION_DISABLED",
-      "invariant": "'status must be development; holdout evaluation disabled'"
+      "class": "normative",
+      "invariant": "Every required member must be present in a closed object.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case"
+      ]
     },
     {
       "stage": "case_contract",
       "code": "UNIQUE_ARRAY",
-      "invariant": "unique array members"
+      "class": "normative",
+      "invariant": "An array requiring unique members must contain no duplicate.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case"
+      ]
     },
     {
       "stage": "case_contract",
       "code": "UNKNOWN_KEYS",
-      "invariant": "closed-object field allowlist"
+      "class": "normative",
+      "invariant": "Closed objects must contain only the declared members.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case"
+      ]
     },
     {
       "stage": "public_history",
       "code": "ADDRESS_SCRIPT_INCONSISTENCY",
-      "invariant": "'address/script inconsistency'"
+      "class": "normative",
+      "invariant": "Repeated addresses must retain the same script identity and script type.",
+      "location_rule": "Pointer to the later conflicting output address.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "public_history",
       "code": "ARRAY",
-      "invariant": "array shape and declared nonempty requirement"
+      "class": "normative",
+      "invariant": "The value must be an array, nonempty when the field requires members.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
+    },
+    {
+      "stage": "public_history",
+      "code": "BLOCKS_ASCENDING",
+      "class": "normative",
+      "invariant": "Block heights must strictly increase in supplied order.",
+      "location_rule": "Pointer to the later block height that does not exceed its preceding height.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "public_history",
       "code": "CHAIN_ORDER_OR_DUPLICATE_TRANSACTION",
-      "invariant": "'chain order or duplicate transaction'"
-    },
-    {
-      "stage": "public_history",
-      "code": "DUPLICATE_BLOCK_HEIGHT",
-      "invariant": "'duplicate block height'"
+      "class": "normative",
+      "invariant": "Public transactions must be unique and strictly ordered by chain position.",
+      "location_rule": "Pointer to the later duplicate or out-of-order transaction.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "public_history",
       "code": "EXACT_TYPE",
-      "invariant": "exact scalar type, bool never int"
-    },
-    {
-      "stage": "public_history",
-      "code": "EXPECTED_BLOCK_LIST_NOT_A_FIXTURE_TRUTH_OBJECT",
-      "invariant": "'expected block list, not a fixture/truth object'"
+      "class": "normative",
+      "invariant": "The value must have its declared exact scalar type; booleans cannot replace integers.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "public_history",
       "code": "INPUT_NOT_STRICTLY_PRIOR_OR_ALREADY_SPENT",
-      "invariant": "'input not strictly prior or already spent'"
+      "class": "normative",
+      "invariant": "Each input must spend an unspent output from a strictly earlier transaction.",
+      "location_rule": "Pointer to the input attempting an unavailable spend; repeated spends report the later input.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "public_history",
       "code": "INTEGER_RANGE",
-      "invariant": "declared integer lower bound"
+      "class": "normative",
+      "invariant": "An integer must meet the declared lower bound.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "public_history",
       "code": "INVALID_CHAIN_SLOT",
-      "invariant": "'invalid chain slot'"
+      "class": "internal",
+      "invariant": "The immutable public API requires nonnegative integer chain positions.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "public_history",
       "code": "INVALID_COINBASE_INPUT_STRUCTURE",
-      "invariant": "'invalid coinbase/input structure'"
+      "class": "normative",
+      "invariant": "Coinbase transactions have no inputs; ordinary transactions have at least one input.",
+      "location_rule": "Pointer to the transaction with contradictory coinbase/input structure.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "public_history",
       "code": "INVALID_INPUT",
-      "invariant": "'invalid input'"
+      "class": "internal",
+      "invariant": "The immutable public API requires typed inputs with nonnegative integer output indices.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "public_history",
       "code": "INVALID_LOGICAL_IDENTIFIER",
-      "invariant": "'invalid logical identifier'"
+      "class": "normative",
+      "invariant": "Transaction, address and script identifiers must be nonempty strings without colons.",
+      "location_rule": "Pointer to the invalid transaction, input-transaction, address, script identity or script-type field.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "public_history",
       "code": "INVALID_ORDERED_VOUT",
-      "invariant": "'invalid ordered vout'"
+      "class": "normative",
+      "invariant": "Each output index must equal its position in the output array.",
+      "location_rule": "Pointer to the output index that disagrees with its supplied position.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "public_history",
       "code": "INVALID_OUTPUT_VALUE",
-      "invariant": "'invalid output value'"
+      "class": "internal",
+      "invariant": "Output amounts must be positive exact integers.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "public_history",
       "code": "INVALID_PUBLIC_TRANSACTION_STRUCTURE",
-      "invariant": "'invalid public transaction structure'"
+      "class": "internal",
+      "invariant": "The immutable public API requires a boolean coinbase flag and tuple input and output sequences.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "public_history",
       "code": "INVALID_PUBLIC_TRANSACTION_TYPE",
-      "invariant": "'invalid public transaction type'"
+      "class": "internal",
+      "invariant": "The immutable public API requires typed transaction records.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "public_history",
       "code": "INVALID_TRANSACTION_SEQUENCE",
-      "invariant": "'invalid transaction sequence'"
+      "class": "internal",
+      "invariant": "The public mapping API requires a transaction sequence.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "public_history",
       "code": "NONPOSITIVE_ILLUSTRATIVE_FEE",
-      "invariant": "'nonpositive illustrative fee'"
+      "class": "normative",
+      "invariant": "An ordinary transaction must conserve value with a strictly positive illustrative fee.",
+      "location_rule": "Pointer to the ordinary transaction whose input sum does not exceed its output sum.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "public_history",
       "code": "OBJECT",
-      "invariant": "object with string keys"
+      "class": "normative",
+      "invariant": "The value must be an object with nonempty string member names.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "public_history",
       "code": "OBSERVER_REQUIRES_PUBLICEXPORT_RAW_FIXTURE_TRUTH_INPUT_REFUSED",
-      "invariant": "'observer requires PublicExport; raw fixture/truth input refused'"
+      "class": "internal",
+      "invariant": "Observers accept only the typed public export, excluding raw fixtures and truth.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "public_history",
       "code": "ORACLE_REQUIRES_SEPARATE_TRUTH_VALIDATED_OWN_OUTPUT_EXPORT",
-      "invariant": "'oracle requires separate truth-validated own-output export'"
+      "class": "internal",
+      "invariant": "The oracle API requires a separate digest-bound validated own-output export.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "public_history",
       "code": "PUBLIC_FIELDS",
-      "invariant": "f'{location}: invalid public fields'"
+      "class": "internal",
+      "invariant": "The public mapping API accepts only its exact allowlisted fields.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "public_history",
       "code": "PUBLIC_OBSERVERS_REFUSE_ORACLE_INPUT",
-      "invariant": "'public observers refuse oracle input'"
+      "class": "internal",
+      "invariant": "Public observer APIs must receive no oracle-only knowledge.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "public_history",
       "code": "PUBLIC_SEQUENCES",
-      "invariant": "'invalid public input/output sequence'"
+      "class": "internal",
+      "invariant": "The public mapping API requires valid input and nonempty output sequences.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "public_history",
       "code": "REQUIRED_KEYS",
-      "invariant": "every mandatory key present"
+      "class": "normative",
+      "invariant": "Every required member must be present in a closed object.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "public_history",
       "code": "SCRIPT_ADDRESS_INCONSISTENCY",
-      "invariant": "'script/address inconsistency'"
+      "class": "normative",
+      "invariant": "A script identity must map to exactly one address.",
+      "location_rule": "Pointer to the later conflicting output script identity.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "public_history",
       "code": "TRANSACTIONS_MUST_BE_IMMUTABLE",
-      "invariant": "'transactions must be immutable'"
-    },
-    {
-      "stage": "public_history",
-      "code": "UNIQUE_ARRAY",
-      "invariant": "unique array members"
+      "class": "internal",
+      "invariant": "The public API requires an immutable transaction tuple.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "public_history",
       "code": "UNKNOWN_CHECKPOINT",
-      "invariant": "'unknown checkpoint'"
+      "class": "internal",
+      "invariant": "Observer checkpoint queries must name a recorded checkpoint.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "public_history",
       "code": "UNKNOWN_KEYS",
-      "invariant": "closed-object field allowlist"
+      "class": "normative",
+      "invariant": "Closed objects must contain only the declared members.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "export_blocks",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "public_history",
       "code": "UNKNOWN_OBSERVER",
-      "invariant": "'unknown observer'"
+      "class": "internal",
+      "invariant": "The observer API accepts only registered observer names.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "truth_ownership",
       "code": "ARRAY",
-      "invariant": "array shape and declared nonempty requirement"
+      "class": "normative",
+      "invariant": "The value must be an array, nonempty when the field requires members.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "truth_ownership",
       "code": "EXACT_TYPE",
-      "invariant": "exact scalar type, bool never int"
-    },
-    {
-      "stage": "truth_ownership",
-      "code": "INTEGER_RANGE",
-      "invariant": "declared integer lower bound"
+      "class": "normative",
+      "invariant": "The value must have its declared exact scalar type; booleans cannot replace integers.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "truth_ownership",
       "code": "INVALID_ADDRESS_PURPOSES",
-      "invariant": "'invalid address purposes'"
-    },
-    {
-      "stage": "truth_ownership",
-      "code": "INVALID_ADDRESS_TRUTH_FIELDS",
-      "invariant": "'invalid address truth fields'"
+      "class": "normative",
+      "invariant": "Address purposes must be unique members of the registered purpose vocabulary.",
+      "location_rule": "/truth/addresses/{escaped address}/purpose for the first address in lexical order with an invalid purpose vocabulary.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "truth_ownership",
       "code": "INVALID_COHORT_KIND",
-      "invariant": "'invalid cohort kind'"
+      "class": "normative",
+      "invariant": "The cohort kind must select arithmetic membership or protocol enrollment.",
+      "location_rule": "/cohort/kind; an absent kind reports /cohort.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "truth_ownership",
       "code": "INVALID_OUTPUT_TRUTH_FIELDS_ADDRESS",
-      "invariant": "'invalid output truth fields/address'"
+      "class": "normative",
+      "invariant": "Every output address must have independent address truth.",
+      "location_rule": "/truth/outputs/{escaped outpoint} for the first chain-ordered output lacking address truth.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "truth_ownership",
       "code": "INVALID_OWNER_CLASS",
-      "invariant": "'invalid owner class'"
+      "class": "normative",
+      "invariant": "Every owner must have one of the registered principal classes.",
+      "location_rule": "/truth/owner_classes, the enclosing owner-class map.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "truth_ownership",
       "code": "INVALID_OWNER_IDENTIFIER",
-      "invariant": "'invalid owner identifier'"
-    },
-    {
-      "stage": "truth_ownership",
-      "code": "INVALID_PAYER_FIELDS",
-      "invariant": "'invalid payer fields'"
-    },
-    {
-      "stage": "truth_ownership",
-      "code": "INVALID_PRECOMMITTED_FLAG",
-      "invariant": "'invalid precommitted flag'"
-    },
-    {
-      "stage": "truth_ownership",
-      "code": "INVALID_TRUTH_FIELDS",
-      "invariant": "'invalid truth fields'"
+      "class": "normative",
+      "invariant": "Owner identifiers must be nonempty and must not use the reserved reason-map name.",
+      "location_rule": "/truth/owner_classes, the enclosing map with a reserved owner identifier.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "truth_ownership",
       "code": "METRICS_REQUIRE_INDEPENDENTLY_VALIDATED_TRUTH",
-      "invariant": "'metrics require independently validated truth'"
+      "class": "internal",
+      "invariant": "The truth API requires the independent-validation capability.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "truth_ownership",
       "code": "MISSING_ADDRESS_OWNER_CLASS",
-      "invariant": "'missing address owner class'"
+      "class": "normative",
+      "invariant": "Every address owner must have a registered principal class.",
+      "location_rule": "/truth/addresses/{escaped address}/owner for the first lexical address whose owner has no class.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "truth_ownership",
       "code": "MISSING_EXTRA_OUTPUT_TRUTH",
-      "invariant": "'missing/extra output truth'"
+      "class": "normative",
+      "invariant": "Output truth must cover the public outpoint set exactly.",
+      "location_rule": "/truth/outputs, the map whose key set differs from supplied public outpoints.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "truth_ownership",
       "code": "MISSING_EXTRA_TRANSACTION_PAYER",
-      "invariant": "'missing/extra transaction payer'"
+      "class": "normative",
+      "invariant": "Payer truth must cover the public transaction set exactly.",
+      "location_rule": "/truth/transactions, the map whose key set differs from supplied transaction identities.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "truth_ownership",
       "code": "MISSING_INVALID_PAYER",
-      "invariant": "'missing/invalid payer'"
+      "class": "normative",
+      "invariant": "Coinbase payer truth is null; ordinary payer truth names a registered owner.",
+      "location_rule": "/truth/transactions/{escaped transaction}/payer for the first chain-ordered invalid payer.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "truth_ownership",
       "code": "MISSING_MISMATCHED_VALIDATED_TRUTH",
-      "invariant": "'missing/mismatched validated truth'"
+      "class": "internal",
+      "invariant": "The truth API requires a validated object bound to the same public digest.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "truth_ownership",
       "code": "OBJECT",
-      "invariant": "object with string keys"
+      "class": "normative",
+      "invariant": "The value must be an object with nonempty string member names.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "truth_ownership",
       "code": "OUTPUT_OWNER_PURPOSE_INCONSISTENT_WITH_ADDRESS",
-      "invariant": "'output owner/purpose inconsistent with address'"
+      "class": "normative",
+      "invariant": "Output truth must agree with its address owner and one declared address purpose.",
+      "location_rule": "/truth/outputs/{escaped outpoint} for the first chain-ordered output whose owner or purpose contradicts address truth.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "truth_ownership",
       "code": "OWN_OUTPUTS_REQUIRE_TRUTH_VALIDATION",
-      "invariant": "'own outputs require truth validation'"
+      "class": "internal",
+      "invariant": "The own-output API requires the independent-validation capability.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "truth_ownership",
       "code": "PAYER_INPUT_OWNERSHIP_INCONSISTENCY",
-      "invariant": "'payer/input ownership inconsistency'"
+      "class": "normative",
+      "invariant": "An ordinary payer must own every input address.",
+      "location_rule": "/truth/transactions/{escaped transaction}/payer for the first chain-ordered transaction whose payer does not own every input.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "truth_ownership",
       "code": "REQUIRED_KEYS",
-      "invariant": "every mandatory key present"
+      "class": "normative",
+      "invariant": "Every required member must be present in a closed object.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "truth_ownership",
       "code": "UNIQUE_ARRAY",
-      "invariant": "unique array members"
+      "class": "normative",
+      "invariant": "An array requiring unique members must contain no duplicate.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "truth_ownership",
       "code": "UNKNOWN_KEYS",
-      "invariant": "closed-object field allowlist"
+      "class": "normative",
+      "invariant": "Closed objects must contain only the declared members.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
+    },
+    {
+      "stage": "cohort_structure",
+      "code": "ACTOR_COHORT_EMPTY",
+      "class": "normative",
+      "invariant": "An actor cohort requiring membership must contain at least one actor.",
+      "location_rule": "Pointer to the empty actor map.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
+    },
+    {
+      "stage": "cohort_structure",
+      "code": "ARITHMETIC_MANIFEST",
+      "class": "normative",
+      "invariant": "Arithmetic cohorts must not carry protocol certification evidence.",
+      "location_rule": "/cohort/enrollment_manifest, the forbidden protocol-evidence member.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "cohort_structure",
       "code": "ARRAY",
-      "invariant": "array shape and declared nonempty requirement"
+      "class": "normative",
+      "invariant": "The value must be an array, nonempty when the field requires members.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "cohort_structure",
       "code": "COHORT_ADDRESS_OWNERSHIP_CONFLICT",
-      "invariant": "'cohort/address ownership conflict'"
+      "class": "normative",
+      "invariant": "Each cohort address must belong to its declared actor.",
+      "location_rule": "Pointer to the actor membership array containing a foreign address, primary map before lexical alternate maps.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "cohort_structure",
-      "code": "DUPLICATE_EMPTY_COHORT",
-      "invariant": "'duplicate/empty cohort'"
+      "code": "COHORT_DISJOINT",
+      "class": "normative",
+      "invariant": "Address membership must be disjoint across actors in a cohort map.",
+      "location_rule": "Pointer to the enclosing actor map containing repeated address membership; the second encountered occurrence determines failure.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "cohort_structure",
       "code": "ENROLLMENT_IS_NOT_FIRST_OUTPUT_SLOT",
-      "invariant": "'enrollment is not first output slot'"
+      "class": "normative",
+      "invariant": "An observed enrollment slot must equal the address first output position.",
+      "location_rule": "/cohort/enrollment_slots/{escaped address} for the first lexical address with a conflicting first-appearance slot.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "cohort_structure",
       "code": "EXACT_TYPE",
-      "invariant": "exact scalar type, bool never int"
+      "class": "normative",
+      "invariant": "The value must have its declared exact scalar type; booleans cannot replace integers.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "cohort_structure",
       "code": "INCORRECT_CONCEPTUAL_FUTURE_ADDRESSES",
-      "invariant": "'incorrect conceptual future addresses'"
+      "class": "normative",
+      "invariant": "Conceptual future addresses must equal enrolled addresses absent at baseline.",
+      "location_rule": "/cohort/conceptual_future_addresses, the conflicting completion set.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "cohort_structure",
       "code": "INTEGER_RANGE",
-      "invariant": "declared integer lower bound"
+      "class": "normative",
+      "invariant": "An integer must meet the declared lower bound.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "cohort_structure",
       "code": "INVALID_ACTOR_COHORT",
-      "invariant": "'invalid actor cohort'"
+      "class": "normative",
+      "invariant": "Cohort principals must have actor class and nonempty unique membership.",
+      "location_rule": "Pointer to the actor membership array whose owner does not have actor class.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "cohort_structure",
       "code": "INVALID_BASELINE_CHECKPOINT",
-      "invariant": "'invalid baseline checkpoint'"
+      "class": "normative",
+      "invariant": "The cohort baseline must name a supplied transaction.",
+      "location_rule": "/cohort/baseline_after_transaction.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "cohort_structure",
       "code": "INVALID_UNREACHABLE_ENROLLMENT",
-      "invariant": "'invalid unreachable enrollment'"
+      "class": "normative",
+      "invariant": "Only arithmetic cohorts may declare a complete unscheduled unobserved address.",
+      "location_rule": "/cohort/enrollment_slots/{escaped address} for the first lexical unobserved address lacking a valid unscheduled declaration.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "cohort_structure",
       "code": "MISSING_EXTRA_ENROLLMENT_SLOT",
-      "invariant": "'missing/extra enrollment slot'"
+      "class": "normative",
+      "invariant": "Enrollment slots must cover exactly the union of primary and alternate cohort addresses.",
+      "location_rule": "/cohort/enrollment_slots, the map whose key set differs from the union of declared memberships.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "cohort_structure",
       "code": "OBJECT",
-      "invariant": "object with string keys"
-    },
-    {
-      "stage": "cohort_structure",
-      "code": "PROTOCOL_ENROLLMENT_REQUIRES_COMPLETE_ENROLLMENT_MANIFEST",
-      "invariant": "'protocol enrollment requires complete enrollment_manifest'"
+      "class": "normative",
+      "invariant": "The value must be an object with nonempty string member names.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "cohort_structure",
       "code": "REQUIRED_KEYS",
-      "invariant": "every mandatory key present"
+      "class": "normative",
+      "invariant": "Every required member must be present in a closed object.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "cohort_structure",
       "code": "UNIQUE_ARRAY",
-      "invariant": "unique array members"
+      "class": "normative",
+      "invariant": "An array requiring unique members must contain no duplicate.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "cohort_structure",
       "code": "UNKNOWN_KEYS",
-      "invariant": "closed-object field allowlist"
+      "class": "normative",
+      "invariant": "Closed objects must contain only the declared members.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
+    },
+    {
+      "stage": "cohort_structure",
+      "code": "UNREACHABLE_SLOT",
+      "class": "normative",
+      "invariant": "An unreachable enrollment must use the complete registered unscheduled declaration.",
+      "location_rule": "Pointer to the checked enrollment-slot declaration.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "cohort_structure",
       "code": "UNREGISTERED_OR_EXTRA_ADDRESS_TRUTH",
-      "invariant": "'unregistered or extra address truth'"
+      "class": "normative",
+      "invariant": "Address truth must cover exactly observed and declared cohort addresses.",
+      "location_rule": "/truth/addresses, the map whose key set differs from observed and enrolled addresses.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "ACTOR_COHORT_EMPTY",
+      "class": "internal",
+      "invariant": "An actor cohort requiring membership must contain at least one actor.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "protocol_enrollment",
       "code": "ARRAY",
-      "invariant": "array shape and declared nonempty requirement"
+      "class": "normative",
+      "invariant": "The value must be an array, nonempty when the field requires members.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "BASELINE_BEFORE_END",
-      "invariant": "'protocol enrollment requires t0 before T'"
+      "class": "normative",
+      "invariant": "The baseline checkpoint must precede the measurement end.",
+      "location_rule": "/cohort/baseline_after_transaction, the baseline that is at or after the measurement end.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "BOOTSTRAP_ADDRESS_AFTER_T0",
-      "invariant": "'bootstrap address after t0'"
+      "class": "normative",
+      "invariant": "Each bootstrap member must first appear by the baseline checkpoint.",
+      "location_rule": "/cohort/enrollment_manifest/bootstrap/{escaped actor}/{array index} for the checked late member.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "BOOTSTRAP_BY_ENROLLMENT_CUTOFF",
-      "invariant": "'bootstrap address after t_E'"
+      "class": "normative",
+      "invariant": "Each bootstrap member must first appear by the enrollment cutoff.",
+      "location_rule": "/cohort/enrollment_manifest/bootstrap/{escaped actor}/{array index} for the checked late member; cutoff is checked before baseline.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "CERTIFICATION_KIND",
-      "invariant": "'certification requires protocol_enrollment'"
+      "class": "normative",
+      "invariant": "Protocol certification requires a protocol enrollment cohort.",
+      "location_rule": "/cohort/kind.",
+      "entry_points": [
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "CERTIFICATION_TRUTH_BINDING",
-      "invariant": "'certification truth differs from validated evidence'"
+      "class": "normative",
+      "invariant": "Supplied certification address truth must equal the retained independently validated address truth.",
+      "location_rule": "/certification_address_truth, the separately supplied map contradicting retained truth.",
+      "entry_points": [
+        "certify_protocol_enrollment"
+      ]
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "COHORT_DISJOINT",
+      "class": "normative",
+      "invariant": "Address membership must be disjoint across actors in a cohort map.",
+      "location_rule": "Pointer to the enclosing actor map containing repeated address membership; the second encountered occurrence determines failure.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "ENROLLMENT_ENDPOINT",
-      "invariant": "f'invalid declared {name} checkpoint'"
+      "class": "normative",
+      "invariant": "Enrollment endpoints must name a supplied transaction and its correct block height.",
+      "location_rule": "/cohort/enrollment_manifest/t_E or /cohort/enrollment_manifest/T, cutoff checked before end.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "ENROLLMENT_MANIFEST_ACTOR_MISMATCH",
-      "invariant": "'enrollment manifest/actor mismatch'"
+      "class": "normative",
+      "invariant": "The union of bootstrap and receipt membership must equal primary cohort membership exactly.",
+      "location_rule": "/cohort/enrollment_manifest, the map whose union differs from primary membership.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "ENROLLMENT_PURPOSE",
+      "class": "normative",
+      "invariant": "Protocol cohort addresses must have exactly one enrollment purpose, bootstrap or receipt.",
+      "location_rule": "Pointer to the checked primary cohort address array element, or current manifest member, whose truth includes a forbidden purpose.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "ENROLLMENT_REQUIRES_T_E_T",
-      "invariant": "'enrollment requires t_E < T'"
+      "class": "normative",
+      "invariant": "The enrollment cutoff must precede the measurement end.",
+      "location_rule": "/cohort/enrollment_manifest/T, the end endpoint that does not follow the cutoff.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "EXACT_TYPE",
-      "invariant": "exact scalar type, bool never int"
+      "class": "normative",
+      "invariant": "The value must have its declared exact scalar type; booleans cannot replace integers.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "HISTORY_EXTENDS_BEYOND_T",
-      "invariant": "'history extends beyond T'"
+      "class": "normative",
+      "invariant": "Supplied public history must end no later than the measurement endpoint.",
+      "location_rule": "/cohort/enrollment_manifest/T, the declared bound exceeded by public history.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "INTEGER_RANGE",
-      "invariant": "declared integer lower bound"
+      "class": "normative",
+      "invariant": "An integer must meet the declared lower bound.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "INVALID_DECLARED_RECEIPT_SOURCE_OUTPOINT",
-      "invariant": "'invalid declared receipt source outpoint'"
-    },
-    {
-      "stage": "protocol_enrollment",
-      "code": "INVALID_ENROLLMENT_MANIFEST_MEMBERSHIP",
-      "invariant": "'invalid enrollment manifest membership'"
-    },
-    {
-      "stage": "protocol_enrollment",
-      "code": "INVALID_PRELISTED_BOOTSTRAP_ADDRESSES",
-      "invariant": "'invalid prelisted bootstrap addresses'"
-    },
-    {
-      "stage": "protocol_enrollment",
-      "code": "INVALID_RECEIPT_MANIFEST_RECORD",
-      "invariant": "'invalid receipt manifest record'"
-    },
-    {
-      "stage": "protocol_enrollment",
-      "code": "MANIFEST_ACTOR_ADDRESS_OWNERSHIP_MISMATCH",
-      "invariant": "'manifest actor/address ownership mismatch'"
+      "class": "normative",
+      "invariant": "A receipt source must identify a supplied public outpoint.",
+      "location_rule": "Pointer to the current receipt source_outpoint object.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "MANIFEST_ENROLLMENT_PURPOSE_MISMATCH",
-      "invariant": "'manifest enrollment purpose mismatch'"
+      "class": "normative",
+      "invariant": "Manifest membership must agree with the independently declared bootstrap or receipt purpose.",
+      "location_rule": "Pointer to the checked bootstrap element or receipt address field whose purpose contradicts its manifest section.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "MANIFEST_MEMBERSHIP",
+      "class": "normative",
+      "invariant": "Every manifest member must exist in primary cohort membership, enrollment slots and independent truth before dereference.",
+      "location_rule": "Pointer to the checked bootstrap array element or receipt address field, before any member dereference.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "OBJECT",
-      "invariant": "object with string keys"
-    },
-    {
-      "stage": "protocol_enrollment",
-      "code": "PROTOCOL_COHORT_INCLUDES_CHANGE_INVOICE_PAYMENT_OR_NON_ENROLLMENT_PURPOSE",
-      "invariant": "'protocol cohort includes change/invoice/payment or non-enrollment purpose'"
+      "class": "normative",
+      "invariant": "The value must be an object with nonempty string member names.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "PROTOCOL_ENROLLMENT_CANNOT_BE_UNREACHABLE",
-      "invariant": "'protocol enrollment cannot be unreachable'"
+      "class": "normative",
+      "invariant": "Protocol enrollment must not declare alternate arithmetic cohorts.",
+      "location_rule": "/cohort/alternate_cohorts.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "RECEIPT_AFTER_T_E",
-      "invariant": "'receipt after t_E'"
+      "class": "normative",
+      "invariant": "Each receipt must first appear by the enrollment cutoff.",
+      "location_rule": "Pointer to the current receipt scheduled_slot object.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
-      "code": "RECEIPT_DOES_NOT_OCCUR_AT_SCHEDULED_FIRST_APPEARANCE_SLOT",
-      "invariant": "'receipt does not occur at scheduled first-appearance slot'"
+      "code": "RECEIPT_COMMITMENT",
+      "class": "normative",
+      "invariant": "Each receipt must be declared committed in advance and unconditional.",
+      "location_rule": "Pointer to the current receipt record, committed checked together with unconditional.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "RECEIPT_FIRST_SLOT",
+      "class": "normative",
+      "invariant": "A receipt must occur at its declared first-appearance slot.",
+      "location_rule": "Pointer to the current receipt scheduled_slot object.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "RECEIPT_INPUT_DIFFERS_FROM_DEDICATED_SOURCE_OUTPOINT",
-      "invariant": "'receipt input differs from dedicated source outpoint'"
-    },
-    {
-      "stage": "protocol_enrollment",
-      "code": "RECEIPT_MUST_BE_COMMITTED_IN_ADVANCE_AND_UNCONDITIONAL",
-      "invariant": "'receipt must be committed in advance and unconditional'"
-    },
-    {
-      "stage": "protocol_enrollment",
-      "code": "RECEIPT_MUST_PAY_EXACTLY_ONE_FRESH_COHORT_OUTPUT_WITH_NO_CHANGE",
-      "invariant": "'receipt must pay exactly one fresh cohort output with no change'"
+      "class": "normative",
+      "invariant": "The sole receipt input must spend its declared dedicated source outpoint.",
+      "location_rule": "Pointer to the current receipt source_outpoint object.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "RECEIPT_MUST_SPEND_EXACTLY_ONE_INPUT",
-      "invariant": "'receipt must spend exactly one input'"
+      "class": "normative",
+      "invariant": "Each receipt must spend exactly one ordinary input.",
+      "location_rule": "Pointer to the current receipt scheduled_slot object identifying the construction.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "RECEIPT_PRECOMMITTED_FLAG_CONTRADICTS_MANIFEST",
-      "invariant": "'receipt precommitted flag contradicts manifest'"
+      "class": "normative",
+      "invariant": "An explicitly supplied receipt commitment flag must be true.",
+      "location_rule": "Pointer to the current receipt address field identifying the contradictory retained declaration.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "RECEIPT_SINGLE_DESTINATION",
+      "class": "normative",
+      "invariant": "A receipt must pay exactly one fresh cohort output without change.",
+      "location_rule": "Pointer to the current receipt scheduled_slot object identifying the construction.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "RECEIPT_SOURCE_OUTPOINT_CREATED_AFTER_T0",
-      "invariant": "'receipt source outpoint created after t0'"
+      "class": "normative",
+      "invariant": "Dedicated source outputs must exist by the baseline checkpoint.",
+      "location_rule": "Pointer to the current receipt source_outpoint object.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "RECEIPT_SOURCE_PRINCIPAL_MUST_HAVE_CLASS_SOURCE",
-      "invariant": "'receipt source principal must have class source'"
+      "class": "normative",
+      "invariant": "A dedicated receipt source must belong to a source-class principal.",
+      "location_rule": "Pointer to the current receipt source_outpoint object.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "REQUIRED_KEYS",
-      "invariant": "every mandatory key present"
+      "class": "normative",
+      "invariant": "Every required member must be present in a closed object.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "REUSED_ENROLLMENT_RECEIPT_ADDRESS",
-      "invariant": "'reused enrollment/receipt address'"
+      "class": "normative",
+      "invariant": "Manifest enrollment addresses must not be reused across entries.",
+      "location_rule": "Pointer to the later manifest member reusing an earlier enrolled address.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "REUSED_RECEIPT_ADDRESS_IN_CONFIRMED_HISTORY",
-      "invariant": "'reused receipt address in confirmed history'"
+      "class": "normative",
+      "invariant": "A receipt address must occur exactly once as a confirmed output.",
+      "location_rule": "Pointer to the current receipt address field whose address occurs more than once in public history.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "REUSED_RECEIPT_SOURCE_ADDRESS_OUTPOINT",
-      "invariant": "'reused receipt source address/outpoint'"
+      "class": "normative",
+      "invariant": "Dedicated source addresses and outpoints must not be shared or reused.",
+      "location_rule": "Pointer to the later receipt source_outpoint object reusing an earlier source or an address repeated in public history.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "UNIQUE_ARRAY",
-      "invariant": "unique array members"
+      "class": "normative",
+      "invariant": "An array requiring unique members must contain no duplicate.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
     },
     {
       "stage": "protocol_enrollment",
       "code": "UNKNOWN_KEYS",
-      "invariant": "closed-object field allowlist"
+      "class": "normative",
+      "invariant": "Closed objects must contain only the declared members.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute",
+        "validate_truth",
+        "certify_protocol_enrollment"
+      ]
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "UNREACHABLE_SLOT",
+      "class": "internal",
+      "invariant": "An unreachable enrollment must use the complete registered unscheduled declaration.",
+      "location_rule": "API namespace beginning api:, naming the violated interface precondition.",
+      "entry_points": []
     },
     {
       "stage": "reporting",
       "code": "ALTERNATE_DECLARATION",
-      "invariant": "'unknown alternate cohort target'"
-    },
-    {
-      "stage": "reporting",
-      "code": "ARRAY",
-      "invariant": "array shape and declared nonempty requirement"
+      "class": "normative",
+      "invariant": "Alternate targets must name a declared alternate cohort.",
+      "location_rule": "/expectations/alternate_cohorts, the map containing an undeclared alternate target.",
+      "entry_points": [
+        "check_case"
+      ]
     },
     {
       "stage": "reporting",
       "code": "B3_DECLARATION",
-      "invariant": "f'{location}: reporting b3=false requires null'"
+      "class": "normative",
+      "invariant": "B cubed targets must agree with the declared computation policy.",
+      "location_rule": "Pointer to the checked cohort or public-history B cubed target that contradicts reporting policy.",
+      "entry_points": [
+        "check_case"
+      ]
     },
     {
       "stage": "reporting",
       "code": "CHECKPOINT_LABEL_SUFFIX",
-      "invariant": "'invalid named checkpoint report label'"
+      "class": "normative",
+      "invariant": "Named checkpoint labels must use the registered partition-view suffix.",
+      "location_rule": "/reporting/named_checkpoints/{escaped label} for the first lexical label with an invalid suffix.",
+      "entry_points": [
+        "check_case",
+        "compute"
+      ]
+    },
+    {
+      "stage": "reporting",
+      "code": "CHECKPOINT_TARGET_DECLARATION",
+      "class": "normative",
+      "invariant": "Named target views must equal the declared named checkpoint set.",
+      "location_rule": "/expectations, whose named-view set contradicts the declared checkpoints.",
+      "entry_points": [
+        "check_case"
+      ]
     },
     {
       "stage": "reporting",
       "code": "EXACT_TYPE",
-      "invariant": "exact scalar type, bool never int"
-    },
-    {
-      "stage": "reporting",
-      "code": "INTEGER_RANGE",
-      "invariant": "declared integer lower bound"
+      "class": "normative",
+      "invariant": "The value must have its declared exact scalar type; booleans cannot replace integers.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute"
+      ]
     },
     {
       "stage": "reporting",
       "code": "OBJECT",
-      "invariant": "object with string keys"
-    },
-    {
-      "stage": "reporting",
-      "code": "REPORTING_B3_REASON_INCONSISTENT_WITH_EXPECTATIONS",
-      "invariant": "'reporting B3 reason inconsistent with expectations'"
-    },
-    {
-      "stage": "reporting",
-      "code": "REPORTING_FULL_HISTORY_B3_REASON_INCONSISTENT",
-      "invariant": "'reporting full-history B3 reason inconsistent'"
-    },
-    {
-      "stage": "reporting",
-      "code": "REPORTING_NAMED_CHECKPOINTS_INCONSISTENT_WITH_EXPECTATIONS",
-      "invariant": "'reporting named checkpoints inconsistent with expectations'"
+      "class": "normative",
+      "invariant": "The value must be an object with nonempty string member names.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute"
+      ]
     },
     {
       "stage": "reporting",
       "code": "REPORT_CHECKPOINT",
-      "invariant": "'unknown reporting checkpoint transaction'"
+      "class": "normative",
+      "invariant": "Each named reporting checkpoint must identify a supplied transaction.",
+      "location_rule": "/reporting/named_checkpoints/{escaped label} for the first lexical unknown checkpoint reference.",
+      "entry_points": [
+        "check_case",
+        "compute"
+      ]
     },
     {
       "stage": "reporting",
       "code": "REPORT_LABEL_COLLISION",
-      "invariant": "'report label conflicts with built-in or declared report field'"
+      "class": "normative",
+      "invariant": "Built-in, named-checkpoint and alternate-cohort report labels must be pairwise distinct.",
+      "location_rule": "Pointer to the later named-checkpoint or alternate-cohort label conflicting with the reserved set; named labels are visited before alternate labels.",
+      "entry_points": [
+        "check_case",
+        "compute"
+      ]
     },
     {
       "stage": "reporting",
       "code": "REQUIRED_KEYS",
-      "invariant": "every mandatory key present"
-    },
-    {
-      "stage": "reporting",
-      "code": "UNIQUE_ARRAY",
-      "invariant": "unique array members"
+      "class": "normative",
+      "invariant": "Every required member must be present in a closed object.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute"
+      ]
     },
     {
       "stage": "reporting",
       "code": "UNKNOWN_KEYS",
-      "invariant": "closed-object field allowlist"
+      "class": "normative",
+      "invariant": "Closed objects must contain only the declared members.",
+      "location_rule": "Pointer to the offending value. Missing or extra member sets report the enclosing object. Arrays retain supplied order; maps use lexical key order. Relational failures report the checked member, later public transaction or output, current manifest member, or the relevant coverage map; equality of checkpoint order reports the end checkpoint.",
+      "entry_points": [
+        "check_case",
+        "compute"
+      ]
     }
-  ]
+  ],
+  "invalid_family_identities": {
+    "invalid_01": [
+      [
+        "json_input",
+        "DUPLICATE_KEY"
+      ],
+      [
+        "json_input",
+        "INPUT_SIZE"
+      ],
+      [
+        "json_input",
+        "INTEGER_DIGITS"
+      ],
+      [
+        "json_input",
+        "JSON_SYNTAX"
+      ],
+      [
+        "json_input",
+        "NESTING_DEPTH"
+      ],
+      [
+        "json_input",
+        "NONFINITE"
+      ],
+      [
+        "json_input",
+        "UNICODE_SCALAR"
+      ],
+      [
+        "json_input",
+        "UTF8"
+      ]
+    ],
+    "invalid_02": [
+      [
+        "case_contract",
+        "ENTRY_ENVELOPE"
+      ]
+    ],
+    "invalid_03": [
+      [
+        "case_contract",
+        "ARRAY"
+      ],
+      [
+        "case_contract",
+        "CASE_ID_DIFFERS_FROM_FILE_STEM"
+      ],
+      [
+        "case_contract",
+        "CASE_STATUS"
+      ],
+      [
+        "case_contract",
+        "COHORT_DISJOINT"
+      ],
+      [
+        "case_contract",
+        "EDGE_TRIPLE"
+      ],
+      [
+        "case_contract",
+        "ELIGIBLE_ACTOR"
+      ],
+      [
+        "case_contract",
+        "EMPTY_TARGET"
+      ],
+      [
+        "case_contract",
+        "EXACT_TYPE"
+      ],
+      [
+        "case_contract",
+        "FIELD_NULLABILITY"
+      ],
+      [
+        "case_contract",
+        "FRESHNESS_STATUS"
+      ],
+      [
+        "case_contract",
+        "INTEGER_RANGE"
+      ],
+      [
+        "case_contract",
+        "INVALID_SCHEMA_VERSION"
+      ],
+      [
+        "case_contract",
+        "NULL_REASON"
+      ],
+      [
+        "case_contract",
+        "OBJECT"
+      ],
+      [
+        "case_contract",
+        "OUTPUT_FRESHNESS_LENGTH"
+      ],
+      [
+        "case_contract",
+        "PAIR_SHAPE"
+      ],
+      [
+        "case_contract",
+        "PARTITION_DISJOINT"
+      ],
+      [
+        "case_contract",
+        "RATIONAL"
+      ],
+      [
+        "case_contract",
+        "RATIONAL_DIGITS"
+      ],
+      [
+        "case_contract",
+        "REQUIRED_KEYS"
+      ],
+      [
+        "case_contract",
+        "UNIQUE_ARRAY"
+      ],
+      [
+        "case_contract",
+        "UNKNOWN_KEYS"
+      ]
+    ],
+    "invalid_04": [
+      [
+        "public_history",
+        "INPUT_NOT_STRICTLY_PRIOR_OR_ALREADY_SPENT"
+      ],
+      [
+        "public_history",
+        "INVALID_COINBASE_INPUT_STRUCTURE"
+      ]
+    ],
+    "invalid_05": [
+      [
+        "public_history",
+        "ADDRESS_SCRIPT_INCONSISTENCY"
+      ],
+      [
+        "public_history",
+        "ARRAY"
+      ],
+      [
+        "public_history",
+        "BLOCKS_ASCENDING"
+      ],
+      [
+        "public_history",
+        "CHAIN_ORDER_OR_DUPLICATE_TRANSACTION"
+      ],
+      [
+        "public_history",
+        "EXACT_TYPE"
+      ],
+      [
+        "public_history",
+        "INTEGER_RANGE"
+      ],
+      [
+        "public_history",
+        "INVALID_LOGICAL_IDENTIFIER"
+      ],
+      [
+        "public_history",
+        "INVALID_ORDERED_VOUT"
+      ],
+      [
+        "public_history",
+        "NONPOSITIVE_ILLUSTRATIVE_FEE"
+      ],
+      [
+        "public_history",
+        "OBJECT"
+      ],
+      [
+        "public_history",
+        "REQUIRED_KEYS"
+      ],
+      [
+        "public_history",
+        "SCRIPT_ADDRESS_INCONSISTENCY"
+      ],
+      [
+        "public_history",
+        "UNKNOWN_KEYS"
+      ]
+    ],
+    "invalid_06": [
+      [
+        "truth_ownership",
+        "INVALID_OUTPUT_TRUTH_FIELDS_ADDRESS"
+      ],
+      [
+        "truth_ownership",
+        "MISSING_ADDRESS_OWNER_CLASS"
+      ],
+      [
+        "truth_ownership",
+        "MISSING_EXTRA_OUTPUT_TRUTH"
+      ],
+      [
+        "truth_ownership",
+        "MISSING_EXTRA_TRANSACTION_PAYER"
+      ]
+    ],
+    "invalid_07": [
+      [
+        "truth_ownership",
+        "ARRAY"
+      ],
+      [
+        "truth_ownership",
+        "EXACT_TYPE"
+      ],
+      [
+        "truth_ownership",
+        "INVALID_ADDRESS_PURPOSES"
+      ],
+      [
+        "truth_ownership",
+        "INVALID_COHORT_KIND"
+      ],
+      [
+        "truth_ownership",
+        "INVALID_OWNER_CLASS"
+      ],
+      [
+        "truth_ownership",
+        "INVALID_OWNER_IDENTIFIER"
+      ],
+      [
+        "truth_ownership",
+        "MISSING_INVALID_PAYER"
+      ],
+      [
+        "truth_ownership",
+        "OBJECT"
+      ],
+      [
+        "truth_ownership",
+        "OUTPUT_OWNER_PURPOSE_INCONSISTENT_WITH_ADDRESS"
+      ],
+      [
+        "truth_ownership",
+        "PAYER_INPUT_OWNERSHIP_INCONSISTENCY"
+      ],
+      [
+        "truth_ownership",
+        "REQUIRED_KEYS"
+      ],
+      [
+        "truth_ownership",
+        "UNIQUE_ARRAY"
+      ],
+      [
+        "truth_ownership",
+        "UNKNOWN_KEYS"
+      ]
+    ],
+    "invalid_08": [
+      [
+        "truth_ownership",
+        "INVALID_COHORT_KIND"
+      ],
+      [
+        "cohort_structure",
+        "ACTOR_COHORT_EMPTY"
+      ],
+      [
+        "cohort_structure",
+        "ARITHMETIC_MANIFEST"
+      ],
+      [
+        "cohort_structure",
+        "ARRAY"
+      ],
+      [
+        "cohort_structure",
+        "COHORT_ADDRESS_OWNERSHIP_CONFLICT"
+      ],
+      [
+        "cohort_structure",
+        "COHORT_DISJOINT"
+      ],
+      [
+        "cohort_structure",
+        "ENROLLMENT_IS_NOT_FIRST_OUTPUT_SLOT"
+      ],
+      [
+        "cohort_structure",
+        "EXACT_TYPE"
+      ],
+      [
+        "cohort_structure",
+        "INCORRECT_CONCEPTUAL_FUTURE_ADDRESSES"
+      ],
+      [
+        "cohort_structure",
+        "INTEGER_RANGE"
+      ],
+      [
+        "cohort_structure",
+        "INVALID_ACTOR_COHORT"
+      ],
+      [
+        "cohort_structure",
+        "INVALID_BASELINE_CHECKPOINT"
+      ],
+      [
+        "cohort_structure",
+        "INVALID_UNREACHABLE_ENROLLMENT"
+      ],
+      [
+        "cohort_structure",
+        "MISSING_EXTRA_ENROLLMENT_SLOT"
+      ],
+      [
+        "cohort_structure",
+        "OBJECT"
+      ],
+      [
+        "cohort_structure",
+        "REQUIRED_KEYS"
+      ],
+      [
+        "cohort_structure",
+        "UNIQUE_ARRAY"
+      ],
+      [
+        "cohort_structure",
+        "UNKNOWN_KEYS"
+      ],
+      [
+        "cohort_structure",
+        "UNREACHABLE_SLOT"
+      ],
+      [
+        "cohort_structure",
+        "UNREGISTERED_OR_EXTRA_ADDRESS_TRUTH"
+      ]
+    ],
+    "invalid_09": [
+      [
+        "protocol_enrollment",
+        "ARRAY"
+      ],
+      [
+        "protocol_enrollment",
+        "COHORT_DISJOINT"
+      ],
+      [
+        "protocol_enrollment",
+        "ENROLLMENT_MANIFEST_ACTOR_MISMATCH"
+      ],
+      [
+        "protocol_enrollment",
+        "ENROLLMENT_PURPOSE"
+      ],
+      [
+        "protocol_enrollment",
+        "EXACT_TYPE"
+      ],
+      [
+        "protocol_enrollment",
+        "INTEGER_RANGE"
+      ],
+      [
+        "protocol_enrollment",
+        "MANIFEST_ENROLLMENT_PURPOSE_MISMATCH"
+      ],
+      [
+        "protocol_enrollment",
+        "MANIFEST_MEMBERSHIP"
+      ],
+      [
+        "protocol_enrollment",
+        "OBJECT"
+      ],
+      [
+        "protocol_enrollment",
+        "REQUIRED_KEYS"
+      ],
+      [
+        "protocol_enrollment",
+        "REUSED_ENROLLMENT_RECEIPT_ADDRESS"
+      ],
+      [
+        "protocol_enrollment",
+        "UNIQUE_ARRAY"
+      ],
+      [
+        "protocol_enrollment",
+        "UNKNOWN_KEYS"
+      ]
+    ],
+    "invalid_10": [
+      [
+        "protocol_enrollment",
+        "INVALID_DECLARED_RECEIPT_SOURCE_OUTPOINT"
+      ],
+      [
+        "protocol_enrollment",
+        "RECEIPT_FIRST_SLOT"
+      ],
+      [
+        "protocol_enrollment",
+        "RECEIPT_INPUT_DIFFERS_FROM_DEDICATED_SOURCE_OUTPOINT"
+      ],
+      [
+        "protocol_enrollment",
+        "RECEIPT_MUST_SPEND_EXACTLY_ONE_INPUT"
+      ],
+      [
+        "protocol_enrollment",
+        "RECEIPT_SINGLE_DESTINATION"
+      ],
+      [
+        "protocol_enrollment",
+        "RECEIPT_SOURCE_PRINCIPAL_MUST_HAVE_CLASS_SOURCE"
+      ],
+      [
+        "protocol_enrollment",
+        "REUSED_RECEIPT_ADDRESS_IN_CONFIRMED_HISTORY"
+      ],
+      [
+        "protocol_enrollment",
+        "REUSED_RECEIPT_SOURCE_ADDRESS_OUTPOINT"
+      ]
+    ],
+    "invalid_11": [
+      [
+        "protocol_enrollment",
+        "ARRAY"
+      ],
+      [
+        "protocol_enrollment",
+        "BASELINE_BEFORE_END"
+      ],
+      [
+        "protocol_enrollment",
+        "BOOTSTRAP_ADDRESS_AFTER_T0"
+      ],
+      [
+        "protocol_enrollment",
+        "BOOTSTRAP_BY_ENROLLMENT_CUTOFF"
+      ],
+      [
+        "protocol_enrollment",
+        "CERTIFICATION_KIND"
+      ],
+      [
+        "protocol_enrollment",
+        "CERTIFICATION_TRUTH_BINDING"
+      ],
+      [
+        "protocol_enrollment",
+        "COHORT_DISJOINT"
+      ],
+      [
+        "protocol_enrollment",
+        "ENROLLMENT_ENDPOINT"
+      ],
+      [
+        "protocol_enrollment",
+        "ENROLLMENT_REQUIRES_T_E_T"
+      ],
+      [
+        "protocol_enrollment",
+        "EXACT_TYPE"
+      ],
+      [
+        "protocol_enrollment",
+        "HISTORY_EXTENDS_BEYOND_T"
+      ],
+      [
+        "protocol_enrollment",
+        "INTEGER_RANGE"
+      ],
+      [
+        "protocol_enrollment",
+        "INVALID_DECLARED_RECEIPT_SOURCE_OUTPOINT"
+      ],
+      [
+        "protocol_enrollment",
+        "OBJECT"
+      ],
+      [
+        "protocol_enrollment",
+        "PROTOCOL_ENROLLMENT_CANNOT_BE_UNREACHABLE"
+      ],
+      [
+        "protocol_enrollment",
+        "RECEIPT_AFTER_T_E"
+      ],
+      [
+        "protocol_enrollment",
+        "RECEIPT_COMMITMENT"
+      ],
+      [
+        "protocol_enrollment",
+        "RECEIPT_FIRST_SLOT"
+      ],
+      [
+        "protocol_enrollment",
+        "RECEIPT_INPUT_DIFFERS_FROM_DEDICATED_SOURCE_OUTPOINT"
+      ],
+      [
+        "protocol_enrollment",
+        "RECEIPT_MUST_SPEND_EXACTLY_ONE_INPUT"
+      ],
+      [
+        "protocol_enrollment",
+        "RECEIPT_PRECOMMITTED_FLAG_CONTRADICTS_MANIFEST"
+      ],
+      [
+        "protocol_enrollment",
+        "RECEIPT_SINGLE_DESTINATION"
+      ],
+      [
+        "protocol_enrollment",
+        "RECEIPT_SOURCE_OUTPOINT_CREATED_AFTER_T0"
+      ],
+      [
+        "protocol_enrollment",
+        "RECEIPT_SOURCE_PRINCIPAL_MUST_HAVE_CLASS_SOURCE"
+      ],
+      [
+        "protocol_enrollment",
+        "REQUIRED_KEYS"
+      ],
+      [
+        "protocol_enrollment",
+        "REUSED_RECEIPT_ADDRESS_IN_CONFIRMED_HISTORY"
+      ],
+      [
+        "protocol_enrollment",
+        "REUSED_RECEIPT_SOURCE_ADDRESS_OUTPOINT"
+      ],
+      [
+        "protocol_enrollment",
+        "UNIQUE_ARRAY"
+      ],
+      [
+        "protocol_enrollment",
+        "UNKNOWN_KEYS"
+      ]
+    ],
+    "invalid_12": [
+      [
+        "reporting",
+        "ALTERNATE_DECLARATION"
+      ],
+      [
+        "reporting",
+        "B3_DECLARATION"
+      ],
+      [
+        "reporting",
+        "CHECKPOINT_LABEL_SUFFIX"
+      ],
+      [
+        "reporting",
+        "CHECKPOINT_TARGET_DECLARATION"
+      ],
+      [
+        "reporting",
+        "EXACT_TYPE"
+      ],
+      [
+        "reporting",
+        "OBJECT"
+      ],
+      [
+        "reporting",
+        "REPORT_CHECKPOINT"
+      ],
+      [
+        "reporting",
+        "REPORT_LABEL_COLLISION"
+      ],
+      [
+        "reporting",
+        "REQUIRED_KEYS"
+      ],
+      [
+        "reporting",
+        "UNKNOWN_KEYS"
+      ]
+    ]
+  }
 }

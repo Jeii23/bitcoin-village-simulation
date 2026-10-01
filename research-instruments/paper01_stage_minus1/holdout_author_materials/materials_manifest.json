@@ -1,66 +1,73 @@
 {
   "status": "draft_for_review_not_frozen",
   "files": {
-    "research-instruments/paper01_stage_minus1/holdout_author_materials/protocol_extracts.md": "d8cee2e19050010c2fe6fa90941ce3f65894e99574a3b0db3e08221f3e093e6f",
-    "research-instruments/paper01_stage_minus1/holdout_author_materials/coverage_and_rejection_contract.md": "3749f096d97c00cce8a5f08e40bfdce3df5a4dd9af5a353b0d01f98dd98a6b61",
-    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md": "6e31d2488958c6b1942fd65e37a9e6ae911bf950fc729716fe082a47c1353807"
+    "research-instruments/paper01_stage_minus1/holdout_author_materials/protocol_extracts.md": "19c169a572b15721728fc764225b058b0d95421f171fd111ed76d14412a0f19d",
+    "research-instruments/paper01_stage_minus1/holdout_author_materials/coverage_and_rejection_contract.md": "0277a103635f7083256a3d3737cff8be2c3df065cd7c86c69d969f77436e138f",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md": "9842acbadb8a851ac5124d8992c977675ecc9100e188e20aaa325e309bcf3e4a"
   },
   "source_sections": [
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "cfbc07029d9dd606964582248007dd52349108fe0d71fb7a731f399ece212a9c",
+      "source_sha256": "d941d8df19292fe897c87bcc79948402cb9ca9e5ca7a0484490fc284f1b32476",
       "label": "Public-history observation fields and knowledge",
-      "start_line": 109,
-      "end_line": 120
+      "start_line": 111,
+      "end_line": 122
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "cfbc07029d9dd606964582248007dd52349108fe0d71fb7a731f399ece212a9c",
+      "source_sha256": "d941d8df19292fe897c87bcc79948402cb9ca9e5ca7a0484490fc284f1b32476",
       "label": "Section 10 treatment-invariant cohort",
-      "start_line": 248,
-      "end_line": 255
+      "start_line": 250,
+      "end_line": 257
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "cfbc07029d9dd606964582248007dd52349108fe0d71fb7a731f399ece212a9c",
+      "source_sha256": "d941d8df19292fe897c87bcc79948402cb9ca9e5ca7a0484490fc284f1b32476",
       "label": "Section 12 observer rules",
-      "start_line": 337,
-      "end_line": 366
+      "start_line": 339,
+      "end_line": 368
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "cfbc07029d9dd606964582248007dd52349108fe0d71fb7a731f399ece212a9c",
+      "source_sha256": "d941d8df19292fe897c87bcc79948402cb9ca9e5ca7a0484490fc284f1b32476",
       "label": "Section 13 metrics",
-      "start_line": 367,
-      "end_line": 410
+      "start_line": 369,
+      "end_line": 412
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "cfbc07029d9dd606964582248007dd52349108fe0d71fb7a731f399ece212a9c",
+      "source_sha256": "d941d8df19292fe897c87bcc79948402cb9ca9e5ca7a0484490fc284f1b32476",
       "label": "Applicable operator rule O14",
       "start_line": 23,
       "end_line": 23
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "cfbc07029d9dd606964582248007dd52349108fe0d71fb7a731f399ece212a9c",
+      "source_sha256": "d941d8df19292fe897c87bcc79948402cb9ca9e5ca7a0484490fc284f1b32476",
       "label": "Applicable operator rule O16",
       "start_line": 27,
       "end_line": 27
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "cfbc07029d9dd606964582248007dd52349108fe0d71fb7a731f399ece212a9c",
+      "source_sha256": "d941d8df19292fe897c87bcc79948402cb9ca9e5ca7a0484490fc284f1b32476",
       "label": "Applicable operator rule O17",
       "start_line": 29,
       "end_line": 29
     },
     {
+      "source": "docs/research/paper-01-experimental-design.md",
+      "source_sha256": "d941d8df19292fe897c87bcc79948402cb9ca9e5ca7a0484490fc284f1b32476",
+      "label": "Applicable operator rule O18",
+      "start_line": 31,
+      "end_line": 31
+    },
+    {
       "source": "research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md",
-      "source_sha256": "6e31d2488958c6b1942fd65e37a9e6ae911bf950fc729716fe082a47c1353807",
+      "source_sha256": "9842acbadb8a851ac5124d8992c977675ecc9100e188e20aaa325e309bcf3e4a",
       "label": "Complete schema",
       "start_line": 1,
-      "end_line": 256
+      "end_line": 309
     }
   ],
   "delivery": [

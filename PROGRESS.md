@@ -1292,3 +1292,74 @@ Changed/new SHA-256 inventory (48 non-log files; PROGRESS hash reported external
 | [research-instruments/paper01_stage_minus1/tests/test_o17.py](research-instruments/paper01_stage_minus1/tests/test_o17.py) | `f6390d55ec8779f680876e31d6cc09965f97991bd150c060cc3a128c90fa17eb` |
 
 PAPER01_STAGE_MINUS_1A_SLICE2R2_FREEZE_CANDIDATE_READY_FOR_REVIEW
+
+
+## 2026-10-01 — Paper 01 O18; slice 2R3 pre-freeze hardening ready for review
+
+O18 — 2026-10-01. Freeze of slice 2R2 is declined. Approved: (1) commit the reviewed slice-2R2 working tree as a non-frozen baseline (expected tree cca32c19e79239ccd95b8344a8eacb37309a702b); (2) slice 2R3, pre-freeze hardening: a complete rejection registry; a curated normative rejection taxonomy with payload JSON-pointer locations and a separate internal-API class; executable stage precedence matching the documented precedence; bounded JSON parsing and validated entry-point envelopes; per-field nullability; certification-manifest membership validated before dereference; exact golden-annotation and coverage-map completeness; evaluation bound to the verified panel bytes; an exact frozen scope; a gating execution identity separated from diagnostic environment metadata; (3) the 12 invalid holdout families are redefined as invariant classes without pre-assigned codes: the blind author selects the concrete violation and derives stage and code from the normative taxonomy; stage and code gate acceptance, location is reported as a diagnostic; the panel's coverage limits are stated explicitly and broad adversarial validation is deferred to a separately reviewed allocation; (4) observers.py and metrics.py remain byte-identical; (5) no freeze, no holdout authoring, no runtime work and no push are authorized.
+
+STEP 0 PASS: main; prior HEAD 514b0f963adcabbbb3c26f89638da93c9df709a2 and tree 5dccdce33bf03e5062cf348d10187c13fada6280; real index empty; temporary-index working tree cca32c19e79239ccd95b8344a8eacb37309a702b. The only authorized baseline commit is **ac5d899a6532c040b84775ff4004fa73bd974f2a**, tree **cca32c19e79239ccd95b8344a8eacb37309a702b**, parent **514b0f963adcabbbb3c26f89638da93c9df709a2**. No later staging or commit, and no push. All slice-2R3 work remains unstaged.
+
+The rejection contract is v2: 150 identities (126 normative, 24 internal), 175 literal construction sites, zero unregistered or nonliteral constructions, and every registered identity exercised by an actual instrument construction during tests. Stable curated names and the complete old/new reconciliation are in paper01_static/rejection_change_register.json. Internal identities retain their names, use api: locations and are refused by validate_oracle. Normative pointers carry complete nesting and RFC 6901 escaping; syntax/global bounds use the empty root pointer. Unreachable branches were removed where preceding exact grammar owns their failure.
+
+Validated entry envelopes and stage passes enforce documented precedence. Certification membership is checked before dereference. JSON bounds are 4 MiB, depth 64, integer digits 256 and rational numerator/denominator digits 256. Nullability is field-specific. Golden annotations equal transaction IDs exactly. Sealed-panel v2 requires exact focused/composite/invalid family allocation and mandatory paths; empty comparison objects refuse. Hash-verified panel bytes are cached once and passed to workers. Freeze-record v3 requires exactly the 53 preregistered scope paths and exact external-record fields. Execution gates include native standard-library digest, with platform/kernel diagnostics separated. Isolated -I -B workers record explicit paths and loaded-module hashes; deterministic output does not assume -I honors PYTHONHASHSEED.
+
+Validation PASS: **121 complete offline tests**, including file-creating harness tests, zero failures/errors (42.447 seconds). Conformance: **25 cases / 0 mismatches**; every fixture JSON byte unchanged. Both baseline and working canonical compute aggregate SHA-256 are **de6372c65ddb7257796d9c8c31145cbfa2316b835134ec206a47f2983439236c**. observers.py SHA-256 **ca8a590ff6ede26a890a7fabe92b934cf69106b9dfc3d957e07222beb5260a2b**; metrics.py SHA-256 **8989c94c2afb846713bc1c92c69616e59ce39d9b391782818e7b8852da512752**. Protected review notes are byte-identical.
+
+Precedence property: 127 single-violation mutants and 261 cross-stage combinations, zero exclusions. Includes invalid cohort kind plus malformed actor array, and JSON-stage combinations. Adversarial seed 718003: 7131 mutations, zero uncontrolled exceptions and zero accepted invalid-by-construction inputs. Optional/selected deletions and structural nulls are classified separately; any well-formed wrong targets remain mismatches. Counts per entry point/category are in content-addressed adversarial evidence; category totals follow.
+
+| Category | Tested | Controlled rejection | Accepted permitted | Uncontrolled | Accepted invalid |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| envelope_type_key | 29 | 29 | 0 | 0 | 0 |
+| excess_depth | 6 | 6 | 0 | 0 | 0 |
+| extra_keys | 498 | 498 | 0 | 0 | 0 |
+| grammar_permitted | 5 | 0 | 5 | 0 | 0 |
+| input_size | 6 | 6 | 0 | 0 | 0 |
+| missing_keys | 1813 | 1730 | 83 | 0 | 0 |
+| null_swaps | 2364 | 2339 | 25 | 0 | 0 |
+| oversize_numbers | 6 | 6 | 0 | 0 | 0 |
+| parallel_map_asymmetries | 40 | 40 | 0 | 0 | 0 |
+| type_swaps | 2364 | 2364 | 0 | 0 | 0 |
+
+Identity hashing wall time: 0.049770 seconds, 0.498% of the 10-second case timeout. Worker reports retain actual full freeze-gate time when a separately approved freeze exists; no real frozen record is created here.
+
+Regression mapping: membership KeyError → test_certification_membership_before_dereference; 5,000-digit integer → test_5000_digit_integer; 1,100 nesting → test_1100_nested_arrays; 5,000-digit numerator/denominator → test_5000_digit_rational; empty compute envelope → test_compute_empty_envelope; TP null → test_mandatory_count_null_with_local_reason; change-rule null → test_mandatory_change_rules_not_null; cohort-kind precedence → test_invalid_cohort_kind_before_malformed_actor_array; extra/missing annotations → test_extra_and_missing_golden_annotation; empty alternate target → test_empty_alternate_comparison; 41-of-50 historical scope counterexample (now 53 exact paths) → test_exact_scope_41_of_50_and_extra_record_fields_refused. Additional tests cover escaped duplicate locations, root oracle location diagnostics, allocation, mandatory paths, disk mutation after byte verification, native identity and isolated loaded modules. Synthetic scaffolding is development-only, never a freeze or holdout.
+
+Blind author materials retain 24 focused and six composite valid cases; twelve invalid families are invariant classes with no pre-assigned oracle identity. Stage/code gate; location is diagnostic. The 42-case panel is a bounded conformance gate, not arbitrary-input robustness; broad blind adversarial validation is deferred to a separately reviewed allocation. No authoring or copying outside the repository occurred.
+
+OPEN ITEMS: no field remains permissive because of a conflict with an existing development fixture. Typed optional diagnostic selections at /expectations/closure_pairs, /expectations/full_history_pair_counts and /expectations/alternate_cohorts/{label}/all_observers_metrics remain explicitly partial; they do not replace mandatory acceptance targets. Freeze approval, UTC time and normal-freeze identity remain placeholders. Broad blind adversarial allocation and any consumer of future acceptance evidence require separate review. No runtime/Core/network/holdout/freeze/seal/push occurred.
+
+FREEZE_CANDIDATE_MANIFEST.json is draft; all 53 listed file hashes and author-material hashes verify. It excludes itself and this append-only log to avoid circular hashing. SHA-256 of every changed/new repository file follows. This log's pre-append digest is 4ca5e84d0717b822477ec27acbca0fc9a0e502688bce7baf9ed7d163e13746b4; its final post-append digest is reported externally because it cannot be embedded in its own bytes.
+
+| Changed/new file | SHA-256 |
+| --- | --- |
+| docs/research/paper-01-experimental-design.md | d941d8df19292fe897c87bcc79948402cb9ca9e5ca7a0484490fc284f1b32476 |
+| docs/research/paper-01-stage-minus-1-plan.md | 1948348724187b6f2170dbcaf2682e6116babc8488dffe6710b200d11f85c8bd |
+| research-instruments/paper01_stage_minus1/FREEZE_CANDIDATE_MANIFEST.json | 37d27381d045ac7cc51ad752382e79cb55eb02e61f125e8a9f70e600d8cd8bc0 |
+| research-instruments/paper01_stage_minus1/README.md | d7f3f2e88819a7e67cbb6980325f38b26df68ae62c566db26c5c1da9a0583f92 |
+| research-instruments/paper01_stage_minus1/fixtures/observer_cases/DEVELOPMENT_NOTES.md | c3dafc97663881c37ae6397517c445b2cdbbe2c01c5d6e151a7a9fda9810cc58 |
+| research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md | 9842acbadb8a851ac5124d8992c977675ecc9100e188e20aaa325e309bcf3e4a |
+| research-instruments/paper01_stage_minus1/holdout_author_materials/coverage_and_rejection_contract.md | 0277a103635f7083256a3d3737cff8be2c3df065cd7c86c69d969f77436e138f |
+| research-instruments/paper01_stage_minus1/holdout_author_materials/materials_manifest.json | 71af1df5002eaaaede60cca4834f080fb60c396b31e7b0c115d6bf7a65f4caf8 |
+| research-instruments/paper01_stage_minus1/holdout_author_materials/protocol_extracts.md | 19c169a572b15721728fc764225b058b0d95421f171fd111ed76d14412a0f19d |
+| research-instruments/paper01_stage_minus1/paper01_static/acceptance.py | 89fd85a5e5cf650adf59c01598a8a9ad0f50199b2be5bc1f2531135e5deeafc9 |
+| research-instruments/paper01_stage_minus1/paper01_static/conformance.py | 3836864dd6a8491f8cd17327d567f37d126cedc270466a529ef9665cc4c251bc |
+| research-instruments/paper01_stage_minus1/paper01_static/contracts.py | 212c5cba88e036c4e14dcb80ec55b6f71d48baa40d893491dc25c171dbc8f422 |
+| research-instruments/paper01_stage_minus1/paper01_static/coverage_contract.json | 1a159cfaaf746b5db68442b22aa876276adeb69648ca67c4c11c40c888aab362 |
+| research-instruments/paper01_stage_minus1/paper01_static/evaluate.py | 1ccadc84e318138397850fd2ac519156df11ba7ccfa1e248d4b48ef0a9a9de30 |
+| research-instruments/paper01_stage_minus1/paper01_static/public.py | 355e3946c6d02ff1f8aeedb90dcf6904e1d28709099829c275fb56033793ea49 |
+| research-instruments/paper01_stage_minus1/paper01_static/rejection.py | ce05fc9961c2f9d4bcbbaf9818ab766bd8db4e16bcf5a04733ab006a6c95b2a0 |
+| research-instruments/paper01_stage_minus1/paper01_static/rejection_change_register.json | fff69d6ca01afcd269aab87f8827bc497b218c65b6b8ed90ec7aa5147a258010 |
+| research-instruments/paper01_stage_minus1/paper01_static/rejection_contract.json | 9a7728cc88a1b66a54b13dd42cf8d32235335bed90fafe0b185da9c24578f272 |
+| research-instruments/paper01_stage_minus1/paper01_static/truth.py | 27e46553e5076100393b066703a80855db0875f489926d766f637282fb768a2d |
+| research-instruments/paper01_stage_minus1/tests/test_o17.py | 538586fa4e32d58666020093a1e0e23a9f18b9ffc2699d6fd4d12f54a5408386 |
+| research-instruments/paper01_stage_minus1/tests/test_o18.py | bf9be1a564d95fac1de317623cd87e4e4b1de63af4086445e4160b534d781356 |
+
+Packaging is the final operation after all other checks. The operator clarified that the no-root-scan constraint applies to agent-run scans, and expressly authorized the sanctioned packaging script unchanged. No other Gitleaks scan is run. Only the requested prior top-level review-package patterns may be deleted; the package path/hash and any script failure are reported externally. This entry does not claim packaging already succeeded.
+
+Slice 2R3 is READY_FOR_REVIEW. Nothing is frozen.
+
+
+### Slice 2R3 evidence transcription correction
+
+The exact AST result is **178 literal rejection construction sites**, not the 175 transcribed in the preceding entry. There are still exactly 150 distinct registered/exercised identities (126 normative, 24 internal), with zero nonliteral or unregistered constructions. This corrects the site count only; registry-static.json and the external review summary contain the exact result. The post-manifest metadata checks also passed: three targeted tests for exact frozen scope, complete synthetic hash verification and schema/material equality.
