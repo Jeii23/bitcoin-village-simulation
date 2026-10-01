@@ -43,10 +43,7 @@
               "a": "fresh",
               "z": "fresh"
             },
-            "strictly_preceding_output_evidence": {
-              "a": [],
-              "z": []
-            },
+            "strictly_preceding_output_evidence": {},
             "H_std": {
               "applicable": false,
               "predicted_change": null,
@@ -117,9 +114,7 @@
             "freshness": {
               "r": "fresh"
             },
-            "strictly_preceding_output_evidence": {
-              "r": []
-            },
+            "strictly_preceding_output_evidence": {},
             "H_std": {
               "applicable": false,
               "predicted_change": null,
@@ -197,8 +192,7 @@
             "strictly_preceding_output_evidence": {
               "r": [
                 "u:0"
-              ],
-              "c": []
+              ]
             },
             "H_std": {
               "applicable": true,

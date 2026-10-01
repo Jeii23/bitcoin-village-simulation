@@ -53,11 +53,7 @@
               "b": "fresh",
               "r": "fresh"
             },
-            "strictly_preceding_output_evidence": {
-              "a": [],
-              "b": [],
-              "r": []
-            },
+            "strictly_preceding_output_evidence": {},
             "H_std": {
               "applicable": false,
               "predicted_change": null,
@@ -145,8 +141,7 @@
             "strictly_preceding_output_evidence": {
               "r": [
                 "cb:2"
-              ],
-              "c": []
+              ]
             },
             "H_std": {
               "applicable": true,

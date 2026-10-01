@@ -4,8 +4,7 @@
   "status": "development",
   "provenance": "Hand-derived ordered transaction, edge, partition and metric-count tables under O14; serialization and rational arithmetic only. No observer labels generated or checked by observer code. Not an acceptance holdout.",
   "discriminates": [
-    "counts output instances as distinct scripts: explicit distinct_address_script_count=1 fails",
-    "reports one-fresh/one-seen for identical outputs by advancing history within t"
+    "counts output instances as distinct scripts: explicit distinct_address_script_count=1 fails"
   ],
   "blocks": [
     {
@@ -44,10 +43,7 @@
               "a": "fresh",
               "r": "fresh"
             },
-            "strictly_preceding_output_evidence": {
-              "a": [],
-              "r": []
-            },
+            "strictly_preceding_output_evidence": {},
             "H_std": {
               "applicable": false,
               "predicted_change": null,
@@ -832,5 +828,5 @@
       }
     }
   },
-  "derivation": "Two outputs share address/script r; both are seen from cb:1. Distinct count=1, H_std abstains. This predicate is logically implied by exactly-one-fresh for address-based freshness: deleting only the redundant gate cannot change the ultimate abstention, but must fail the explicit predicate/count expectation."
+  "derivation": "Two outputs share address/script r; both are seen from cb:1. Distinct count=1, H_std abstains. This predicate is logically implied by exactly-one-fresh for address-based freshness: deleting only the redundant gate cannot change the ultimate abstention, but must fail the explicit predicate/count expectation. Case 09 covers the error of advancing history within a transaction and reporting one-fresh/one-seen for identical initially fresh outputs."
 }

@@ -1,8 +1,8 @@
-# Paper 01 Stage -1a slice 1 specifications
+# Paper 01 Stage -1a development instrument
 
-Status: **PAPER01_STAGE_MINUS_1A_SLICE1R_SPEC_READY_FOR_REVIEW**. These are **specification artifacts and bounded read-only host-probe report only; no observer code or Core/Docker runtime execution**.
+Status: **PAPER01_STAGE_MINUS_1A_SLICE2_OBSERVERS_READY_FOR_REVIEW**. O15 authorizes the offline observer/truth/metrics package and local tests only. The 25 corrected cases are development targets; observer freeze, acceptance holdouts and instrument acceptance remain deferred.
 
-[Stage -1 plan](../../docs/research/paper-01-stage-minus-1-plan.md) Part I is APPROVED AS PLAN by operator 2026-10-01 under O13 request 1 only: scope, components, proposed location and scientific/export/cache contracts. O14 accepts request 5 encoding only and authorizes fixture/specification revision and the bounded read-only host probe. Requests 2, 3, 4 and 6 remain DEFERRED; native execution is BLOCKED by the probe. This slice supplies concrete proposals for their review, not implementation acceptance, configuration or execution authority. [Protocol](../../docs/research/paper-01-experimental-design.md) D1–D20 labels are unchanged; Part II is deferred and not approved; Phase 6 remains NOT_STARTED. There is no selected venue; these are internal scientific specifications, with publication/anonymity reserved to D18.
+[Stage -1 plan](../../docs/research/paper-01-stage-minus-1-plan.md) Part I is APPROVED AS PLAN by operator 2026-10-01 under O13 request 1 only: scope, components, proposed location and scientific/export/cache contracts. O14 accepts request 5 encoding only and authorizes fixture/specification revision and the bounded read-only host probe. O15 approves requests 4 and 6 as design only; request 5 encoding acceptance stands. Requests 2–3 remain DEFERRED. Execution remains blocked by unresolved enforcement, provisioning and authorization, not by namespace availability; the operator host probe reports namespace availability. The revised inventory follows O15 and supplies a design for review, with no configuration or execution authority. [Protocol](../../docs/research/paper-01-experimental-design.md) D1–D20 labels are unchanged; Part II is deferred and not approved; Phase 6 remains NOT_STARTED. There is no selected venue; these are internal scientific specifications, with publication/anonymity reserved to D18.
 
 Review the artifacts in this order:
 
@@ -42,6 +42,19 @@ Review the artifacts in this order:
 | O14 development 24 noncohort connector | [24](fixtures/observer_cases/24_noncohort_connector.json) |
 | O14 development 25 protocol enrollment | [25](fixtures/observer_cases/25_protocol_enrollment.json) |
 
-Expectations were derived by hand from protocol Section 12 and plan I.2, then serialized. No observer implementation generated labels. Sources were read statically; Core was not executed. JSON uses only logical IDs and integer sats, with private truth separate from public graph fields. No dependencies or approved runtime paths were changed. D10 thresholds and the state-bank size are not chosen; no Stage 0 release is claimed.
+Expectations were derived by hand from protocol Section 12 and plan I.2, then serialized. No observer implementation generated labels. Sources were read statically; Core was not executed. JSON uses only logical IDs and integer sats, with private truth separate from public graph fields. The offline package uses Python 3.12 standard library only. No dependencies or approved runtime paths were changed. D10 thresholds and the state-bank size are not chosen; no Stage 0 release is claimed.
 
 All original cases 01–15 are explicitly arbitrary-set arithmetic, with no protocol-enrollment claim. Case 25 isolates Section 10 enrollment and reports cohort/full-history B³. All checkpoint views separate public knowledge from declared conceptual cohort singletons and the final observed universe. Successful future prototype completion would be partial; fourteen suites/full matrix/16-input optimum/signing variability remain unverified.
+
+## Offline implementation and validation
+
+[paper01_static](paper01_static/__init__.py) implements typed public exports, transaction-order observers, restricted verified-own-output exports, truth/enrollment validation and exact Fraction metrics. These are application interfaces; they do not protect against malicious same-domain code. No controller or P implementation is added. Public workers accept only PublicExport; oracle workers receive PublicExport and the separate truth-validated VerifiedOwnOutputs list. Evaluator-only completion never enters public observer history.
+
+Run from the project root with Python 3.12 and bytecode writes disabled:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3.12 -m unittest discover -s research-instruments/paper01_stage_minus1/tests -t research-instruments/paper01_stage_minus1
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=research-instruments/paper01_stage_minus1 python3.12 -m paper01_static --report /tmp/paper01-slice2-conformance.json
+```
+
+The CLI removes all expectations before computation, compares every supplied expectation afterward (partitions as sets of sets; ordered edge traces exactly), and reports every mismatch at its JSON pointer. Reports default to /tmp; repository destinations are refused. Cases 11, 24 and protocol_enrollment cases request cohort/full-history B³; other fixture conformance views explicitly report it as not_computed. The metrics API can compute B³ on any validated evaluation universe. It also reports incremental true/false links, equal actor weights, the component-merge run mean and observer applicability/prediction coverage. C_run is not_applicable for structural fixtures, which supply no obligation/deadline/mempool completion evidence. Additional computed diagnostics have no fixture literal and are identified separately in the conformance report.

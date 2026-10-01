@@ -53,11 +53,7 @@
               "s2": "fresh",
               "s3": "fresh"
             },
-            "strictly_preceding_output_evidence": {
-              "s1": [],
-              "s2": [],
-              "s3": []
-            },
+            "strictly_preceding_output_evidence": {},
             "H_std": {
               "applicable": false,
               "predicted_change": null,
@@ -158,12 +154,7 @@
               "g": "fresh",
               "h": "fresh"
             },
-            "strictly_preceding_output_evidence": {
-              "a": [],
-              "b": [],
-              "g": [],
-              "h": []
-            },
+            "strictly_preceding_output_evidence": {},
             "H_std": {
               "applicable": false,
               "predicted_change": null,
@@ -246,9 +237,7 @@
             "freshness": {
               "e": "fresh"
             },
-            "strictly_preceding_output_evidence": {
-              "e": []
-            },
+            "strictly_preceding_output_evidence": {},
             "H_std": {
               "applicable": false,
               "predicted_change": null,
@@ -313,9 +302,7 @@
             "freshness": {
               "f": "fresh"
             },
-            "strictly_preceding_output_evidence": {
-              "f": []
-            },
+            "strictly_preceding_output_evidence": {},
             "H_std": {
               "applicable": false,
               "predicted_change": null,
@@ -400,10 +387,7 @@
               "p": "fresh",
               "c": "fresh"
             },
-            "strictly_preceding_output_evidence": {
-              "p": [],
-              "c": []
-            },
+            "strictly_preceding_output_evidence": {},
             "H_std": {
               "applicable": false,
               "predicted_change": null,

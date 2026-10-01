@@ -4,9 +4,9 @@
   "status": "development",
   "provenance": "Hand-derived ordered transaction, edge, partition and metric-count tables under O14; serialization and rational arithmetic only. No observer labels generated or checked by observer code. Not an acceptance holdout.",
   "discriminates": [
-    "uses outpoint count as address count or emits a-a CIOH edge",
-    "emits adjacent/all-pairs edges instead of first-input star",
-    "attaches predicted change to a later input rather than first input"
+    "canonical edge-trace conformance: uses outpoint count as address count or emits a-a CIOH edge",
+    "canonical edge-trace conformance: emits adjacent/all-pairs edges instead of first-input star",
+    "canonical edge-trace conformance: attaches predicted change to a later input rather than first input"
   ],
   "blocks": [
     {
@@ -68,12 +68,7 @@
               "c": "fresh",
               "r": "fresh"
             },
-            "strictly_preceding_output_evidence": {
-              "a": [],
-              "b": [],
-              "c": [],
-              "r": []
-            },
+            "strictly_preceding_output_evidence": {},
             "H_std": {
               "applicable": false,
               "predicted_change": null,
@@ -185,8 +180,7 @@
             "strictly_preceding_output_evidence": {
               "r": [
                 "cb:4"
-              ],
-              "d": []
+              ]
             },
             "H_std": {
               "applicable": true,
@@ -1012,5 +1006,5 @@
       }
     }
   },
-  "derivation": "Input order is a,a,b,c: three distinct addresses, four outpoints. Exact CIOH star is a-b,a-c; H_std additionally a-d. r seen, d fresh, neither output equals an input. Closure has six A pairs for H_std/oracle and three for CIOH."
+  "derivation": "Input order is a,a,b,c: three distinct addresses, four outpoints. Exact CIOH star is a-b,a-c; H_std additionally a-d. r seen, d fresh, neither output equals an input. Closure has six A pairs for H_std/oracle and three for CIOH. Discriminators test canonical edge-trace conformance. Alternative connected edge representations (an adjacent chain, or change attached to another already-connected input) leave partitions and metrics unchanged."
 }
