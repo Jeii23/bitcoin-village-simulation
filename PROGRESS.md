@@ -840,3 +840,99 @@ Input protocol SHA-256: `07a8c7723e8a26097c6c7961e7cf86b1ab1ff8574ee414ebd100623
 Dependent passages were reconciled, including every requested section; Stage 0 and Sections 18/20/21 no longer depend on a Core-derived deterministic D. D1/D6 are `PARTIALLY DECIDED`, D7/D19 are `OPERATOR DECISION`, all other decisions are `OPEN DECISION`, with identical inline/register labels and identical revised decision text. All nine relative links, including the local heading anchor, resolve. Offline arithmetic and documentation checks passed; no Core runtime, experiment, paid call or test suite was executed. No text grants implementation, experiment or configuration authority; Phase 6 plan/implementation remain `NOT_STARTED`.
 
 New protocol SHA-256: `23f156ffa5e2953d6a1a6e95c0fd821e093dfcb5af6808d28117a539b8208400`; line count: **725**. Before commit, after independent review, two sentences of the D6 decision text (inline and Section 30) were reworded from agent-instruction phrasing to declarative text; no decision content changed. The review-note hashes remain `3d5d424db0a38eb6611aac527526ce6df060ca7fd6fab0f9d19c3914f024359a` and `49253bf30d38d1c2874c8970ea984174b62b1e06ff6e11d34f373179f4f4b505`. The untracked set is unchanged, tracked diff is only `PROGRESS.md`, and the index is empty. This is exactly one new dated entry; nothing was staged or committed, and no stash/reset/push occurred. Only the protocol and this appended entry changed. **PAPER01_DECISIONS_REVISED_READY_FOR_REVIEW**.
+
+
+## 2026-09-30 — Paper 01 D19 third-round decisions recorded; Stage -1 plan ready for review
+
+Recorded the operator's three supplied D19 sub-items in [docs/research/paper-01-experimental-design.md](docs/research/paper-01-experimental-design.md), following independent analyst consultation and comparison with the project reviewer's pre-registered position; the reviewer changed its Q3 position after comparison. D19 remains `OPERATOR DECISION`: dedicated pre-t0 confirmed receipt-source UTXOs with the declared exact-fee fallback and abstention/high-descendant/preparation-graph tests; mandatory ORACLE OWN-OUTPUT as an isolated evaluator diagnostic, never an adversary, with validated payer-owned-output truth across every transaction class; and static recipient address per payer-payee relationship as a designed primary boundary condition, with prespecified 0% sensitivity and prospective 0% primary fallback on rejection, without rate tuning. The supplied D19-Q1/Q2/Q3 wording is identical inline and in Section 30, with source paragraph whitespace normalized. Dependent passages, including Sections 9, 10, 12, 13, 16 and 23, are reconciled. No open protocol decision remains before Stage -1; its plan requires its own review and approval. D1/D6 remain `PARTIALLY DECIDED`, D7/D19 remain `OPERATOR DECISION`, and all other numbered decisions remain `OPEN DECISION`; their existing text is unchanged.
+
+Created only [docs/research/paper-01-stage-minus-1-plan.md](docs/research/paper-01-stage-minus-1-plan.md), status **PLAN - READY_FOR_REVIEW; planning only; no implementation, execution, configuration or approval authority**. The new plan derives from protocol commit `4b0fa91`, pins the amended protocol hash, and proposes the isolated untouched-Core instrument, analyst/truth-map validation, scripted D/P matrix at both reuse/settings regimes, receipt/initial-state fixtures, gates, evidence contract, separate research-instrument file proposals, approvals and effort/compute estimates. Funding RPCs in the isolated instrument and the consolidatefeerate=1 runtime-flag test configuration are explicit future approval requests. D9/D10/D11/D12/D17 values remain reserved. No proposed code, test, fixture or configuration file was created. This is not roadmap Phase 6; Phase 6 plan and implementation remain `NOT_STARTED` and approved runtime/image/bitcoin.conf/phase paths are unchanged.
+
+Preflight outputs matched the required clean main tree and empty index:
+
+```text
+$ git status --short --branch --untracked-files=all
+## main...origin/main [ahead 7]
+$ git rev-parse HEAD
+4b0fa91d689fe4824f0c2d4f65265c48e9af8074
+$ git rev-parse 'HEAD^{tree}'
+4d9d04d37f900931bf5a0278f29d33c1539cbd97
+$ git diff --cached --name-status
+$ sha256sum docs/research/paper-01-experimental-design.md PROGRESS.md notes/scientific-review-2026-09-30.md notes/scientific-review-sources-2026-09-30.json
+23f156ffa5e2953d6a1a6e95c0fd821e093dfcb5af6808d28117a539b8208400  docs/research/paper-01-experimental-design.md
+17cee7bd29cf25fa8fc3a9eebc751081ca06b7eea7fdf4b64859e057b2f7d256  PROGRESS.md
+3d5d424db0a38eb6611aac527526ce6df060ca7fd6fab0f9d19c3914f024359a  notes/scientific-review-2026-09-30.md
+49253bf30d38d1c2874c8970ea984174b62b1e06ff6e11d34f373179f4f4b505  notes/scientific-review-sources-2026-09-30.json
+```
+
+Documentation checks passed: decision labels and revised inline/register text match; supplied D19 wording is retained; all 14 relative links in the protocol and plan resolve; proposed matrix/compute arithmetic is consistent; review-note hashes are unchanged; no authority for implementation, execution or configuration is claimed. The tracked diff is only this progress log and the protocol; exactly one untracked file is the new plan, and the index is empty. All pre-existing progress bytes are preserved, with exactly one new dated entry. No experiment, runtime, Docker/configuration change, paid/model call, implementation test suite or phase implementation occurred.
+
+Protocol SHA-256: `abe204e95480c111461f19771982d847e0892af015f3cee0397e2b4ff53890f7`; line count: **721**. Plan SHA-256: `0efd74b28126e7fbfb96fa6bacb29f876ce57dc741bfa0ae744a2ddbc338a34f`; line count: **228**. Nothing was staged or committed. No stash/reset/push occurred. **PAPER01_D19_RECORDED_STAGE_MINUS_1_PLAN_READY_FOR_REVIEW**.
+
+
+## 2026-10-01 — Paper 01 O8/O9 recorded; Stage -1a plan ready for review
+
+Recorded exactly the supplied operator decisions O8 and O9 following both reviews: the independent analyst's Stage -1 plan review (advisory `NOT APPROVED`: 3 BLOCKER, 9 IMPORTANT, 2 MINOR, 1 OPTIONAL) and separate assisted-fee analysis, and the project reviewer's agreement after verifying the Core source claims by static reading at v30.3, commit `49faec4f`. Execution was **NOT REPRODUCED**; neither review is in the repository, and no review file is fabricated.
+
+O8 splits static Stage -1a readiness from deferred dynamic Stage -1b. Stage -1a's own acceptance releases Stage 0 subject to the open decisions due before Stage 0; D10 remains OPEN and must define applicable static-state criteria. Stage -1b is fully planned, approved and executed only after a Stage 0 GO, and its acceptance gates the dynamic pilot. O9 / new D20 records common pinned Core funding for every assisted transaction: automatic D, complete exact ON/P inputs with additions disabled, independent stable intent-specific change ownership/destination, shared output/serialization/signing controls and requested funding rate 1 sat/vB with preserved disclosed funded fees. The assisted-condition exception is scoped to the isolated instrument; manual and D19-Q1 exact contracts and the roadmap remain unchanged. Complete proposal/failure caching prevents redraw on acceptance. The prospective common exact-wrapper fallback requires review and retains incompatible original draws as infeasible, never redrawn. Joint fee/change/liquidity/completion reporting and the manual-versus-assisted fee-contract qualification are preserved.
+
+Updated [the protocol](docs/research/paper-01-experimental-design.md), including Section 1's invariant-conflict row and Sections 7, 8, 11, 16, 17, 18, 21, 23, 25 and 30, with dependent observer, fee and sequencing wording reconciled. O8 is recorded verbatim and O9 identically inline as D20 and in the register. D1/D6 remain `PARTIALLY DECIDED`; D7/D19/D20 are `OPERATOR DECISION`; all other D1–D20 items are `OPEN DECISION`, with identical inline/register labels. No other decision is resolved.
+
+Rewrote [the Stage -1 plan](docs/research/paper-01-stage-minus-1-plan.md) into detailed Part I Stage -1a, the next review object, and Part II deferred Stage -1b requirements, not for approval now. Part I covers independent observers/truth isolation, materialized stratified public prehistory and state digests, O9's 14 contract cases, exact bounded P, selection keys versus replication namespaces, complete cache/restoration semantics, separate H_std predicates, static gates with unresolved D10 thresholds, Stage 0 build/decision hand-off, isolated resource/RPC approval requests and a 10–17 engineering-day estimate with a bounded prototype before large allocation. Part II retains geometry/preparation/supply/receipt-stress/workload/Core-variance/P/continuation/saturation requirements; records that the 150,000,000-sat checkpoint has no unallocated receipt reserve; and marks the old 48-cell instrument matrix/stress counts superseded. Proposed location `research-instruments/paper01_stage_minus1/` remains absent. Status stays **PLAN - READY_FOR_REVIEW; planning only; no implementation, execution, configuration or approval authority**.
+
+Preflight outputs matched every supplied value:
+
+```text
+$ git status --short --branch --untracked-files=all
+## main...origin/main [ahead 7]
+ M PROGRESS.md
+ M docs/research/paper-01-experimental-design.md
+?? docs/research/paper-01-stage-minus-1-plan.md
+$ git rev-parse HEAD
+4b0fa91d689fe4824f0c2d4f65265c48e9af8074
+$ git rev-parse 'HEAD^{tree}'
+4d9d04d37f900931bf5a0278f29d33c1539cbd97
+$ git diff --cached --name-status
+```
+
+Input SHA-256 values: protocol `abe204e95480c111461f19771982d847e0892af015f3cee0397e2b4ff53890f7`; plan `0efd74b28126e7fbfb96fa6bacb29f876ce57dc741bfa0ae744a2ddbc338a34f`; progress `95588508c0d3a991e4d2a35c105401291867f4fbdfc4bf6d8a7c220e4230125c`. New protocol SHA-256: `48e1efdc1d5e4dc3c81aaaa89c6cbe07c33a8200a626196cc348ec1e49485d02`; line count: **736**. New plan SHA-256: `f74d392c1f4ee161a7a7d2aabaf9f68cf8ce4dc7695074d5323d65f9cab8104f`; line count: **233**.
+
+Documentation validation passed: supplied O8/O9 wording, all D1–D20 labels and revised operator/partial decision text, verbatim opportunity definition, 14 contract cases, all 14 relative links including anchors, planning-only status, new estimate/search/supply arithmetic and whitespace checks. Review-note hashes remain `3d5d424db0a38eb6611aac527526ce6df060ca7fd6fab0f9d19c3914f024359a` and `49253bf30d38d1c2874c8970ea984174b62b1e06ff6e11d34f373179f4f4b505`. Hash inventory confirms every other tracked file is unchanged from task preflight; the tracked diff is only this log and the protocol, exactly one untracked file is the plan, and the index is empty. Every pre-existing progress byte is preserved with exactly one new dated entry.
+
+Nothing was staged or committed. No add/commit/stash/reset/push, runtime, experiment, configuration, paid/model call, implementation test suite, dependency or phase change occurred. No text grants implementation, execution, configuration or approval authority. Phase 6 plan/implementation remain `NOT_STARTED`. Review packaging is the final authorized operation after validation; its ZIP/deletion report is returned separately. **PAPER01_O8_O9_RECORDED_STAGE_MINUS_1A_PLAN_READY_FOR_REVIEW**.
+
+## 2026-10-01 — Paper 01 O10–O12 recorded; Stage -1a plan revised ready for review
+
+Recorded the supplied second-set operator decisions O10–O12 verbatim in [the protocol](docs/research/paper-01-experimental-design.md), with consequences in Sections 1, 16, 17, 22, 25 and the Section 30 entries for D10, D15 and D17. The reason is the independent analyst's Part I advisory review (`NOT APPROVED`: 0 BLOCKER, 4 IMPORTANT, 2 MINOR, 1 OPTIONAL) and project reviewer agreement after comparison; the reviewer withdrew its own offline-ranking proposal for P after comparison. The review is not in the repository; no review text or execution evidence is fabricated.
+
+O10 restricts scored Stage 0 states to confirmed inputs and no pre-existing pending transactions; unconfirmed/shared ancestry remains in O9 case 10 only, with later scored inclusion requiring a defined hypothetical confirmation/package and ordering contract and separate review. O11 restricts D10 calibration to development evidence, freezes criteria before the Stage -1a acceptance holdout, reclassifies held-out-informed states as development with a new acceptance holdout, and requires applicable criteria to PASS before Stage 0 release. REPORT-ONLY is development-only; positive D/P separation in every state is not required, but the bank must support the named Stage 0 question. O12 makes static D15/D17 outage versus behavioural-failure classification, resume/replacement rules, incomplete matched-state handling, proposal-validity floor and the single capped extension trigger/cap due before scored Stage 0. Their dynamic deadlines remain unchanged. D10, D15 and D17 remain OPEN. D1/D6 remain `PARTIALLY DECIDED`; D7/D19/D20 remain `OPERATOR DECISION`; all other D1–D20 items remain `OPEN DECISION`, identical inline and in Section 30. No other decision was changed.
+
+Revised [Part I of the Stage -1 plan](docs/research/paper-01-stage-minus-1-plan.md) per R1–R10; Part II changed only to clarify O10/O12 scope and unchanged dynamic deadlines:
+
+- R1 (I.4–I.7): lexicographic branch-and-bound, four candidate dispositions, affecting-unresolved-candidate blocks, distinct enumeration/minimum-component/full lexicographic certificates, exact public-graph/own-change component and source counts, sound pruning checked against small complete enumerations, O9 Core-funded evidence for every potentially optimal candidate, frozen-state quotes with `lockUnspents=false` and side-effect checks, concurrent one-draw retention, and the 16-UTXO bound with prospective review/disclosure of any narrower scope.
+- R2 (I.1/I.5–I.7): confirmed-only/no-pending scored state-bank materialization and gates, with unconfirmed/shared ancestry retained in contract-validation case 10.
+- R3 (I.6–I.8): explicit development versus acceptance-holdout procedure, frozen D10 and acceptance PASS/FAIL before release; REPORT-ONLY during development only.
+- R4 (I.8): static D15/D17 hand-off, offline model-response/failure-to-scoring/matched-state-interval/GO/STOP fixture with reviewed expected outputs, and real-provider transport provenance/error contract validated offline; no live calls in -1a.
+- R5 (I.5): automatic-D versus exact-D-set cross-case matrix across surplus/change boundaries and shared ancestry, both consolidation settings, both keyed change positions where change exists, quotation side effects, transient unresolved failures and concurrent identical-key requests.
+- R6 (I.6/I.10): prototype choice of per-state versus shared chain, verification lists for either, full target-state independence proof for shared preparation/order, frozen common source chain and disposable mutating-validation clones.
+- R7 (I.9): explicit P2P ingress/egress isolation, readiness/synchronization checks, proposed wallet lifecycle with encryption/lock state fixed before approval and scoped unlock/lock review if encrypted, and mutation binding to inventoried process/chain/wallet/fixture transaction; support RPCs require demonstrated need.
+- R8 (I.1/I.10): unchanged prototype caps include automatic-D versus exact-D-set at a change boundary, a high-input-count request and artifact-size measurement; observer/truth slice and O9 prototype first, stop on O9 failure, then a modest prospectively specified bank and remaining readiness work.
+- R9 (review boundary): closure of the earlier 15 findings is `UNVERIFIED` because the original analyst review is absent; preserve actual finding-ID-to-section reconciliation if it becomes available, without reconstructing findings.
+- R10 (I.10): the 10–17 engineering-day estimate excludes review/decision waiting and may be optimistic with many large catalogues.
+
+Preflight outputs matched every supplied value (index output empty):
+
+```text
+## main...origin/main [davant per 7]
+ M PROGRESS.md
+ M docs/research/paper-01-experimental-design.md
+?? docs/research/paper-01-stage-minus-1-plan.md
+4b0fa91d689fe4824f0c2d4f65265c48e9af8074
+4d9d04d37f900931bf5a0278f29d33c1539cbd97
+```
+
+Input SHA-256 values: protocol `48e1efdc1d5e4dc3c81aaaa89c6cbe07c33a8200a626196cc348ec1e49485d02`; plan `f74d392c1f4ee161a7a7d2aabaf9f68cf8ce4dc7695074d5323d65f9cab8104f`; progress `020565a55f13f568c5b71e204f315a25b64c03530ca84a5dda5cf88c1fe0128b`. New protocol SHA-256: `d5cd45076c868b5a319d11c01013825333b2ed6633818eafaef262a743c1fb1c`; line count: **742**. New plan SHA-256: `dd989b91b0439da8654ff8fc25549f1f5c50d4e3f4742e8bffe4b59fe96534a5`; line count: **261**.
+
+Documentation checks passed: exact supplied O10–O12 wording; D1–D20 inline/register labels and preservation of all other decision text; protocol/Part II change scope; preserved opportunity and O9 fee contracts; fourteen contract suites and cross-case matrix; all fourteen protocol/plan relative links including anchors; arithmetic and whitespace; planning-only boundaries. Hash inventory confirms every other tracked file unchanged from preflight. Note hashes remain `3d5d424db0a38eb6611aac527526ce6df060ca7fd6fab0f9d19c3914f024359a` and `49253bf30d38d1c2874c8970ea984174b62b1e06ff6e11d34f373179f4f4b505`. The tracked diff remains only this log and the protocol; the untracked set remains exactly the plan file; the index remains empty. All pre-existing progress bytes are preserved, with exactly one appended dated entry.
+
+Nothing was staged or committed. No add/commit/stash/reset/push, code, fixture, configuration, dependency, runtime, experiment or paid/model call occurred. The document status remains **PLAN - READY_FOR_REVIEW; planning only; no implementation, execution, configuration or approval authority**; no new approval or execution authority is granted. Phase 6 plan/implementation remain `NOT_STARTED`. Review packaging is the final authorized operation after validation; deleted-package paths, new ZIP and its SHA-256 are reported separately. **PAPER01_O10_O12_RECORDED_STAGE_MINUS_1A_PLAN_REVISED_READY_FOR_REVIEW**.
