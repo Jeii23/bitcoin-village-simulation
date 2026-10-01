@@ -1,3 +1,4 @@
+from .rejection import Paper01Rejection
 """Offline evaluator orchestration. Inputs contain no fixture expectations."""
 from itertools import combinations
 from .public import export_blocks
@@ -13,9 +14,9 @@ COMMON_DEFINITION = ("Final linkage evaluated on H_std baseline eligible pairs; 
 def compute(blocks, truth, cohort, reporting):
     """Compute from independent graph/labels/cohort and explicit reporting policy only."""
     public = export_blocks(blocks)
-    validate_reporting(reporting, {tx.id for tx in public.transactions})
-    compute_b3 = reporting["b3"]
     truth = validate_truth(public, truth, cohort)
+    validate_reporting(reporting, {tx.id for tx in public.transactions}, cohort.get("alternate_cohorts", {}))
+    compute_b3 = reporting["b3"]
     results = {"H_std": h_std(public), "CIOH_only": cioh_only(public),
                "ORACLE_OWN_OUTPUT": oracle_own_output(public, truth.own_outputs)}
     actors = truth.cohort["actors"]
@@ -55,8 +56,6 @@ def compute(blocks, truth, cohort, reporting):
     # Structural confirmed graphs do not contain obligations, deadlines or mempool completion evidence.
     e["operational_completion"] = {"C_run": None, "null_reasons": {"C_run": "not_applicable"}}
     for label, transaction in reporting["named_checkpoints"].items():
-        if label in e:
-            raise ValueError("named checkpoint conflicts with report field")
         e[label] = views[transaction]
     e["validation"] = {"level": truth.validation_level}
     full_counts = {"universe": universe}
@@ -89,13 +88,14 @@ def compute(blocks, truth, cohort, reporting):
     if not compute_b3:
         for key in ("full_history_B3", "baseline_full_history_B3"):
             e[key]["null_reasons"] = {name: "not_computed" for name in OBSERVERS}
-    for label, alternate in cohort.get("alternate_cohorts", {}).items():
+    e["alternate_cohorts"] = {}
+    for label, alternate in sorted(cohort.get("alternate_cohorts", {}).items()):
         metrics = {n: cohort_metrics(public, truth, alternate, results[n].at(baseline), results[n].at(final_tx), compute_b3)
                    for n in OBSERVERS}
-        e[label] = {"cohort": alternate, "metrics": metrics,
+        e["alternate_cohorts"][label] = {"cohort": alternate, "metrics": metrics,
                     "opportunity_status": "unreachable; development only; D10 eligibility unresolved"}
         if all(m == metrics["H_std"] for m in metrics.values()):
-            e[label]["all_observers_metrics"] = metrics["H_std"]
+            e["alternate_cohorts"][label]["all_observers_metrics"] = metrics["H_std"]
     if cohort["kind"] == "protocol_enrollment":
         purposes = dict(truth.address_purposes)
         bootstrap, receipts = {}, {}
@@ -135,15 +135,27 @@ def compute(blocks, truth, cohort, reporting):
     return {"annotations": annotations, "expectations": e, "checkpoint_views": views}
 
 
-def validate_reporting(reporting, transaction_ids):
-    if not isinstance(reporting, dict) or set(reporting) != {"b3", "named_checkpoints"}:
-        raise ValueError("invalid reporting metadata fields")
-    if type(reporting["b3"]) is not bool or not isinstance(reporting["named_checkpoints"], dict):
-        raise ValueError("invalid reporting metadata types")
-    for label, transaction in reporting["named_checkpoints"].items():
-        if not isinstance(label, str) or not label or not label.endswith("_partitions"):
-            raise ValueError("invalid named checkpoint report label")
-        if label in {"baseline_partitions", "final_partitions"}:
-            raise ValueError("named checkpoint conflicts with built-in report field")
-        if not isinstance(transaction, str) or transaction not in transaction_ids:
-            raise ValueError("unknown reporting checkpoint transaction")
+# All possible report labels reserved prospectively, independent of conditional output.
+BUILTIN_LABELS = frozenset("baseline_partitions final_partitions final_observed_universe final_evaluator_completion baseline_metrics metrics full_history_B3 baseline_full_history_B3 eligible_pair_sets H_std_common_cohort_comparison closure_pairs suppressed_identity_edges deduplicated_own_output_edges observer_diagnostics operational_completion validation full_history_pair_counts alternate_cohorts cohort_membership cohort_subsets cohort_subsets_all_observers".split())
+
+
+def validate_reporting(reporting, transaction_ids, alternates=None):
+    from .contracts import obj, scalar
+    obj(reporting, {"b3", "named_checkpoints"}, "/reporting", "reporting")
+    scalar(reporting["b3"], bool, "/reporting/b3", "reporting")
+    obj(reporting["named_checkpoints"], None, "/reporting/named_checkpoints", "reporting")
+    named = reporting["named_checkpoints"]
+    labels = set(BUILTIN_LABELS)
+    for namespace, entries in (("named_checkpoints", named), ("alternate_cohorts", alternates or {})):
+        for label in sorted(entries):
+            location = "/reporting/" + namespace + "/" + label
+            if label in labels:
+                raise Paper01Rejection("reporting", "REPORT_LABEL_COLLISION", location, "report label conflicts with built-in or declared report field")
+            labels.add(label)
+            scalar(label, str, location, "reporting")
+            if namespace == "named_checkpoints":
+                if not label.endswith("_partitions"):
+                    raise Paper01Rejection("reporting", "CHECKPOINT_LABEL_SUFFIX", location, "invalid named checkpoint report label")
+                transaction = entries[label]
+                if type(transaction) is not str or transaction not in transaction_ids:
+                    raise Paper01Rejection("reporting", "REPORT_CHECKPOINT", location, "unknown reporting checkpoint transaction")

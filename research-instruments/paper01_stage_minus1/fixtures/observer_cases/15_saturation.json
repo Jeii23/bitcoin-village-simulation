@@ -1,5 +1,5 @@
 {
-  "schema_version": "paper01_observer_development_v3",
+  "schema_version": "paper01_observer_development_v4",
   "case_id": "15_saturation",
   "status": "development",
   "provenance": "hand-derived from protocol Section 12 and plan I.2; no observer code run",

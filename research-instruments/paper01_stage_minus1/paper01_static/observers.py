@@ -1,3 +1,4 @@
+from .rejection import Paper01Rejection
 """Deterministic transaction-order observers; no evaluator labels in public workers."""
 from dataclasses import dataclass
 from .public import require_public
@@ -45,20 +46,20 @@ class ObserverResult:
     def at(self, transaction):
         """Any inclusive transaction checkpoint; future addresses are absent."""
         if transaction not in self.checkpoints:
-            raise ValueError("unknown checkpoint")
+            raise Paper01Rejection('public_history', 'UNKNOWN_CHECKPOINT', '/observers/at', 'unknown checkpoint')
         return [list(c) for c in self.checkpoints[transaction]]
 
 
 def run_observer(public, name, own_outputs=None):
     require_public(public)
     if name not in OBSERVERS:
-        raise ValueError("unknown observer")
+        raise Paper01Rejection('public_history', 'UNKNOWN_OBSERVER', '/observers/run_observer', 'unknown observer')
     if name == "ORACLE_OWN_OUTPUT":
         if type(own_outputs) is not VerifiedOwnOutputs or own_outputs.public_digest != public.digest:
-            raise ValueError("oracle requires separate truth-validated own-output export")
+            raise Paper01Rejection('public_history', 'ORACLE_REQUIRES_SEPARATE_TRUTH_VALIDATED_OWN_OUTPUT_EXPORT', '/observers/run_observer', 'oracle requires separate truth-validated own-output export')
         verified = set(own_outputs.outpoints)
     elif own_outputs is not None:
-        raise ValueError("public observers refuse oracle input")
+        raise Paper01Rejection('public_history', 'PUBLIC_OBSERVERS_REFUSE_ORACLE_INPUT', '/observers/run_observer', 'public observers refuse oracle input')
     else:
         verified = set()
     closure, history, resolved = Closure(), {}, {}

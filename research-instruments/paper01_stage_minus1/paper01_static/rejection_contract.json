@@ -1,0 +1,780 @@
+{
+  "schema_version": "paper01_rejection_contract_v1",
+  "stage_precedence": [
+    "json_input",
+    "case_contract",
+    "public_history",
+    "truth_ownership",
+    "cohort_structure",
+    "protocol_enrollment",
+    "reporting"
+  ],
+  "within_stage": "canonical shape-then-semantic traversal in SCHEMA.md; supplied list order and lexical map keys",
+  "codes": [
+    {
+      "stage": "json_input",
+      "code": "DUPLICATE_KEY",
+      "invariant": "'duplicate JSON key'"
+    },
+    {
+      "stage": "json_input",
+      "code": "JSON_SYNTAX",
+      "invariant": "'invalid JSON syntax'"
+    },
+    {
+      "stage": "json_input",
+      "code": "JSON_TEXT",
+      "invariant": "'input must be JSON bytes or text'"
+    },
+    {
+      "stage": "json_input",
+      "code": "NONFINITE",
+      "invariant": "'NaN/Infinity prohibited'"
+    },
+    {
+      "stage": "json_input",
+      "code": "UNICODE_SCALAR",
+      "invariant": "'unpaired Unicode surrogate'"
+    },
+    {
+      "stage": "json_input",
+      "code": "UTF8",
+      "invariant": "'input must be UTF-8'"
+    },
+    {
+      "stage": "case_contract",
+      "code": "ARRAY",
+      "invariant": "array shape and declared nonempty requirement"
+    },
+    {
+      "stage": "case_contract",
+      "code": "CASE_ID_DIFFERS_FROM_FILE_STEM",
+      "invariant": "'case_id differs from file stem'"
+    },
+    {
+      "stage": "case_contract",
+      "code": "CASE_OBJECT",
+      "invariant": "f'{location}: expected object'"
+    },
+    {
+      "stage": "case_contract",
+      "code": "EDGE_TRIPLE",
+      "invariant": "'edge must be a triple'"
+    },
+    {
+      "stage": "case_contract",
+      "code": "ELIGIBLE_ACTOR",
+      "invariant": "'unknown eligible actor'"
+    },
+    {
+      "stage": "case_contract",
+      "code": "EXACT_TYPE",
+      "invariant": "exact scalar type, bool never int"
+    },
+    {
+      "stage": "case_contract",
+      "code": "FRESHNESS_STATUS",
+      "invariant": "'invalid freshness status'"
+    },
+    {
+      "stage": "case_contract",
+      "code": "INTEGER_RANGE",
+      "invariant": "declared integer lower bound"
+    },
+    {
+      "stage": "case_contract",
+      "code": "INVALID_CASE_ID",
+      "invariant": "'invalid case_id'"
+    },
+    {
+      "stage": "case_contract",
+      "code": "INVALID_DUPLICATE_CASE_ID",
+      "invariant": "'invalid/duplicate case_id'"
+    },
+    {
+      "stage": "case_contract",
+      "code": "INVALID_METRIC_COHORT",
+      "invariant": "'invalid metric cohort'"
+    },
+    {
+      "stage": "case_contract",
+      "code": "INVALID_PARTITION",
+      "invariant": "'invalid partition'"
+    },
+    {
+      "stage": "case_contract",
+      "code": "INVALID_SCHEMA_VERSION",
+      "invariant": "'invalid schema_version'"
+    },
+    {
+      "stage": "case_contract",
+      "code": "NULL_REASON",
+      "invariant": "'missing or invalid null_reason'"
+    },
+    {
+      "stage": "case_contract",
+      "code": "OBJECT",
+      "invariant": "object with string keys"
+    },
+    {
+      "stage": "case_contract",
+      "code": "OUTPUT_FRESHNESS_LENGTH",
+      "invariant": "'incomplete per-output freshness annotations'"
+    },
+    {
+      "stage": "case_contract",
+      "code": "PAIR_SHAPE",
+      "invariant": "'pair must have two strings'"
+    },
+    {
+      "stage": "case_contract",
+      "code": "PARTITION_DISJOINT",
+      "invariant": "'partition groups must be disjoint'"
+    },
+    {
+      "stage": "case_contract",
+      "code": "RATIONAL",
+      "invariant": "'expected exact rational string or null'"
+    },
+    {
+      "stage": "case_contract",
+      "code": "REQUIRED_KEYS",
+      "invariant": "'missing required keys expectation'"
+    },
+    {
+      "stage": "case_contract",
+      "code": "STATUS_MUST_BE_DEVELOPMENT_HOLDOUT_EVALUATION_DISABLED",
+      "invariant": "'status must be development; holdout evaluation disabled'"
+    },
+    {
+      "stage": "case_contract",
+      "code": "UNIQUE_ARRAY",
+      "invariant": "unique array members"
+    },
+    {
+      "stage": "case_contract",
+      "code": "UNKNOWN_KEYS",
+      "invariant": "closed-object field allowlist"
+    },
+    {
+      "stage": "public_history",
+      "code": "ADDRESS_SCRIPT_INCONSISTENCY",
+      "invariant": "'address/script inconsistency'"
+    },
+    {
+      "stage": "public_history",
+      "code": "ARRAY",
+      "invariant": "array shape and declared nonempty requirement"
+    },
+    {
+      "stage": "public_history",
+      "code": "CHAIN_ORDER_OR_DUPLICATE_TRANSACTION",
+      "invariant": "'chain order or duplicate transaction'"
+    },
+    {
+      "stage": "public_history",
+      "code": "DUPLICATE_BLOCK_HEIGHT",
+      "invariant": "'duplicate block height'"
+    },
+    {
+      "stage": "public_history",
+      "code": "EXACT_TYPE",
+      "invariant": "exact scalar type, bool never int"
+    },
+    {
+      "stage": "public_history",
+      "code": "EXPECTED_BLOCK_LIST_NOT_A_FIXTURE_TRUTH_OBJECT",
+      "invariant": "'expected block list, not a fixture/truth object'"
+    },
+    {
+      "stage": "public_history",
+      "code": "INPUT_NOT_STRICTLY_PRIOR_OR_ALREADY_SPENT",
+      "invariant": "'input not strictly prior or already spent'"
+    },
+    {
+      "stage": "public_history",
+      "code": "INTEGER_RANGE",
+      "invariant": "declared integer lower bound"
+    },
+    {
+      "stage": "public_history",
+      "code": "INVALID_CHAIN_SLOT",
+      "invariant": "'invalid chain slot'"
+    },
+    {
+      "stage": "public_history",
+      "code": "INVALID_COINBASE_INPUT_STRUCTURE",
+      "invariant": "'invalid coinbase/input structure'"
+    },
+    {
+      "stage": "public_history",
+      "code": "INVALID_INPUT",
+      "invariant": "'invalid input'"
+    },
+    {
+      "stage": "public_history",
+      "code": "INVALID_LOGICAL_IDENTIFIER",
+      "invariant": "'invalid logical identifier'"
+    },
+    {
+      "stage": "public_history",
+      "code": "INVALID_ORDERED_VOUT",
+      "invariant": "'invalid ordered vout'"
+    },
+    {
+      "stage": "public_history",
+      "code": "INVALID_OUTPUT_VALUE",
+      "invariant": "'invalid output value'"
+    },
+    {
+      "stage": "public_history",
+      "code": "INVALID_PUBLIC_TRANSACTION_STRUCTURE",
+      "invariant": "'invalid public transaction structure'"
+    },
+    {
+      "stage": "public_history",
+      "code": "INVALID_PUBLIC_TRANSACTION_TYPE",
+      "invariant": "'invalid public transaction type'"
+    },
+    {
+      "stage": "public_history",
+      "code": "INVALID_TRANSACTION_SEQUENCE",
+      "invariant": "'invalid transaction sequence'"
+    },
+    {
+      "stage": "public_history",
+      "code": "NONPOSITIVE_ILLUSTRATIVE_FEE",
+      "invariant": "'nonpositive illustrative fee'"
+    },
+    {
+      "stage": "public_history",
+      "code": "OBJECT",
+      "invariant": "object with string keys"
+    },
+    {
+      "stage": "public_history",
+      "code": "OBSERVER_REQUIRES_PUBLICEXPORT_RAW_FIXTURE_TRUTH_INPUT_REFUSED",
+      "invariant": "'observer requires PublicExport; raw fixture/truth input refused'"
+    },
+    {
+      "stage": "public_history",
+      "code": "ORACLE_REQUIRES_SEPARATE_TRUTH_VALIDATED_OWN_OUTPUT_EXPORT",
+      "invariant": "'oracle requires separate truth-validated own-output export'"
+    },
+    {
+      "stage": "public_history",
+      "code": "PUBLIC_FIELDS",
+      "invariant": "f'{location}: invalid public fields'"
+    },
+    {
+      "stage": "public_history",
+      "code": "PUBLIC_OBSERVERS_REFUSE_ORACLE_INPUT",
+      "invariant": "'public observers refuse oracle input'"
+    },
+    {
+      "stage": "public_history",
+      "code": "PUBLIC_SEQUENCES",
+      "invariant": "'invalid public input/output sequence'"
+    },
+    {
+      "stage": "public_history",
+      "code": "REQUIRED_KEYS",
+      "invariant": "every mandatory key present"
+    },
+    {
+      "stage": "public_history",
+      "code": "SCRIPT_ADDRESS_INCONSISTENCY",
+      "invariant": "'script/address inconsistency'"
+    },
+    {
+      "stage": "public_history",
+      "code": "TRANSACTIONS_MUST_BE_IMMUTABLE",
+      "invariant": "'transactions must be immutable'"
+    },
+    {
+      "stage": "public_history",
+      "code": "UNIQUE_ARRAY",
+      "invariant": "unique array members"
+    },
+    {
+      "stage": "public_history",
+      "code": "UNKNOWN_CHECKPOINT",
+      "invariant": "'unknown checkpoint'"
+    },
+    {
+      "stage": "public_history",
+      "code": "UNKNOWN_KEYS",
+      "invariant": "closed-object field allowlist"
+    },
+    {
+      "stage": "public_history",
+      "code": "UNKNOWN_OBSERVER",
+      "invariant": "'unknown observer'"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "ARRAY",
+      "invariant": "array shape and declared nonempty requirement"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "EXACT_TYPE",
+      "invariant": "exact scalar type, bool never int"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "INTEGER_RANGE",
+      "invariant": "declared integer lower bound"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "INVALID_ADDRESS_PURPOSES",
+      "invariant": "'invalid address purposes'"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "INVALID_ADDRESS_TRUTH_FIELDS",
+      "invariant": "'invalid address truth fields'"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "INVALID_COHORT_KIND",
+      "invariant": "'invalid cohort kind'"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "INVALID_OUTPUT_TRUTH_FIELDS_ADDRESS",
+      "invariant": "'invalid output truth fields/address'"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "INVALID_OWNER_CLASS",
+      "invariant": "'invalid owner class'"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "INVALID_OWNER_IDENTIFIER",
+      "invariant": "'invalid owner identifier'"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "INVALID_PAYER_FIELDS",
+      "invariant": "'invalid payer fields'"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "INVALID_PRECOMMITTED_FLAG",
+      "invariant": "'invalid precommitted flag'"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "INVALID_TRUTH_FIELDS",
+      "invariant": "'invalid truth fields'"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "METRICS_REQUIRE_INDEPENDENTLY_VALIDATED_TRUTH",
+      "invariant": "'metrics require independently validated truth'"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "MISSING_ADDRESS_OWNER_CLASS",
+      "invariant": "'missing address owner class'"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "MISSING_EXTRA_OUTPUT_TRUTH",
+      "invariant": "'missing/extra output truth'"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "MISSING_EXTRA_TRANSACTION_PAYER",
+      "invariant": "'missing/extra transaction payer'"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "MISSING_INVALID_PAYER",
+      "invariant": "'missing/invalid payer'"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "MISSING_MISMATCHED_VALIDATED_TRUTH",
+      "invariant": "'missing/mismatched validated truth'"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "OBJECT",
+      "invariant": "object with string keys"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "OUTPUT_OWNER_PURPOSE_INCONSISTENT_WITH_ADDRESS",
+      "invariant": "'output owner/purpose inconsistent with address'"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "OWN_OUTPUTS_REQUIRE_TRUTH_VALIDATION",
+      "invariant": "'own outputs require truth validation'"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "PAYER_INPUT_OWNERSHIP_INCONSISTENCY",
+      "invariant": "'payer/input ownership inconsistency'"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "REQUIRED_KEYS",
+      "invariant": "every mandatory key present"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "UNIQUE_ARRAY",
+      "invariant": "unique array members"
+    },
+    {
+      "stage": "truth_ownership",
+      "code": "UNKNOWN_KEYS",
+      "invariant": "closed-object field allowlist"
+    },
+    {
+      "stage": "cohort_structure",
+      "code": "ARRAY",
+      "invariant": "array shape and declared nonempty requirement"
+    },
+    {
+      "stage": "cohort_structure",
+      "code": "COHORT_ADDRESS_OWNERSHIP_CONFLICT",
+      "invariant": "'cohort/address ownership conflict'"
+    },
+    {
+      "stage": "cohort_structure",
+      "code": "DUPLICATE_EMPTY_COHORT",
+      "invariant": "'duplicate/empty cohort'"
+    },
+    {
+      "stage": "cohort_structure",
+      "code": "ENROLLMENT_IS_NOT_FIRST_OUTPUT_SLOT",
+      "invariant": "'enrollment is not first output slot'"
+    },
+    {
+      "stage": "cohort_structure",
+      "code": "EXACT_TYPE",
+      "invariant": "exact scalar type, bool never int"
+    },
+    {
+      "stage": "cohort_structure",
+      "code": "INCORRECT_CONCEPTUAL_FUTURE_ADDRESSES",
+      "invariant": "'incorrect conceptual future addresses'"
+    },
+    {
+      "stage": "cohort_structure",
+      "code": "INTEGER_RANGE",
+      "invariant": "declared integer lower bound"
+    },
+    {
+      "stage": "cohort_structure",
+      "code": "INVALID_ACTOR_COHORT",
+      "invariant": "'invalid actor cohort'"
+    },
+    {
+      "stage": "cohort_structure",
+      "code": "INVALID_BASELINE_CHECKPOINT",
+      "invariant": "'invalid baseline checkpoint'"
+    },
+    {
+      "stage": "cohort_structure",
+      "code": "INVALID_UNREACHABLE_ENROLLMENT",
+      "invariant": "'invalid unreachable enrollment'"
+    },
+    {
+      "stage": "cohort_structure",
+      "code": "MISSING_EXTRA_ENROLLMENT_SLOT",
+      "invariant": "'missing/extra enrollment slot'"
+    },
+    {
+      "stage": "cohort_structure",
+      "code": "OBJECT",
+      "invariant": "object with string keys"
+    },
+    {
+      "stage": "cohort_structure",
+      "code": "PROTOCOL_ENROLLMENT_REQUIRES_COMPLETE_ENROLLMENT_MANIFEST",
+      "invariant": "'protocol enrollment requires complete enrollment_manifest'"
+    },
+    {
+      "stage": "cohort_structure",
+      "code": "REQUIRED_KEYS",
+      "invariant": "every mandatory key present"
+    },
+    {
+      "stage": "cohort_structure",
+      "code": "UNIQUE_ARRAY",
+      "invariant": "unique array members"
+    },
+    {
+      "stage": "cohort_structure",
+      "code": "UNKNOWN_KEYS",
+      "invariant": "closed-object field allowlist"
+    },
+    {
+      "stage": "cohort_structure",
+      "code": "UNREGISTERED_OR_EXTRA_ADDRESS_TRUTH",
+      "invariant": "'unregistered or extra address truth'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "ARRAY",
+      "invariant": "array shape and declared nonempty requirement"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "BASELINE_BEFORE_END",
+      "invariant": "'protocol enrollment requires t0 before T'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "BOOTSTRAP_ADDRESS_AFTER_T0",
+      "invariant": "'bootstrap address after t0'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "BOOTSTRAP_BY_ENROLLMENT_CUTOFF",
+      "invariant": "'bootstrap address after t_E'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "CERTIFICATION_KIND",
+      "invariant": "'certification requires protocol_enrollment'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "CERTIFICATION_TRUTH_BINDING",
+      "invariant": "'certification truth differs from validated evidence'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "ENROLLMENT_ENDPOINT",
+      "invariant": "f'invalid declared {name} checkpoint'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "ENROLLMENT_MANIFEST_ACTOR_MISMATCH",
+      "invariant": "'enrollment manifest/actor mismatch'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "ENROLLMENT_REQUIRES_T_E_T",
+      "invariant": "'enrollment requires t_E < T'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "EXACT_TYPE",
+      "invariant": "exact scalar type, bool never int"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "HISTORY_EXTENDS_BEYOND_T",
+      "invariant": "'history extends beyond T'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "INTEGER_RANGE",
+      "invariant": "declared integer lower bound"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "INVALID_DECLARED_RECEIPT_SOURCE_OUTPOINT",
+      "invariant": "'invalid declared receipt source outpoint'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "INVALID_ENROLLMENT_MANIFEST_MEMBERSHIP",
+      "invariant": "'invalid enrollment manifest membership'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "INVALID_PRELISTED_BOOTSTRAP_ADDRESSES",
+      "invariant": "'invalid prelisted bootstrap addresses'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "INVALID_RECEIPT_MANIFEST_RECORD",
+      "invariant": "'invalid receipt manifest record'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "MANIFEST_ACTOR_ADDRESS_OWNERSHIP_MISMATCH",
+      "invariant": "'manifest actor/address ownership mismatch'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "MANIFEST_ENROLLMENT_PURPOSE_MISMATCH",
+      "invariant": "'manifest enrollment purpose mismatch'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "OBJECT",
+      "invariant": "object with string keys"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "PROTOCOL_COHORT_INCLUDES_CHANGE_INVOICE_PAYMENT_OR_NON_ENROLLMENT_PURPOSE",
+      "invariant": "'protocol cohort includes change/invoice/payment or non-enrollment purpose'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "PROTOCOL_ENROLLMENT_CANNOT_BE_UNREACHABLE",
+      "invariant": "'protocol enrollment cannot be unreachable'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "RECEIPT_AFTER_T_E",
+      "invariant": "'receipt after t_E'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "RECEIPT_DOES_NOT_OCCUR_AT_SCHEDULED_FIRST_APPEARANCE_SLOT",
+      "invariant": "'receipt does not occur at scheduled first-appearance slot'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "RECEIPT_INPUT_DIFFERS_FROM_DEDICATED_SOURCE_OUTPOINT",
+      "invariant": "'receipt input differs from dedicated source outpoint'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "RECEIPT_MUST_BE_COMMITTED_IN_ADVANCE_AND_UNCONDITIONAL",
+      "invariant": "'receipt must be committed in advance and unconditional'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "RECEIPT_MUST_PAY_EXACTLY_ONE_FRESH_COHORT_OUTPUT_WITH_NO_CHANGE",
+      "invariant": "'receipt must pay exactly one fresh cohort output with no change'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "RECEIPT_MUST_SPEND_EXACTLY_ONE_INPUT",
+      "invariant": "'receipt must spend exactly one input'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "RECEIPT_PRECOMMITTED_FLAG_CONTRADICTS_MANIFEST",
+      "invariant": "'receipt precommitted flag contradicts manifest'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "RECEIPT_SOURCE_OUTPOINT_CREATED_AFTER_T0",
+      "invariant": "'receipt source outpoint created after t0'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "RECEIPT_SOURCE_PRINCIPAL_MUST_HAVE_CLASS_SOURCE",
+      "invariant": "'receipt source principal must have class source'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "REQUIRED_KEYS",
+      "invariant": "every mandatory key present"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "REUSED_ENROLLMENT_RECEIPT_ADDRESS",
+      "invariant": "'reused enrollment/receipt address'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "REUSED_RECEIPT_ADDRESS_IN_CONFIRMED_HISTORY",
+      "invariant": "'reused receipt address in confirmed history'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "REUSED_RECEIPT_SOURCE_ADDRESS_OUTPOINT",
+      "invariant": "'reused receipt source address/outpoint'"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "UNIQUE_ARRAY",
+      "invariant": "unique array members"
+    },
+    {
+      "stage": "protocol_enrollment",
+      "code": "UNKNOWN_KEYS",
+      "invariant": "closed-object field allowlist"
+    },
+    {
+      "stage": "reporting",
+      "code": "ALTERNATE_DECLARATION",
+      "invariant": "'unknown alternate cohort target'"
+    },
+    {
+      "stage": "reporting",
+      "code": "ARRAY",
+      "invariant": "array shape and declared nonempty requirement"
+    },
+    {
+      "stage": "reporting",
+      "code": "B3_DECLARATION",
+      "invariant": "f'{location}: reporting b3=false requires null'"
+    },
+    {
+      "stage": "reporting",
+      "code": "CHECKPOINT_LABEL_SUFFIX",
+      "invariant": "'invalid named checkpoint report label'"
+    },
+    {
+      "stage": "reporting",
+      "code": "EXACT_TYPE",
+      "invariant": "exact scalar type, bool never int"
+    },
+    {
+      "stage": "reporting",
+      "code": "INTEGER_RANGE",
+      "invariant": "declared integer lower bound"
+    },
+    {
+      "stage": "reporting",
+      "code": "OBJECT",
+      "invariant": "object with string keys"
+    },
+    {
+      "stage": "reporting",
+      "code": "REPORTING_B3_REASON_INCONSISTENT_WITH_EXPECTATIONS",
+      "invariant": "'reporting B3 reason inconsistent with expectations'"
+    },
+    {
+      "stage": "reporting",
+      "code": "REPORTING_FULL_HISTORY_B3_REASON_INCONSISTENT",
+      "invariant": "'reporting full-history B3 reason inconsistent'"
+    },
+    {
+      "stage": "reporting",
+      "code": "REPORTING_NAMED_CHECKPOINTS_INCONSISTENT_WITH_EXPECTATIONS",
+      "invariant": "'reporting named checkpoints inconsistent with expectations'"
+    },
+    {
+      "stage": "reporting",
+      "code": "REPORT_CHECKPOINT",
+      "invariant": "'unknown reporting checkpoint transaction'"
+    },
+    {
+      "stage": "reporting",
+      "code": "REPORT_LABEL_COLLISION",
+      "invariant": "'report label conflicts with built-in or declared report field'"
+    },
+    {
+      "stage": "reporting",
+      "code": "REQUIRED_KEYS",
+      "invariant": "every mandatory key present"
+    },
+    {
+      "stage": "reporting",
+      "code": "UNIQUE_ARRAY",
+      "invariant": "unique array members"
+    },
+    {
+      "stage": "reporting",
+      "code": "UNKNOWN_KEYS",
+      "invariant": "closed-object field allowlist"
+    }
+  ]
+}

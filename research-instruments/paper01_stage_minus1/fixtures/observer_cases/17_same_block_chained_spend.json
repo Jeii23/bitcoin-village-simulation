@@ -1,5 +1,5 @@
 {
-  "schema_version": "paper01_observer_development_v3",
+  "schema_version": "paper01_observer_development_v4",
   "case_id": "17_same_block_chained_spend",
   "status": "development",
   "provenance": "Hand-derived ordered transaction, edge, partition and metric-count tables under O14; serialization and rational arithmetic only. No observer labels generated or checked by observer code. Not an acceptance holdout.",

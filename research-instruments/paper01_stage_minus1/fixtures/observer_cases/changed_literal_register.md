@@ -1038,3 +1038,37 @@ All 25 schema versions change prospectively. Reporting policy moves from code id
 | 25_protocol_enrollment.json | `/cohort/enrollment_manifest` | `"<absent>"` | `{"T": {"after_transaction": "t", "height": 4}, "bootstrap": {"A": ["a", "b"], "B": ["g", "h"]}, "receipts": [{"actor": "A", "address": "e", "committed": true, "scheduled_slot": {"block_height": 2, "in_block_position": 0, "transaction": "receipt0", "vout": 0}, "source_outpoint": {"transaction": "cb", "vout": 1}, "unconditional": true}, {"actor": "A", "address": "f", "committed": true, "scheduled_slot": {"block_height": 3, "in_block_position": 0, "transaction": "receipt1", "vout": 0}, "source_outpoint": {"transaction": "cb", "vout": 2}, "unconditional": true}], "t_E": {"after_transaction": "receipt1", "height": 3}}` | separate protocol-enrollment evidence declaration; reviewed graph unchanged |
 | 25_protocol_enrollment.json | `/reporting` | `"<absent>"` | `{"b3": true, "named_checkpoints": {}}` | declared reporting policy, preserving expectations |
 | 25_protocol_enrollment.json | `/schema_version` | `"paper01_observer_development_v2"` | `"paper01_observer_development_v3"` | prospective v3 version |
+
+
+## O17 slice 2R2 prospective v4 changes
+
+Only schema identity and report structure change; graph, truth, enrollment and numerical expectations are preserved.
+
+| File | JSON pointer | Old | New | Reason |
+| --- | --- | --- | --- | --- |
+| 01_same_owner_cospend.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 02_separate_owners.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 03_two_fresh_outputs.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 04_fresh_change_reused_recipient.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 05_fresh_recipient_reused_change.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 06_change_to_input_address.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 07_no_change.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 08_extra_owned_outputs.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 09_three_outputs_two_owned_same_address.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 10_delayed_change_cospend.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 11_transitive_false_merge.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 12_technical_source_bootstrap.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 13_empty_unreachable_pairs.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 13_empty_unreachable_pairs.json | /expectations/unreachable_view → /expectations/alternate_cohorts/unreachable_view | `{"cohort":{"A":["a","f"]},"all_observers_metrics":{"cohort_addresses":2,"total_pairs":1,"true_pairs":1,"cross_owner_pairs":0,"TP":0,"FP":0,"predicted_pairs":0,"pair_recall":"0","precision":null,"FDR":null,"cross_owner_false_links":0,"cross_owner_false_link_rate":null,"link_coverage":"0","non_singleton_address_fraction":"0","largest_cluster_owner_purity":"1","actor_components":{"A":{"k0":2,"kT":2,"headroom":1,"component_merge_fraction":"0","one_join_component_resolution":"1"}},"eligible_pairs_by_actor":{"A":1},"newly_linked_eligible_pairs_by_actor":{"A":0},"R_run":"0","R_micro":"0","B3":null,"null_reasons":{"precision":"undefined_denominator","FDR":"undefined_denominator","cross_owner_false_link_rate":"undefined_denominator","B3":"not_computed"}},"opportunity_status":"unreachable; development only; D10 eligibility unresolved"}` | same literal at new pointer | F5: dedicated namespace |
+| 14_no_predictions.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 15_saturation.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 16_same_block_reuse.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 17_same_block_chained_spend.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 18_macro_versus_pooled.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 19_observer_baseline_exclusions.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 20_script_type_gate.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 21_duplicate_output_address.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 22_zero_fresh_outputs.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 23_distinct_input_star.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 24_noncohort_connector.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |
+| 25_protocol_enrollment.json | /schema_version | `paper01_observer_development_v3` | `paper01_observer_development_v4` | Dedicated alternate report namespace; prospective structural version |

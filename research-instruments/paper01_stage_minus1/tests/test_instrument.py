@@ -123,9 +123,9 @@ class ExportAndTruth(unittest.TestCase):
             visit(public.to_mapping())
             self.assertEqual(PublicExport.from_mapping(public.to_mapping()), public)
             for worker in (h_std, cioh_only):
-                with self.assertRaises(TypeError):
+                with self.assertRaises(ValueError):
                     worker(case)
-                with self.assertRaises(TypeError):
+                with self.assertRaises(ValueError):
                     worker(public.to_mapping())
 
     def test_nested_truth_and_expectation_injection_rejected(self):

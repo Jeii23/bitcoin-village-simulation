@@ -1,3 +1,4 @@
+from .rejection import Paper01Rejection
 """Exact fixed-cohort and full-history metrics, preserving non-cohort closure."""
 from collections import Counter
 from fractions import Fraction
@@ -19,7 +20,7 @@ def null_reasons(result, reason="undefined_denominator"):
 def lookup(partitions):
     flat = [a for c in partitions for a in c]
     if len(flat) != len(set(flat)) or any(not c for c in partitions):
-        raise ValueError("invalid partition")
+        raise Paper01Rejection('case_contract', 'INVALID_PARTITION', '/metrics/lookup', 'invalid partition')
     return {a: frozenset(c) for c in partitions for a in c}
 
 
@@ -94,7 +95,7 @@ def cohort_metrics(public, truth, actors, baseline, current, compute_b3=True):
     owners = dict(truth.owners)
     addresses = [a for values in actors.values() for a in values]
     if len(addresses) != len(set(addresses)) or any(owners.get(a) != o for o, aa in actors.items() for a in aa):
-        raise ValueError("invalid metric cohort")
+        raise Paper01Rejection('case_contract', 'INVALID_METRIC_COHORT', '/metrics/cohort_metrics', 'invalid metric cohort')
     baseline, current = complete(baseline, addresses), complete(current, addresses)
     g0, gt = lookup(baseline), lookup(current)
     result = pair_counts(current, addresses, owners)
