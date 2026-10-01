@@ -1,0 +1,1035 @@
+{
+  "schema_version": "paper01_observer_development_v2",
+  "case_id": "24_noncohort_connector",
+  "status": "development",
+  "provenance": "Hand-derived ordered transaction, edge, partition and metric-count tables under O14; serialization and rational arithmetic only. No observer labels generated or checked by observer code. Not an acceptance holdout.",
+  "discriminates": [
+    "filters non-cohort nodes before closure: misses a-b through c",
+    "oracle uses cohort-only own outputs: drops a-c",
+    "uses full component size for cohort B3 denominator"
+  ],
+  "blocks": [
+    {
+      "id": "block_0",
+      "height": 0,
+      "transactions": [
+        {
+          "id": "cb",
+          "coinbase": true,
+          "inputs": [],
+          "outputs": [
+            {
+              "vout": 0,
+              "address": "a",
+              "script_id": "script_a",
+              "script_type": "P2WPKH",
+              "value_sats": 10000
+            },
+            {
+              "vout": 1,
+              "address": "b",
+              "script_id": "script_b",
+              "script_type": "P2WPKH",
+              "value_sats": 1000
+            },
+            {
+              "vout": 2,
+              "address": "r",
+              "script_id": "script_r",
+              "script_type": "P2WPKH",
+              "value_sats": 1000
+            }
+          ],
+          "expectation": {
+            "output_count": 3,
+            "distinct_address_script_count": 3,
+            "predicates": {
+              "exactly_two_outputs": false,
+              "exactly_two_distinct_address_scripts": false,
+              "both_scripts_P2WPKH": true
+            },
+            "freshness": {
+              "a": "fresh",
+              "b": "fresh",
+              "r": "fresh"
+            },
+            "strictly_preceding_output_evidence": {
+              "a": [],
+              "b": [],
+              "r": []
+            },
+            "H_std": {
+              "applicable": false,
+              "predicted_change": null,
+              "abstention_reason": "coinbase",
+              "union_edges": []
+            },
+            "CIOH_only": {
+              "applicable": false,
+              "predicted_change": null,
+              "change_rule": "disabled",
+              "union_edges": []
+            },
+            "ORACLE_OWN_OUTPUT": {
+              "applicable": false,
+              "predicted_change": null,
+              "change_rule": "not_used",
+              "union_edges": [],
+              "verified_payer_owned_outpoints": []
+            },
+            "output_freshness": [
+              {
+                "vout": 0,
+                "address": "a",
+                "status": "fresh",
+                "prior_outputs": []
+              },
+              {
+                "vout": 1,
+                "address": "b",
+                "status": "fresh",
+                "prior_outputs": []
+              },
+              {
+                "vout": 2,
+                "address": "r",
+                "status": "fresh",
+                "prior_outputs": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "block_1",
+      "height": 1,
+      "transactions": [
+        {
+          "id": "t",
+          "coinbase": false,
+          "inputs": [
+            {
+              "transaction": "cb",
+              "vout": 0
+            }
+          ],
+          "outputs": [
+            {
+              "vout": 0,
+              "address": "r",
+              "script_id": "script_r",
+              "script_type": "P2WPKH",
+              "value_sats": 4000
+            },
+            {
+              "vout": 1,
+              "address": "c",
+              "script_id": "script_c",
+              "script_type": "P2WPKH",
+              "value_sats": 5800
+            }
+          ],
+          "expectation": {
+            "output_count": 2,
+            "distinct_address_script_count": 2,
+            "predicates": {
+              "exactly_two_outputs": true,
+              "exactly_two_distinct_address_scripts": true,
+              "both_scripts_P2WPKH": true
+            },
+            "freshness": {
+              "r": "seen",
+              "c": "fresh"
+            },
+            "strictly_preceding_output_evidence": {
+              "r": [
+                "cb:2"
+              ],
+              "c": []
+            },
+            "H_std": {
+              "applicable": true,
+              "predicted_change": "c",
+              "abstention_reason": null,
+              "union_edges": [
+                [
+                  "a",
+                  "c",
+                  "change_prediction"
+                ]
+              ]
+            },
+            "CIOH_only": {
+              "applicable": false,
+              "predicted_change": null,
+              "change_rule": "disabled",
+              "union_edges": []
+            },
+            "ORACLE_OWN_OUTPUT": {
+              "applicable": true,
+              "predicted_change": null,
+              "change_rule": "not_used",
+              "union_edges": [
+                [
+                  "a",
+                  "c",
+                  "verified_own_output"
+                ]
+              ],
+              "verified_payer_owned_outpoints": [
+                "t:1"
+              ]
+            },
+            "output_freshness": [
+              {
+                "vout": 0,
+                "address": "r",
+                "status": "seen",
+                "prior_outputs": [
+                  "cb:2"
+                ]
+              },
+              {
+                "vout": 1,
+                "address": "c",
+                "status": "fresh",
+                "prior_outputs": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "block_2",
+      "height": 2,
+      "transactions": [
+        {
+          "id": "u",
+          "coinbase": false,
+          "inputs": [
+            {
+              "transaction": "t",
+              "vout": 1
+            },
+            {
+              "transaction": "cb",
+              "vout": 1
+            }
+          ],
+          "outputs": [
+            {
+              "vout": 0,
+              "address": "r",
+              "script_id": "script_r",
+              "script_type": "P2WPKH",
+              "value_sats": 6600
+            }
+          ],
+          "expectation": {
+            "output_count": 1,
+            "distinct_address_script_count": 1,
+            "predicates": {
+              "exactly_two_outputs": false,
+              "exactly_two_distinct_address_scripts": false,
+              "both_scripts_P2WPKH": true
+            },
+            "freshness": {
+              "r": "seen"
+            },
+            "strictly_preceding_output_evidence": {
+              "r": [
+                "cb:2",
+                "t:0"
+              ]
+            },
+            "H_std": {
+              "applicable": false,
+              "predicted_change": null,
+              "abstention_reason": "output_count_not_two",
+              "union_edges": [
+                [
+                  "c",
+                  "b",
+                  "CIOH"
+                ]
+              ]
+            },
+            "CIOH_only": {
+              "applicable": true,
+              "predicted_change": null,
+              "change_rule": "disabled",
+              "union_edges": [
+                [
+                  "c",
+                  "b",
+                  "CIOH"
+                ]
+              ]
+            },
+            "ORACLE_OWN_OUTPUT": {
+              "applicable": true,
+              "predicted_change": null,
+              "change_rule": "not_used",
+              "union_edges": [
+                [
+                  "c",
+                  "b",
+                  "CIOH"
+                ]
+              ],
+              "verified_payer_owned_outpoints": []
+            },
+            "output_freshness": [
+              {
+                "vout": 0,
+                "address": "r",
+                "status": "seen",
+                "prior_outputs": [
+                  "cb:2",
+                  "t:0"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "truth": {
+    "owner_classes": {
+      "B": "actor",
+      "A": "actor"
+    },
+    "addresses": {
+      "a": {
+        "owner": "A",
+        "purpose": [
+          "bootstrap"
+        ]
+      },
+      "b": {
+        "owner": "A",
+        "purpose": [
+          "bootstrap"
+        ]
+      },
+      "c": {
+        "owner": "A",
+        "purpose": [
+          "change"
+        ]
+      },
+      "r": {
+        "owner": "B",
+        "purpose": [
+          "payment",
+          "recipient"
+        ]
+      }
+    },
+    "transactions": {
+      "cb": {
+        "payer": null
+      },
+      "t": {
+        "payer": "A"
+      },
+      "u": {
+        "payer": "A"
+      }
+    },
+    "outputs": {
+      "cb:0": {
+        "owner": "A",
+        "purpose": "bootstrap"
+      },
+      "cb:1": {
+        "owner": "A",
+        "purpose": "bootstrap"
+      },
+      "cb:2": {
+        "owner": "B",
+        "purpose": "recipient"
+      },
+      "t:0": {
+        "owner": "B",
+        "purpose": "payment"
+      },
+      "t:1": {
+        "owner": "A",
+        "purpose": "change"
+      },
+      "u:0": {
+        "owner": "B",
+        "purpose": "payment"
+      }
+    }
+  },
+  "cohort": {
+    "kind": "arbitrary_set_arithmetic",
+    "actors": {
+      "A": [
+        "a",
+        "b"
+      ]
+    },
+    "baseline_after_transaction": "cb",
+    "conceptual_future_addresses": [],
+    "enrollment_slots": {
+      "a": {
+        "block_height": 0,
+        "in_block_position": 0,
+        "transaction": "cb",
+        "vout": 0
+      },
+      "b": {
+        "block_height": 0,
+        "in_block_position": 0,
+        "transaction": "cb",
+        "vout": 1
+      }
+    },
+    "exclusions": "Public history includes non-cohort nodes; only declared cohort addresses enter cohort denominators."
+  },
+  "expectations": {
+    "baseline_partitions": {
+      "H_std": {
+        "public_partitions": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "r"
+          ]
+        ],
+        "evaluator_completion": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "r"
+          ]
+        ],
+        "conceptual_singletons": [],
+        "final_observed_universe": [
+          "a",
+          "b",
+          "c",
+          "r"
+        ]
+      },
+      "CIOH_only": {
+        "public_partitions": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "r"
+          ]
+        ],
+        "evaluator_completion": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "r"
+          ]
+        ],
+        "conceptual_singletons": [],
+        "final_observed_universe": [
+          "a",
+          "b",
+          "c",
+          "r"
+        ]
+      },
+      "ORACLE_OWN_OUTPUT": {
+        "public_partitions": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "r"
+          ]
+        ],
+        "evaluator_completion": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "r"
+          ]
+        ],
+        "conceptual_singletons": [],
+        "final_observed_universe": [
+          "a",
+          "b",
+          "c",
+          "r"
+        ]
+      }
+    },
+    "final_partitions": {
+      "H_std": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "r"
+        ]
+      ],
+      "CIOH_only": [
+        [
+          "a"
+        ],
+        [
+          "b",
+          "c"
+        ],
+        [
+          "r"
+        ]
+      ],
+      "ORACLE_OWN_OUTPUT": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "r"
+        ]
+      ]
+    },
+    "baseline_metrics": {
+      "H_std": {
+        "cohort_addresses": 2,
+        "total_pairs": 1,
+        "true_pairs": 1,
+        "cross_owner_pairs": 0,
+        "TP": 0,
+        "FP": 0,
+        "predicted_pairs": 0,
+        "pair_recall": "0",
+        "precision": null,
+        "FDR": null,
+        "cross_owner_false_links": 0,
+        "cross_owner_false_link_rate": null,
+        "link_coverage": "0",
+        "non_singleton_address_fraction": "0",
+        "largest_cluster_owner_purity": "1",
+        "actor_components": {
+          "A": {
+            "k0": 2,
+            "kT": 2,
+            "headroom": 1,
+            "component_merge_fraction": "0",
+            "one_join_component_resolution": "1"
+          }
+        },
+        "eligible_pairs_by_actor": {
+          "A": 1
+        },
+        "newly_linked_eligible_pairs_by_actor": {
+          "A": 0
+        },
+        "R_run": "0",
+        "R_micro": "0",
+        "B3": {
+          "precision": "1",
+          "recall": "1/2",
+          "F1": "2/3"
+        },
+        "pair_recovery_by_actor": {
+          "A": "0"
+        },
+        "one_pair_resolution_by_actor": {
+          "A": "1"
+        },
+        "eligible_actors": [
+          "A"
+        ],
+        "global_cohort_component_count": 2,
+        "null_reasons": {
+          "precision": "undefined_denominator",
+          "FDR": "undefined_denominator",
+          "cross_owner_false_link_rate": "undefined_denominator"
+        }
+      },
+      "CIOH_only": {
+        "cohort_addresses": 2,
+        "total_pairs": 1,
+        "true_pairs": 1,
+        "cross_owner_pairs": 0,
+        "TP": 0,
+        "FP": 0,
+        "predicted_pairs": 0,
+        "pair_recall": "0",
+        "precision": null,
+        "FDR": null,
+        "cross_owner_false_links": 0,
+        "cross_owner_false_link_rate": null,
+        "link_coverage": "0",
+        "non_singleton_address_fraction": "0",
+        "largest_cluster_owner_purity": "1",
+        "actor_components": {
+          "A": {
+            "k0": 2,
+            "kT": 2,
+            "headroom": 1,
+            "component_merge_fraction": "0",
+            "one_join_component_resolution": "1"
+          }
+        },
+        "eligible_pairs_by_actor": {
+          "A": 1
+        },
+        "newly_linked_eligible_pairs_by_actor": {
+          "A": 0
+        },
+        "R_run": "0",
+        "R_micro": "0",
+        "B3": {
+          "precision": "1",
+          "recall": "1/2",
+          "F1": "2/3"
+        },
+        "pair_recovery_by_actor": {
+          "A": "0"
+        },
+        "one_pair_resolution_by_actor": {
+          "A": "1"
+        },
+        "eligible_actors": [
+          "A"
+        ],
+        "global_cohort_component_count": 2,
+        "null_reasons": {
+          "precision": "undefined_denominator",
+          "FDR": "undefined_denominator",
+          "cross_owner_false_link_rate": "undefined_denominator"
+        }
+      },
+      "ORACLE_OWN_OUTPUT": {
+        "cohort_addresses": 2,
+        "total_pairs": 1,
+        "true_pairs": 1,
+        "cross_owner_pairs": 0,
+        "TP": 0,
+        "FP": 0,
+        "predicted_pairs": 0,
+        "pair_recall": "0",
+        "precision": null,
+        "FDR": null,
+        "cross_owner_false_links": 0,
+        "cross_owner_false_link_rate": null,
+        "link_coverage": "0",
+        "non_singleton_address_fraction": "0",
+        "largest_cluster_owner_purity": "1",
+        "actor_components": {
+          "A": {
+            "k0": 2,
+            "kT": 2,
+            "headroom": 1,
+            "component_merge_fraction": "0",
+            "one_join_component_resolution": "1"
+          }
+        },
+        "eligible_pairs_by_actor": {
+          "A": 1
+        },
+        "newly_linked_eligible_pairs_by_actor": {
+          "A": 0
+        },
+        "R_run": "0",
+        "R_micro": "0",
+        "B3": {
+          "precision": "1",
+          "recall": "1/2",
+          "F1": "2/3"
+        },
+        "pair_recovery_by_actor": {
+          "A": "0"
+        },
+        "one_pair_resolution_by_actor": {
+          "A": "1"
+        },
+        "eligible_actors": [
+          "A"
+        ],
+        "global_cohort_component_count": 2,
+        "null_reasons": {
+          "precision": "undefined_denominator",
+          "FDR": "undefined_denominator",
+          "cross_owner_false_link_rate": "undefined_denominator"
+        }
+      }
+    },
+    "metrics": {
+      "H_std": {
+        "cohort_addresses": 2,
+        "total_pairs": 1,
+        "true_pairs": 1,
+        "cross_owner_pairs": 0,
+        "TP": 1,
+        "FP": 0,
+        "predicted_pairs": 1,
+        "pair_recall": "1",
+        "precision": "1",
+        "FDR": "0",
+        "cross_owner_false_links": 0,
+        "cross_owner_false_link_rate": null,
+        "link_coverage": "1",
+        "non_singleton_address_fraction": "1",
+        "largest_cluster_owner_purity": "1",
+        "actor_components": {
+          "A": {
+            "k0": 2,
+            "kT": 1,
+            "headroom": 1,
+            "component_merge_fraction": "1",
+            "one_join_component_resolution": "1"
+          }
+        },
+        "eligible_pairs_by_actor": {
+          "A": 1
+        },
+        "newly_linked_eligible_pairs_by_actor": {
+          "A": 1
+        },
+        "R_run": "1",
+        "R_micro": "1",
+        "B3": {
+          "precision": "1",
+          "recall": "1",
+          "F1": "1"
+        },
+        "pair_recovery_by_actor": {
+          "A": "1"
+        },
+        "one_pair_resolution_by_actor": {
+          "A": "1"
+        },
+        "eligible_actors": [
+          "A"
+        ],
+        "global_cohort_component_count": 1,
+        "null_reasons": {
+          "cross_owner_false_link_rate": "undefined_denominator"
+        }
+      },
+      "CIOH_only": {
+        "cohort_addresses": 2,
+        "total_pairs": 1,
+        "true_pairs": 1,
+        "cross_owner_pairs": 0,
+        "TP": 0,
+        "FP": 0,
+        "predicted_pairs": 0,
+        "pair_recall": "0",
+        "precision": null,
+        "FDR": null,
+        "cross_owner_false_links": 0,
+        "cross_owner_false_link_rate": null,
+        "link_coverage": "0",
+        "non_singleton_address_fraction": "1/2",
+        "largest_cluster_owner_purity": "1",
+        "actor_components": {
+          "A": {
+            "k0": 2,
+            "kT": 2,
+            "headroom": 1,
+            "component_merge_fraction": "0",
+            "one_join_component_resolution": "1"
+          }
+        },
+        "eligible_pairs_by_actor": {
+          "A": 1
+        },
+        "newly_linked_eligible_pairs_by_actor": {
+          "A": 0
+        },
+        "R_run": "0",
+        "R_micro": "0",
+        "B3": {
+          "precision": "1",
+          "recall": "1/2",
+          "F1": "2/3"
+        },
+        "pair_recovery_by_actor": {
+          "A": "0"
+        },
+        "one_pair_resolution_by_actor": {
+          "A": "1"
+        },
+        "eligible_actors": [
+          "A"
+        ],
+        "global_cohort_component_count": 2,
+        "null_reasons": {
+          "precision": "undefined_denominator",
+          "FDR": "undefined_denominator",
+          "cross_owner_false_link_rate": "undefined_denominator"
+        }
+      },
+      "ORACLE_OWN_OUTPUT": {
+        "cohort_addresses": 2,
+        "total_pairs": 1,
+        "true_pairs": 1,
+        "cross_owner_pairs": 0,
+        "TP": 1,
+        "FP": 0,
+        "predicted_pairs": 1,
+        "pair_recall": "1",
+        "precision": "1",
+        "FDR": "0",
+        "cross_owner_false_links": 0,
+        "cross_owner_false_link_rate": null,
+        "link_coverage": "1",
+        "non_singleton_address_fraction": "1",
+        "largest_cluster_owner_purity": "1",
+        "actor_components": {
+          "A": {
+            "k0": 2,
+            "kT": 1,
+            "headroom": 1,
+            "component_merge_fraction": "1",
+            "one_join_component_resolution": "1"
+          }
+        },
+        "eligible_pairs_by_actor": {
+          "A": 1
+        },
+        "newly_linked_eligible_pairs_by_actor": {
+          "A": 1
+        },
+        "R_run": "1",
+        "R_micro": "1",
+        "B3": {
+          "precision": "1",
+          "recall": "1",
+          "F1": "1"
+        },
+        "pair_recovery_by_actor": {
+          "A": "1"
+        },
+        "one_pair_resolution_by_actor": {
+          "A": "1"
+        },
+        "eligible_actors": [
+          "A"
+        ],
+        "global_cohort_component_count": 1,
+        "null_reasons": {
+          "cross_owner_false_link_rate": "undefined_denominator"
+        }
+      }
+    },
+    "final_observed_universe": [
+      "a",
+      "b",
+      "c",
+      "r"
+    ],
+    "full_history_B3": {
+      "H_std": {
+        "precision": "1",
+        "recall": "1",
+        "F1": "1"
+      },
+      "CIOH_only": {
+        "precision": "1",
+        "recall": "2/3",
+        "F1": "4/5"
+      },
+      "ORACLE_OWN_OUTPUT": {
+        "precision": "1",
+        "recall": "1",
+        "F1": "1"
+      }
+    },
+    "baseline_full_history_B3": {
+      "H_std": {
+        "precision": "1",
+        "recall": "2/3",
+        "F1": "4/5"
+      },
+      "CIOH_only": {
+        "precision": "1",
+        "recall": "2/3",
+        "F1": "4/5"
+      },
+      "ORACLE_OWN_OUTPUT": {
+        "precision": "1",
+        "recall": "2/3",
+        "F1": "4/5"
+      }
+    },
+    "full_history_pair_counts": {
+      "universe": [
+        "a",
+        "b",
+        "c",
+        "r"
+      ],
+      "total_pairs": 6,
+      "true_pairs": 3,
+      "cross_owner_pairs": 3,
+      "H_std": {
+        "TP": 3,
+        "FP": 0,
+        "predicted_pairs": 3,
+        "pair_recall": "1",
+        "precision": "1",
+        "FDR": "0",
+        "link_coverage": "1/2"
+      },
+      "CIOH_only": {
+        "TP": 1,
+        "FP": 0,
+        "predicted_pairs": 1,
+        "pair_recall": "1/3",
+        "precision": "1",
+        "FDR": "0",
+        "link_coverage": "1/6"
+      },
+      "ORACLE_OWN_OUTPUT": {
+        "TP": 3,
+        "FP": 0,
+        "predicted_pairs": 3,
+        "pair_recall": "1",
+        "precision": "1",
+        "FDR": "0",
+        "link_coverage": "1/2"
+      }
+    },
+    "after_t_partitions": {
+      "H_std": {
+        "public_partitions": [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b"
+          ],
+          [
+            "r"
+          ]
+        ],
+        "evaluator_completion": [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b"
+          ],
+          [
+            "r"
+          ]
+        ],
+        "conceptual_singletons": [],
+        "final_observed_universe": [
+          "a",
+          "b",
+          "c",
+          "r"
+        ]
+      },
+      "CIOH_only": {
+        "public_partitions": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "c"
+          ],
+          [
+            "r"
+          ]
+        ],
+        "evaluator_completion": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "c"
+          ],
+          [
+            "r"
+          ]
+        ],
+        "conceptual_singletons": [],
+        "final_observed_universe": [
+          "a",
+          "b",
+          "c",
+          "r"
+        ]
+      },
+      "ORACLE_OWN_OUTPUT": {
+        "public_partitions": [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b"
+          ],
+          [
+            "r"
+          ]
+        ],
+        "evaluator_completion": [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b"
+          ],
+          [
+            "r"
+          ]
+        ],
+        "conceptual_singletons": [],
+        "final_observed_universe": [
+          "a",
+          "b",
+          "c",
+          "r"
+        ]
+      }
+    }
+  },
+  "derivation": "t links cohort a to non-cohort fresh owned change c under H_std and oracle. u co-spends c and cohort b. H_std/oracle recover a-b via c. CIOH links only b-c: cohort pair recall=0, yet b is non-singleton in full graph. Cohort B3 for CIOH P=1,R=1/2,F1=2/3; full observed B3 P=1,R=2/3,F1=4/5."
+}
