@@ -1363,3 +1363,66 @@ Slice 2R3 is READY_FOR_REVIEW. Nothing is frozen.
 ### Slice 2R3 evidence transcription correction
 
 The exact AST result is **178 literal rejection construction sites**, not the 175 transcribed in the preceding entry. There are still exactly 150 distinct registered/exercised identities (126 normative, 24 internal), with zero nonliteral or unregistered constructions. This corrects the site count only; registry-static.json and the external review summary contain the exact result. The post-manifest metadata checks also passed: three targeted tests for exact frozen scope, complete synthetic hash verification and schema/material equality.
+
+
+## 2026-10-01 — Paper 01 O19; slice 2R4 final pre-freeze corrections
+
+O19 — 2026-10-01. Freeze of slice 2R3 is declined. Approved: (1) commit the reviewed slice-2R3 working tree as a non-frozen baseline (expected tree ac8b8c67e8a9c141c935c80e0414980343ce4258); (2) slice 2R4, final pre-freeze corrections: bounded worker transport framing so that payload-bound violations reach their intended rejection through the actual worker; worker startup without site processing, with enforced interpreter flags, an effective fixed hash seed and import audits before and after evaluation; disclosure in the sealed author materials of every runner-enforced panel constraint; disjoint, semantic invalid-family identity sets with a dispatch-reachability witness for every allowed identity; set semantics for mandatory targets; frozen scope and required record fields read from the frozen commit; RFC 6901 escaping at every location site and envelope locations matching the taxonomy; a single normative bounded-input section in SCHEMA.md; (3) observers.py, metrics.py and the 25 development fixtures remain byte-identical; (4) no freeze, no holdout authoring, no runtime work and no push are authorized.
+
+
+STEP 0 PASS: branch main; prior HEAD ac5d899a6532c040b84775ff4004fa73bd974f2a, tree cca32c19e79239ccd95b8344a8eacb37309a702b, empty index; temporary-index working tree ac8b8c67e8a9c141c935c80e0414980343ce4258. The sole authorized normal baseline commit is **c659041b49a1a55f90f6fdde5a3a09163039720a**, tree **ac8b8c67e8a9c141c935c80e0414980343ce4258**, parent **ac5d899a6532c040b84775ff4004fa73bd974f2a**. No subsequent staging, commit or push. All 2R4 edits remain unstaged and uncommitted.
+
+Worker transport now uses a four-byte big-endian header length, a strict-JSON header capped at 64 KiB and declared-length raw payload bytes capped at 8 MiB. Every panel file above 8 MiB fails integrity verification. Actual subprocess/main-worker regressions, including the production subprocess_case launcher with only its unavailable freeze gate explicitly mocked, confirm that 4 MiB + 1 byte reaches json_input/INPUT_SIZE with zero observer/metric calls; a valid exactly-4-MiB payload evaluates; malformed/oversized headers yield transport_failure. No hex wrapping remains.
+
+Workers launch exactly with -s -S -B -P, without -I/-E, and a fresh six-key environment (PATH, LANG, LC_ALL and the three declared PYTHON settings). Before evaluation they assert all registered flags, effective hash_randomization=0, the exact declared PYTHON variables, no site/sitecustomize imports and exact registered sys.path roots. Loaded-module audits run before and after evaluation; failures yield worker_integrity_failure. A disposable Python 3.12 installation contains an active .pth canary: the control processes it, the real -S worker does not. No host installation was modified. The host also has system .pth files. README and draft manifest describe the enforced controls.
+
+The twelve invalid-family sets contain **96 disjoint, semantic identities**, each with an exact zero-evaluation dispatch witness. Families 04–12 exclude generic grammar codes. INVALID_COHORT_KIND belongs only to 08; receipt construction including source creation after t0 belongs only to 10; protocol COHORT_DISJOINT and alternate-enrollment restrictions belong to 09; 11 retains only commitment/unconditionality/certification/temporal identities. No allowed identity lacks a dispatch witness. The change register retains the full old/new family reconciliation; the full 150-identity rejection registry is preserved. Invalid check_case dispatch now passes inventory case_id as file_stem. Mandatory targets compare as exact sets, rejecting duplicates. Generated/tested author tables disclose entry points, exact identity sets, allocation counts, target sets, composite unions and all panel/transport constraints, with an explicit empty-root-pointer exemption.
+
+verify_record loads frozen_scope and required_record_fields by git show from the frozen commit, never from the working-tree declaration. A reduced working-tree declaration cannot make an incomplete record or extra-field record acceptable. Every constructed payload location uses the RFC 6901 helper; malformed known envelope members report their actual member pointer. The taxonomy includes /blocks, /truth, /cohort, /reporting, /expectations and /certification_address_truth. SCHEMA.md has exactly one bounded-input section; protocol_extracts.md embeds the final schema verbatim, and all material/source hashes and line provenance verify.
+
+Validation PASS: **133 complete offline tests, zero failures/errors, 169.967 seconds**. The prior complete run found one outdated late-rejection test double that did not accept the newly enforced file-stem argument; it was corrected and the full suite rerun. Earlier targeted checks identified and resolved pointer-helper/test-renaming errors. One test-command repeat with an undeclared PYTHON environment typo was interrupted and is not passing evidence. The final suite uses only the declared environment and -s -S -B -P.
+
+Conformance is **25 cases / 0 mismatches**. Every development fixture JSON and every canonical compute output is byte-identical to the committed baseline. Both canonical filename-to-computed-object aggregate SHA-256 digests are **de6372c65ddb7257796d9c8c31145cbfa2316b835134ec206a47f2983439236c**. observers.py remains **ca8a590ff6ede26a890a7fabe92b934cf69106b9dfc3d957e07222beb5260a2b**; metrics.py remains **8989c94c2afb846713bc1c92c69616e59ce39d9b391782818e7b8852da512752**. Protected review notes remain byte-identical. Pointer tests rename every logical identifier in four development fixtures to slash/tilde strings and verify **7,013** single-violation locations resolve to existing nodes or missing-member parents, including **422** distinct escaped locations.
+
+| Finding | New or updated regression |
+| --- | --- |
+| Transport and panel-file cap | test_actual_worker_input_size_and_maximum_legitimate_payload; test_actual_worker_malformed_and_oversized_transport_headers; test_verify_panel_refuses_file_above_cap_before_parsing |
+| Startup flags, hash seed, pre/post audits and .pth refusal | test_actual_worker_startup_and_pre_post_import_audits; test_no_site_prevents_pth_processing_in_synthetic_installation |
+| Disjoint semantic family identities and dispatch reachability | test_family_dispatch_witnesses_disjoint_semantic (96 exact family/identity pairs) |
+| Inventory file-stem identity | test_case_id_dispatch_uses_inventory_file_stem |
+| Mandatory target set equality and duplicate refusal | test_mandatory_targets_exact_sets_and_duplicates_refused |
+| All registered runner panel constraints disclosed | test_runner_constraints_equal_sealed_material_tables |
+| Frozen-commit scope and required record fields | test_scope_and_required_fields_anchored_to_frozen_commit; updated test_exact_scope_41_of_50_and_extra_record_fields_refused |
+| RFC 6901 locations and envelope /reporting | test_escaped_identifiers_locations_resolve_through_dispatch (7,013 checked mutants, fixtures 1/13/16/25; 422 distinct escaped locations) |
+| One bounded-input section and verbatim sealed schema | test_schema_uniqueness_and_verbatim_extract; test_schema_table_exact_and_embedded_verbatim |
+
+OPEN ITEMS: separate operator review/approval is required for any freeze. Freeze approval, UTC time and normal-commit/tree identity remain placeholders; the candidate status remains draft_for_review_not_frozen. Blind holdout/panel authoring, sealing, runtime/Core/Docker/network/model work, Stage 0/Stage -1b and push remain unauthorized. Broad blind adversarial allocation and future acceptance consumers still require separate review. No 2R4 implementation finding remains unresolved, and no scientific/numerical result changed.
+
+The exact frozen candidate scope has 55 hashed paths (the prior 53 plus the O19 tests and development witness catalogue); every listed file hash and all material/source hashes verify. Current development evidence is content-addressed under /tmp/paper01-2r4-evidence and pinned in the draft candidate. The candidate and append-only progress log remain excluded from their own file_hashes to prevent circular hashing. Changed/new file hashes follow; the final progress hash is reported externally.
+
+| Changed/new file | SHA-256 |
+| --- | --- |
+| docs/research/paper-01-experimental-design.md | d85a2e92c205f60a32d8329f716cb64421094f5d9589b6919a6068410643c377 |
+| docs/research/paper-01-stage-minus-1-plan.md | 8d9c2c3367e55ba593fce69e239f96d9db8fde232411d88cfaf1032f31250e64 |
+| research-instruments/paper01_stage_minus1/FREEZE_CANDIDATE_MANIFEST.json | c6150ea4938c82d03d1d479dbe25973398777497b0406c899b36af2226c538fd |
+| research-instruments/paper01_stage_minus1/README.md | f478db9ab8fdf027d100545bfe0671124fbfef3dc8e4fa2fe07201ab97d3474a |
+| research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md | 6ee9a53a9c6d4e50f7737ca2296f80179eee0489e30f811c72bf29e59a0c8e9d |
+| research-instruments/paper01_stage_minus1/holdout_author_materials/coverage_and_rejection_contract.md | b1ca49a1b687adaed33b91c003cd0c0ef995522a38af4af9f6176e1579401c42 |
+| research-instruments/paper01_stage_minus1/holdout_author_materials/materials_manifest.json | f3277da119fbe1b783a617267891e7a5d00ecb2035927e4aa3f71f06c3809dd9 |
+| research-instruments/paper01_stage_minus1/holdout_author_materials/protocol_extracts.md | ffdf1d68d6a688eab045b975a0deb0144ff1fd7ceb86175ad3b865f2759e7e37 |
+| research-instruments/paper01_stage_minus1/paper01_static/acceptance.py | 9a6848e77ed1e94d30a1f607e20b1d8b425c162a2e7367242e2741b29581d199 |
+| research-instruments/paper01_stage_minus1/paper01_static/conformance.py | 507c7a0986da55c212632b55f86870ad847ec1e8a492db301ba7f67fe0d5ec2e |
+| research-instruments/paper01_stage_minus1/paper01_static/contracts.py | 2a4b97de9d524ed2da33bbe10e0e0838601a2406e02d5ef710635d9f9f69ffc3 |
+| research-instruments/paper01_stage_minus1/paper01_static/evaluate.py | 08c9b56b661a91b6bf4805e31ddd0310cf4ae3691c86f8e08b5da3ab5041edf7 |
+| research-instruments/paper01_stage_minus1/paper01_static/public.py | 4c33c7f93265bc489025b19d8b57c264cb41bce2648dab6c3ce1e24a0e98246b |
+| research-instruments/paper01_stage_minus1/paper01_static/rejection_change_register.json | 0738c0e944d5d822fcf9e7a3cbde35ae92190f6de44fa4c32b0744c1a6991321 |
+| research-instruments/paper01_stage_minus1/paper01_static/rejection_contract.json | 1e70c19e5e0c3ab006626918d1d112e760291b77b9c7f8089eac5f116485f0f8 |
+| research-instruments/paper01_stage_minus1/paper01_static/truth.py | a0ec7d5a03b074162a8f37b30eabcee86944492e3b81b9f0e70fafd3940b1176 |
+| research-instruments/paper01_stage_minus1/tests/invalid_family_witnesses.json | 993350bf828918c94cd5045f7e807e8d48a6f8a0d1cb93e3e765c664bfc2cc44 |
+| research-instruments/paper01_stage_minus1/tests/test_o17.py | 08e7effa11b156adc360b28860dfe138488d17e1fbaf6857a62337167d810ad9 |
+| research-instruments/paper01_stage_minus1/tests/test_o18.py | 6fb3856d93b685353e87ec98c9e332d0da36ca7e9256dd922993e22acd1b51bf |
+| research-instruments/paper01_stage_minus1/tests/test_o19.py | 753e7cc941b31ecc7dceb35d3683b082638975bed37460ce669305defe58cf0b |
+
+Packaging is the final authorized operation after all remaining metadata/integrity checks pass: delete only the named prior top-level review ZIP patterns and run /home/jeii/feina/create-bitcoin-village-review.sh unchanged. Its own scans are the only sanctioned Gitleaks executions. This entry does not claim packaging already succeeded; deleted files, new package path/hash and any failure are reported externally. The packaging-script SHA-256 is f87b4d99523d3af9fcd5c2a19ce43b4072cc176024480b2982e0519cbb25107f. Nothing is staged or pushed; no reset/rebase/squash/amend/stash/restore/checkout command occurred.
+
+Slice 2R4 is READY_FOR_REVIEW. Nothing is frozen.

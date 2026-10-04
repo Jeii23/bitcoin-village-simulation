@@ -1,0 +1,674 @@
+[
+  {
+    "family": "invalid_01",
+    "stage": "json_input",
+    "code": "DUPLICATE_KEY",
+    "candidate": "json:duplicate",
+    "entry_point": "strict_json"
+  },
+  {
+    "family": "invalid_01",
+    "stage": "json_input",
+    "code": "INPUT_SIZE",
+    "candidate": "json:size",
+    "entry_point": "strict_json"
+  },
+  {
+    "family": "invalid_01",
+    "stage": "json_input",
+    "code": "INTEGER_DIGITS",
+    "candidate": "json:digits",
+    "entry_point": "strict_json"
+  },
+  {
+    "family": "invalid_01",
+    "stage": "json_input",
+    "code": "JSON_SYNTAX",
+    "candidate": "json:syntax",
+    "entry_point": "strict_json"
+  },
+  {
+    "family": "invalid_01",
+    "stage": "json_input",
+    "code": "NESTING_DEPTH",
+    "candidate": "json:depth",
+    "entry_point": "strict_json"
+  },
+  {
+    "family": "invalid_01",
+    "stage": "json_input",
+    "code": "NONFINITE",
+    "candidate": "json:nonfinite",
+    "entry_point": "strict_json"
+  },
+  {
+    "family": "invalid_01",
+    "stage": "json_input",
+    "code": "UNICODE_SCALAR",
+    "candidate": "json:unicode",
+    "entry_point": "strict_json"
+  },
+  {
+    "family": "invalid_01",
+    "stage": "json_input",
+    "code": "UTF8",
+    "candidate": "json:utf8",
+    "entry_point": "strict_json"
+  },
+  {
+    "family": "invalid_02",
+    "stage": "case_contract",
+    "code": "ENTRY_ENVELOPE",
+    "candidate": "envelope:check_case",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_03",
+    "stage": "case_contract",
+    "code": "ARRAY",
+    "candidate": "sweep:check_case:1:[\"blocks\",0,\"transactions\",0,\"expectation\",\"CIOH_only\",\"union_edges\"]:null",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_03",
+    "stage": "case_contract",
+    "code": "CASE_ID_DIFFERS_FROM_FILE_STEM",
+    "candidate": "semantic:target_case_id",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_03",
+    "stage": "case_contract",
+    "code": "CASE_STATUS",
+    "candidate": "semantic:target_status",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_03",
+    "stage": "case_contract",
+    "code": "COHORT_DISJOINT",
+    "candidate": "semantic:target_disjoint",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_03",
+    "stage": "case_contract",
+    "code": "EDGE_TRIPLE",
+    "candidate": "semantic:target_edge",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_03",
+    "stage": "case_contract",
+    "code": "ELIGIBLE_ACTOR",
+    "candidate": "semantic:target_eligible",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_03",
+    "stage": "case_contract",
+    "code": "EMPTY_TARGET",
+    "candidate": "sweep:check_case:25:[\"expectations\",\"cohort_subsets_all_observers\",\"bootstrap_only\"]:empty",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_03",
+    "stage": "case_contract",
+    "code": "EXACT_TYPE",
+    "candidate": "semantic:target_exact_type",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_03",
+    "stage": "case_contract",
+    "code": "FIELD_NULLABILITY",
+    "candidate": "sweep:check_case:1:[\"blocks\",0,\"transactions\",0,\"expectation\",\"CIOH_only\",\"predicted_change\"]:type",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_03",
+    "stage": "case_contract",
+    "code": "FRESHNESS_STATUS",
+    "candidate": "sweep:check_case:1:[\"blocks\",0,\"transactions\",0,\"expectation\",\"freshness\"]:extra",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_03",
+    "stage": "case_contract",
+    "code": "INTEGER_RANGE",
+    "candidate": "sweep:check_case:1:[\"blocks\",0,\"transactions\",0,\"expectation\",\"distinct_address_script_count\"]:negative",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_03",
+    "stage": "case_contract",
+    "code": "INVALID_SCHEMA_VERSION",
+    "candidate": "semantic:target_schema",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_03",
+    "stage": "case_contract",
+    "code": "NULL_REASON",
+    "candidate": "semantic:target_null_reason",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_03",
+    "stage": "case_contract",
+    "code": "OBJECT",
+    "candidate": "sweep:check_case:1:[\"blocks\",0,\"transactions\",0,\"expectation\"]:null",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_03",
+    "stage": "case_contract",
+    "code": "OUTPUT_FRESHNESS_LENGTH",
+    "candidate": "sweep:check_case:1:[\"blocks\",0,\"transactions\",0,\"expectation\",\"output_freshness\"]:null",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_03",
+    "stage": "case_contract",
+    "code": "PAIR_SHAPE",
+    "candidate": "semantic:target_pair",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_03",
+    "stage": "case_contract",
+    "code": "PARTITION_DISJOINT",
+    "candidate": "semantic:target_partition",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_03",
+    "stage": "case_contract",
+    "code": "RATIONAL",
+    "candidate": "semantic:target_rational",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_03",
+    "stage": "case_contract",
+    "code": "RATIONAL_DIGITS",
+    "candidate": "semantic:target_rational_digits",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_03",
+    "stage": "case_contract",
+    "code": "REQUIRED_KEYS",
+    "candidate": "sweep:check_case:1:[]:type",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_03",
+    "stage": "case_contract",
+    "code": "UNIQUE_ARRAY",
+    "candidate": "sweep:check_case:1:[\"expectations\",\"baseline_metrics\",\"CIOH_only\",\"eligible_actors\"]:duplicate",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_03",
+    "stage": "case_contract",
+    "code": "UNKNOWN_KEYS",
+    "candidate": "sweep:check_case:1:[\"blocks\",0,\"transactions\",0,\"expectation\"]:extra",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_04",
+    "stage": "public_history",
+    "code": "INPUT_NOT_STRICTLY_PRIOR_OR_ALREADY_SPENT",
+    "candidate": "semantic:public_input",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_04",
+    "stage": "public_history",
+    "code": "INVALID_COINBASE_INPUT_STRUCTURE",
+    "candidate": "semantic:public_coinbase",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_05",
+    "stage": "public_history",
+    "code": "ADDRESS_SCRIPT_INCONSISTENCY",
+    "candidate": "semantic:public_address",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_05",
+    "stage": "public_history",
+    "code": "BLOCKS_ASCENDING",
+    "candidate": "sweep:check_case:1:[\"blocks\"]:duplicate",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_05",
+    "stage": "public_history",
+    "code": "CHAIN_ORDER_OR_DUPLICATE_TRANSACTION",
+    "candidate": "semantic:public_duplicate",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_05",
+    "stage": "public_history",
+    "code": "INVALID_LOGICAL_IDENTIFIER",
+    "candidate": "semantic:public_identifier",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_05",
+    "stage": "public_history",
+    "code": "INVALID_ORDERED_VOUT",
+    "candidate": "semantic:public_vout",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_05",
+    "stage": "public_history",
+    "code": "NONPOSITIVE_ILLUSTRATIVE_FEE",
+    "candidate": "semantic:public_fee",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_05",
+    "stage": "public_history",
+    "code": "SCRIPT_ADDRESS_INCONSISTENCY",
+    "candidate": "semantic:public_script",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_06",
+    "stage": "truth_ownership",
+    "code": "INVALID_OUTPUT_TRUTH_FIELDS_ADDRESS",
+    "candidate": "sweep:check_case:1:[\"truth\",\"addresses\"]:empty",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_06",
+    "stage": "truth_ownership",
+    "code": "MISSING_ADDRESS_OWNER_CLASS",
+    "candidate": "semantic:truth_missing_class",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_06",
+    "stage": "truth_ownership",
+    "code": "MISSING_EXTRA_OUTPUT_TRUTH",
+    "candidate": "sweep:check_case:1:[\"truth\",\"outputs\"]:empty",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_06",
+    "stage": "truth_ownership",
+    "code": "MISSING_EXTRA_TRANSACTION_PAYER",
+    "candidate": "sweep:check_case:1:[\"blocks\",1]:delete",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_07",
+    "stage": "truth_ownership",
+    "code": "INVALID_ADDRESS_PURPOSES",
+    "candidate": "semantic:truth_purpose",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_07",
+    "stage": "truth_ownership",
+    "code": "INVALID_OWNER_CLASS",
+    "candidate": "semantic:truth_class",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_07",
+    "stage": "truth_ownership",
+    "code": "INVALID_OWNER_IDENTIFIER",
+    "candidate": "semantic:truth_identifier",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_07",
+    "stage": "truth_ownership",
+    "code": "MISSING_INVALID_PAYER",
+    "candidate": "semantic:truth_payer",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_07",
+    "stage": "truth_ownership",
+    "code": "OUTPUT_OWNER_PURPOSE_INCONSISTENT_WITH_ADDRESS",
+    "candidate": "semantic:truth_output_owner",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_07",
+    "stage": "truth_ownership",
+    "code": "PAYER_INPUT_OWNERSHIP_INCONSISTENCY",
+    "candidate": "semantic:truth_input_owner",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_08",
+    "stage": "cohort_structure",
+    "code": "ACTOR_COHORT_EMPTY",
+    "candidate": "sweep:compute:1:[\"cohort\",\"actors\"]:empty",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_08",
+    "stage": "cohort_structure",
+    "code": "ARITHMETIC_MANIFEST",
+    "candidate": "semantic:cohort_manifest",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_08",
+    "stage": "cohort_structure",
+    "code": "COHORT_ADDRESS_OWNERSHIP_CONFLICT",
+    "candidate": "semantic:cohort_ownership",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_08",
+    "stage": "cohort_structure",
+    "code": "COHORT_DISJOINT",
+    "candidate": "semantic:cohort_disjoint",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_08",
+    "stage": "cohort_structure",
+    "code": "ENROLLMENT_IS_NOT_FIRST_OUTPUT_SLOT",
+    "candidate": "semantic:cohort_first_slot",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_08",
+    "stage": "cohort_structure",
+    "code": "INCORRECT_CONCEPTUAL_FUTURE_ADDRESSES",
+    "candidate": "semantic:cohort_future",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_08",
+    "stage": "cohort_structure",
+    "code": "INVALID_ACTOR_COHORT",
+    "candidate": "semantic:cohort_class",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_08",
+    "stage": "cohort_structure",
+    "code": "INVALID_BASELINE_CHECKPOINT",
+    "candidate": "semantic:cohort_baseline",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_08",
+    "stage": "cohort_structure",
+    "code": "INVALID_UNREACHABLE_ENROLLMENT",
+    "candidate": "semantic:cohort_unreachable",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_08",
+    "stage": "cohort_structure",
+    "code": "MISSING_EXTRA_ENROLLMENT_SLOT",
+    "candidate": "sweep:check_case:1:[\"cohort\",\"actors\",\"A\",0]:delete",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_08",
+    "stage": "cohort_structure",
+    "code": "UNREACHABLE_SLOT",
+    "candidate": "sweep:compute:13:[\"cohort\",\"enrollment_slots\",\"f\",\"scheduled\"]:null",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_08",
+    "stage": "cohort_structure",
+    "code": "UNREGISTERED_OR_EXTRA_ADDRESS_TRUTH",
+    "candidate": "semantic:cohort_extra_truth",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_08",
+    "stage": "truth_ownership",
+    "code": "INVALID_COHORT_KIND",
+    "candidate": "semantic:cohort_kind",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_09",
+    "stage": "protocol_enrollment",
+    "code": "COHORT_DISJOINT",
+    "candidate": "semantic:protocol_disjoint",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_09",
+    "stage": "protocol_enrollment",
+    "code": "ENROLLMENT_MANIFEST_ACTOR_MISMATCH",
+    "candidate": "recipe:test_manifest_actor_mismatch:5",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_09",
+    "stage": "protocol_enrollment",
+    "code": "ENROLLMENT_PURPOSE",
+    "candidate": "semantic:protocol_purpose",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_09",
+    "stage": "protocol_enrollment",
+    "code": "MANIFEST_ENROLLMENT_PURPOSE_MISMATCH",
+    "candidate": "semantic:protocol_purpose_mismatch",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_09",
+    "stage": "protocol_enrollment",
+    "code": "MANIFEST_MEMBERSHIP",
+    "candidate": "semantic:protocol_membership",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_09",
+    "stage": "protocol_enrollment",
+    "code": "PROTOCOL_ENROLLMENT_CANNOT_BE_UNREACHABLE",
+    "candidate": "semantic:protocol_alternate",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_09",
+    "stage": "protocol_enrollment",
+    "code": "REUSED_ENROLLMENT_RECEIPT_ADDRESS",
+    "candidate": "recipe:test_reused_receipt_address:12",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_10",
+    "stage": "protocol_enrollment",
+    "code": "INVALID_DECLARED_RECEIPT_SOURCE_OUTPOINT",
+    "candidate": "semantic:protocol_source",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_10",
+    "stage": "protocol_enrollment",
+    "code": "RECEIPT_FIRST_SLOT",
+    "candidate": "recipe:test_wrong_scheduled_slot:18",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_10",
+    "stage": "protocol_enrollment",
+    "code": "RECEIPT_INPUT_DIFFERS_FROM_DEDICATED_SOURCE_OUTPOINT",
+    "candidate": "recipe:test_wrong_dedicated_outpoint:17",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_10",
+    "stage": "protocol_enrollment",
+    "code": "RECEIPT_MUST_SPEND_EXACTLY_ONE_INPUT",
+    "candidate": "recipe:test_two_receipt_inputs:16",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_10",
+    "stage": "protocol_enrollment",
+    "code": "RECEIPT_SINGLE_DESTINATION",
+    "candidate": "recipe:test_receipt_change_output:8",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_10",
+    "stage": "protocol_enrollment",
+    "code": "RECEIPT_SOURCE_OUTPOINT_CREATED_AFTER_T0",
+    "candidate": "recipe:test_source_created_after_t0:15",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_10",
+    "stage": "protocol_enrollment",
+    "code": "RECEIPT_SOURCE_PRINCIPAL_MUST_HAVE_CLASS_SOURCE",
+    "candidate": "recipe:test_actor_funded_payment_labelled_receipt:0",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_10",
+    "stage": "protocol_enrollment",
+    "code": "REUSED_RECEIPT_ADDRESS_IN_CONFIRMED_HISTORY",
+    "candidate": "recipe:test_reused_receipt_address_in_history:13",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_10",
+    "stage": "protocol_enrollment",
+    "code": "REUSED_RECEIPT_SOURCE_ADDRESS_OUTPOINT",
+    "candidate": "recipe:test_reused_source_address:14",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_11",
+    "stage": "protocol_enrollment",
+    "code": "BASELINE_BEFORE_END",
+    "candidate": "semantic:protocol_baseline",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_11",
+    "stage": "protocol_enrollment",
+    "code": "BOOTSTRAP_ADDRESS_AFTER_T0",
+    "candidate": "recipe:test_bootstrap_after_t0:1",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_11",
+    "stage": "protocol_enrollment",
+    "code": "BOOTSTRAP_BY_ENROLLMENT_CUTOFF",
+    "candidate": "semantic:protocol_cutoff",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_11",
+    "stage": "protocol_enrollment",
+    "code": "CERTIFICATION_KIND",
+    "candidate": "certify:kind",
+    "entry_point": "certify_protocol_enrollment"
+  },
+  {
+    "family": "invalid_11",
+    "stage": "protocol_enrollment",
+    "code": "CERTIFICATION_TRUTH_BINDING",
+    "candidate": "certify:binding",
+    "entry_point": "certify_protocol_enrollment"
+  },
+  {
+    "family": "invalid_11",
+    "stage": "protocol_enrollment",
+    "code": "ENROLLMENT_ENDPOINT",
+    "candidate": "semantic:protocol_endpoint",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_11",
+    "stage": "protocol_enrollment",
+    "code": "ENROLLMENT_REQUIRES_T_E_T",
+    "candidate": "recipe:test_cutoff_at_or_after_end:2",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_11",
+    "stage": "protocol_enrollment",
+    "code": "HISTORY_EXTENDS_BEYOND_T",
+    "candidate": "recipe:test_history_beyond_end:4",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_11",
+    "stage": "protocol_enrollment",
+    "code": "RECEIPT_AFTER_T_E",
+    "candidate": "recipe:test_receipt_after_cutoff:7",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_11",
+    "stage": "protocol_enrollment",
+    "code": "RECEIPT_COMMITMENT",
+    "candidate": "recipe:test_receipt_uncommitted_or_conditional:10",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_11",
+    "stage": "protocol_enrollment",
+    "code": "RECEIPT_PRECOMMITTED_FLAG_CONTRADICTS_MANIFEST",
+    "candidate": "recipe:test_receipt_false_precommit:9",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_12",
+    "stage": "reporting",
+    "code": "ALTERNATE_DECLARATION",
+    "candidate": "semantic:report_alternate",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_12",
+    "stage": "reporting",
+    "code": "B3_DECLARATION",
+    "candidate": "semantic:report_b3",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_12",
+    "stage": "reporting",
+    "code": "CHECKPOINT_LABEL_SUFFIX",
+    "candidate": "semantic:report_suffix",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_12",
+    "stage": "reporting",
+    "code": "CHECKPOINT_TARGET_DECLARATION",
+    "candidate": "semantic:report_targets",
+    "entry_point": "check_case"
+  },
+  {
+    "family": "invalid_12",
+    "stage": "reporting",
+    "code": "REPORT_CHECKPOINT",
+    "candidate": "semantic:report_checkpoint",
+    "entry_point": "compute"
+  },
+  {
+    "family": "invalid_12",
+    "stage": "reporting",
+    "code": "REPORT_LABEL_COLLISION",
+    "candidate": "semantic:report_collision",
+    "entry_point": "compute"
+  }
+]

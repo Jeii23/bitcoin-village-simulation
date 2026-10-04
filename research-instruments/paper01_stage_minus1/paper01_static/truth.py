@@ -1,4 +1,4 @@
-from .rejection import Paper01Rejection, pointer, token
+from .rejection import Paper01Rejection, pointer
 from .contracts import truth_shapes, cohort_shapes, manifest_shapes
 'Independent truth validation and restricted own-output export (application boundary).'
 from dataclasses import dataclass, field, replace
@@ -55,10 +55,10 @@ def validate_ownership(public, truth, cohort):
     owners, purposes = ({}, {})
     for address, label in sorted(labels.items()):
         if label['owner'] not in classes:
-            raise Paper01Rejection('truth_ownership', 'MISSING_ADDRESS_OWNER_CLASS', pointer('/truth/addresses', address) + '/owner', 'missing address owner class')
+            raise Paper01Rejection('truth_ownership', 'MISSING_ADDRESS_OWNER_CLASS', pointer(pointer('/truth/addresses', address), 'owner'), 'missing address owner class')
         ps = label['purpose']
         if not isinstance(ps, list) or not ps or len(set(ps)) != len(ps) or (not set(ps) <= PURPOSES):
-            raise Paper01Rejection('truth_ownership', 'INVALID_ADDRESS_PURPOSES', pointer('/truth/addresses', address) + '/purpose', 'invalid address purposes')
+            raise Paper01Rejection('truth_ownership', 'INVALID_ADDRESS_PURPOSES', pointer(pointer('/truth/addresses', address), 'purpose'), 'invalid address purposes')
         owners[address], purposes[address] = (label['owner'], tuple(sorted(ps)))
     first, bypoint, own = ({}, {}, [])
     txids = {tx.id for tx in public.transactions}
@@ -71,9 +71,9 @@ def validate_ownership(public, truth, cohort):
         payer_label = truth['transactions'][tx.id]
         payer = payer_label['payer']
         if tx.coinbase and payer is not None or (not tx.coinbase and payer not in classes):
-            raise Paper01Rejection('truth_ownership', 'MISSING_INVALID_PAYER', pointer('/truth/transactions', tx.id) + '/payer', 'missing/invalid payer')
+            raise Paper01Rejection('truth_ownership', 'MISSING_INVALID_PAYER', pointer(pointer('/truth/transactions', tx.id), 'payer'), 'missing/invalid payer')
         if not tx.coinbase and any((owners[bypoint[i.transaction, i.vout]] != payer for i in tx.inputs)):
-            raise Paper01Rejection('truth_ownership', 'PAYER_INPUT_OWNERSHIP_INCONSISTENCY', pointer('/truth/transactions', tx.id) + '/payer', 'payer/input ownership inconsistency')
+            raise Paper01Rejection('truth_ownership', 'PAYER_INPUT_OWNERSHIP_INCONSISTENCY', pointer(pointer('/truth/transactions', tx.id), 'payer'), 'payer/input ownership inconsistency')
         for out in tx.outputs:
             point = f'{tx.id}:{out.vout}'
             label = truth['outputs'][point]
@@ -133,10 +133,10 @@ def certify_protocol_enrollment(public, validated, address_truth=None):
             q = pointer('/certification_address_truth', address)
             label = address_truth[address]
             obj(label, {'owner', 'purpose'}, q, 'protocol_enrollment', {'precommitted'})
-            scalar(label['owner'], str, q + '/owner', 'protocol_enrollment')
-            strings(label['purpose'], q + '/purpose', 'protocol_enrollment', True)
+            scalar(label['owner'], str, pointer(q, 'owner'), 'protocol_enrollment')
+            strings(label['purpose'], pointer(q, 'purpose'), 'protocol_enrollment', True)
             if 'precommitted' in label:
-                scalar(label['precommitted'], bool, q + '/precommitted', 'protocol_enrollment')
+                scalar(label['precommitted'], bool, pointer(q, 'precommitted'), 'protocol_enrollment')
     retained = json.loads(validated.address_truth_json)
     if address_truth is not None and (type(address_truth) is not dict or canonical_json(address_truth) != validated.address_truth_json):
         raise Paper01Rejection('protocol_enrollment', 'CERTIFICATION_TRUTH_BINDING', '/certification_address_truth', 'certification truth differs from validated evidence')
@@ -151,7 +151,7 @@ def certify_protocol_enrollment(public, validated, address_truth=None):
 
     def endpoint(value, name):
         if not isinstance(value, dict) or set(value) != {'after_transaction', 'height'} or (not isinstance(value['after_transaction'], str)) or (value['after_transaction'] not in transactions) or (type(value['height']) is not int) or (transactions[value['after_transaction']].height != value['height']):
-            raise Paper01Rejection('protocol_enrollment', 'ENROLLMENT_ENDPOINT', '/cohort/enrollment_manifest/' + name, f'invalid declared {name} checkpoint')
+            raise Paper01Rejection('protocol_enrollment', 'ENROLLMENT_ENDPOINT', pointer('/cohort/enrollment_manifest', name), f'invalid declared {name} checkpoint')
         return order[value['after_transaction']]
     cutoff, end = (endpoint(manifest['t_E'], 't_E'), endpoint(manifest['T'], 'T'))
     if cutoff >= end:
@@ -180,53 +180,53 @@ def certify_protocol_enrollment(public, validated, address_truth=None):
         declared.setdefault(actor, []).append(address)
     for actor, aa in sorted(cohort['actors'].items()):
         for ai, address in enumerate(aa):
-            member_path = pointer('/cohort/actors', actor) + '/' + str(ai)
+            member_path = pointer(pointer('/cohort/actors', actor), ai)
             ps = set(purposes[address])
             if not ps <= {'bootstrap', 'receipt'} or len(ps) != 1:
                 raise Paper01Rejection('protocol_enrollment', 'ENROLLMENT_PURPOSE', member_path, 'protocol cohort includes change/invoice/payment or non-enrollment purpose')
     for actor, addresses in sorted(bootstrap.items()):
         for ai, address in enumerate(addresses):
-            member_path = pointer('/cohort/enrollment_manifest/bootstrap', actor) + '/' + str(ai)
+            member_path = pointer(pointer('/cohort/enrollment_manifest/bootstrap', actor), ai)
             member(actor, address, 'bootstrap', member_path)
             if order[slots[address]['transaction']] > cutoff:
                 raise Paper01Rejection('protocol_enrollment', 'BOOTSTRAP_BY_ENROLLMENT_CUTOFF', member_path, 'bootstrap address after t_E')
             if address not in slots or order[slots[address]['transaction']] > t0:
                 raise Paper01Rejection('protocol_enrollment', 'BOOTSTRAP_ADDRESS_AFTER_T0', member_path, 'bootstrap address after t0')
     for ri, record in enumerate(receipts):
-        receipt_path = '/cohort/enrollment_manifest/receipts/' + str(ri)
+        receipt_path = pointer('/cohort/enrollment_manifest/receipts', ri)
         actor, address = (record['actor'], record['address'])
-        member(actor, address, 'receipt', receipt_path + '/address')
+        member(actor, address, 'receipt', pointer(receipt_path, 'address'))
         if record['committed'] is not True or record['unconditional'] is not True:
             raise Paper01Rejection('protocol_enrollment', 'RECEIPT_COMMITMENT', receipt_path, 'receipt must be committed in advance and unconditional')
         if address_truth[address].get('precommitted', True) is not True:
-            raise Paper01Rejection('protocol_enrollment', 'RECEIPT_PRECOMMITTED_FLAG_CONTRADICTS_MANIFEST', receipt_path + '/address', 'receipt precommitted flag contradicts manifest')
+            raise Paper01Rejection('protocol_enrollment', 'RECEIPT_PRECOMMITTED_FLAG_CONTRADICTS_MANIFEST', pointer(receipt_path, 'address'), 'receipt precommitted flag contradicts manifest')
         if sum((out.address == address for out in points.values())) != 1:
-            raise Paper01Rejection('protocol_enrollment', 'REUSED_RECEIPT_ADDRESS_IN_CONFIRMED_HISTORY', receipt_path + '/address', 'reused receipt address in confirmed history')
+            raise Paper01Rejection('protocol_enrollment', 'REUSED_RECEIPT_ADDRESS_IN_CONFIRMED_HISTORY', pointer(receipt_path, 'address'), 'reused receipt address in confirmed history')
         slot = record['scheduled_slot']
         if not isinstance(slot, dict) or set(slot) != {'block_height', 'in_block_position', 'transaction', 'vout'} or any((type(slot[k]) is not int for k in ('block_height', 'in_block_position', 'vout'))) or (not isinstance(slot['transaction'], str)) or (slot != slots.get(address)):
-            raise Paper01Rejection('protocol_enrollment', 'RECEIPT_FIRST_SLOT', receipt_path + '/scheduled_slot', 'receipt does not occur at scheduled first-appearance slot')
+            raise Paper01Rejection('protocol_enrollment', 'RECEIPT_FIRST_SLOT', pointer(receipt_path, 'scheduled_slot'), 'receipt does not occur at scheduled first-appearance slot')
         tx = transactions[slot['transaction']]
         if order[tx.id] > cutoff:
-            raise Paper01Rejection('protocol_enrollment', 'RECEIPT_AFTER_T_E', receipt_path + '/scheduled_slot', 'receipt after t_E')
+            raise Paper01Rejection('protocol_enrollment', 'RECEIPT_AFTER_T_E', pointer(receipt_path, 'scheduled_slot'), 'receipt after t_E')
         source = record['source_outpoint']
         if not isinstance(source, dict) or set(source) != {'transaction', 'vout'} or (not isinstance(source['transaction'], str)) or (type(source['vout']) is not int) or ((source['transaction'], source['vout']) not in points):
-            raise Paper01Rejection('protocol_enrollment', 'INVALID_DECLARED_RECEIPT_SOURCE_OUTPOINT', receipt_path + '/source_outpoint', 'invalid declared receipt source outpoint')
+            raise Paper01Rejection('protocol_enrollment', 'INVALID_DECLARED_RECEIPT_SOURCE_OUTPOINT', pointer(receipt_path, 'source_outpoint'), 'invalid declared receipt source outpoint')
         point = (source['transaction'], source['vout'])
         if tx.coinbase or len(tx.inputs) != 1:
-            raise Paper01Rejection('protocol_enrollment', 'RECEIPT_MUST_SPEND_EXACTLY_ONE_INPUT', receipt_path + '/scheduled_slot', 'receipt must spend exactly one input')
+            raise Paper01Rejection('protocol_enrollment', 'RECEIPT_MUST_SPEND_EXACTLY_ONE_INPUT', pointer(receipt_path, 'scheduled_slot'), 'receipt must spend exactly one input')
         if (tx.inputs[0].transaction, tx.inputs[0].vout) != point:
-            raise Paper01Rejection('protocol_enrollment', 'RECEIPT_INPUT_DIFFERS_FROM_DEDICATED_SOURCE_OUTPOINT', receipt_path + '/source_outpoint', 'receipt input differs from dedicated source outpoint')
+            raise Paper01Rejection('protocol_enrollment', 'RECEIPT_INPUT_DIFFERS_FROM_DEDICATED_SOURCE_OUTPOINT', pointer(receipt_path, 'source_outpoint'), 'receipt input differs from dedicated source outpoint')
         output = points[point]
         if dict(validated.owner_classes)[owners[output.address]] != 'source':
-            raise Paper01Rejection('protocol_enrollment', 'RECEIPT_SOURCE_PRINCIPAL_MUST_HAVE_CLASS_SOURCE', receipt_path + '/source_outpoint', 'receipt source principal must have class source')
+            raise Paper01Rejection('protocol_enrollment', 'RECEIPT_SOURCE_PRINCIPAL_MUST_HAVE_CLASS_SOURCE', pointer(receipt_path, 'source_outpoint'), 'receipt source principal must have class source')
         if order[source['transaction']] > t0:
-            raise Paper01Rejection('protocol_enrollment', 'RECEIPT_SOURCE_OUTPOINT_CREATED_AFTER_T0', receipt_path + '/source_outpoint', 'receipt source outpoint created after t0')
+            raise Paper01Rejection('protocol_enrollment', 'RECEIPT_SOURCE_OUTPOINT_CREATED_AFTER_T0', pointer(receipt_path, 'source_outpoint'), 'receipt source outpoint created after t0')
         if point in used_points or output.address in used_sources or sum((out.address == output.address for out in points.values())) != 1:
-            raise Paper01Rejection('protocol_enrollment', 'REUSED_RECEIPT_SOURCE_ADDRESS_OUTPOINT', receipt_path + '/source_outpoint', 'reused receipt source address/outpoint')
+            raise Paper01Rejection('protocol_enrollment', 'REUSED_RECEIPT_SOURCE_ADDRESS_OUTPOINT', pointer(receipt_path, 'source_outpoint'), 'reused receipt source address/outpoint')
         used_sources.add(output.address)
         used_points.add(point)
         if len(tx.outputs) != 1 or tx.outputs[0].address != address or slot['vout'] != 0:
-            raise Paper01Rejection('protocol_enrollment', 'RECEIPT_SINGLE_DESTINATION', receipt_path + '/scheduled_slot', 'receipt must pay exactly one fresh cohort output with no change')
+            raise Paper01Rejection('protocol_enrollment', 'RECEIPT_SINGLE_DESTINATION', pointer(receipt_path, 'scheduled_slot'), 'receipt must pay exactly one fresh cohort output with no change')
     expected = {actor: sorted(aa) for actor, aa in cohort['actors'].items()}
     if {actor: sorted(aa) for actor, aa in declared.items()} != expected:
         raise Paper01Rejection('protocol_enrollment', 'ENROLLMENT_MANIFEST_ACTOR_MISMATCH', '/cohort/enrollment_manifest', 'enrollment manifest/actor mismatch')

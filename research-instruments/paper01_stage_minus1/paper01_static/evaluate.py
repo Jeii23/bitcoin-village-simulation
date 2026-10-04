@@ -1,4 +1,4 @@
-from .rejection import Paper01Rejection, token
+from .rejection import pointer, Paper01Rejection
 """Offline evaluator orchestration. Inputs contain no fixture expectations."""
 from itertools import combinations
 from .public import export_blocks
@@ -150,7 +150,7 @@ def validate_reporting(reporting, transaction_ids, alternates=None):
     labels = set(BUILTIN_LABELS)
     for namespace, entries in (("named_checkpoints", named), ("alternate_cohorts", alternates or {})):
         for label in sorted(entries):
-            location = ("/reporting/named_checkpoints/" if namespace == "named_checkpoints" else "/cohort/alternate_cohorts/") + token(label)
+            location = pointer("/reporting/named_checkpoints" if namespace == "named_checkpoints" else "/cohort/alternate_cohorts", label)
             if label in labels:
                 raise Paper01Rejection("reporting", "REPORT_LABEL_COLLISION", location, "report label conflicts with built-in or declared report field")
             labels.add(label)

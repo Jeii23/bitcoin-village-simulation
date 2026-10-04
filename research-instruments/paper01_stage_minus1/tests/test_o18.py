@@ -163,10 +163,13 @@ class O18Regressions(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir='/tmp') as d:
             path=Path(d)/'synthetic-record.json'
             def seal():path.write_text(canonical_json(record));path.with_name(path.name+'.sha256').write_text(acceptance.sha(path.read_bytes()))
+            from types import SimpleNamespace
+            def git(args,**kwargs):return SimpleNamespace(returncode=0,stdout='2'*40+'\n' if args[1]=='rev-parse' else canonical_json(candidate).encode())
             seal()
-            with self.assertRaisesRegex(acceptance.IntegrityFailure,'scope'):acceptance.verify_record(path)
-            record['file_hashes']=candidate['file_hashes'];record['extra']=True;seal()
-            with self.assertRaisesRegex(acceptance.IntegrityFailure,'field set'):acceptance.verify_record(path)
+            with patch.object(acceptance.subprocess,'run',git):
+                with self.assertRaisesRegex(acceptance.IntegrityFailure,'scope'):acceptance.verify_record(path)
+                record['file_hashes']=candidate['file_hashes'];record['extra']=True;seal()
+                with self.assertRaisesRegex(acceptance.IntegrityFailure,'field set'):acceptance.verify_record(path)
 
     def test_panel_allocation_and_missing_target(self):
         c=acceptance.coverage_contract();rows=[]
@@ -188,7 +191,7 @@ class O18Regressions(unittest.TestCase):
             (panel/'p').write_bytes(b'{}');(panel/'g').write_bytes(b'{}')
             from tests.test_o17 import SYNTHETIC_WORKER
             with patch.object(acceptance,'safe_relative',side_effect=AssertionError('must not re-read verified file')):
-                result=acceptance.subprocess_case(panel,row,2,command=[sys.executable,'-B','-s','-c',SYNTHETIC_WORKER],verified_bytes=verified)
+                result=acceptance.subprocess_case(panel,row,2,freeze_record='/tmp/SYNTHETIC-NO-FREEZE',command=[sys.executable,'-B','-s','-c',SYNTHETIC_WORKER],verified_bytes=verified)
             self.assertEqual(result['outcome'],'pass')
 
     def test_identity_diagnostics_do_not_gate_and_native_digest_present(self):
@@ -197,9 +200,9 @@ class O18Regressions(unittest.TestCase):
             self.assertEqual(acceptance.interpreter_identity(),identity)
 
     def test_isolated_worker_paths_and_loaded_modules(self):
-        roots=acceptance.worker_roots();code='import sys;sys.path[:]=%r;from paper01_static.acceptance import loaded_modules;import json;print(json.dumps({"paths":sys.path,"isolated":sys.flags.isolated,"modules":loaded_modules()}))'%roots
+        roots=acceptance.worker_roots();code='import sys;sys.path[:]=%r;from paper01_static.acceptance import loaded_modules,assert_startup_controls;import json;print(json.dumps({"paths":sys.path,"flags":assert_startup_controls(),"modules":loaded_modules()}))'%roots
         import subprocess,time
-        started=time.monotonic();result=json.loads(subprocess.check_output([sys.executable,'-I','-B','-c',code]));self.assertEqual(result['paths'],roots);self.assertEqual(result['isolated'],1);self.assertTrue(result['modules'])
+        started=time.monotonic();result=json.loads(subprocess.check_output([sys.executable,*acceptance.WORKER_FLAGS,'-c',code],env=acceptance.worker_environment()));self.assertEqual(result['paths'],roots);self.assertEqual(result['flags']['hash_randomization'],0);self.assertTrue(result['modules'])
         (EVIDENCE/'isolated-modules.json').write_text(canonical_json(result))
         started=time.monotonic();acceptance.interpreter_identity();elapsed=time.monotonic()-started
         (EVIDENCE/'identity-timing.json').write_text(canonical_json({'identity_verification_seconds':elapsed,'case_timeout_seconds':10,'fraction_of_timeout':elapsed/10}))
@@ -245,7 +248,7 @@ class O18Regressions(unittest.TestCase):
             except Paper01Rejection as error:
                 identity=(error.stage,error.code);self.assertIn(identity,identities)
                 item=identities[identity];self.assertEqual(item['class'],'normative');self.assertIn(entry,item['entry_points'])
-                self.assertTrue(any(list(identity) in ids for ids in taxonomy['invalid_family_identities'].values()))
+                # Blind family eligibility is deliberately narrower than the full normative grammar registry under O19.
                 reached.add((entry,error.stage,error.code))
                 row['controlled_rejections']+=1;return
             except Exception as e:

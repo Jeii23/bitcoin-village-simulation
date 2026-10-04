@@ -1,7 +1,7 @@
 """Recursive exact-type contracts. Object traversal is lexical, lists retain supplied order."""
 from fractions import Fraction
 import re
-from .rejection import Paper01Rejection, MAX_RATIONAL_DIGITS, pointer, token
+from .rejection import Paper01Rejection, MAX_RATIONAL_DIGITS, pointer
 OBS = ('H_std', 'CIOH_only', 'ORACLE_OWN_OUTPUT')
 REASONS = {'undefined_denominator', 'not_computed', 'not_applicable'}
 
@@ -155,28 +155,28 @@ def sequence(value, path, stage='case_contract', nonempty=False):
 def _case_contract_strings(value, path, nonempty=False, unique=True):
     sequence(value, path, 'case_contract', nonempty)
     for i, child in enumerate(value):
-        scalar(child, str, f'{path}/{i}', 'case_contract')
+        scalar(child, str, pointer(path, i), 'case_contract')
     if unique and len(set(value)) != len(value):
         raise Paper01Rejection('case_contract', 'UNIQUE_ARRAY', path, 'duplicate array members')
 
 def _truth_ownership_strings(value, path, nonempty=False, unique=True):
     sequence(value, path, 'truth_ownership', nonempty)
     for i, child in enumerate(value):
-        scalar(child, str, f'{path}/{i}', 'truth_ownership')
+        scalar(child, str, pointer(path, i), 'truth_ownership')
     if unique and len(set(value)) != len(value):
         raise Paper01Rejection('truth_ownership', 'UNIQUE_ARRAY', path, 'duplicate array members')
 
 def _cohort_structure_strings(value, path, nonempty=False, unique=True):
     sequence(value, path, 'cohort_structure', nonempty)
     for i, child in enumerate(value):
-        scalar(child, str, f'{path}/{i}', 'cohort_structure')
+        scalar(child, str, pointer(path, i), 'cohort_structure')
     if unique and len(set(value)) != len(value):
         raise Paper01Rejection('cohort_structure', 'UNIQUE_ARRAY', path, 'duplicate array members')
 
 def _protocol_enrollment_strings(value, path, nonempty=False, unique=True):
     sequence(value, path, 'protocol_enrollment', nonempty)
     for i, child in enumerate(value):
-        scalar(child, str, f'{path}/{i}', 'protocol_enrollment')
+        scalar(child, str, pointer(path, i), 'protocol_enrollment')
     if unique and len(set(value)) != len(value):
         raise Paper01Rejection('protocol_enrollment', 'UNIQUE_ARRAY', path, 'duplicate array members')
 
@@ -239,7 +239,7 @@ def partition(value, path):
     sequence(value, path, nonempty=True)
     flat = []
     for i, group in enumerate(value):
-        strings(group, f'{path}/{i}', nonempty=True)
+        strings(group, pointer(path, i), nonempty=True)
         flat.extend(group)
     if len(flat) != len(set(flat)):
         raise Paper01Rejection('case_contract', 'PARTITION_DISJOINT', path, 'partition groups must be disjoint')
@@ -253,9 +253,9 @@ def _cohort_structure_slot(value, path, unreachable=False):
     obj(value, {'block_height', 'in_block_position', 'transaction', 'vout'}, path, 'cohort_structure')
     for k in sorted(value):
         if k == 'transaction':
-            scalar(value[k], str, path + '/' + token(k), 'cohort_structure')
+            scalar(value[k], str, pointer(path, k), 'cohort_structure')
         else:
-            integer(value[k], path + '/' + token(k), 'cohort_structure')
+            integer(value[k], pointer(path, k), 'cohort_structure')
 
 def _protocol_enrollment_slot(value, path, unreachable=False):
     if type(value) is dict and 'scheduled' in value and unreachable:
@@ -266,9 +266,9 @@ def _protocol_enrollment_slot(value, path, unreachable=False):
     obj(value, {'block_height', 'in_block_position', 'transaction', 'vout'}, path, 'protocol_enrollment')
     for k in sorted(value):
         if k == 'transaction':
-            scalar(value[k], str, path + '/' + token(k), 'protocol_enrollment')
+            scalar(value[k], str, pointer(path, k), 'protocol_enrollment')
         else:
-            integer(value[k], path + '/' + token(k), 'protocol_enrollment')
+            integer(value[k], pointer(path, k), 'protocol_enrollment')
 
 def slot(value, path, stage='cohort_structure', unreachable=False):
     if stage == 'cohort_structure':
@@ -284,7 +284,7 @@ def _case_contract_actors(value, path, empty=False):
     flat = []
     for owner in sorted(value):
         scalar(owner, str, path, 'case_contract')
-        strings(value[owner], path + '/' + token(owner), 'case_contract', nonempty=True)
+        strings(value[owner], pointer(path, owner), 'case_contract', nonempty=True)
         flat.extend(value[owner])
     if len(flat) != len(set(flat)):
         raise Paper01Rejection('case_contract', 'COHORT_DISJOINT', path, 'duplicate cohort address')
@@ -296,7 +296,7 @@ def _cohort_structure_actors(value, path, empty=False):
     flat = []
     for owner in sorted(value):
         scalar(owner, str, path, 'cohort_structure')
-        strings(value[owner], path + '/' + token(owner), 'cohort_structure', nonempty=True)
+        strings(value[owner], pointer(path, owner), 'cohort_structure', nonempty=True)
         flat.extend(value[owner])
     if len(flat) != len(set(flat)):
         raise Paper01Rejection('cohort_structure', 'COHORT_DISJOINT', path, 'duplicate cohort address')
@@ -308,7 +308,7 @@ def _protocol_enrollment_actors(value, path, empty=False):
     flat = []
     for owner in sorted(value):
         scalar(owner, str, path, 'protocol_enrollment')
-        strings(value[owner], path + '/' + token(owner), 'protocol_enrollment', nonempty=True)
+        strings(value[owner], pointer(path, owner), 'protocol_enrollment', nonempty=True)
         flat.extend(value[owner])
     if len(flat) != len(set(flat)):
         raise Paper01Rejection('protocol_enrollment', 'COHORT_DISJOINT', path, 'duplicate cohort address')
@@ -327,103 +327,103 @@ def public_shapes(blocks, root="/blocks"):
     sequence(blocks, root, 'public_history', True)
     previous = -1
     for bi, block in enumerate(blocks):
-        path = root+'/'+str(bi)
+        path = pointer(root, bi)
         obj(block, {'height', 'transactions'}, path, 'public_history', {'id'})
         if 'id' in block:
-            scalar(block['id'], str, path + '/id', 'public_history')
-        integer(block['height'], path + '/height', 'public_history')
+            scalar(block['id'], str, pointer(path, 'id'), 'public_history')
+        integer(block['height'], pointer(path, 'height'), 'public_history')
         if block['height'] <= previous:
-            raise Paper01Rejection('public_history', 'BLOCKS_ASCENDING', path + '/height', 'supplied blocks must be strictly ascending')
+            raise Paper01Rejection('public_history', 'BLOCKS_ASCENDING', pointer(path, 'height'), 'supplied blocks must be strictly ascending')
         previous = block['height']
-        sequence(block['transactions'], path + '/transactions', 'public_history', True)
+        sequence(block['transactions'], pointer(path, 'transactions'), 'public_history', True)
         for ti, tx in enumerate(block['transactions']):
-            p = f'{path}/transactions/{ti}'
+            p = pointer(pointer(path, 'transactions'), ti)
             obj(tx, {'id', 'coinbase', 'inputs', 'outputs'}, p, 'public_history', {'expectation'})
-            scalar(tx['id'], str, p + '/id', 'public_history')
-            scalar(tx['coinbase'], bool, p + '/coinbase', 'public_history')
-            sequence(tx['inputs'], p + '/inputs', 'public_history')
-            sequence(tx['outputs'], p + '/outputs', 'public_history', True)
+            scalar(tx['id'], str, pointer(p, 'id'), 'public_history')
+            scalar(tx['coinbase'], bool, pointer(p, 'coinbase'), 'public_history')
+            sequence(tx['inputs'], pointer(p, 'inputs'), 'public_history')
+            sequence(tx['outputs'], pointer(p, 'outputs'), 'public_history', True)
             for ii, inp in enumerate(tx['inputs']):
-                q = f'{p}/inputs/{ii}'
+                q = pointer(pointer(p, 'inputs'), ii)
                 obj(inp, {'transaction', 'vout'}, q, 'public_history')
-                scalar(inp['transaction'], str, q + '/transaction', 'public_history')
-                integer(inp['vout'], q + '/vout', 'public_history')
+                scalar(inp['transaction'], str, pointer(q, 'transaction'), 'public_history')
+                integer(inp['vout'], pointer(q, 'vout'), 'public_history')
             for oi, out in enumerate(tx['outputs']):
-                q = f'{p}/outputs/{oi}'
+                q = pointer(pointer(p, 'outputs'), oi)
                 obj(out, {'vout', 'address', 'script_id', 'script_type', 'value_sats'}, q, 'public_history')
                 for k in ('address', 'script_id', 'script_type'):
-                    scalar(out[k], str, q + '/' + token(k), 'public_history')
-                integer(out['vout'], q + '/vout', 'public_history')
-                integer(out['value_sats'], q + '/value_sats', 'public_history', 1)
+                    scalar(out[k], str, pointer(q, k), 'public_history')
+                integer(out['vout'], pointer(q, 'vout'), 'public_history')
+                integer(out['value_sats'], pointer(q, 'value_sats'), 'public_history', 1)
 
 def truth_shapes(truth):
     stage = 'truth_ownership'
     obj(truth, {'owner_classes', 'addresses', 'outputs', 'transactions'}, '/truth', 'truth_ownership')
     for k in sorted(truth):
-        obj(truth[k], None, '/truth/' + k, 'truth_ownership')
+        obj(truth[k], None, pointer('/truth', k), 'truth_ownership')
     for owner in sorted(truth['owner_classes']):
-        scalar(truth['owner_classes'][owner], str, '/truth/owner_classes/' + token(owner), 'truth_ownership')
+        scalar(truth['owner_classes'][owner], str, pointer('/truth/owner_classes', owner), 'truth_ownership')
     for a in sorted(truth['addresses']):
-        p = '/truth/addresses/' + token(a)
+        p = pointer('/truth/addresses', a)
         v = truth['addresses'][a]
         obj(v, {'owner', 'purpose'}, p, 'truth_ownership', {'precommitted'})
-        scalar(v['owner'], str, p + '/owner', 'truth_ownership')
-        strings(v['purpose'], p + '/purpose', 'truth_ownership', True)
+        scalar(v['owner'], str, pointer(p, 'owner'), 'truth_ownership')
+        strings(v['purpose'], pointer(p, 'purpose'), 'truth_ownership', True)
         if 'precommitted' in v:
-            scalar(v['precommitted'], bool, p + '/precommitted', 'truth_ownership')
+            scalar(v['precommitted'], bool, pointer(p, 'precommitted'), 'truth_ownership')
     for a in sorted(truth['outputs']):
-        p = '/truth/outputs/' + token(a)
+        p = pointer('/truth/outputs', a)
         v = truth['outputs'][a]
         obj(v, {'owner', 'purpose'}, p, 'truth_ownership')
         for k in sorted(v):
-            scalar(v[k], str, p + '/' + token(k), 'truth_ownership')
+            scalar(v[k], str, pointer(p, k), 'truth_ownership')
     for a in sorted(truth['transactions']):
-        p = '/truth/transactions/' + token(a)
+        p = pointer('/truth/transactions', a)
         v = truth['transactions'][a]
         obj(v, {'payer'}, p, 'truth_ownership')
         if v['payer'] is not None:
-            scalar(v['payer'], str, p + '/payer', 'truth_ownership')
+            scalar(v['payer'], str, pointer(p, 'payer'), 'truth_ownership')
 
 def cohort_shapes(cohort):
     stage = 'cohort_structure'
     p = '/cohort'
     obj(cohort, {'kind', 'actors', 'baseline_after_transaction', 'enrollment_slots', 'conceptual_future_addresses'}, p, 'cohort_structure', {'exclusions', 'alternate_cohorts', 'enrollment_manifest'})
-    scalar(cohort['kind'], str, p + '/kind', 'cohort_structure')
-    scalar(cohort['baseline_after_transaction'], str, p + '/baseline_after_transaction', 'cohort_structure')
-    actors(cohort['actors'], p + '/actors')
-    strings(cohort['conceptual_future_addresses'], p + '/conceptual_future_addresses', 'cohort_structure')
+    scalar(cohort['kind'], str, pointer(p, 'kind'), 'cohort_structure')
+    scalar(cohort['baseline_after_transaction'], str, pointer(p, 'baseline_after_transaction'), 'cohort_structure')
+    actors(cohort['actors'], pointer(p, 'actors'))
+    strings(cohort['conceptual_future_addresses'], pointer(p, 'conceptual_future_addresses'), 'cohort_structure')
     if 'exclusions' in cohort:
-        scalar(cohort['exclusions'], str, p + '/exclusions', 'cohort_structure')
-    obj(cohort.get('alternate_cohorts', {}), None, p + '/alternate_cohorts', 'cohort_structure')
+        scalar(cohort['exclusions'], str, pointer(p, 'exclusions'), 'cohort_structure')
+    obj(cohort.get('alternate_cohorts', {}), None, pointer(p, 'alternate_cohorts'), 'cohort_structure')
     for label in sorted(cohort.get('alternate_cohorts', {})):
-        actors(cohort['alternate_cohorts'][label], p + '/alternate_cohorts/' + label)
-    obj(cohort['enrollment_slots'], None, p + '/enrollment_slots', 'cohort_structure')
+        actors(cohort['alternate_cohorts'][label], pointer(pointer(p, 'alternate_cohorts'), label))
+    obj(cohort['enrollment_slots'], None, pointer(p, 'enrollment_slots'), 'cohort_structure')
     for a in sorted(cohort['enrollment_slots']):
-        slot(cohort['enrollment_slots'][a], p + '/enrollment_slots/' + a, unreachable=cohort['kind'] == 'arbitrary_set_arithmetic')
+        slot(cohort['enrollment_slots'][a], pointer(pointer(p, 'enrollment_slots'), a), unreachable=cohort['kind'] == 'arbitrary_set_arithmetic')
     if cohort['kind'] == 'arbitrary_set_arithmetic' and 'enrollment_manifest' in cohort:
-        raise Paper01Rejection('cohort_structure', 'ARITHMETIC_MANIFEST', p + '/enrollment_manifest', 'arbitrary-set cohort cannot declare protocol certification evidence')
+        raise Paper01Rejection('cohort_structure', 'ARITHMETIC_MANIFEST', pointer(p, 'enrollment_manifest'), 'arbitrary-set cohort cannot declare protocol certification evidence')
 
 def manifest_shapes(m):
     stage = 'protocol_enrollment'
     p = '/cohort/enrollment_manifest'
     obj(m, {'bootstrap', 'receipts', 't_E', 'T'}, p, 'protocol_enrollment')
-    actors(m['bootstrap'], p + '/bootstrap', 'protocol_enrollment', True)
-    sequence(m['receipts'], p + '/receipts', 'protocol_enrollment')
+    actors(m['bootstrap'], pointer(p, 'bootstrap'), 'protocol_enrollment', True)
+    sequence(m['receipts'], pointer(p, 'receipts'), 'protocol_enrollment')
     for i, r in enumerate(m['receipts']):
-        q = f'{p}/receipts/{i}'
+        q = pointer(pointer(p, 'receipts'), i)
         obj(r, {'actor', 'address', 'scheduled_slot', 'source_outpoint', 'committed', 'unconditional'}, q, 'protocol_enrollment')
         for k in ('actor', 'address'):
-            scalar(r[k], str, q + '/' + token(k), 'protocol_enrollment')
+            scalar(r[k], str, pointer(q, k), 'protocol_enrollment')
         for k in ('committed', 'unconditional'):
-            scalar(r[k], bool, q + '/' + token(k), 'protocol_enrollment')
-        slot(r['scheduled_slot'], q + '/scheduled_slot', 'protocol_enrollment')
-        obj(r['source_outpoint'], {'transaction', 'vout'}, q + '/source_outpoint', 'protocol_enrollment')
-        scalar(r['source_outpoint']['transaction'], str, q + '/source_outpoint/transaction', 'protocol_enrollment')
-        integer(r['source_outpoint']['vout'], q + '/source_outpoint/vout', 'protocol_enrollment')
+            scalar(r[k], bool, pointer(q, k), 'protocol_enrollment')
+        slot(r['scheduled_slot'], pointer(q, 'scheduled_slot'), 'protocol_enrollment')
+        obj(r['source_outpoint'], {'transaction', 'vout'}, pointer(q, 'source_outpoint'), 'protocol_enrollment')
+        scalar(r['source_outpoint']['transaction'], str, pointer(pointer(q, 'source_outpoint'), 'transaction'), 'protocol_enrollment')
+        integer(r['source_outpoint']['vout'], pointer(pointer(q, 'source_outpoint'), 'vout'), 'protocol_enrollment')
     for k in ('t_E', 'T'):
-        obj(m[k], {'after_transaction', 'height'}, p + '/' + token(k), 'protocol_enrollment')
-        scalar(m[k]['after_transaction'], str, p + '/' + token(k) + '/after_transaction', 'protocol_enrollment')
-        integer(m[k]['height'], p + '/' + token(k) + '/height', 'protocol_enrollment')
+        obj(m[k], {'after_transaction', 'height'}, pointer(p, k), 'protocol_enrollment')
+        scalar(m[k]['after_transaction'], str, pointer(pointer(p, k), 'after_transaction'), 'protocol_enrollment')
+        integer(m[k]['height'], pointer(pointer(p, k), 'height'), 'protocol_enrollment')
 COUNTS = set('cohort_addresses total_pairs true_pairs cross_owner_pairs TP FP predicted_pairs cross_owner_false_links global_cohort_component_count k0 kT headroom addresses pairs ordinary_transactions applicable_transactions change_prediction_count eligible_pair_count linked_count observer_baseline_linked_count newly_linked_since_observer_baseline eligible_pairs newly_linked_eligible_pairs'.split())
 RATIOS = set('pair_recall precision recall F1 FDR cross_owner_false_link_rate link_coverage non_singleton_address_fraction largest_cluster_owner_purity component_merge_fraction one_join_component_resolution R_run R_micro B3 component_merge_run_mean applicability_coverage change_prediction_coverage incremental_R_run incremental_R_micro coverage actor_weight'.split())
 MAP_COUNTS = {'baseline_linked_by_actor', 'final_linked_by_actor', 'newly_linked_since_own_baseline_by_actor', 'eligible_pairs_by_actor', 'newly_linked_eligible_pairs_by_actor', 'linked_H_std_eligible_pairs_by_actor', 'observer_baseline_linked_H_std_eligible_pairs_by_actor', 'newly_linked_H_std_eligible_pairs_since_observer_baseline_by_actor'}
@@ -433,10 +433,10 @@ TEXT_KEYS = {'definition', 'opportunity_status', 'level'}
 
 def nulls(value, path):
     reasons = value.get('null_reasons', {})
-    obj(reasons, None, path + '/null_reasons')
+    obj(reasons, None, pointer(path, 'null_reasons'))
     for k in sorted(reasons):
         if type(reasons[k]) is not str or reasons[k] not in REASONS or k not in value or (value[k] is not None):
-            raise Paper01Rejection('case_contract', 'NULL_REASON', path + '/null_reasons/' + k, 'invalid null_reason')
+            raise Paper01Rejection('case_contract', 'NULL_REASON', pointer(pointer(path, 'null_reasons'), k), 'invalid null_reason')
     for k in sorted(value):
         if value[k] is None:
             allowed = {'undefined_denominator'}
@@ -447,26 +447,26 @@ def nulls(value, path):
             elif k in {'R_run', 'R_micro'} and '/cohort_subsets' in path:
                 allowed |= {'not_applicable'}
             if reasons.get(k) not in allowed:
-                raise Paper01Rejection('case_contract', 'FIELD_NULLABILITY', path + '/' + token(k), 'null_reason is not permitted for this field')
+                raise Paper01Rejection('case_contract', 'FIELD_NULLABILITY', pointer(path, k), 'null_reason is not permitted for this field')
         if value[k] is None and k != 'null_reasons' and (type(reasons.get(k)) is not str or reasons.get(k) not in REASONS):
-            raise Paper01Rejection('case_contract', 'NULL_REASON', path + '/' + token(k), 'missing or invalid null_reason')
+            raise Paper01Rejection('case_contract', 'NULL_REASON', pointer(path, k), 'missing or invalid null_reason')
 
 def actor_map(value, owners, path, mode):
     obj(value, set(owners), path, optional={'null_reasons'})
     for a in sorted(owners):
         if mode == 'count':
-            integer(value[a], path + '/' + token(a))
+            integer(value[a], pointer(path, a))
         elif mode == 'ratio':
-            rational(value[a], path + '/' + token(a))
+            rational(value[a], pointer(path, a))
         elif mode == 'components':
-            obj(value[a], {'k0', 'kT', 'headroom', 'component_merge_fraction', 'one_join_component_resolution'}, path + '/' + token(a), optional={'null_reasons'})
-            report_tree(value[a], owners, path + '/' + token(a))
+            obj(value[a], {'k0', 'kT', 'headroom', 'component_merge_fraction', 'one_join_component_resolution'}, pointer(path, a), optional={'null_reasons'})
+            report_tree(value[a], owners, pointer(path, a))
         elif mode == 'pairs':
-            sequence(value[a], path + '/' + token(a))
+            sequence(value[a], pointer(path, a))
             for i, pair in enumerate(value[a]):
-                strings(pair, f'{path}/{token(a)}/{i}', nonempty=True)
+                strings(pair, pointer(pointer(path, a), i), nonempty=True)
                 if len(pair) != 2:
-                    raise Paper01Rejection('case_contract', 'PAIR_SHAPE', path + '/' + token(a), 'pair must have two strings')
+                    raise Paper01Rejection('case_contract', 'PAIR_SHAPE', pointer(path, a), 'pair must have two strings')
     nulls(value, path)
 
 def report_tree(v, owners, path, key=''):
@@ -475,7 +475,7 @@ def report_tree(v, owners, path, key=''):
             return
         obj(v, {'precision', 'recall', 'F1'}, path, optional={'null_reasons'})
         for k in ('precision', 'recall', 'F1'):
-            rational(v[k], path + '/' + token(k))
+            rational(v[k], pointer(path, k))
         nulls(v, path)
         return
     if key in OBS and '/eligible_pair_sets/' in path:
@@ -484,7 +484,7 @@ def report_tree(v, owners, path, key=''):
     if key == 'deduplicated_own_output_edges' or (key in OBS and '/suppressed_identity_edges/' in path):
         sequence(v, path)
         for i, edge in enumerate(v):
-            strings(edge, f'{path}/{i}', unique=False)
+            strings(edge, pointer(path, i), unique=False)
             if len(edge) != 3:
                 raise Paper01Rejection('case_contract', 'EDGE_TRIPLE', path, 'edge must be a triple')
         return
@@ -522,8 +522,8 @@ def report_tree(v, owners, path, key=''):
         return
     if key in {'enrollment_cutoff', 't_E', 'T'}:
         obj(v, {'after_transaction', 'height'}, path)
-        scalar(v['after_transaction'], str, path + '/after_transaction')
-        integer(v['height'], path + '/height')
+        scalar(v['after_transaction'], str, pointer(path, 'after_transaction'))
+        integer(v['height'], pointer(path, 'height'))
         return
     if key == 'measurement_end_height':
         integer(v, path)
@@ -536,7 +536,7 @@ def report_tree(v, owners, path, key=''):
     if key in {'true', 'false'}:
         sequence(v, path)
         for i, pair in enumerate(v):
-            strings(pair, f'{path}/{i}', nonempty=True)
+            strings(pair, pointer(path, i), nonempty=True)
             if len(pair) != 2:
                 raise Paper01Rejection('case_contract', 'PAIR_SHAPE', path, 'pair must have two strings')
         return
@@ -602,74 +602,74 @@ def report_tree(v, owners, path, key=''):
     for k in sorted(v):
         if k == 'null_reasons':
             continue
-        report_tree(v[k], owners, path + '/' + token(k), k)
+        report_tree(v[k], owners, pointer(path, k), k)
 
 def annotation(v, outputs, path):
     obj(v, {'output_count', 'distinct_address_script_count', 'predicates', 'freshness', 'strictly_preceding_output_evidence', 'output_freshness', *OBS}, path)
     for k in ('output_count', 'distinct_address_script_count'):
-        integer(v[k], path + '/' + token(k))
-    obj(v['predicates'], {'exactly_two_outputs', 'exactly_two_distinct_address_scripts', 'both_scripts_P2WPKH'}, path + '/predicates')
+        integer(v[k], pointer(path, k))
+    obj(v['predicates'], {'exactly_two_outputs', 'exactly_two_distinct_address_scripts', 'both_scripts_P2WPKH'}, pointer(path, 'predicates'))
     for k in sorted(v['predicates']):
-        scalar(v['predicates'][k], bool, path + '/predicates/' + k)
+        scalar(v['predicates'][k], bool, pointer(pointer(path, 'predicates'), k))
     for k in ('freshness', 'strictly_preceding_output_evidence'):
-        obj(v[k], None, path + '/' + token(k))
+        obj(v[k], None, pointer(path, k))
         for a in sorted(v[k]):
             if k == 'freshness':
                 if type(v[k][a]) is not str or v[k][a] not in {'fresh', 'seen'}:
-                    raise Paper01Rejection('case_contract', 'FRESHNESS_STATUS', path + '/' + token(k) + '/' + token(a), 'invalid freshness status')
+                    raise Paper01Rejection('case_contract', 'FRESHNESS_STATUS', pointer(pointer(path, k), a), 'invalid freshness status')
             else:
-                strings(v[k][a], path + '/' + token(k) + '/' + token(a), nonempty=True)
+                strings(v[k][a], pointer(pointer(path, k), a), nonempty=True)
     if type(outputs) is list and all((type(o) is dict and type(o.get('address')) is str for o in outputs)):
         addresses = {o['address'] for o in outputs}
-        obj(v['freshness'], addresses, path + '/freshness')
+        obj(v['freshness'], addresses, pointer(path, 'freshness'))
         seen = {a for a in addresses if v['freshness'][a] == 'seen'}
-        obj(v['strictly_preceding_output_evidence'], seen, path + '/strictly_preceding_output_evidence')
+        obj(v['strictly_preceding_output_evidence'], seen, pointer(path, 'strictly_preceding_output_evidence'))
         if type(v['output_freshness']) is not list or len(v['output_freshness']) != len(outputs):
-            raise Paper01Rejection('case_contract', 'OUTPUT_FRESHNESS_LENGTH', path + '/output_freshness', 'incomplete per-output freshness annotations')
-    sequence(v['output_freshness'], path + '/output_freshness')
+            raise Paper01Rejection('case_contract', 'OUTPUT_FRESHNESS_LENGTH', pointer(path, 'output_freshness'), 'incomplete per-output freshness annotations')
+    sequence(v['output_freshness'], pointer(path, 'output_freshness'))
     for i, item in enumerate(v['output_freshness']):
-        q = f'{path}/output_freshness/{i}'
+        q = pointer(pointer(path, 'output_freshness'), i)
         obj(item, {'vout', 'address', 'status', 'prior_outputs'}, q)
-        integer(item['vout'], q + '/vout')
-        scalar(item['address'], str, q + '/address')
-        strings(item['prior_outputs'], q + '/prior_outputs')
+        integer(item['vout'], pointer(q, 'vout'))
+        scalar(item['address'], str, pointer(q, 'address'))
+        strings(item['prior_outputs'], pointer(q, 'prior_outputs'))
         if type(item['status']) is not str or item['status'] not in {'fresh', 'seen'}:
-            raise Paper01Rejection('case_contract', 'FRESHNESS_STATUS', q + '/status', 'invalid freshness status')
+            raise Paper01Rejection('case_contract', 'FRESHNESS_STATUS', pointer(q, 'status'), 'invalid freshness status')
     for name in OBS:
-        q = path + '/' + name
+        q = pointer(path, name)
         item = v[name]
         keys = {'applicable', 'predicted_change', 'union_edges', 'abstention_reason' if name == 'H_std' else 'change_rule'}
         if name == 'ORACLE_OWN_OUTPUT':
             keys.add('verified_payer_owned_outpoints')
         obj(item, keys, q)
-        scalar(item['applicable'], bool, q + '/applicable')
+        scalar(item['applicable'], bool, pointer(q, 'applicable'))
         if name == 'H_std':
             if (item['predicted_change'] is None) == item['applicable']:
-                raise Paper01Rejection('case_contract', 'FIELD_NULLABILITY', q+'/predicted_change', 'prediction null requires abstention')
+                raise Paper01Rejection('case_contract', 'FIELD_NULLABILITY', pointer(q, 'predicted_change'), 'prediction null requires abstention')
             if (item['abstention_reason'] is None) != item['applicable']:
-                raise Paper01Rejection('case_contract', 'FIELD_NULLABILITY', q+'/abstention_reason', 'abstention reason null requires applicability')
+                raise Paper01Rejection('case_contract', 'FIELD_NULLABILITY', pointer(q, 'abstention_reason'), 'abstention reason null requires applicability')
         elif item['predicted_change'] is not None:
-            raise Paper01Rejection('case_contract', 'FIELD_NULLABILITY', q+'/predicted_change', 'observers without change prediction require structural null')
+            raise Paper01Rejection('case_contract', 'FIELD_NULLABILITY', pointer(q, 'predicted_change'), 'observers without change prediction require structural null')
 
         for k in ('predicted_change', 'abstention_reason', 'change_rule'):
             if k in item:
                 if k == 'change_rule' or item[k] is not None:
-                    scalar(item[k], str, q + '/' + token(k))
-        sequence(item['union_edges'], q + '/union_edges')
+                    scalar(item[k], str, pointer(q, k))
+        sequence(item['union_edges'], pointer(q, 'union_edges'))
         for i, edge in enumerate(item['union_edges']):
-            strings(edge, f'{q}/union_edges/{i}', unique=False)
+            strings(edge, pointer(pointer(q, 'union_edges'), i), unique=False)
             if len(edge) != 3:
-                raise Paper01Rejection('case_contract', 'EDGE_TRIPLE', q + '/union_edges', 'edge must be a triple')
+                raise Paper01Rejection('case_contract', 'EDGE_TRIPLE', pointer(q, 'union_edges'), 'edge must be a triple')
         if name == 'ORACLE_OWN_OUTPUT':
-            strings(item['verified_payer_owned_outpoints'], q + '/verified_payer_owned_outpoints')
+            strings(item['verified_payer_owned_outpoints'], pointer(q, 'verified_payer_owned_outpoints'))
 
 def case_shapes(case):
     obj(case, {'schema_version', 'case_id', 'status', 'provenance', 'blocks', 'truth', 'cohort', 'reporting', 'expectations', 'derivation', 'discriminates'}, '')
     for k in ('blocks','truth','cohort','reporting','expectations'):
         if type(case[k]) is not (list if k=='blocks' else dict):
-            raise Paper01Rejection('case_contract','ENTRY_ENVELOPE','/'+k,'case member has invalid envelope type')
+            raise Paper01Rejection('case_contract','ENTRY_ENVELOPE',pointer('', k),'case member has invalid envelope type')
     for k in ('schema_version', 'case_id', 'status', 'provenance', 'derivation'):
-        scalar(case[k], str, '/' + k)
+        scalar(case[k], str, pointer('', k))
     strings(case['discriminates'], '/discriminates', nonempty=True, unique=False)
     if type(case['blocks']) is list:
         for bi, b in enumerate(case['blocks']):
@@ -677,8 +677,8 @@ def case_shapes(case):
                 for ti, t in enumerate(b['transactions']):
                     if type(t) is dict:
                         if 'expectation' not in t:
-                            raise Paper01Rejection('case_contract', 'REQUIRED_KEYS', f'/blocks/{bi}/transactions/{ti}/expectation', 'missing required keys expectation')
-                        annotation(t['expectation'], t.get('outputs'), f'/blocks/{bi}/transactions/{ti}/expectation')
+                            raise Paper01Rejection('case_contract', 'REQUIRED_KEYS', pointer(pointer(pointer(pointer(pointer('', 'blocks'), bi), 'transactions'), ti), 'expectation'), 'missing required keys expectation')
+                        annotation(t['expectation'], t.get('outputs'), pointer(pointer(pointer(pointer(pointer('', 'blocks'), bi), 'transactions'), ti), 'expectation'))
     mandatory = {'baseline_partitions', 'final_partitions', 'baseline_metrics', 'metrics', 'final_observed_universe', 'full_history_B3'}
     allowed = {'final_evaluator_completion', 'baseline_full_history_B3', 'eligible_pair_sets', 'H_std_common_cohort_comparison', 'closure_pairs', 'suppressed_identity_edges', 'deduplicated_own_output_edges', 'observer_diagnostics', 'operational_completion', 'validation', 'full_history_pair_counts', 'alternate_cohorts', 'cohort_membership', 'cohort_subsets', 'cohort_subsets_all_observers'}
     reporting = case['reporting'] if type(case['reporting']) is dict else {}
@@ -706,15 +706,15 @@ def case_shapes(case):
     for k in sorted(case['expectations']):
         v = case['expectations'][k]
         if k == 'alternate_cohorts':
-            obj(v, None, '/expectations/' + k)
+            obj(v, None, pointer('/expectations', k))
             for label in sorted(v):
                 alternates = case['cohort'].get('alternate_cohorts', {}) if type(case['cohort']) is dict else {}
                 alternate = alternates.get(label, {}) if type(alternates) is dict else {}
                 if type(alternate) is not dict:
                     alternate = {}
-                report_tree(v[label], alternate, '/expectations/' + k + '/' + token(label))
+                report_tree(v[label], alternate, pointer(pointer('/expectations', k), label))
         elif k in {'cohort_subsets_all_observers', 'cohort_subsets'}:
-            obj(v, None, '/expectations/' + k)
+            obj(v, None, pointer('/expectations', k))
             for label in sorted(v):
                 manifest = case['cohort'].get('enrollment_manifest', {}) if type(case['cohort']) is dict else {}
                 if type(manifest) is not dict:
@@ -727,6 +727,6 @@ def case_shapes(case):
                     for r in receipts if type(receipts) is list else []:
                         if type(r) is dict and type(r.get('actor')) is str:
                             members[r['actor']] = []
-                report_tree(v[label], members, '/expectations/' + k + '/' + token(label))
+                report_tree(v[label], members, pointer(pointer('/expectations', k), label))
         else:
-            report_tree(v, owners, '/expectations/' + k, k)
+            report_tree(v, owners, pointer('/expectations', k), k)

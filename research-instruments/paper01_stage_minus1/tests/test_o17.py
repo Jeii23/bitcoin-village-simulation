@@ -186,7 +186,7 @@ class Regressions(unittest.TestCase):
 
 
 # Test subprocess harness is confined to test source. It never enables the production runner.
-SYNTHETIC_WORKER='from paper01_static.acceptance import evaluate_payload;from paper01_static.public import canonical_json;from paper01_static.rejection import strict_loads;import sys;r=strict_loads(sys.stdin.buffer.read());print(canonical_json(evaluate_payload(bytes.fromhex(r["payload_hex"]),r["golden"],r["oracle"])),end="")'
+SYNTHETIC_WORKER='from paper01_static.acceptance import evaluate_payload,read_transport;from paper01_static.public import canonical_json;import sys;r,p=read_transport(sys.stdin.buffer);print(canonical_json(evaluate_payload(p,r["golden"],r["oracle"],r["expected_case_id"])),end="")'
 
 
 class SyntheticPanels(unittest.TestCase):
@@ -213,7 +213,7 @@ class SyntheticPanels(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir='/tmp') as tmp:
             p=Path(tmp);row=self.panel(p,**kwargs)
             with patch.object(acceptance,'validate_allocation'):acceptance.verify_panel(p)
-            return acceptance.subprocess_case(p,row,2,command=[sys.executable,'-B','-s','-c',SYNTHETIC_WORKER])
+            return acceptance.subprocess_case(p,row,2,freeze_record='/tmp/SYNTHETIC-NO-FREEZE',command=[sys.executable,'-B','-s','-c',SYNTHETIC_WORKER])
 
     def test_valid_pass(self):self.assertEqual(self.synthetic_run()['outcome'],'pass')
     def test_valid_mismatch(self):self.assertEqual(self.synthetic_run(mismatch=True)['outcome'],'valid_mismatch')
@@ -225,7 +225,7 @@ class SyntheticPanels(unittest.TestCase):
             r=acceptance.evaluate_payload(canonical_json(load(1)).encode(),oracle=oracle('case_contract','ARRAY'))
         self.assertEqual(r['outcome'],'uncontrolled_exception')
     def test_observer_before_rejection(self):
-        def bad(case,**kwargs):
+        def bad(case,file_stem=None,**kwargs):
             observers.h_std(export_blocks(remove_expectations(load(1))['blocks']))
             raise Paper01Rejection('case_contract','ARRAY','/synthetic','late detection')
         with patch('paper01_static.conformance.check_case',bad):r=acceptance.evaluate_payload(canonical_json(load(1)).encode(),oracle=oracle('case_contract','ARRAY'))
@@ -246,7 +246,7 @@ class SyntheticPanels(unittest.TestCase):
             p=Path(tmp)/'record.json';p.write_text(canonical_json({'status':'draft'}));p.with_name(p.name+'.sha256').write_text(acceptance.sha(p.read_bytes()))
             with self.assertRaises(PermissionError):acceptance.verify_record(p)
         r=subprocess.run([sys.executable,'-B','-s','-m','paper01_static.acceptance','--worker'],input='{}',capture_output=True,text=True,env={**os.environ,'PYTHONPATH':str(Path(__file__).resolve().parents[1])})
-        self.assertEqual(r.returncode,2)
+        self.assertEqual(r.returncode,0);self.assertEqual(json.loads(r.stdout)['outcome'],'transport_failure')
     def test_frozen_hash_gate_with_synthetic_record(self):
         from types import SimpleNamespace
         repo=acceptance.REPOSITORY;prefix=acceptance.INSTRUMENT

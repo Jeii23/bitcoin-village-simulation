@@ -1,11 +1,10 @@
-from .rejection import Paper01Rejection
+from .rejection import Paper01Rejection, pointer
 from .contracts import public_shapes, sequence, obj
 'Versioned, immutable public chain boundary. No truth or evaluator fields.'
 from dataclasses import asdict, dataclass
 import hashlib
 import json
 from contextvars import ContextVar
-from .rejection import pointer
 _PUBLIC_PATHS = ContextVar('public_payload_paths', default=None)
 PUBLIC_EXPORT_CONTRACT_VERSION = 'paper01_public_export_v1'
 
@@ -53,10 +52,10 @@ class PublicExport:
         seen_ids, unspent, scripts, addresses = (set(), {}, {}, {})
         for tx_index, tx in enumerate(self.transactions):
             paths = _PUBLIC_PATHS.get()
-            path = paths[tx_index] if paths is not None else 'api:/public/transactions/' + str(tx_index)
+            path = paths[tx_index] if paths is not None else pointer('api:/public/transactions', tx_index)
             if type(tx) is not Transaction:
                 raise Paper01Rejection('public_history', 'INVALID_PUBLIC_TRANSACTION_TYPE', path, 'invalid public transaction type')
-            _identifier(tx.id, path + '/id')
+            _identifier(tx.id, pointer(path, 'id'))
             if type(tx.height) is not int or tx.height < 0 or type(tx.position) is not int or (tx.position < 0):
                 raise Paper01Rejection('public_history', 'INVALID_CHAIN_SLOT', path, 'invalid chain slot')
             if (tx.height, tx.position) <= previous or tx.id in seen_ids:
@@ -69,27 +68,27 @@ class PublicExport:
                 raise Paper01Rejection('public_history', 'INVALID_COINBASE_INPUT_STRUCTURE', path, 'invalid coinbase/input structure')
             value_in = 0
             for input_index, inp in enumerate(tx.inputs):
-                input_path = path + '/inputs/' + str(input_index)
+                input_path = pointer(pointer(path, 'inputs'), input_index)
                 if type(inp) is not Input or type(inp.vout) is not int or inp.vout < 0:
                     raise Paper01Rejection('public_history', 'INVALID_INPUT', input_path, 'invalid input')
-                _identifier(inp.transaction, input_path + '/transaction')
+                _identifier(inp.transaction, pointer(input_path, 'transaction'))
                 key = (inp.transaction, inp.vout)
                 if key not in unspent:
                     raise Paper01Rejection('public_history', 'INPUT_NOT_STRICTLY_PRIOR_OR_ALREADY_SPENT', input_path, 'input not strictly prior or already spent')
                 value_in += unspent.pop(key).value_sats
             for index, out in enumerate(tx.outputs):
-                output_path = path + '/outputs/' + str(index)
+                output_path = pointer(pointer(path, 'outputs'), index)
                 if type(out) is not Output or type(out.vout) is not int or out.vout != index:
-                    raise Paper01Rejection('public_history', 'INVALID_ORDERED_VOUT', output_path + '/vout', 'invalid ordered vout')
+                    raise Paper01Rejection('public_history', 'INVALID_ORDERED_VOUT', pointer(output_path, 'vout'), 'invalid ordered vout')
                 for field in ('address', 'script_id', 'script_type'):
-                    _identifier(getattr(out, field), output_path + '/' + field)
+                    _identifier(getattr(out, field), pointer(output_path, field))
                 if type(out.value_sats) is not int or out.value_sats <= 0:
-                    raise Paper01Rejection('public_history', 'INVALID_OUTPUT_VALUE', output_path + '/value_sats', 'invalid output value')
+                    raise Paper01Rejection('public_history', 'INVALID_OUTPUT_VALUE', pointer(output_path, 'value_sats'), 'invalid output value')
                 identity = (out.script_id, out.script_type)
                 if out.address in addresses and addresses[out.address] != identity:
-                    raise Paper01Rejection('public_history', 'ADDRESS_SCRIPT_INCONSISTENCY', output_path + '/address', 'address/script inconsistency')
+                    raise Paper01Rejection('public_history', 'ADDRESS_SCRIPT_INCONSISTENCY', pointer(output_path, 'address'), 'address/script inconsistency')
                 if out.script_id in scripts and scripts[out.script_id] != out.address:
-                    raise Paper01Rejection('public_history', 'SCRIPT_ADDRESS_INCONSISTENCY', output_path + '/script_id', 'script/address inconsistency')
+                    raise Paper01Rejection('public_history', 'SCRIPT_ADDRESS_INCONSISTENCY', pointer(output_path, 'script_id'), 'script/address inconsistency')
                 addresses[out.address], scripts[out.script_id] = (identity, out.address)
                 unspent[tx.id, out.vout] = out
             if not tx.coinbase and value_in <= sum((out.value_sats for out in tx.outputs)):
@@ -132,7 +131,7 @@ def export_blocks(blocks, *, location=""):
         height = block['height']
         heights.add(height)
         for position, tx in enumerate(block['transactions']):
-            paths.append(location+f'/{bi}/transactions/{position}')
+            paths.append(pointer(pointer(pointer(location, bi), 'transactions'), position))
             records.append({'id': tx['id'], 'coinbase': tx['coinbase'], 'height': height, 'position': position, 'inputs': [{k: i[k] for k in ('transaction', 'vout')} for i in tx['inputs']], 'outputs': [{k: o[k] for k in ('vout', 'address', 'script_id', 'script_type', 'value_sats')} for o in tx['outputs']]})
     context = _PUBLIC_PATHS.set(paths)
     try:

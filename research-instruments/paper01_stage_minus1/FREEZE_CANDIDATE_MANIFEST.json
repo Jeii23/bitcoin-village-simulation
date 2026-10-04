@@ -1,75 +1,91 @@
 {
   "acceptance_runner": "research-instruments/paper01_stage_minus1/paper01_static/acceptance.py",
-  "baseline_commit": "ac5d899a6532c040b84775ff4004fa73bd974f2a",
-  "baseline_tree": "cca32c19e79239ccd95b8344a8eacb37309a702b",
+  "baseline_commit": "c659041b49a1a55f90f6fdde5a3a09163039720a",
+  "baseline_tree": "ac8b8c67e8a9c141c935c80e0414980343ce4258",
   "case_timeout_seconds": 10,
   "command_working_directory": "repository root, wherever checkout is relocated; no fixed repository absolute path",
   "commands": {
     "conformance": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONPATH=research-instruments/paper01_stage_minus1 python3.12 -B -s -m paper01_static --report /EXTERNAL/NEW-CONFORMANCE.json",
     "freeze_record_seal_after_separate_authorization": "SHA-256(exact external record bytes), lowercase hex plus newline in adjacent record.json.sha256; operator-sealed evidence, never this draft",
-    "holdout_acceptance_after_separate_authorization": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONPATH=research-instruments/paper01_stage_minus1 python3.12 -B -s -m paper01_static.acceptance --panel /EXTERNAL/SEALED-PANEL --freeze-record /EXTERNAL/APPROVED-RECORD.json --report /EXTERNAL/NEW-ACCEPTANCE.json",
-    "tests": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 python3.12 -B -s -m unittest discover -s research-instruments/paper01_stage_minus1/tests -t research-instruments/paper01_stage_minus1"
+    "holdout_acceptance_after_separate_authorization": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 python3.12 -s -S -B -P -c 'import sys;sys.path.insert(0,\"research-instruments/paper01_stage_minus1\");from paper01_static.acceptance import main;raise SystemExit(main())' --panel /EXTERNAL/SEALED-PANEL --freeze-record /EXTERNAL/APPROVED-RECORD.json --report /EXTERNAL/NEW-ACCEPTANCE.json",
+    "tests": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 python3.12 -s -S -B -P -c 'import sys;sys.path.insert(0,\"research-instruments/paper01_stage_minus1\");import unittest;unittest.main(module=None,argv=[\"tests\",\"discover\",\"-s\",\"research-instruments/paper01_stage_minus1/tests\",\"-t\",\"research-instruments/paper01_stage_minus1\"])'"
   },
   "content_addressed_development_evidence": {
-    "adversarial": {
-      "path": "/tmp/paper01-2r3-evidence/e1e76ca41a5a2771d35fc50b00794e2b89bc884c4908b169b67f7794cf5d84cf.json",
-      "sha256": "e1e76ca41a5a2771d35fc50b00794e2b89bc884c4908b169b67f7794cf5d84cf"
+    "full-tests-final-correct-env.log": {
+      "path": "/tmp/paper01-2r4-evidence/9ee4da7b14bcdf888e9acd2a95530e2182a726c1b2c59b0cc1fbfede95ac7674.log",
+      "sha256": "9ee4da7b14bcdf888e9acd2a95530e2182a726c1b2c59b0cc1fbfede95ac7674"
     },
-    "baseline": {
-      "path": "/tmp/paper01-2r3-evidence/5109a501ec9be848176120b88ef8af31665dcb9a86cc7d2ed4a6ede09d581cd1.json",
-      "sha256": "5109a501ec9be848176120b88ef8af31665dcb9a86cc7d2ed4a6ede09d581cd1"
+    "byte-identity.json": {
+      "path": "/tmp/paper01-2r4-evidence/2b19d18e65c9610e9fad54e31f1202ecae94b7013a014cb88cd3606b27fcbd44.json",
+      "sha256": "2b19d18e65c9610e9fad54e31f1202ecae94b7013a014cb88cd3606b27fcbd44"
     },
-    "byte-identity": {
-      "path": "/tmp/paper01-2r3-evidence/191a958a5fae5e767d0f06ed8a6a2382499373ee612391f1de708effe1605742.json",
-      "sha256": "191a958a5fae5e767d0f06ed8a6a2382499373ee612391f1de708effe1605742"
-    },
-    "conformance": {
-      "path": "/tmp/paper01-2r3-evidence/a482dc6bfc2d426dc7e851b3753d4d9f9153fc125ee301652fc4cba5343f49c1.json",
+    "conformance.json": {
+      "path": "/tmp/paper01-2r4-evidence/a482dc6bfc2d426dc7e851b3753d4d9f9153fc125ee301652fc4cba5343f49c1.json",
       "sha256": "a482dc6bfc2d426dc7e851b3753d4d9f9153fc125ee301652fc4cba5343f49c1"
     },
-    "final-tests": {
-      "path": "/tmp/paper01-2r3-evidence/8c3d23e7c0841f13735792dd7901ee4c97079acbf467c1e7b5b934eededf46f6.log",
-      "sha256": "8c3d23e7c0841f13735792dd7901ee4c97079acbf467c1e7b5b934eededf46f6"
+    "family-witnesses.json": {
+      "path": "/tmp/paper01-2r4-evidence/aa87fc43de2b474e49f999164b82772c17c66245e44361ad6ee0e75df73088ea.json",
+      "sha256": "aa87fc43de2b474e49f999164b82772c17c66245e44361ad6ee0e75df73088ea"
     },
-    "identity-timing": {
-      "path": "/tmp/paper01-2r3-evidence/c2aa1316d0968140b99a5d25ec4fb153c87f82af801e23508feddde32569d3a0.json",
-      "sha256": "c2aa1316d0968140b99a5d25ec4fb153c87f82af801e23508feddde32569d3a0"
+    "pointer-witnesses.json": {
+      "path": "/tmp/paper01-2r4-evidence/c22941ab552ceeeefda8da9a7af26991aeb0f16cca2b0446d0c57806499fa538.json",
+      "sha256": "c22941ab552ceeeefda8da9a7af26991aeb0f16cca2b0446d0c57806499fa538"
     },
-    "isolated-modules": {
-      "path": "/tmp/paper01-2r3-evidence/9aa83f73b14a9366c71b6e7699939a6aa61d47aba940656febfc4e46c3e167d8.json",
-      "sha256": "9aa83f73b14a9366c71b6e7699939a6aa61d47aba940656febfc4e46c3e167d8"
-    },
-    "precedence": {
-      "path": "/tmp/paper01-2r3-evidence/688b5e182722a42a8baad3f72a439d76b1036db411a42155856af002792962a8.json",
-      "sha256": "688b5e182722a42a8baad3f72a439d76b1036db411a42155856af002792962a8"
-    },
-    "registry-exercised": {
-      "path": "/tmp/paper01-2r3-evidence/cfa491caaca77dd5cc52d3a4b1b088e436dd2afeaa4d9028d61d155c41f364a2.json",
-      "sha256": "cfa491caaca77dd5cc52d3a4b1b088e436dd2afeaa4d9028d61d155c41f364a2"
-    },
-    "registry-static": {
-      "path": "/tmp/paper01-2r3-evidence/ad8aa8326baec9253a1b64236acb4a42e6fa1ea16c00caee40788de9589a1231.json",
+    "registry-static.json": {
+      "path": "/tmp/paper01-2r4-evidence/ad8aa8326baec9253a1b64236acb4a42e6fa1ea16c00caee40788de9589a1231.json",
       "sha256": "ad8aa8326baec9253a1b64236acb4a42e6fa1ea16c00caee40788de9589a1231"
     },
-    "sweep-final": {
-      "path": "/tmp/paper01-2r3-evidence/5894aefd9124e7392f1401d9997f9b0e683a38f9cf994fec4947b9eed96a213c.log",
-      "sha256": "5894aefd9124e7392f1401d9997f9b0e683a38f9cf994fec4947b9eed96a213c"
+    "registry-exercised.json": {
+      "path": "/tmp/paper01-2r4-evidence/cfa491caaca77dd5cc52d3a4b1b088e436dd2afeaa4d9028d61d155c41f364a2.json",
+      "sha256": "cfa491caaca77dd5cc52d3a4b1b088e436dd2afeaa4d9028d61d155c41f364a2"
+    },
+    "isolated-modules.json": {
+      "path": "/tmp/paper01-2r4-evidence/543176fcbcbe55847c89cf358563496f9c57a07bace8ee2a2d911f85c905c1be.json",
+      "sha256": "543176fcbcbe55847c89cf358563496f9c57a07bace8ee2a2d911f85c905c1be"
+    },
+    "precedence.json": {
+      "path": "/tmp/paper01-2r4-evidence/688b5e182722a42a8baad3f72a439d76b1036db411a42155856af002792962a8.json",
+      "sha256": "688b5e182722a42a8baad3f72a439d76b1036db411a42155856af002792962a8"
+    },
+    "adversarial.json": {
+      "path": "/tmp/paper01-2r4-evidence/e1e76ca41a5a2771d35fc50b00794e2b89bc884c4908b169b67f7794cf5d84cf.json",
+      "sha256": "e1e76ca41a5a2771d35fc50b00794e2b89bc884c4908b169b67f7794cf5d84cf"
+    },
+    "identity-timing.json": {
+      "path": "/tmp/paper01-2r4-evidence/707bc96f31b7209a87fdbb717004fa3d813f28fbe427c0baa8928eb707eeb9a3.json",
+      "sha256": "707bc96f31b7209a87fdbb717004fa3d813f28fbe427c0baa8928eb707eeb9a3"
     }
   },
-  "decision": "O18; slice 2R3 pre-freeze hardening only; no freeze or acceptance claim",
+  "decision": "O19; slice 2R4 final pre-freeze corrections only; no freeze or acceptance claim",
   "environment_controls": {
     "PYTHONDONTWRITEBYTECODE": "1",
     "PYTHONHASHSEED": "0",
     "PYTHONNOUSERSITE": "1",
-    "clean_environment": "env -i; only declared PATH, LANG, LC_ALL, PYTHONHASHSEED, PYTHONDONTWRITEBYTECODE, PYTHONNOUSERSITE and project-relative PYTHONPATH for CLI; workers reconstructed with these keys",
+    "clean_environment": "Constructed from scratch: exactly PATH, LANG, LC_ALL, PYTHONHASHSEED, PYTHONDONTWRITEBYTECODE and PYTHONNOUSERSITE; explicit registered sys.path roots; no PYTHONPATH",
     "locale": "C.UTF-8",
     "network": "none; offline standard library only",
     "observer_worker": "application interfaces plus sys.setprofile observer/metric call instrumentation; no security claim against malicious same-domain code",
     "python_flags": [
-      "-I",
-      "-B"
+      "-s",
+      "-S",
+      "-B",
+      "-P"
     ],
-    "hash_seed": "CLI tests use declared hash seeds. -I workers ignore Python environment variables; serialized results and traversal are seed-independent by test."
+    "hash_seed": "PYTHONHASHSEED=0 honored; worker asserts effective sys.flags.hash_randomization == 0 before and after evaluation",
+    "startup_assertions": {
+      "no_site": 1,
+      "no_user_site": 1,
+      "safe_path": 1,
+      "dont_write_bytecode": 1,
+      "hash_randomization": 0,
+      "modules_absent": [
+        "site",
+        "sitecustomize"
+      ],
+      "python_environment": "exact declared values, no other PYTHON variables",
+      "sys_path": "exact registered roots",
+      "module_audits": "before and after evaluation"
+    }
   },
   "evidence_persistence": "/tmp evidence content is pinned by SHA-256; preserve/copy to separately approved external durable archive at freeze; no holdout acceptance evidence exists",
   "excluded_paths": [
@@ -107,12 +123,14 @@
     "integrity": "verify external record seal, normal-commit tree and every frozen file/checkout hash, interpreter/platform and panel inventory/seal before any case; each worker rechecks frozen record",
     "timeout": "subprocess timeout; kill/wait; outcome timeout, acceptance exit 1",
     "uncontrolled_exception": "never recoded as controlled rejection; explicit worker failure; exit 1",
-    "worker_output": "strict JSON; malformed output or missing outcome is uncontrolled_worker_output failure"
+    "worker_output": "strict JSON; malformed output or missing outcome is uncontrolled_worker_output failure",
+    "transport": "four-byte big-endian header length + strict JSON header <=64 KiB + declared raw payload <=8 MiB; transport_failure distinct from payload rejection",
+    "startup": "flags, hash seed, PYTHON environment, sys.path, site absence and pre/post module audits; controlled worker_integrity_failure"
   },
   "file_hashes": {
-    "docs/research/paper-01-experimental-design.md": "d941d8df19292fe897c87bcc79948402cb9ca9e5ca7a0484490fc284f1b32476",
-    "docs/research/paper-01-stage-minus-1-plan.md": "1948348724187b6f2170dbcaf2682e6116babc8488dffe6710b200d11f85c8bd",
-    "research-instruments/paper01_stage_minus1/README.md": "d7f3f2e88819a7e67cbb6980325f38b26df68ae62c566db26c5c1da9a0583f92",
+    "docs/research/paper-01-experimental-design.md": "d85a2e92c205f60a32d8329f716cb64421094f5d9589b6919a6068410643c377",
+    "docs/research/paper-01-stage-minus-1-plan.md": "8d9c2c3367e55ba593fce69e239f96d9db8fde232411d88cfaf1032f31250e64",
+    "research-instruments/paper01_stage_minus1/README.md": "f478db9ab8fdf027d100545bfe0671124fbfef3dc8e4fa2fe07201ab97d3474a",
     "research-instruments/paper01_stage_minus1/fixtures/observer_cases/01_same_owner_cospend.json": "5296f1684c80f5ca4bdaf59489891fcd14909881ac34a3862db422ac6dd5a47e",
     "research-instruments/paper01_stage_minus1/fixtures/observer_cases/02_separate_owners.json": "2533684c8ec6cd106e1a61f4d765d264d0d33f36781a01998dab97d98da0f099",
     "research-instruments/paper01_stage_minus1/fixtures/observer_cases/03_two_fresh_outputs.json": "8c468286fdd0a548cdc0c533205cfc56c7d4418e0f710269463f126d2bc384cf",
@@ -139,30 +157,32 @@
     "research-instruments/paper01_stage_minus1/fixtures/observer_cases/24_noncohort_connector.json": "e7f2d6bc18eb4aafe6f1d41948c466bc0d590f66f4af037222767890dc340d1a",
     "research-instruments/paper01_stage_minus1/fixtures/observer_cases/25_protocol_enrollment.json": "c93e4bfac7fc4eabcd232eba56cc5115e0f63952a331f1d3e32032cf3a473c20",
     "research-instruments/paper01_stage_minus1/fixtures/observer_cases/DEVELOPMENT_NOTES.md": "c3dafc97663881c37ae6397517c445b2cdbbe2c01c5d6e151a7a9fda9810cc58",
-    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md": "9842acbadb8a851ac5124d8992c977675ecc9100e188e20aaa325e309bcf3e4a",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md": "6ee9a53a9c6d4e50f7737ca2296f80179eee0489e30f811c72bf29e59a0c8e9d",
     "research-instruments/paper01_stage_minus1/fixtures/observer_cases/changed_literal_register.md": "d7284ca2b0b8fa7f6c2b104d76c13668cbac5ff696dd09b5045bebf50b2d8460",
-    "research-instruments/paper01_stage_minus1/holdout_author_materials/coverage_and_rejection_contract.md": "0277a103635f7083256a3d3737cff8be2c3df065cd7c86c69d969f77436e138f",
-    "research-instruments/paper01_stage_minus1/holdout_author_materials/materials_manifest.json": "71af1df5002eaaaede60cca4834f080fb60c396b31e7b0c115d6bf7a65f4caf8",
-    "research-instruments/paper01_stage_minus1/holdout_author_materials/protocol_extracts.md": "19c169a572b15721728fc764225b058b0d95421f171fd111ed76d14412a0f19d",
+    "research-instruments/paper01_stage_minus1/holdout_author_materials/coverage_and_rejection_contract.md": "b1ca49a1b687adaed33b91c003cd0c0ef995522a38af4af9f6176e1579401c42",
+    "research-instruments/paper01_stage_minus1/holdout_author_materials/materials_manifest.json": "f3277da119fbe1b783a617267891e7a5d00ecb2035927e4aa3f71f06c3809dd9",
+    "research-instruments/paper01_stage_minus1/holdout_author_materials/protocol_extracts.md": "ffdf1d68d6a688eab045b975a0deb0144ff1fd7ceb86175ad3b865f2759e7e37",
     "research-instruments/paper01_stage_minus1/paper01_static/__init__.py": "2672d40e82419d871224061398d86cc20b1dd21087d8dc679a434f6b68a2b3d0",
     "research-instruments/paper01_stage_minus1/paper01_static/__main__.py": "9e749f97476c7fe7768de50be46a557f28108770a6e34e19cb78bb59b64d1216",
-    "research-instruments/paper01_stage_minus1/paper01_static/acceptance.py": "89fd85a5e5cf650adf59c01598a8a9ad0f50199b2be5bc1f2531135e5deeafc9",
-    "research-instruments/paper01_stage_minus1/paper01_static/conformance.py": "3836864dd6a8491f8cd17327d567f37d126cedc270466a529ef9665cc4c251bc",
-    "research-instruments/paper01_stage_minus1/paper01_static/contracts.py": "212c5cba88e036c4e14dcb80ec55b6f71d48baa40d893491dc25c171dbc8f422",
+    "research-instruments/paper01_stage_minus1/paper01_static/acceptance.py": "9a6848e77ed1e94d30a1f607e20b1d8b425c162a2e7367242e2741b29581d199",
+    "research-instruments/paper01_stage_minus1/paper01_static/conformance.py": "507c7a0986da55c212632b55f86870ad847ec1e8a492db301ba7f67fe0d5ec2e",
+    "research-instruments/paper01_stage_minus1/paper01_static/contracts.py": "2a4b97de9d524ed2da33bbe10e0e0838601a2406e02d5ef710635d9f9f69ffc3",
     "research-instruments/paper01_stage_minus1/paper01_static/coverage_contract.json": "1a159cfaaf746b5db68442b22aa876276adeb69648ca67c4c11c40c888aab362",
-    "research-instruments/paper01_stage_minus1/paper01_static/evaluate.py": "1ccadc84e318138397850fd2ac519156df11ba7ccfa1e248d4b48ef0a9a9de30",
+    "research-instruments/paper01_stage_minus1/paper01_static/evaluate.py": "08c9b56b661a91b6bf4805e31ddd0310cf4ae3691c86f8e08b5da3ab5041edf7",
     "research-instruments/paper01_stage_minus1/paper01_static/metrics.py": "8989c94c2afb846713bc1c92c69616e59ce39d9b391782818e7b8852da512752",
     "research-instruments/paper01_stage_minus1/paper01_static/observers.py": "ca8a590ff6ede26a890a7fabe92b934cf69106b9dfc3d957e07222beb5260a2b",
-    "research-instruments/paper01_stage_minus1/paper01_static/public.py": "355e3946c6d02ff1f8aeedb90dcf6904e1d28709099829c275fb56033793ea49",
+    "research-instruments/paper01_stage_minus1/paper01_static/public.py": "4c33c7f93265bc489025b19d8b57c264cb41bce2648dab6c3ce1e24a0e98246b",
     "research-instruments/paper01_stage_minus1/paper01_static/rejection.py": "ce05fc9961c2f9d4bcbbaf9818ab766bd8db4e16bcf5a04733ab006a6c95b2a0",
-    "research-instruments/paper01_stage_minus1/paper01_static/rejection_change_register.json": "fff69d6ca01afcd269aab87f8827bc497b218c65b6b8ed90ec7aa5147a258010",
-    "research-instruments/paper01_stage_minus1/paper01_static/rejection_contract.json": "9a7728cc88a1b66a54b13dd42cf8d32235335bed90fafe0b185da9c24578f272",
-    "research-instruments/paper01_stage_minus1/paper01_static/truth.py": "27e46553e5076100393b066703a80855db0875f489926d766f637282fb768a2d",
+    "research-instruments/paper01_stage_minus1/paper01_static/rejection_change_register.json": "0738c0e944d5d822fcf9e7a3cbde35ae92190f6de44fa4c32b0744c1a6991321",
+    "research-instruments/paper01_stage_minus1/paper01_static/rejection_contract.json": "1e70c19e5e0c3ab006626918d1d112e760291b77b9c7f8089eac5f116485f0f8",
+    "research-instruments/paper01_stage_minus1/paper01_static/truth.py": "a0ec7d5a03b074162a8f37b30eabcee86944492e3b81b9f0e70fafd3940b1176",
     "research-instruments/paper01_stage_minus1/tests/__init__.py": "4e59dd2871e838fdb168aa9dc7b37891b1718a1a5a91071160adfd7f8b1045e4",
+    "research-instruments/paper01_stage_minus1/tests/invalid_family_witnesses.json": "993350bf828918c94cd5045f7e807e8d48a6f8a0d1cb93e3e765c664bfc2cc44",
     "research-instruments/paper01_stage_minus1/tests/test_contracts.py": "0b811a36c7a477879eb00542db9ebba706918dbb5e141eb3fc6178e9f671bbdd",
     "research-instruments/paper01_stage_minus1/tests/test_instrument.py": "050d71b45475909a4e2208976fe23ed42acc81cec4c089abf6c63c88f2959826",
-    "research-instruments/paper01_stage_minus1/tests/test_o17.py": "538586fa4e32d58666020093a1e0e23a9f18b9ffc2699d6fd4d12f54a5408386",
-    "research-instruments/paper01_stage_minus1/tests/test_o18.py": "bf9be1a564d95fac1de317623cd87e4e4b1de63af4086445e4160b534d781356"
+    "research-instruments/paper01_stage_minus1/tests/test_o17.py": "08e7effa11b156adc360b28860dfe138488d17e1fbaf6857a62337167d810ad9",
+    "research-instruments/paper01_stage_minus1/tests/test_o18.py": "6fb3856d93b685353e87ec98c9e332d0da36ca7e9256dd922993e22acd1b51bf",
+    "research-instruments/paper01_stage_minus1/tests/test_o19.py": "753e7cc941b31ecc7dceb35d3683b082638975bed37460ce669305defe58cf0b"
   },
   "freeze_identity": {
     "commit": "PLACEHOLDER_NORMAL_FREEZE_COMMIT",
@@ -182,7 +202,7 @@
     "gating": "implementation, version, executable SHA-256, libpython SHA-256, standard-library Python-source digest, native standard-library-extension digest, system, machine",
     "diagnostic": "platform.platform() and kernel release never gate",
     "native": "sorted native extension filenames and SHA-256 in the standard-library native-extension directory, canonical JSON then SHA-256",
-    "worker": "-I -B with explicit standard-library, native-extension and frozen-instrument sys.path; all loaded modules audited against those roots; no user site or bytecode writes"
+    "worker": "-s -S -B -P without -I or -E; exactly declared fresh environment; fixed effective hash seed; registered roots; module path/hash audits before and after evaluation; no site processing or bytecode writes"
   },
   "manifest_version": "paper01_observer_freeze_record_v3",
   "operator_approval": "PLACEHOLDER_SEPARATELY_APPROVED_FREEZE_ONLY",
@@ -243,7 +263,8 @@
     "blindness": "later author copies only protocol_extracts.md (includes verbatim schema), coverage_and_rejection_contract.md, materials_manifest.json; none copied externally now",
     "frozen_paths": "exact file_hashes inventory; observer/truth/public/metrics/contracts/conformance/acceptance, normative schema/rejection contract/author materials, all 25 development fixtures, tests, README, commentary/register, protocol and plan",
     "future_freeze": "normal commit, no amend; then independently operator-seal a complete record outside repository with exact commit/tree identity and a separate record.json.sha256; manifest itself excluded to avoid recursive hashing",
-    "runtime_exclusion": "research-instruments/paper01_stage_minus1/spec/* and every runtime track; separate later authorization; never modify frozen paths"
+    "runtime_exclusion": "research-instruments/paper01_stage_minus1/spec/* and every runtime track; separate later authorization; never modify frozen paths",
+    "scope_declaration": "verify_record reads frozen_scope and required_record_fields from this manifest stored in the frozen commit via git show; working-tree declarations never gate completeness"
   },
   "status": "draft_for_review_not_frozen",
   "strict_json": "utf8_duplicate_keys_nonfinite_surrogates_rejected_exact_types_rationals",
@@ -312,10 +333,12 @@
     "research-instruments/paper01_stage_minus1/paper01_static/rejection_contract.json",
     "research-instruments/paper01_stage_minus1/paper01_static/truth.py",
     "research-instruments/paper01_stage_minus1/tests/__init__.py",
+    "research-instruments/paper01_stage_minus1/tests/invalid_family_witnesses.json",
     "research-instruments/paper01_stage_minus1/tests/test_contracts.py",
     "research-instruments/paper01_stage_minus1/tests/test_instrument.py",
     "research-instruments/paper01_stage_minus1/tests/test_o17.py",
-    "research-instruments/paper01_stage_minus1/tests/test_o18.py"
+    "research-instruments/paper01_stage_minus1/tests/test_o18.py",
+    "research-instruments/paper01_stage_minus1/tests/test_o19.py"
   ],
   "diagnostic_environment": {
     "platform": "Linux-7.2.5-200.fc44.x86_64-x86_64-with-glibc2.43",
@@ -325,5 +348,19 @@
     "stdlib",
     "stdlib/lib-dynload",
     "research-instruments/paper01_stage_minus1"
-  ]
+  ],
+  "panel_file_size_cap_bytes": 8388608,
+  "transport_header_size_cap_bytes": 65536,
+  "validation_summary": {
+    "tests": 133,
+    "failures": 0,
+    "errors": 0,
+    "family_dispatch_witnesses": 96,
+    "pointer_single_violation_checks": 7013,
+    "conformance_cases": 25,
+    "conformance_mismatches": 0,
+    "baseline_compute_aggregate_sha256": "de6372c65ddb7257796d9c8c31145cbfa2316b835134ec206a47f2983439236c",
+    "working_compute_aggregate_sha256": "de6372c65ddb7257796d9c8c31145cbfa2316b835134ec206a47f2983439236c",
+    "protected_bytes": "observers.py, metrics.py, all 25 fixture JSON files and pinned review notes identical"
+  }
 }

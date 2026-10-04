@@ -222,7 +222,7 @@
       "code": "ENTRY_ENVELOPE",
       "class": "normative",
       "invariant": "The selected entry point must receive precisely its declared fields and container types.",
-      "location_rule": "Root pointer for a missing or extra envelope field or wrong root type; /truth, /cohort or /reporting for a known wrong object member.",
+      "location_rule": "Root pointer for missing/extra envelope fields or wrong root type; pointer to the known wrong container member (/blocks, /truth, /cohort, /reporting, /expectations or /certification_address_truth).",
       "entry_points": [
         "check_case",
         "compute",
@@ -1927,23 +1927,11 @@
       ],
       [
         "public_history",
-        "ARRAY"
-      ],
-      [
-        "public_history",
         "BLOCKS_ASCENDING"
       ],
       [
         "public_history",
         "CHAIN_ORDER_OR_DUPLICATE_TRANSACTION"
-      ],
-      [
-        "public_history",
-        "EXACT_TYPE"
-      ],
-      [
-        "public_history",
-        "INTEGER_RANGE"
       ],
       [
         "public_history",
@@ -1959,19 +1947,7 @@
       ],
       [
         "public_history",
-        "OBJECT"
-      ],
-      [
-        "public_history",
-        "REQUIRED_KEYS"
-      ],
-      [
-        "public_history",
         "SCRIPT_ADDRESS_INCONSISTENCY"
-      ],
-      [
-        "public_history",
-        "UNKNOWN_KEYS"
       ]
     ],
     "invalid_06": [
@@ -1995,19 +1971,7 @@
     "invalid_07": [
       [
         "truth_ownership",
-        "ARRAY"
-      ],
-      [
-        "truth_ownership",
-        "EXACT_TYPE"
-      ],
-      [
-        "truth_ownership",
         "INVALID_ADDRESS_PURPOSES"
-      ],
-      [
-        "truth_ownership",
-        "INVALID_COHORT_KIND"
       ],
       [
         "truth_ownership",
@@ -2023,34 +1987,14 @@
       ],
       [
         "truth_ownership",
-        "OBJECT"
-      ],
-      [
-        "truth_ownership",
         "OUTPUT_OWNER_PURPOSE_INCONSISTENT_WITH_ADDRESS"
       ],
       [
         "truth_ownership",
         "PAYER_INPUT_OWNERSHIP_INCONSISTENCY"
-      ],
-      [
-        "truth_ownership",
-        "REQUIRED_KEYS"
-      ],
-      [
-        "truth_ownership",
-        "UNIQUE_ARRAY"
-      ],
-      [
-        "truth_ownership",
-        "UNKNOWN_KEYS"
       ]
     ],
     "invalid_08": [
-      [
-        "truth_ownership",
-        "INVALID_COHORT_KIND"
-      ],
       [
         "cohort_structure",
         "ACTOR_COHORT_EMPTY"
@@ -2058,10 +2002,6 @@
       [
         "cohort_structure",
         "ARITHMETIC_MANIFEST"
-      ],
-      [
-        "cohort_structure",
-        "ARRAY"
       ],
       [
         "cohort_structure",
@@ -2077,15 +2017,7 @@
       ],
       [
         "cohort_structure",
-        "EXACT_TYPE"
-      ],
-      [
-        "cohort_structure",
         "INCORRECT_CONCEPTUAL_FUTURE_ADDRESSES"
-      ],
-      [
-        "cohort_structure",
-        "INTEGER_RANGE"
       ],
       [
         "cohort_structure",
@@ -2105,34 +2037,18 @@
       ],
       [
         "cohort_structure",
-        "OBJECT"
-      ],
-      [
-        "cohort_structure",
-        "REQUIRED_KEYS"
-      ],
-      [
-        "cohort_structure",
-        "UNIQUE_ARRAY"
-      ],
-      [
-        "cohort_structure",
-        "UNKNOWN_KEYS"
-      ],
-      [
-        "cohort_structure",
         "UNREACHABLE_SLOT"
       ],
       [
         "cohort_structure",
         "UNREGISTERED_OR_EXTRA_ADDRESS_TRUTH"
+      ],
+      [
+        "truth_ownership",
+        "INVALID_COHORT_KIND"
       ]
     ],
     "invalid_09": [
-      [
-        "protocol_enrollment",
-        "ARRAY"
-      ],
       [
         "protocol_enrollment",
         "COHORT_DISJOINT"
@@ -2147,14 +2063,6 @@
       ],
       [
         "protocol_enrollment",
-        "EXACT_TYPE"
-      ],
-      [
-        "protocol_enrollment",
-        "INTEGER_RANGE"
-      ],
-      [
-        "protocol_enrollment",
         "MANIFEST_ENROLLMENT_PURPOSE_MISMATCH"
       ],
       [
@@ -2163,23 +2071,11 @@
       ],
       [
         "protocol_enrollment",
-        "OBJECT"
-      ],
-      [
-        "protocol_enrollment",
-        "REQUIRED_KEYS"
+        "PROTOCOL_ENROLLMENT_CANNOT_BE_UNREACHABLE"
       ],
       [
         "protocol_enrollment",
         "REUSED_ENROLLMENT_RECEIPT_ADDRESS"
-      ],
-      [
-        "protocol_enrollment",
-        "UNIQUE_ARRAY"
-      ],
-      [
-        "protocol_enrollment",
-        "UNKNOWN_KEYS"
       ]
     ],
     "invalid_10": [
@@ -2205,6 +2101,10 @@
       ],
       [
         "protocol_enrollment",
+        "RECEIPT_SOURCE_OUTPOINT_CREATED_AFTER_T0"
+      ],
+      [
+        "protocol_enrollment",
         "RECEIPT_SOURCE_PRINCIPAL_MUST_HAVE_CLASS_SOURCE"
       ],
       [
@@ -2217,10 +2117,6 @@
       ]
     ],
     "invalid_11": [
-      [
-        "protocol_enrollment",
-        "ARRAY"
-      ],
       [
         "protocol_enrollment",
         "BASELINE_BEFORE_END"
@@ -2243,10 +2139,6 @@
       ],
       [
         "protocol_enrollment",
-        "COHORT_DISJOINT"
-      ],
-      [
-        "protocol_enrollment",
         "ENROLLMENT_ENDPOINT"
       ],
       [
@@ -2255,27 +2147,7 @@
       ],
       [
         "protocol_enrollment",
-        "EXACT_TYPE"
-      ],
-      [
-        "protocol_enrollment",
         "HISTORY_EXTENDS_BEYOND_T"
-      ],
-      [
-        "protocol_enrollment",
-        "INTEGER_RANGE"
-      ],
-      [
-        "protocol_enrollment",
-        "INVALID_DECLARED_RECEIPT_SOURCE_OUTPOINT"
-      ],
-      [
-        "protocol_enrollment",
-        "OBJECT"
-      ],
-      [
-        "protocol_enrollment",
-        "PROTOCOL_ENROLLMENT_CANNOT_BE_UNREACHABLE"
       ],
       [
         "protocol_enrollment",
@@ -2287,51 +2159,7 @@
       ],
       [
         "protocol_enrollment",
-        "RECEIPT_FIRST_SLOT"
-      ],
-      [
-        "protocol_enrollment",
-        "RECEIPT_INPUT_DIFFERS_FROM_DEDICATED_SOURCE_OUTPOINT"
-      ],
-      [
-        "protocol_enrollment",
-        "RECEIPT_MUST_SPEND_EXACTLY_ONE_INPUT"
-      ],
-      [
-        "protocol_enrollment",
         "RECEIPT_PRECOMMITTED_FLAG_CONTRADICTS_MANIFEST"
-      ],
-      [
-        "protocol_enrollment",
-        "RECEIPT_SINGLE_DESTINATION"
-      ],
-      [
-        "protocol_enrollment",
-        "RECEIPT_SOURCE_OUTPOINT_CREATED_AFTER_T0"
-      ],
-      [
-        "protocol_enrollment",
-        "RECEIPT_SOURCE_PRINCIPAL_MUST_HAVE_CLASS_SOURCE"
-      ],
-      [
-        "protocol_enrollment",
-        "REQUIRED_KEYS"
-      ],
-      [
-        "protocol_enrollment",
-        "REUSED_RECEIPT_ADDRESS_IN_CONFIRMED_HISTORY"
-      ],
-      [
-        "protocol_enrollment",
-        "REUSED_RECEIPT_SOURCE_ADDRESS_OUTPOINT"
-      ],
-      [
-        "protocol_enrollment",
-        "UNIQUE_ARRAY"
-      ],
-      [
-        "protocol_enrollment",
-        "UNKNOWN_KEYS"
       ]
     ],
     "invalid_12": [
@@ -2353,27 +2181,11 @@
       ],
       [
         "reporting",
-        "EXACT_TYPE"
-      ],
-      [
-        "reporting",
-        "OBJECT"
-      ],
-      [
-        "reporting",
         "REPORT_CHECKPOINT"
       ],
       [
         "reporting",
         "REPORT_LABEL_COLLISION"
-      ],
-      [
-        "reporting",
-        "REQUIRED_KEYS"
-      ],
-      [
-        "reporting",
-        "UNKNOWN_KEYS"
       ]
     ]
   }

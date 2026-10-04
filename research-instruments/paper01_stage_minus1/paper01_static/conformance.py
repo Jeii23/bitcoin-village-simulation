@@ -1,4 +1,4 @@
-from .rejection import Paper01Rejection, strict_load
+from .rejection import pointer, Paper01Rejection, strict_load
 from .contracts import case_shapes
 'Compare hand-authored literals only after independent computation.'
 from copy import deepcopy
@@ -44,11 +44,11 @@ def validate_case(case, file_stem=None, *, allow_holdout=False):
     for section in ('baseline_metrics', 'metrics'):
         for name in OBSERVERS:
             m = e[section][name]
-            b3_contract(m['B3'], enabled, f'/expectations/{section}/{name}/B3')
+            b3_contract(m['B3'], enabled, pointer(pointer(pointer(pointer('', 'expectations'), section), name), 'B3'))
     for section in ('full_history_B3', 'baseline_full_history_B3'):
         if section in e:
             for name in OBSERVERS:
-                b3_contract(e[section][name], enabled, f'/expectations/{section}/{name}')
+                b3_contract(e[section][name], enabled, pointer(pointer(pointer('', 'expectations'), section), name))
 
 def remove_expectations(case):
     inputs = deepcopy({key: case[key] for key in ('blocks', 'truth', 'cohort', 'reporting')})
@@ -66,16 +66,16 @@ def compare(expected, actual, path=''):
         expected, actual = (sorted((sorted(c) for c in expected)), sorted((sorted(c) for c in actual)))
     if isinstance(expected, dict) and isinstance(actual, dict):
         for key, value in expected.items():
-            pointer = path + '/' + key.replace('~', '~0').replace('/', '~1')
+            child_path = pointer(path, key)
             if key not in actual:
-                mismatches.append({'path': pointer, 'expected': value, 'actual': '<missing>'})
+                mismatches.append({'path': child_path, 'expected': value, 'actual': '<missing>'})
             else:
-                mismatches.extend(compare(value, actual[key], pointer))
+                mismatches.extend(compare(value, actual[key], child_path))
     elif isinstance(expected, list) and isinstance(actual, list):
         if len(expected) != len(actual):
-            mismatches.append({'path': path + '/length', 'expected': len(expected), 'actual': len(actual)})
+            mismatches.append({'path': pointer(path, 'length'), 'expected': len(expected), 'actual': len(actual)})
         for index, (value, other) in enumerate(zip(expected, actual)):
-            mismatches.extend(compare(value, other, path + f'/{index}'))
+            mismatches.extend(compare(value, other, path + pointer('', index)))
     elif type(expected) is not type(actual) or expected != actual:
         mismatches.append({'path': path, 'expected': expected, 'actual': actual})
     return mismatches
@@ -87,7 +87,7 @@ def check_case(case, file_stem=None, *, allow_holdout=False):
     mismatches = compare(case['expectations'], actual['expectations'], '/expectations')
     for bi, block in enumerate(case['blocks']):
         for ti, tx in enumerate(block['transactions']):
-            mismatches.extend(compare(tx['expectation'], actual['annotations'][tx['id']], f'/blocks/{bi}/transactions/{ti}/expectation'))
+            mismatches.extend(compare(tx['expectation'], actual['annotations'][tx['id']], pointer(pointer(pointer(pointer(pointer('', 'blocks'), bi), 'transactions'), ti), 'expectation')))
     return (actual, mismatches)
 
 def report(fixture_directory=FIXTURES):
