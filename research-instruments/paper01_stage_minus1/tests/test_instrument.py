@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 from paper01_static import (PublicExport, canonical_json, cioh_only, compute, export_blocks,
                             h_std, oracle_own_output, validate_truth)
-from paper01_static import evaluate, metrics, observers, truth as truth_module
+from paper01_static import acceptance, evaluate, metrics, observers, truth as truth_module
 from paper01_static.conformance import FIXTURES, check_case, compare, remove_expectations, report
 from paper01_static.truth import VerifiedOwnOutputs
 
@@ -290,18 +290,20 @@ class MetamorphicAndDeterministic(unittest.TestCase):
 
     def test_cli_external_report_and_repository_refusal(self):
         with tempfile.TemporaryDirectory(prefix="paper01-cli-", dir="/tmp") as tmp:
+            def launch(destination):
+                with tempfile.TemporaryDirectory() as cache:
+                    code='import sys;sys.path[:]=%r;from paper01_static.__main__ import main;raise SystemExit(main())'%acceptance.worker_roots()
+                    return subprocess.run([sys.executable,*acceptance.WORKER_FLAGS,'-X','pycache_prefix='+cache,'-c',code,'--report',str(destination)],capture_output=True,text=True,env=acceptance.worker_environment())
             outputs = []
             for number in range(2):
                 destination = Path(tmp) / f"report-{number}.json"
-                run = subprocess.run([sys.executable, "-B", "-m", "paper01_static", "--report", str(destination)],
-                                     capture_output=True, text=True, cwd=FIXTURES.parents[1])
+                run = launch(destination)
                 self.assertEqual(run.returncode, 0, run.stderr)
                 outputs.append(destination.read_bytes())
             self.assertEqual(outputs[0], outputs[1])
             self.assertEqual(json.loads(outputs[0])["mismatch_count"], 0)
             forbidden = FIXTURES.parent / "must-not-create.json"
-            run = subprocess.run([sys.executable, "-B", "-m", "paper01_static", "--report", str(forbidden)],
-                                 capture_output=True, text=True, cwd=FIXTURES.parents[1])
+            run = launch(forbidden)
             self.assertEqual(run.returncode, 2)
             self.assertFalse(forbidden.exists())
 

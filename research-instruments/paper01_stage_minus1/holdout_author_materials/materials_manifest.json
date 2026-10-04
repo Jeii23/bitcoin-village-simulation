@@ -1,77 +1,84 @@
 {
   "status": "draft_for_review_not_frozen",
   "files": {
-    "research-instruments/paper01_stage_minus1/holdout_author_materials/protocol_extracts.md": "ffdf1d68d6a688eab045b975a0deb0144ff1fd7ceb86175ad3b865f2759e7e37",
+    "research-instruments/paper01_stage_minus1/holdout_author_materials/protocol_extracts.md": "b9db037cc8f8de0773bda5a66b7545979ce1bbb2dad43643b61ca4540ad71c24",
     "research-instruments/paper01_stage_minus1/holdout_author_materials/coverage_and_rejection_contract.md": "b1ca49a1b687adaed33b91c003cd0c0ef995522a38af4af9f6176e1579401c42",
-    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md": "6ee9a53a9c6d4e50f7737ca2296f80179eee0489e30f811c72bf29e59a0c8e9d"
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md": "eafaf51315c42885620a31c519ca2ffb6e3211ec2e1f81cb2efc7b0154231696"
   },
   "source_sections": [
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "d85a2e92c205f60a32d8329f716cb64421094f5d9589b6919a6068410643c377",
+      "source_sha256": "e905bdfe631b54bfd4a870a67917b38265f1492648cbe062299b8b5b48f1ba0d",
       "label": "Public-history observation fields and knowledge",
-      "start_line": 113,
-      "end_line": 123
+      "start_line": 119,
+      "end_line": 129
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "d85a2e92c205f60a32d8329f716cb64421094f5d9589b6919a6068410643c377",
+      "source_sha256": "e905bdfe631b54bfd4a870a67917b38265f1492648cbe062299b8b5b48f1ba0d",
       "label": "Section 10 treatment-invariant cohort",
-      "start_line": 252,
-      "end_line": 258
+      "start_line": 258,
+      "end_line": 264
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "d85a2e92c205f60a32d8329f716cb64421094f5d9589b6919a6068410643c377",
+      "source_sha256": "e905bdfe631b54bfd4a870a67917b38265f1492648cbe062299b8b5b48f1ba0d",
       "label": "Section 12 observer rules",
-      "start_line": 341,
-      "end_line": 369
+      "start_line": 347,
+      "end_line": 375
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "d85a2e92c205f60a32d8329f716cb64421094f5d9589b6919a6068410643c377",
+      "source_sha256": "e905bdfe631b54bfd4a870a67917b38265f1492648cbe062299b8b5b48f1ba0d",
       "label": "Section 13 metrics",
-      "start_line": 371,
-      "end_line": 413
+      "start_line": 377,
+      "end_line": 419
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "d85a2e92c205f60a32d8329f716cb64421094f5d9589b6919a6068410643c377",
+      "source_sha256": "e905bdfe631b54bfd4a870a67917b38265f1492648cbe062299b8b5b48f1ba0d",
       "label": "Applicable operator rule O14",
       "start_line": 23,
       "end_line": 23
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "d85a2e92c205f60a32d8329f716cb64421094f5d9589b6919a6068410643c377",
+      "source_sha256": "e905bdfe631b54bfd4a870a67917b38265f1492648cbe062299b8b5b48f1ba0d",
       "label": "Applicable operator rule O16",
       "start_line": 27,
       "end_line": 27
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "d85a2e92c205f60a32d8329f716cb64421094f5d9589b6919a6068410643c377",
+      "source_sha256": "e905bdfe631b54bfd4a870a67917b38265f1492648cbe062299b8b5b48f1ba0d",
       "label": "Applicable operator rule O17",
       "start_line": 29,
       "end_line": 29
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "d85a2e92c205f60a32d8329f716cb64421094f5d9589b6919a6068410643c377",
+      "source_sha256": "e905bdfe631b54bfd4a870a67917b38265f1492648cbe062299b8b5b48f1ba0d",
       "label": "Applicable operator rule O18",
       "start_line": 31,
       "end_line": 31
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "d85a2e92c205f60a32d8329f716cb64421094f5d9589b6919a6068410643c377",
+      "source_sha256": "e905bdfe631b54bfd4a870a67917b38265f1492648cbe062299b8b5b48f1ba0d",
       "label": "Applicable operator rule O19",
       "start_line": 33,
       "end_line": 33
     },
     {
+      "source": "docs/research/paper-01-experimental-design.md",
+      "source_sha256": "e905bdfe631b54bfd4a870a67917b38265f1492648cbe062299b8b5b48f1ba0d",
+      "label": "Applicable operator rule O20",
+      "start_line": 35,
+      "end_line": 35
+    },
+    {
       "source": "research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md",
-      "source_sha256": "6ee9a53a9c6d4e50f7737ca2296f80179eee0489e30f811c72bf29e59a0c8e9d",
+      "source_sha256": "eafaf51315c42885620a31c519ca2ffb6e3211ec2e1f81cb2efc7b0154231696",
       "label": "Complete schema",
       "start_line": 1,
       "end_line": 269

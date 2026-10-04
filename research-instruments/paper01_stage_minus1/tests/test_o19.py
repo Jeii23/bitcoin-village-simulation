@@ -21,14 +21,15 @@ from tests.test_instrument import load
 from tests.test_o17 import oracle
 
 ROOT=Path(__file__).resolve().parents[1]
-EVIDENCE=Path('/tmp/paper01-2r4-evidence')
+from tests.support import TemporaryEvidenceCase
 # This test-only bootstrap exercises main(--worker) and its real transport/startup/
 # dispatch/audits. It replaces only the unavailable approved freeze-record gate.
 BOOTSTRAP='import sys;sys.path[:]=%r;from paper01_static import acceptance as a;a.verify_record=lambda p: {"synthetic":True};raise SystemExit(a.main(["--worker"]))' % acceptance.worker_roots()
 
 
 def actual_worker(frame,bootstrap=BOOTSTRAP,flags=acceptance.WORKER_FLAGS,env=None,executable=None):
-    run=subprocess.run([executable or sys.executable,*flags,'-c',bootstrap],input=frame,capture_output=True,cwd='/tmp',env=env or acceptance.worker_environment(),timeout=10)
+    with tempfile.TemporaryDirectory() as cache:
+        run=subprocess.run([executable or sys.executable,*flags,'-X','pycache_prefix='+cache,'-c',bootstrap],input=frame,capture_output=True,cwd=cache,env=env or acceptance.worker_environment(),timeout=10)
     if run.returncode:raise AssertionError((run.returncode,run.stderr))
     return json.loads(run.stdout)
 
@@ -166,7 +167,7 @@ def registered_witnesses():
     return rows,found
 
 
-class O19Regressions(unittest.TestCase):
+class O19Regressions(TemporaryEvidenceCase):
     def test_actual_worker_input_size_and_maximum_legitimate_payload(self):
         r=worker_invalid(b' '*(MAX_INPUT_BYTES+1),'json_input','INPUT_SIZE')
         self.assertEqual((r['outcome'],r['stage'],r['code'],r['calls']),('pass','json_input','INPUT_SIZE',{'observer':0,'metric':0}))
@@ -175,7 +176,7 @@ class O19Regressions(unittest.TestCase):
         real_run=subprocess.run
         def launch(argv,**kwargs):
             self.assertEqual(argv[1:5],list(acceptance.WORKER_FLAGS));self.assertEqual(kwargs['env'],acceptance.worker_environment())
-            self.assertEqual(kwargs['cwd'],'/tmp')
+            self.assertTrue(Path(kwargs['cwd']).is_dir());self.assertEqual(argv[5],'-X')
             argv=[*argv];argv[-1]=BOOTSTRAP
             return real_run(argv,**kwargs)
         p=b' '*(MAX_INPUT_BYTES+1);row={'kind':'invalid','case_id':'synthetic','payload':'p','oracle':'o'}
@@ -204,11 +205,6 @@ class O19Regressions(unittest.TestCase):
         self.assertEqual(actual_worker(frame,env=env)['outcome'],'worker_integrity_failure')
         env=acceptance.worker_environment();env['PYTHONWARNINGS']='ignore'
         self.assertEqual(actual_worker(frame,env=env)['outcome'],'worker_integrity_failure')
-        # Host system site-packages already contains .pth files. -S prevents their
-        # processing before this bootstrap can run, regardless of their contents.
-        import sysconfig
-        pths=sorted({p for base in (Path('/usr/lib'),Path('/usr/lib64'),Path('/usr/local/lib')) for p in base.glob('python*/site-packages/*.pth')})
-        self.assertTrue(pths,'isolation regression must run on a host containing .pth files')
         for when in ('before','after'):
             injection='import types;a.sys.modules["synthetic_unregistered"]=types.SimpleNamespace(__file__="/tmp/unregistered.py");'
             if when=='before':code=BOOTSTRAP.replace('raise SystemExit',injection+'raise SystemExit')
@@ -224,7 +220,8 @@ class O19Regressions(unittest.TestCase):
             (prefix/'pyvenv.cfg').write_text('home = '+str(Path(sys.executable).parent)+'\ninclude-system-site-packages = true\n')
             site=prefix/'lib/python3.12/site-packages';site.mkdir(parents=True);marker=prefix/'pth-processed'
             (site/'canary.pth').write_text('import pathlib; pathlib.Path('+repr(str(marker))+').write_text("processed")\n')
-            control=subprocess.run([str(exe),'-s','-B','-P','-c','pass'],env=acceptance.worker_environment(),capture_output=True)
+            cache=prefix/'control-cache';cache.mkdir()
+            control=subprocess.run([str(exe),'-s','-B','-P','-X','pycache_prefix='+str(cache),'-c','pass'],env=acceptance.worker_environment(),capture_output=True)
             self.assertEqual(control.returncode,0);self.assertTrue(marker.is_file());marker.unlink()
             p=b'null';h=header(p,oracle('case_contract','ENTRY_ENVELOPE','compute'))
             result=actual_worker(acceptance.encode_transport(h,p),executable=str(exe))
@@ -245,7 +242,7 @@ class O19Regressions(unittest.TestCase):
                 result=acceptance.evaluate_payload(payload,oracle=o,expected_case_id=case_id)
                 self.assertEqual((result['outcome'],result['stage'],result['code'],result['calls']),('pass',row['stage'],row['code'],{'observer':0,'metric':0}))
                 reports.append({**row,'location':result['location'],'calls':result['calls']})
-        EVIDENCE.mkdir(exist_ok=True);(EVIDENCE/'family-witnesses.json').write_text(canonical_json(reports))
+        self.evidence.mkdir(exist_ok=True);(self.evidence/'family-witnesses.json').write_text(canonical_json(reports))
 
     def test_case_id_dispatch_uses_inventory_file_stem(self):
         c=load(1);r=acceptance.evaluate_payload(canonical_json(c).encode(),oracle=oracle('case_contract','CASE_ID_DIFFERS_FROM_FILE_STEM'),expected_case_id='different')
@@ -363,4 +360,4 @@ class O19Regressions(unittest.TestCase):
             r=acceptance.evaluate_payload(canonical_json(v).encode(),oracle=oracle('case_contract','ENTRY_ENVELOPE','compute'))
             self.assertEqual(r['location'],'/reporting');resolves(v,r['location'])
         self.assertGreater(checked,1000);self.assertTrue(dynamic)
-        (EVIDENCE/'pointer-witnesses.json').write_text(canonical_json({'checked':checked,'escaped_locations':sorted(set(dynamic)),'fixtures':[1,13,16,25]}))
+        (self.evidence/'pointer-witnesses.json').write_text(canonical_json({'checked':checked,'escaped_locations':sorted(set(dynamic)),'fixtures':[1,13,16,25]}))

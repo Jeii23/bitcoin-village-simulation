@@ -1,6 +1,6 @@
 # Paper 01 Stage -1a development instrument
 
-Status: **PAPER01_STAGE_MINUS_1A_SLICE2R4_FINAL_PRE_FREEZE_CORRECTIONS_DRAFT_FOR_REVIEW**. O19 declines freeze and authorizes final pre-freeze corrections only. The reviewed slice-2R3 non-frozen baseline is commit c659041b49a1a55f90f6fdde5a3a09163039720a, tree ac8b8c67e8a9c141c935c80e0414980343ce4258. Slice-2R4 edits remain uncommitted and unstaged. Nothing is frozen; no holdout, runtime, network or push is authorized. Historical O17/O18 sections retain preceding candidate context; O19 controls the current candidate.
+Status: **PAPER01_STAGE_MINUS_1A_SLICE2R5_READY_FOR_REVIEW**. O20 declines freeze and authorizes final pre-freeze corrections only. The reviewed slice-2R4 non-frozen baseline is commit 4e615f2b747aeda2d95f6747ac89afc547c2ca2b, tree 788d06fa4b03c475790702bfce9dcc813b730ebf. Slice-2R5 edits remain uncommitted and unstaged. Nothing is frozen; no seal, holdout, runtime, Core, Docker, network or push is authorized. Historical O17/O18/O19 sections retain preceding candidate context; O20 controls the current candidate.
 
 [Stage -1 plan](../../docs/research/paper-01-stage-minus-1-plan.md) Part I is APPROVED AS PLAN by operator 2026-10-01 under O13 request 1 only: scope, components, proposed location and scientific/export/cache contracts. O14 accepts request 5 encoding only and authorizes fixture/specification revision and the bounded read-only host probe. O15 approves requests 4 and 6 as design only; request 5 encoding acceptance stands. O16 approves requests 2–3 as design only, with tmpfs inode and swap policy to be pinned in a separate later runtime implementation manifest. Execution remains blocked by unresolved enforcement, provisioning and authorization, not by namespace availability; the operator host probe reports namespace availability. The revised inventory records the O15 design; O16 supplies design approval only, with no configuration or execution authority. [Protocol](../../docs/research/paper-01-experimental-design.md) D1–D20 labels are unchanged; Part II is deferred and not approved; Phase 6 remains NOT_STARTED. There is no selected venue; these are internal scientific specifications, with publication/anonymity reserved to D18.
 
@@ -50,14 +50,9 @@ All original cases 01–15 are explicitly arbitrary-set arithmetic, with no prot
 
 [paper01_static](paper01_static/__init__.py) implements typed public exports, transaction-order observers, restricted verified-own-output exports, truth/enrollment validation and exact Fraction metrics. These are application interfaces; they do not protect against malicious same-domain code. No controller or P implementation is added. Public workers accept only PublicExport; oracle workers receive PublicExport and the separate truth-validated VerifiedOwnOutputs list. Evaluator-only completion never enters public observer history.
 
-Run from the project root with Python 3.12 and bytecode writes disabled:
+Use the authoritative O20 commands below from the repository root.
 
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3.12 -m unittest discover -s research-instruments/paper01_stage_minus1/tests -t research-instruments/paper01_stage_minus1
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=research-instruments/paper01_stage_minus1 python3.12 -m paper01_static --report /tmp/paper01-slice2r-conformance.json
-```
-
-The CLI removes all expectations before computation, compares every supplied expectation afterward (partitions as sets of sets; ordered edge traces exactly), and reports every mismatch at its JSON pointer. Reports default to /tmp; repository destinations are refused. Each case declares `reporting.b3` and `reporting.named_checkpoints`; these metadata alone select B³ and named checkpoint views. Cases 11, 24 and 25 request cohort/full-history B³; other fixture conformance views explicitly report it as not_computed. The metrics API can compute B³ on any validated evaluation universe. It also reports incremental true/false links, equal actor weights, the component-merge run mean and observer applicability/prediction coverage. C_run is not_applicable for structural fixtures, which supply no obligation/deadline/mempool completion evidence. Additional computed diagnostics have no fixture literal and are identified separately in the conformance report.
+The CLI removes all expectations before computation, compares every supplied expectation afterward (partitions as sets of sets; ordered edge traces exactly), and reports every mismatch at its JSON pointer. The registered conformance command prints canonical JSON to stdout; development evidence is persisted only in the O15 store. Repository acceptance destinations are refused. Each case declares `reporting.b3` and `reporting.named_checkpoints`; these metadata alone select B³ and named checkpoint views. Cases 11, 24 and 25 request cohort/full-history B³; other fixture conformance views explicitly report it as not_computed. The metrics API can compute B³ on any validated evaluation universe. It also reports incremental true/false links, equal actor weights, the component-merge run mean and observer applicability/prediction coverage. C_run is not_applicable for structural fixtures, which supply no obligation/deadline/mempool completion evidence. Additional computed diagnostics have no fixture literal and are identified separately in the conformance report.
 
 
 ## Schema v4 candidate and review boundary
@@ -81,12 +76,7 @@ paper01_static.acceptance requires an explicit external panel, an externally sea
 
 Relocatable commands run from the repository root, under the interpreter pinned by the manifest:
 
-```bash
-env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 python3.12 -B -s -m unittest discover -s research-instruments/paper01_stage_minus1/tests -t research-instruments/paper01_stage_minus1
-env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONPATH=research-instruments/paper01_stage_minus1 python3.12 -B -s -m paper01_static --report /tmp/EXPLICIT-NEW-CONFORMANCE.json
-# Future separately authorized acceptance only, after a normal freeze commit and external sealing:
-# O19 acceptance command with -s -S -B -P is given below; no freeze is authorized.
-```
+See the authoritative O20 command set below.
 
 No runtime-track spec, launcher, supervisor, adapter, Core, Docker, configuration, provisioning, network or model execution is authorized. paper01_public_export_v1 is immutable; runtime ownership remains disjoint. Part II is deferred and Phase 6 is NOT_STARTED. Stop at READY_FOR_REVIEW; no self-approval.
 
@@ -100,7 +90,7 @@ The acceptance inventory is paper01_sealed_panel_v2. A separate coverage contrac
 
 The draft freeze candidate preregisters the exact frozen path set and exact external record fields. External records with missing or extra scope hashes or fields refuse. Execution identity gates implementation/version, executable/libpython, Python standard-library sources, native standard-library extensions, system and machine. Platform text and kernel release are diagnostic only. Workers use exactly -s -S -B -P, without -I or -E, with a fresh environment containing only PATH, LANG, LC_ALL, PYTHONHASHSEED=0, PYTHONDONTWRITEBYTECODE=1 and PYTHONNOUSERSITE=1. Startup verifies no_site/no_user_site/safe_path/dont_write_bytecode=1 and effective hash_randomization=0, the exact declared PYTHON variables, no site/sitecustomize modules, and exact standard-library/native-extension/instrument paths. Loaded-module audits run before and after evaluation; -S prevents host .pth processing. Every control/audit failure is a distinct worker_integrity_failure. The external record records relocatable root identities; each worker reports its actual resolved sys.path.
 
-Development evidence and the file-level hash inventory are in the append-only project PROGRESS.md entry and content-addressed /tmp evidence. FREEZE_CANDIDATE_MANIFEST.json remains draft with approval, timestamp and normal-freeze commit/tree placeholders. A separate operator decision is required for freeze or any blind authoring. No fixture field was left permissive because its existing bytes conflicted with the normative nullability rules. Optional typed diagnostic selections remain permitted under their existing schema grammar.
+Development evidence and the file-level hash inventory are in the append-only project PROGRESS.md entry and historical slice-2R3 evidence (superseded by the O20 durable evidence below). FREEZE_CANDIDATE_MANIFEST.json remains draft with approval, timestamp and normal-freeze commit/tree placeholders. A separate operator decision is required for freeze or any blind authoring. No fixture field was left permissive because its existing bytes conflicted with the normative nullability rules. Optional typed diagnostic selections remain permitted under their existing schema grammar.
 
 
 ## O19 final pre-freeze corrections
@@ -109,8 +99,41 @@ The transport is a four-byte big-endian header length, strict JSON header (64 Ki
 
 For freeze commands, use the same enforced flags and declared environment as the worker, registering the instrument path explicitly (safe_path removes implicit current-directory imports):
 
-```bash
-env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 python3.12 -s -S -B -P -c 'import sys;sys.path.insert(0,"research-instruments/paper01_stage_minus1");from paper01_static.acceptance import main;raise SystemExit(main())' --panel /EXTERNAL/SEALED-PANEL --freeze-record /EXTERNAL/APPROVED-RECORD.json --report /EXTERNAL/NEW-ACCEPTANCE.json
-```
+See the authoritative O20 command set below.
 
 This command remains a refusal unless a separate approved frozen record exists. Development unittest discovery uses the same flags/environment and explicit instrument path.
+
+
+## O20 authoritative commands and cache audit
+
+These are the exact manifest commands. Tests, conformance, evidence and acceptance share the same startup environment, flags and explicit registered sys.path roots. Acceptance remains unauthorized and refuses draft records.
+
+tests:
+
+```bash
+env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 python3.12 -s -S -B -P -X pycache_prefix=/dev/null/paper01-bootstrap research-instruments/paper01_stage_minus1/run_controlled.py tests
+```
+
+conformance:
+
+```bash
+env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 python3.12 -s -S -B -P -X pycache_prefix=/dev/null/paper01-bootstrap research-instruments/paper01_stage_minus1/run_controlled.py conformance
+```
+
+evidence:
+
+```bash
+env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 python3.12 -s -S -B -P -X pycache_prefix=/dev/null/paper01-bootstrap research-instruments/paper01_stage_minus1/run_controlled.py evidence
+```
+
+holdout_acceptance_after_separate_authorization:
+
+```bash
+env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 python3.12 -s -S -B -P -X pycache_prefix=/dev/null/paper01-bootstrap research-instruments/paper01_stage_minus1/run_controlled.py acceptance --panel /EXTERNAL/SEALED-PANEL --freeze-record /EXTERNAL/APPROVED-RECORD.json --report /EXTERNAL/NEW-ACCEPTANCE.json
+```
+
+For reverse discovery order, append `--reverse` to the tests command. `run_controlled.py` uses Python tempfile context managers to create and remove each command’s fresh empty external cache directory. Its own bootstrap prefix is `/dev/null/paper01-bootstrap`: `/dev/null` is a non-directory character device, so no bytecode cache can exist below it. This is the equivalent no-read mechanism for launcher imports, including the standard library. Children and every worker start with `-X pycache_prefix=<fresh empty external directory>` and `-B`. Startup assertions check the prefix and audits require it to remain empty; no loaded module may have an existing spec cache file or bytecode origin. The 10-second case timeout remains unchanged. Workers receive PATH=/usr/bin:/bin independently of the interpreter directory. Every panel frame is checked before any case is evaluated.
+
+Development evidence is content-addressed in `/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r5/`, below 256 MiB. Pinned bytes exclude absolute checkout paths and measured timings. `diagnostics.json` retains local execution paths and timing and is explicitly unpinned. Test scratch files are owned per-test and removed; no retained development evidence is under /tmp. Run the declared tests command, then the same command with `--reverse`, then conformance and evidence. Successful test command harnesses persist content-addressed bundles from owned scratch outputs in the O15 store. The evidence command checks both bundles against current frozen-source hashes, records every module’s results, regenerates the prior witness artifacts and checks both unchanged numerical digests. Mutable receipt pointers are explicitly unpinned; their referenced bundles are pinned. Nested regression invocations use explicit recursion guards and do not persist receipts. The regression whole-suite timeout is 900 seconds, separate from the unchanged 10-second per-case timeout.
+
+After a separately authorized freeze, frozen documents are never edited. Later operator decisions are recorded verbatim in PROGRESS.md and in versioned addenda under docs/research/paper-01-addenda/, both outside the frozen scope. Addenda may resolve decisions the frozen documents leave open, but may not change frozen measurement semantics: observers, metrics, public export, the rejection contract or acceptance machinery. Such changes require a new instrument version and fresh blind acceptance. Acceptance runs from a clean checkout of the freeze commit.

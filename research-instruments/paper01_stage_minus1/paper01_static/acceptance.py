@@ -11,6 +11,7 @@ import time
 import fnmatch
 import re
 import struct
+import tempfile
 
 from .rejection import Paper01Rejection, strict_load, strict_loads, pointer
 from .public import canonical_json
@@ -85,15 +86,15 @@ def verify_record(path, checkout=REPOSITORY):
     identity=record['freeze_identity']
     if type(identity) is not dict or set(identity)!={'commit','tree'}:raise IntegrityFailure('freeze identity fields')
     if not all(type(identity[k]) is str and len(identity[k])==40 and all(c in '0123456789abcdef' for c in identity[k]) for k in identity):raise IntegrityFailure('freeze identity hash')
-    result=subprocess.run(['git','rev-parse',identity['commit']+'^{tree}'],cwd=checkout,capture_output=True,text=True)
+    result=subprocess.run(['git','rev-parse',identity['commit']+'^{tree}'],cwd=checkout,env=worker_environment(),capture_output=True,text=True)
     if result.returncode or result.stdout.strip()!=identity['tree']:raise IntegrityFailure('unknown/mismatched frozen commit tree')
-    frozen_candidate=subprocess.run(['git','show',identity['commit']+':'+INSTRUMENT+'/FREEZE_CANDIDATE_MANIFEST.json'],cwd=checkout,capture_output=True)
+    frozen_candidate=subprocess.run(['git','show',identity['commit']+':'+INSTRUMENT+'/FREEZE_CANDIDATE_MANIFEST.json'],cwd=checkout,env=worker_environment(),capture_output=True)
     if frozen_candidate.returncode:raise IntegrityFailure('frozen scope declaration unavailable')
     candidate=strict_loads(frozen_candidate.stdout)
     if set(record) != set(candidate['required_record_fields']):raise IntegrityFailure('freeze record field set differs from preregistered scope')
     if set(record.get('file_hashes', {})) != set(candidate['frozen_scope']):raise IntegrityFailure('incomplete or extra frozen scope hashes')
     if record['manifest_version']!='paper01_observer_freeze_record_v3':raise IntegrityFailure('freeze record version mismatch')
-    assert_startup_controls()
+    assert_startup_controls();assert_bytecode_controls()
     if record.get('worker_sys_path')!=['stdlib','stdlib/lib-dynload',INSTRUMENT]:raise IntegrityFailure('unregistered worker path roots')
     if record.get('interpreter')!=interpreter_identity():raise IntegrityFailure('interpreter/standard-library/platform mismatch')
     if record.get('panel_counts')!={'valid':30,'invalid':12}:raise IntegrityFailure('unregistered holdout allocation')
@@ -102,14 +103,14 @@ def verify_record(path, checkout=REPOSITORY):
     for name,digest in sorted(expected.items()):
         p=safe_relative(checkout,name)
         if sha(p.read_bytes())!=digest:raise IntegrityFailure('checkout hash mismatch: '+name)
-        frozen=subprocess.run(['git','show',identity['commit']+':'+name],cwd=checkout,capture_output=True)
+        frozen=subprocess.run(['git','show',identity['commit']+':'+name],cwd=checkout,env=worker_environment(),capture_output=True)
         if frozen.returncode or sha(frozen.stdout)!=digest:raise IntegrityFailure('frozen commit hash mismatch: '+name)
     if record.get('strict_json')!='utf8_duplicate_keys_nonfinite_surrogates_rejected_exact_types_rationals':raise IntegrityFailure('JSON contract mismatch')
     if record.get('case_timeout_seconds')!=10:raise IntegrityFailure('unregistered timeout')
     return record
 
 
-def verify_panel(panel):
+def verify_panel(panel, freeze_record="/EXTERNAL/APPROVED-RECORD.json"):
     inventory_path=safe_relative(panel,'inventory.json')
     inventory_bytes=bounded_panel_bytes(inventory_path); seal=sha(inventory_bytes)
     if bounded_panel_bytes(safe_relative(panel,'inventory.json.sha256')).decode('ascii').strip()!=seal:raise IntegrityFailure('inventory/record seal mismatch')
@@ -142,6 +143,10 @@ def verify_panel(panel):
         else:validate_targets(strict_loads(verified_bytes[row['golden']]), row['mandatory_targets'])
     if referenced!=set(files):raise IntegrityFailure('unreferenced panel inputs')
     validate_allocation(cases)
+    # Preflight every frame before the caller can evaluate even the first case.
+    for row in cases:
+        try: encode_transport(case_request(row, verified_bytes, freeze_record), verified_bytes[row['payload']])
+        except TransportFailure as error: raise IntegrityFailure('panel transport preflight: '+str(error)) from error
     inventory["verified_bytes"]=verified_bytes
     return inventory,seal
 
@@ -225,41 +230,64 @@ def evaluate_payload(payload_bytes, golden=None, oracle=None, expected_case_id=N
     finally:sys.setprofile(previous)
 
 
-def subprocess_case(panel,row,timeout,*,freeze_record=None,command=None,verified_bytes=None):
-    if verified_bytes is None:
-        # Direct calls are synthetic diagnostics only; production supplies verified bytes.
-        verified_bytes={k:safe_relative(panel,k).read_bytes() for k in (row['payload'], row.get('golden', row.get('oracle')))}
-    request={'expected_case_id':row['case_id'],'freeze_record':str(freeze_record) if freeze_record else None,
+def case_request(row, verified_bytes, freeze_record):
+    return {'expected_case_id':row['case_id'],'freeze_record':str(freeze_record) if freeze_record else None,
              'payload_length':len(verified_bytes[row['payload']]),
              'golden':strict_loads(verified_bytes[row['golden']]) if row['kind']!='invalid' else None,
              'oracle':strict_loads(verified_bytes[row['oracle']]) if row['kind']=='invalid' else None,
              'mandatory_targets':row.get('mandatory_targets', [])}
+
+
+def subprocess_case(panel,row,timeout,*,freeze_record=None,command=None,verified_bytes=None):
+    if verified_bytes is None:
+        # Direct calls are synthetic diagnostics only; production supplies verified bytes.
+        verified_bytes={k:safe_relative(panel,k).read_bytes() for k in (row['payload'], row.get('golden', row.get('oracle')))}
+    request=case_request(row, verified_bytes, freeze_record)
     env=worker_environment()
     roots=worker_roots()
     bootstrap='import sys;sys.path[:]=%r;from paper01_static.acceptance import main;raise SystemExit(main(["--worker"]))' % roots
-    if command is not None:env['PYTHONPATH']=str(Path(__file__).resolve().parents[1])
     try:
         frame=encode_transport(request,verified_bytes[row['payload']])
     except TransportFailure as error:return {'outcome':'transport_failure','detail':str(error)}
     try:
-        run=subprocess.run(command or [str(Path(sys.executable).resolve()),*WORKER_FLAGS,'-c',bootstrap],input=frame,capture_output=True,env=env,timeout=timeout,cwd='/tmp')
+        started=time.monotonic()
+        with tempfile.TemporaryDirectory() as cache:
+            argv=command or [str(Path(sys.executable).resolve()),*WORKER_FLAGS,'-c',bootstrap]
+            # Even test-only alternate commands get the production startup controls.
+            if command is not None:
+                code=argv[argv.index('-c')+1]
+                argv=[argv[0],*WORKER_FLAGS,'-c','import sys;sys.path[:]=%r;'%roots+code]
+            argv=[argv[0],*WORKER_FLAGS,'-X','pycache_prefix='+cache,*argv[len(WORKER_FLAGS)+1:]]
+            run=subprocess.run(argv,input=frame,capture_output=True,env=env,timeout=timeout,cwd=cache)
+            if any(Path(cache).iterdir()):raise IntegrityFailure('worker wrote bytecode cache')
+        wall=time.monotonic()-started
     except subprocess.TimeoutExpired:return {'outcome':'timeout'}
     if run.returncode:return {'outcome':'crash','exit_status':run.returncode,'stderr_sha256':sha(run.stderr)}
     try:result=strict_loads(run.stdout)
     except Paper01Rejection:return {'outcome':'uncontrolled_worker_output'}
     if type(result) is not dict or 'outcome' not in result:return {'outcome':'uncontrolled_worker_output'}
+    result.setdefault('execution', {})['case_wall_seconds']=wall
     return result
+
+
+def assert_clean_freeze_checkout(record, checkout=REPOSITORY):
+    head=subprocess.run(['git','rev-parse','HEAD'],cwd=checkout,env=worker_environment(),capture_output=True,text=True)
+    status=subprocess.run(['git','status','--porcelain','--untracked-files=all'],cwd=checkout,env=worker_environment(),capture_output=True,text=True)
+    if head.returncode or status.returncode or head.stdout.strip()!=record['freeze_identity']['commit'] or status.stdout:
+        raise IntegrityFailure('acceptance requires clean checkout of freeze commit')
 
 
 def run_panel(panel,freeze_record,destination):
     destination=Path(destination).resolve();panel=Path(panel).resolve();freeze_record=Path(freeze_record).resolve()
     for path in (destination,panel,freeze_record):
         if path==REPOSITORY or REPOSITORY in path.parents:raise PermissionError('holdout inputs/record/output must be outside repository')
-    record=verify_record(freeze_record);inventory,seal=verify_panel(panel)
+    assert_startup_controls();assert_bytecode_controls();loaded_modules()
+    record=verify_record(freeze_record);assert_clean_freeze_checkout(record);inventory,seal=verify_panel(panel, freeze_record)
     if {kind:sum((r['kind']!='invalid' if kind=='valid' else r['kind']=='invalid') for r in inventory['cases']) for kind in ('valid','invalid')}!=record['panel_counts']:raise IntegrityFailure('panel allocation mismatch')
     cases=[]
     for row in inventory['cases']:
         result=subprocess_case(panel,row,record['case_timeout_seconds'],freeze_record=freeze_record,verified_bytes=inventory['verified_bytes']);cases.append({'case_id':row['case_id'],**result})
+    assert_startup_controls();assert_bytecode_controls();loaded_modules()
     result={'schema_version':'paper01_acceptance_report_v1','freeze_record_sha256':sha(freeze_record.read_bytes()),
             'freeze_identity':record['freeze_identity'],'panel_inventory_sha256':seal,
             'timeout_seconds':record['case_timeout_seconds'],'cases':cases,
@@ -334,9 +362,15 @@ def worker_roots():
 
 
 def loaded_modules():
+    assert_bytecode_controls()
     roots=[Path(p).resolve() for p in worker_roots()];result=[]
     for name,module in sorted(sys.modules.items()):
         filename=getattr(module,'__file__',None)
+        spec=getattr(module,'__spec__',None)
+        cached=getattr(spec,'cached',None)
+        origin=getattr(spec,'origin',None)
+        if cached and Path(cached).exists():raise IntegrityFailure('existing loaded-module bytecode cache: '+name)
+        if (origin and str(origin).endswith(('.pyc','.pyo'))) or (filename and str(filename).endswith(('.pyc','.pyo'))):raise IntegrityFailure('bytecode module origin: '+name)
         if filename is None:continue
         path=Path(filename).resolve()
         if not any(path==root or root in path.parents for root in roots):raise IntegrityFailure('module outside frozen execution roots: '+name)
@@ -357,7 +391,7 @@ def bounded_panel_bytes(path):
 
 
 def worker_environment():
-    return {'PATH':str(Path(sys.executable).resolve().parent),'LANG':'C.UTF-8','LC_ALL':'C.UTF-8',**DECLARED_PYTHON_ENV}
+    return {'PATH':'/usr/bin:/bin','LANG':'C.UTF-8','LC_ALL':'C.UTF-8',**DECLARED_PYTHON_ENV}
 
 
 def target_set(targets):
@@ -396,6 +430,21 @@ def read_transport(stream):
     return header,payload
 
 
+def assert_bytecode_controls():
+    """A new empty external cache root plus -B prevents reads and writes, including stdlib."""
+    prefix=sys.pycache_prefix
+    if not prefix or sys._xoptions.get('pycache_prefix')!=prefix:
+        raise IntegrityFailure('fresh -X pycache_prefix required')
+    path=Path(prefix)
+    if not path.is_absolute() or path.is_symlink() or not path.is_dir():
+        raise IntegrityFailure('bytecode prefix must be an existing external directory')
+    resolved=path.resolve()
+    if resolved==REPOSITORY or REPOSITORY in resolved.parents:
+        raise IntegrityFailure('bytecode prefix inside checkout')
+    if any(path.iterdir()):raise IntegrityFailure('bytecode prefix is not empty')
+    return {'cache_reads':'disabled_by_fresh_empty_prefix','cache_directory_empty':True}
+
+
 def assert_startup_controls():
     expected={'no_site':1,'no_user_site':1,'safe_path':1,'dont_write_bytecode':1,'hash_randomization':0}
     if any(getattr(sys.flags,k)!=v for k,v in expected.items()):raise IntegrityFailure('worker requires -s -S -B -P and effective PYTHONHASHSEED=0')
@@ -409,7 +458,7 @@ def worker_response(stream):
     try:request,payload=read_transport(stream)
     except TransportFailure as error:return {'outcome':'transport_failure','detail':str(error)}
     try:
-        flags=assert_startup_controls()
+        flags=assert_startup_controls();bytecode=assert_bytecode_controls()
         if sys.path!=worker_roots():raise IntegrityFailure('worker path mismatch')
         before=loaded_modules()
         started=time.monotonic();verify_record(Path(request['freeze_record']));identity_wall=time.monotonic()-started
@@ -418,10 +467,10 @@ def worker_response(stream):
         result=evaluate_payload(payload,request['golden'],request['oracle'],request['expected_case_id'])
         # Audit again even when evaluation returned a controlled payload failure.
         assert_startup_controls()
-        after=loaded_modules()
+        after=loaded_modules();assert_bytecode_controls()
     except (IntegrityFailure,PermissionError,Paper01Rejection,OSError) as error:
         return {'outcome':'worker_integrity_failure','detail':str(error)}
-    result['execution']={'sys_path':list(sys.path),'flags':flags,'loaded_modules_before':before,'loaded_modules':after,'identity_verification_seconds':identity_wall,'case_timeout_seconds':10,'diagnostic_environment':{'platform':platform.platform(),'kernel_release':platform.release()}}
+    result['execution']={'sys_path':list(sys.path),'flags':flags,'bytecode':bytecode,'loaded_modules_before':before,'loaded_modules':after,'identity_verification_seconds':identity_wall,'case_timeout_seconds':10,'diagnostic_environment':{'platform':platform.platform(),'kernel_release':platform.release()}}
     return result
 
 

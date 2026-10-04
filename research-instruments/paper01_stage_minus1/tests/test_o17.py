@@ -177,11 +177,12 @@ class Regressions(unittest.TestCase):
 
 
     def test_hash_seed_report_bytes(self):
-        command=[sys.executable,'-B','-s','-c','from paper01_static.conformance import report;from paper01_static.public import canonical_json;print(canonical_json(report()),end="")']
         outputs=[]
+        code='import sys;sys.path[:]=%r;from paper01_static.conformance import report;from paper01_static.public import canonical_json;print(canonical_json(report()),end="")'%acceptance.worker_roots()
         for seed in ('0','1','random'):
-            env={**os.environ,'PYTHONHASHSEED':seed,'PYTHONDONTWRITEBYTECODE':'1','PYTHONPATH':str(Path(__file__).resolve().parents[1])}
-            outputs.append(subprocess.check_output(command,env=env))
+            env=acceptance.worker_environment();env['PYTHONHASHSEED']=seed
+            with tempfile.TemporaryDirectory() as cache:
+                outputs.append(subprocess.check_output([sys.executable,*acceptance.WORKER_FLAGS,'-X','pycache_prefix='+cache,'-c',code],env=env))
         self.assertEqual(outputs[0],outputs[1]);self.assertEqual(outputs[1],outputs[2]);self.assertEqual(json.loads(outputs[0])['mismatch_count'],0)
 
 
@@ -245,7 +246,9 @@ class SyntheticPanels(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir='/tmp') as tmp:
             p=Path(tmp)/'record.json';p.write_text(canonical_json({'status':'draft'}));p.with_name(p.name+'.sha256').write_text(acceptance.sha(p.read_bytes()))
             with self.assertRaises(PermissionError):acceptance.verify_record(p)
-        r=subprocess.run([sys.executable,'-B','-s','-m','paper01_static.acceptance','--worker'],input='{}',capture_output=True,text=True,env={**os.environ,'PYTHONPATH':str(Path(__file__).resolve().parents[1])})
+        with tempfile.TemporaryDirectory() as cache:
+            code='import sys;sys.path[:]=%r;from paper01_static.acceptance import main;raise SystemExit(main(["--worker"]))'%acceptance.worker_roots()
+            r=subprocess.run([sys.executable,*acceptance.WORKER_FLAGS,'-X','pycache_prefix='+cache,'-c',code],input='{}',capture_output=True,text=True,env=acceptance.worker_environment())
         self.assertEqual(r.returncode,0);self.assertEqual(json.loads(r.stdout)['outcome'],'transport_failure')
     def test_frozen_hash_gate_with_synthetic_record(self):
         from types import SimpleNamespace
@@ -277,7 +280,7 @@ class SyntheticPanels(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir='/tmp') as tmp:
             p=Path(tmp);self.panel(p);record=p/'fake-record'
             # Mock only the freeze gate in this explicitly synthetic unit test; no actual freeze exists.
-            with patch.object(acceptance,'verify_record',return_value={'case_timeout_seconds':2,'freeze_identity':{'synthetic':True},'panel_counts':{'valid':1,'invalid':0}}),patch.object(acceptance,'subprocess_case',synthetic),patch.object(acceptance,'validate_allocation'):
+            with patch.object(acceptance,'assert_clean_freeze_checkout'),patch.object(acceptance,'verify_record',return_value={'case_timeout_seconds':2,'freeze_identity':{'synthetic':True},'panel_counts':{'valid':1,'invalid':0}}),patch.object(acceptance,'subprocess_case',synthetic),patch.object(acceptance,'validate_allocation'):
                 record.write_text('synthetic record')
                 # Record is separate from sealed panel.
                 panel=p/'panel';panel.mkdir();self.panel(panel)

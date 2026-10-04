@@ -19,7 +19,7 @@ from tests.test_instrument import load
 from tests.test_o17 import oracle
 
 ROOT=Path(__file__).resolve().parents[1]
-EVIDENCE=Path('/tmp/paper01-2r3-evidence')
+from tests.support import TemporaryEvidenceCase
 
 # Test-only construction-site instrumentation counts real module rejections,
 # excluding direct synthetic exceptions authored by tests.
@@ -65,7 +65,7 @@ def dispatch(entry, value):
     return value
 
 
-class O18Regressions(unittest.TestCase):
+class O18Regressions(TemporaryEvidenceCase):
     def test_certification_membership_before_dereference(self):
         i=remove_expectations(load(25));i['cohort']['actors']['A'].remove('a');i['cohort']['enrollment_slots'].pop('a')
         e=rejection(lambda:evaluate.compute(**i))
@@ -149,7 +149,7 @@ class O18Regressions(unittest.TestCase):
                     self.assertTrue(all(isinstance(a,ast.Constant) and type(a.value)is str for a in n.args[:2]),f'{path.name}:{n.lineno}')
                     identity=tuple(a.value for a in n.args[:2]);self.assertIn(identity,expected);found.add(identity);sites+=1
         self.assertEqual(found,expected)
-        EVIDENCE.mkdir(exist_ok=True);(EVIDENCE/'registry-static.json').write_text(canonical_json({'identities':len(found),'sites':sites,'normative':sum(e['class']=='normative' for e in contract['codes']),'internal':sum(e['class']=='internal' for e in contract['codes'])}))
+        self.evidence.mkdir(exist_ok=True);(self.evidence/'registry-static.json').write_text(canonical_json({'identities':len(found),'sites':sites,'normative':sum(e['class']=='normative' for e in contract['codes']),'internal':sum(e['class']=='internal' for e in contract['codes'])}))
 
     def test_schema_table_exact_and_embedded_verbatim(self):
         contract=json.loads((ROOT/'paper01_static/rejection_contract.json').read_text());schema=(ROOT/'fixtures/observer_cases/SCHEMA.md').read_text()
@@ -202,10 +202,13 @@ class O18Regressions(unittest.TestCase):
     def test_isolated_worker_paths_and_loaded_modules(self):
         roots=acceptance.worker_roots();code='import sys;sys.path[:]=%r;from paper01_static.acceptance import loaded_modules,assert_startup_controls;import json;print(json.dumps({"paths":sys.path,"flags":assert_startup_controls(),"modules":loaded_modules()}))'%roots
         import subprocess,time
-        started=time.monotonic();result=json.loads(subprocess.check_output([sys.executable,*acceptance.WORKER_FLAGS,'-c',code],env=acceptance.worker_environment()));self.assertEqual(result['paths'],roots);self.assertEqual(result['flags']['hash_randomization'],0);self.assertTrue(result['modules'])
-        (EVIDENCE/'isolated-modules.json').write_text(canonical_json(result))
+        started=time.monotonic()
+        with tempfile.TemporaryDirectory() as cache:
+            result=json.loads(subprocess.check_output([sys.executable,*acceptance.WORKER_FLAGS,'-X','pycache_prefix='+cache,'-c',code],env=acceptance.worker_environment()))
+        self.assertEqual(result['paths'],roots);self.assertEqual(result['flags']['hash_randomization'],0);self.assertTrue(result['modules'])
+        (self.evidence/'isolated-modules.json').write_text(canonical_json(result))
         started=time.monotonic();acceptance.interpreter_identity();elapsed=time.monotonic()-started
-        (EVIDENCE/'identity-timing.json').write_text(canonical_json({'identity_verification_seconds':elapsed,'case_timeout_seconds':10,'fraction_of_timeout':elapsed/10}))
+        (self.evidence/'identity-timing.json').write_text(canonical_json({'identity_verification_seconds':elapsed,'case_timeout_seconds':10,'fraction_of_timeout':elapsed/10}))
 
     def test_stage_precedence_pairwise_property(self):
         c=load(25)
@@ -233,7 +236,7 @@ class O18Regressions(unittest.TestCase):
             for stage,change in later:
                 value=deepcopy(base);change(value)
                 self.assertEqual(rejection(lambda:check_case(strict_loads(duplicate(value)))).stage,'json_input');pairs+=1
-        (EVIDENCE/'precedence.json').write_text(canonical_json({'single_violation_mutants':singles,'pairwise_combinations':pairs,'excluded_pairs':excluded,'seed':'deterministic ordered fixture mutants','stages':list(STAGES)}))
+        (self.evidence/'precedence.json').write_text(canonical_json({'single_violation_mutants':singles,'pairwise_combinations':pairs,'excluded_pairs':excluded,'seed':'deterministic ordered fixture mutants','stages':list(STAGES)}))
 
     def test_deterministic_adversarial_sweep(self):
         rng=random.Random(718003);counts={};accepted=[];context=None
@@ -319,10 +322,10 @@ class O18Regressions(unittest.TestCase):
                             point=next(t['id']+':'+str(o['vout']) for b in bad['blocks'] for t in b['transactions'] for o in t['outputs'] if o['address']==address);bad['truth']['outputs'].pop(point)
                         attempt(entry,'parallel_map_asymmetries',canonical_json(bad))
         self.assertEqual(sum(r['uncontrolled_exceptions'] for r in counts.values()),0);self.assertEqual(sum(r['accepted_invalid'] for r in counts.values()),0)
-        (EVIDENCE/'adversarial.json').write_text(canonical_json({'seed':718003,'counts':counts,'reachable_identities':[list(v) for v in sorted(reached)],'classification':'Bounds and envelope/container/type violations, unknown fields, required-field deletions, and inconsistent complete parallel maps are invalid by construction. JSON arbitrary keys/null/scalars are permitted; optional/selected-key deletions and structural nullable leaves are excluded from invalid classification.'}))
+        (self.evidence/'adversarial.json').write_text(canonical_json({'seed':718003,'counts':counts,'reachable_identities':[list(v) for v in sorted(reached)],'classification':'Bounds and envelope/container/type violations, unknown fields, required-field deletions, and inconsistent complete parallel maps are invalid by construction. JSON arbitrary keys/null/scalars are permitted; optional/selected-key deletions and structural nullable leaves are excluded from invalid classification.'}))
 
 
-class RejectionWitnesses(unittest.TestCase):
+class RejectionWitnesses(TemporaryEvidenceCase):
     def test_grammar_boundary_witnesses(self):
         for stage in ('case_contract','cohort_structure','protocol_enrollment'):
             self.assertEqual(rejection(lambda:contracts.actors({},'/test',stage)).code,'ACTOR_COHORT_EMPTY')
@@ -374,7 +377,7 @@ class RejectionWitnesses(unittest.TestCase):
         self.assertEqual(rejection(lambda:check_case(c)).code,'ALTERNATE_DECLARATION')
 
 
-class ZRegistryCoverage(unittest.TestCase):
+class ZRegistryCoverage(TemporaryEvidenceCase):
     def test_every_registered_identity_has_executable_test_witness(self):
         entries=json.loads((ROOT/'paper01_static/rejection_contract.json').read_text())['codes']
         expected={(e['stage'],e['code']) for e in entries}
@@ -390,5 +393,5 @@ class ZRegistryCoverage(unittest.TestCase):
             result=unittest.TextTestRunner(stream=io.StringIO()).run(suite)
             self.assertTrue(result.wasSuccessful(),str(result.failures)+str(result.errors))
         missing=sorted(expected-SEEN_REJECTIONS)
-        (EVIDENCE/'registry-exercised.json').write_text(canonical_json({'registered':len(expected),'exercised':len(expected&SEEN_REJECTIONS),'missing':missing,'evidence':'actual Paper01Rejection construction sites inside instrument modules, exercised by tests; direct test-authored exception constructors excluded'}))
+        (self.evidence/'registry-exercised.json').write_text(canonical_json({'registered':len(expected),'exercised':len(expected&SEEN_REJECTIONS),'missing':missing,'evidence':'actual Paper01Rejection construction sites inside instrument modules, exercised by tests; direct test-authored exception constructors excluded'}))
         self.assertEqual(missing,[])

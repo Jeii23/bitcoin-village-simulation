@@ -1,6 +1,6 @@
 # Normative Paper 01 observer case schema v4
 
-Status: O18 slice 2R3 pre-freeze hardening draft for review. Nothing is frozen. This document is self-contained and normative for logical offline cases. It makes no consensus-validity, fee-rate, anonymity or acceptance claim. Development commentary and numerical examples are in DEVELOPMENT_NOTES.md and are excluded from blind-author access.
+Status: O20 slice 2R5 final pre-freeze corrections draft for review. Nothing is frozen. This document is self-contained and normative for logical offline cases. It makes no consensus-validity, fee-rate, anonymity or acceptance claim. Development commentary and numerical examples are in DEVELOPMENT_NOTES.md and are excluded from blind-author access.
 
 ## Input and exact types
 

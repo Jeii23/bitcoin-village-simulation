@@ -1,6 +1,6 @@
 # Sealed normative protocol extracts for later blind authoring
 
-Status: O19 draft for review; no freeze or authoring authority. Only this file, the coverage brief and materials manifest may enter a separately authorized blind session.
+Status: O20 slice 2R5 draft for review; no freeze, seal or authoring authority. Only this file, the coverage brief and materials manifest may enter a separately authorized blind session.
 
 
 ## Public-history observation fields and knowledge
@@ -134,11 +134,16 @@ O18 — 2026-10-01. Freeze of slice 2R2 is declined. Approved: (1) commit the re
 O19 — 2026-10-01. Freeze of slice 2R3 is declined. Approved: (1) commit the reviewed slice-2R3 working tree as a non-frozen baseline (expected tree ac8b8c67e8a9c141c935c80e0414980343ce4258); (2) slice 2R4, final pre-freeze corrections: bounded worker transport framing so that payload-bound violations reach their intended rejection through the actual worker; worker startup without site processing, with enforced interpreter flags, an effective fixed hash seed and import audits before and after evaluation; disclosure in the sealed author materials of every runner-enforced panel constraint; disjoint, semantic invalid-family identity sets with a dispatch-reachability witness for every allowed identity; set semantics for mandatory targets; frozen scope and required record fields read from the frozen commit; RFC 6901 escaping at every location site and envelope locations matching the taxonomy; a single normative bounded-input section in SCHEMA.md; (3) observers.py, metrics.py and the 25 development fixtures remain byte-identical; (4) no freeze, no holdout authoring, no runtime work and no push are authorized.
 
 
+## Applicable operator rule O20
+
+O20 — 2026-10-04. Freeze of slice 2R4 is declined. Approved: (1) commit the reviewed slice-2R4 working tree as a non-frozen baseline (expected tree 788d06fa4b03c475790702bfce9dcc813b730ebf); (2) slice 2R5, final pre-freeze corrections: execution that never reads bytecode caches, enforced and audited in tests, conformance, evidence and acceptance, with a stale-cache regression; order-independent tests without fixed /tmp paths; removal of the host .pth presence requirement; one authoritative command set with identical startup controls for tests, conformance, evidence and acceptance; worker git lookup independent of the interpreter location; transport preflight before any evaluation; SCHEMA status refresh with author extracts and hashes; a preregistered post-freeze continuation rule (frozen documents never edited; later decisions in PROGRESS.md and versioned addenda under docs/research/paper-01-addenda/; addenda cannot change frozen measurement semantics; acceptance from a clean checkout of the freeze commit); development evidence regenerated, content-addressed, in the O15 evidence store instead of /tmp. Observer, metric, public-export and rejection semantics, the 25 fixtures and all compute outputs stay unchanged. No freeze, seal, holdout authoring, runtime, Core, Docker or network execution is authorized.
+
+
 ## Complete schema
 
 # Normative Paper 01 observer case schema v4
 
-Status: O18 slice 2R3 pre-freeze hardening draft for review. Nothing is frozen. This document is self-contained and normative for logical offline cases. It makes no consensus-validity, fee-rate, anonymity or acceptance claim. Development commentary and numerical examples are in DEVELOPMENT_NOTES.md and are excluded from blind-author access.
+Status: O20 slice 2R5 final pre-freeze corrections draft for review. Nothing is frozen. This document is self-contained and normative for logical offline cases. It makes no consensus-validity, fee-rate, anonymity or acceptance claim. Development commentary and numerical examples are in DEVELOPMENT_NOTES.md and are excluded from blind-author access.
 
 ## Input and exact types
 
