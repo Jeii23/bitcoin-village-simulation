@@ -1572,3 +1572,208 @@ OPEN ITEMS: separate operator review and a later freeze decision remain required
 Packaging is the final authorized operation: delete only the specified previous top-level review-package patterns, then run /home/jeii/feina/create-bitcoin-village-review.sh unchanged (SHA-256 f87b4d99523d3af9fcd5c2a19ce43b4072cc176024480b2982e0519cbb25107f). Its own scans are the only sanctioned Gitleaks executions. This entry does not claim packaging already succeeded; deleted files, new ZIP/hash or any exact error are reported externally.
 
 Slice 2R5 is READY_FOR_REVIEW. Nothing is frozen.
+
+
+## Paper 1 Stage −1a slice 2R6 — O21, 2026-10-04
+
+O21 — 2026-10-04. Freeze of slice 2R5 is declined. Approved: (1) the operator commits the reviewed slice-2R5 working tree as a non-frozen baseline (expected tree e51cb23a5e12a6da0ba636c66763f404d6892430); (2) slice 2R6, last pre-freeze corrections: a sanitized blind-author packet with only operative normative clauses (each with a provenance reference), the complete schema, coverage and rejection requirements, the panel allocation (24 focused valid, 6 composite, 12 invalid) and the current runner constraints, without decision records, review or development history or result claims, with regression checks; decisions from O21 on are recorded verbatim in PROGRESS.md and the protocol and plan, not in the author packet; a preregistered interpreter preservation and restoration procedure, with interpreter-identity status reported by the tests and conformance commands and enforced by the evidence command; documented disposable checkouts for evidence regeneration; a corrected validation summary; development evidence regenerated in a new 2r6 evidence leaf; (3) the operator locks python3.12 and python3.12-libs 3.12.14-1.fc44 with dnf versionlock from now until Paper 1 instrument acceptance. Observer, metric, public-export and rejection semantics, the 25 fixtures and all compute outputs stay unchanged. No freeze, seal, holdout authoring, runtime, Core, Docker or network execution is authorized.
+
+STEP 0 PASS (verification only): branch main; HEAD 1b4a39181fb191071216ff9a7897da703ae6f8c2; HEAD^{tree} e51cb23a5e12a6da0ba636c66763f404d6892430; HEAD^ 4e615f2b747aeda2d95f6747ac89afc547c2ca2b; exact message "Paper 1 Stage -1a: reviewed slice 2R5 baseline (not frozen)". The index and git status --porcelain were empty. The operator baseline already existed. No Git write operation was performed.
+
+F1 replaces decision-record extracts with operative scope, cohort, observer, metric and complete normative schema clauses. Every prose clause, table row and fenced grammar has a short source reference. Candidate-status prose is omitted from the schema delivery; every normative schema byte remains recoverable after removing provenance markup and blank lines. The packet contains no O21 record. The coverage brief removes verification claims while retaining all allocation, coverage, rejection, independent verification and adjudication requirements. Existing tests compare normative content, preserving exact schema and coverage-table checks.
+
+F2 synchronizes the stated six-value environment, PATH=/usr/bin:/bin, registered flags, per-invocation cache prefix and startup/final audits. F3 documents operator preservation/restoration for both exact RPM versions, optional archives with SHA-256 fields, no repinning on mismatch and frozen-reproduction identity requirements. Tests and conformance report the comparison on stderr; test JSON summaries and content-addressed bundles retain it. Evidence refuses any mismatch before side effects. Acceptance enforcement remains unchanged. No package or versionlock operation was executed by this agent; the operator owns O21's host lock procedure.
+
+F4 requires disposable evidence checkouts and explicitly gated candidate rewriting. Both working and committed manifests must be unapproved drafts, --pre-freeze-development must be supplied, and HEAD must equal the authorized O21 baseline. A later freeze commit refuses even if the candidate still retains draft placeholders. Tests/conformance remain available in later clean or disposable freeze checkouts; evidence never rewrites an acceptance checkout.
+
+F5 corrects the candidate test count from 133 to 157 and replaces the stale aggregate fields with the two registered numerical digests. The only STORE constant points to the new 2r6 leaf; historical 2r5 bytes are untouched. Historical earlier progress counts remain dated history. Interpreter identity remains exactly the host-computed manifest identity, including source/native standard-library hashes.
+
+An initial development trial found the F2 test parser consuming a sentence-ending period as part of PYTHONNOUSERSITE; its nested stale-cache suite exposed the same test-parser failure. That unsuccessful trial is not passing evidence. The parser was corrected, and the mocked tests-command regression now isolates ARTIFACTS/COLLECT so it cannot clear outer-suite witnesses. Twelve focused O21 regressions then passed. Final default/reverse validation and evidence regeneration are recorded below after completion.
+
+Regression mapping (all names in tests/test_o21.py):
+
+| Finding | Tests |
+| --- | --- |
+| F1 | test_F1_packet_rejects_decision_and_history_markers, test_F1_every_normative_clause_has_provenance, test_F1_complete_schema_and_material_pins |
+| F2 | test_F2_brief_environment_flags_and_cache_controls |
+| F3 | test_F3_tests_command_reports_mocked_identity_mismatch_in_bundle, test_F3_conformance_command_reports_mocked_identity_mismatch, test_F3_evidence_command_refuses_mocked_identity_mismatch, test_F3_direct_evidence_refuses_mismatch_before_receipts, test_F3_preservation_and_restoration_preregistered |
+| F4 | test_F4_evidence_requires_explicit_development_rewrite, test_F4_committed_or_current_frozen_manifest_refuses |
+| F5 | test_F5_new_evidence_leaf_and_summary |
+
+Protected-file SHA-256, verified before editing:
+
+| File | SHA-256 |
+| --- | --- |
+| notes/scientific-review-2026-09-30.md | 3d5d424db0a38eb6611aac527526ce6df060ca7fd6fab0f9d19c3914f024359a |
+| notes/scientific-review-sources-2026-09-30.json | 49253bf30d38d1c2874c8970ea984174b62b1e06ff6e11d34f373179f4f4b505 |
+| research-instruments/paper01_stage_minus1/paper01_static/observers.py | ca8a590ff6ede26a890a7fabe92b934cf69106b9dfc3d957e07222beb5260a2b |
+| research-instruments/paper01_stage_minus1/paper01_static/metrics.py | 8989c94c2afb846713bc1c92c69616e59ce39d9b391782818e7b8852da512752 |
+
+All 25 JSON fixtures are byte-identical to HEAD (read-only git show comparison). No observer, metric, public-export or rejection semantic file changed. The canonical conformance JSON already reproduces a482dc6bfc2d426dc7e851b3753d4d9f9153fc125ee301652fc4cba5343f49c1; final evidence also recomputes both numerical invariants below.
+
+Sanitized packet section list, full text:
+
+protocol_extracts.md:
+
+```text
+# Normative protocol clauses for blind authoring
+## Scope and permitted knowledge
+## Treatment-invariant cohort
+## Observer rules
+## Metrics
+## Complete normative schema
+# Normative Paper 01 observer case schema v4
+## Input and exact types
+## Public history
+## Independent truth
+## Cohort structure and enrollment
+## Observer annotations
+## Reporting names and expectation grammar
+## Metrics and comparison
+## Bounded input and entry-point envelopes
+## Controlled rejection and canonical precedence
+```
+
+coverage_and_rejection_contract.md:
+
+```text
+# Blind-author coverage, size and rejection-oracle contract
+## Fixed allocation and focused coverage
+## Twelve invalid invariant classes
+## Coverage limits
+## File layout and payloads
+## Sealing, provenance and acceptance
+## Acceptance-required coverage paths
+## Normative invalid-family dispatch and identity sets
+## Panel-file cap and worker transport
+```
+
+materials_manifest.json source-section labels and references, full list:
+
+- Scope — Protocol §5
+- Cohort — Protocol §10
+- Observers — Protocol §12
+- Metrics — Protocol §13
+- Complete normative schema, excluding candidate status paragraph — SCHEMA v4
+- rejection_contract.json — rejection_contract v2
+- coverage_contract.json — coverage_contract v2
+- Confirmed-history ordering — O14(1)
+- Enrollment, panel allocation and adjudication — O16(2,4)
+- Schema, rejection and isolated author access — O17(2–5)
+- Input bounds and invariant-class allocation — O18(2–3)
+- Runner transport and panel constraints — O19(2)
+- Startup and bytecode-cache controls — O20(2)
+
+F1 marker list (case-insensitive regular expressions), with the exact one-line justification from the test:
+
+- `OPERATOR DECISION`: A decision-record heading exposes operator deliberations.
+- `\bO\d+\s*[—–-]\s*\d{4}-\d{2}-\d{2}`: A dated O-number introduces a verbatim decision record.
+- `\b(?:PROVISIONAL|OPEN) DECISION`: Decision-status labels disclose deliberation rather than operative clauses.
+- `\badvisory\s*:`: Advisory dispositions identify review history.
+- `\b(?:analyst|reviewer) (?:review|confirmation|agreement|disposition)`: Reviewer activity discloses development review history.
+- `\b(?:NOT APPROVED|APPROVED WITH NON-BLOCKING OBSERVATIONS)`: These phrases are review dispositions.
+- `\bfreeze (?:of .*? )?is declined`: Freeze-decline language is an operator disposition.
+- `\bslice[- ]*2r?\d*`: Slice names disclose the implementation chronology.
+- `\b(?:expected tree|non-frozen baseline|reviewed .*? working tree)`: Baseline descriptions expose development identities.
+- `\b[0-9a-f]{40}\b`: A standalone Git object identity exposes a baseline; source SHA-256 pins remain allowed.
+- `fix the bootstrap-only crash`: This phrase exposes a development defect diagnosis.
+- `\b(?:development mutation witness|tested for exact equality)`: These phrases claim development verification results.
+- `\b(?:tests?|conformance|witnesses?) (?:PASS|passed|results?|found)`: These phrases claim observed verification results.
+- `\b(?:defect|correction|development) history`: Explicit retrospective history is excluded from the packet.
+
+Modified/new frozen-file SHA-256 (final source bytes; manifest and PROGRESS self-hashes are reported separately after evidence generation):
+
+| File | SHA-256 |
+| --- | --- |
+| docs/research/paper-01-experimental-design.md | da5749034eab170c6aac3a1d0d53dbac588c166016785f85c89569d4dec6d848 |
+| docs/research/paper-01-stage-minus-1-plan.md | 56ba0806618ec9e2d3c91d06d12657ab39bc9023918a2f70abf3827d66d41060 |
+| research-instruments/paper01_stage_minus1/README.md | 28ac053c032a7ea0507fd1f3869add01b59068366ea5a213c49818bc211d8ad1 |
+| research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md | 9c5b4213e1ecba6ce446e0ab100d57bae169e9ecb3f5232f6e63f3c785c6c1bb |
+| research-instruments/paper01_stage_minus1/holdout_author_materials/coverage_and_rejection_contract.md | 0dfa16b7330c30587ab45482208b4f5f7903121b4ad4485e40fb4200a4bd910b |
+| research-instruments/paper01_stage_minus1/holdout_author_materials/materials_manifest.json | 6d72e0f50a1bd1719d585bd56c95ea07e9d4043c1f6757fef7d5b9083e579ba0 |
+| research-instruments/paper01_stage_minus1/holdout_author_materials/protocol_extracts.md | f974253de49e43113c79c977f2df10888f20eb077abb6ae157a31e9398f0b71c |
+| research-instruments/paper01_stage_minus1/paper01_static/commands.py | 90caea7366b9495568ed7813c19bc757f0934e020c7ca6a8fd3034519f603189 |
+| research-instruments/paper01_stage_minus1/paper01_static/evidence.py | 23a6e763e14fc66a79f5cb7ad980e438a3c06d5675edc9aa978659efb3efe315 |
+| research-instruments/paper01_stage_minus1/tests/support.py | 77a983873336bc9477a3f8ef24c29aa1a79fcac6c7fde9c1eb4fe32a0db41091 |
+| research-instruments/paper01_stage_minus1/tests/test_o18.py | d29780580ed215af74f05194e34c8dda98dd14a4d05fe2e43a4cda39897ad861 |
+| research-instruments/paper01_stage_minus1/tests/test_o19.py | c1000002dd63b9e87d32bf38c81ef5a31b1aabadd6e8eadca1c2c8a906d7e890 |
+| research-instruments/paper01_stage_minus1/tests/test_o20.py | cecbd78940f55dd4b71f7a0bb6f33fbf6a216a95f9fea5384dfb746930389152 |
+| research-instruments/paper01_stage_minus1/tests/test_o21.py | 6eff07605d588bc089eb93b6d095ae35a7bd2369ff97dbae30f88bdd129524fd |
+
+The final default-order registered command passed 157 tests with zero failures, errors or skips in 582.291 seconds. Interpreter status: match, differing_fields={}. Its durable bundle verifies all 61 current frozen-source hashes and retains the comparison in summary.interpreter_identity. Reverse-order validation is reported below after completion. The pre-run /tmp scan returned no paper01 directories.
+
+Final verification PASS: default and reverse registered commands each ran 157 tests with zero failures, errors and skips. Reverse elapsed time was 627.189 seconds. Both pre-run /tmp scans and the final scan found no paper01 directories. Expected draft/tamper refusal diagnostics come from synthetic negative tests and are not suite failures. All 61 frozen_scope hashes and 16 content-addressed evidence pins (including recorded sizes) verify against disk. Both bundles have exactly the current 61 source hashes and interpreter status match with no differing fields. Protected-file hashes still equal the preflight values, and all 25 fixtures remain byte-identical to HEAD.
+
+| Module | Default | Reverse | Failures (each) | Errors (each) | Skips (each) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| tests.test_contracts | 39 | 39 | 0 | 0 | 0 |
+| tests.test_instrument | 25 | 25 | 0 | 0 | 0 |
+| tests.test_o17 | 27 | 27 | 0 | 0 | 0 |
+| tests.test_o18 | 30 | 30 | 0 | 0 | 0 |
+| tests.test_o19 | 12 | 12 | 0 | 0 | 0 |
+| tests.test_o20 | 12 | 12 | 0 | 0 | 0 |
+| tests.test_o21 | 12 | 12 | 0 | 0 | 0 |
+
+Numerical invariants, regenerated by the registered evidence command:
+
+- Concatenated canonical_json(compute(**remove_expectations(fixture))) for sorted 25 fixtures: 5cdd62d58ea0faef109b12083147a225d0474e3b5bf3295cd718281cc93ecac8.
+- canonical_json(paper01_static.conformance.report()): a482dc6bfc2d426dc7e851b3753d4d9f9153fc125ee301652fc4cba5343f49c1.
+
+Registered conformance: 25 cases, zero mismatches, interpreter status match. Registered evidence: interpreter status match; generated only in a tempfile-owned disposable checkout, using a temporary .git text pointer for read-only baseline queries, then copied only the generated candidate manifest back. No write to the original .git or any Git write command occurred. The disposable checkout was removed on context exit. The candidate remains draft_for_review_not_frozen with placeholder freeze approval/time/commit/tree.
+
+Evidence leaf listing, complete (/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r6/):
+
+| File | Artifact | Bytes | SHA-256 | Pin status |
+| --- | --- | ---: | --- | --- |
+| 2025def98f7d1747a66a25fd77a46e654aea59581242bd084c8794c9b8c9c607.json | tests-default.json | 631 | 2025def98f7d1747a66a25fd77a46e654aea59581242bd084c8794c9b8c9c607 | pinned |
+| 543d0764876dd5cbe6f3fac314a5f4215ff65db5681b1bfba00b22bc36b6427f.json | test-bundle-reverse.json | 93449 | 543d0764876dd5cbe6f3fac314a5f4215ff65db5681b1bfba00b22bc36b6427f | pinned |
+| 688b5e182722a42a8baad3f72a439d76b1036db411a42155856af002792962a8.json | precedence.json | 256 | 688b5e182722a42a8baad3f72a439d76b1036db411a42155856af002792962a8 | pinned |
+| 6fe69d96cf9c36a05bcc652641c4e801adbacbcb7af4d5e2efe6bdbe61edf31c.json | test-bundle-default.json | 93449 | 6fe69d96cf9c36a05bcc652641c4e801adbacbcb7af4d5e2efe6bdbe61edf31c | pinned |
+| a482dc6bfc2d426dc7e851b3753d4d9f9153fc125ee301652fc4cba5343f49c1.json | conformance.json | 3891 | a482dc6bfc2d426dc7e851b3753d4d9f9153fc125ee301652fc4cba5343f49c1 | pinned |
+| aa87fc43de2b474e49f999164b82772c17c66245e44361ad6ee0e75df73088ea.json | family-witnesses.json | 22655 | aa87fc43de2b474e49f999164b82772c17c66245e44361ad6ee0e75df73088ea | pinned |
+| ad8aa8326baec9253a1b64236acb4a42e6fa1ea16c00caee40788de9589a1231.json | registry-static.json | 61 | ad8aa8326baec9253a1b64236acb4a42e6fa1ea16c00caee40788de9589a1231 | pinned |
+| bfadd210c158fb85dbbc1413dea7c68e2a8d1e06850bf7b915bd1a70210699b3.json | tests-reverse.json | 631 | bfadd210c158fb85dbbc1413dea7c68e2a8d1e06850bf7b915bd1a70210699b3 | pinned |
+| c22941ab552ceeeefda8da9a7af26991aeb0f16cca2b0446d0c57806499fa538.json | pointer-witnesses.json | 29401 | c22941ab552ceeeefda8da9a7af26991aeb0f16cca2b0446d0c57806499fa538 | pinned |
+| c9ef58179158c304dfccd09265e58c6e0a201edcaf3a3a38c9f65e50ac79a4d6.json | byte-identity.json | 4701 | c9ef58179158c304dfccd09265e58c6e0a201edcaf3a3a38c9f65e50ac79a4d6 | pinned |
+| cfa491caaca77dd5cc52d3a4b1b088e436dd2afeaa4d9028d61d155c41f364a2.json | registry-exercised.json | 204 | cfa491caaca77dd5cc52d3a4b1b088e436dd2afeaa4d9028d61d155c41f364a2 | pinned |
+| d38fbc325bfb8a13a1a5d2eeeb862b46eeae0b4e2fd83c7295611adb3b506415.json | isolated-modules.json | 14713 | d38fbc325bfb8a13a1a5d2eeeb862b46eeae0b4e2fd83c7295611adb3b506415 | pinned |
+| d3d54704e880efcb3aa1f26c4be4e1e456f7f559b335465d67a8daab04e2545e.json | interpreter-identity.json | 41 | d3d54704e880efcb3aa1f26c4be4e1e456f7f559b335465d67a8daab04e2545e | pinned |
+| diagnostics.json | mutable receipt/diagnostic | 3892 | 0181948892c57af1dd10bf5e72a0b5166f0d51d9f063991fccd2f3910436a842 | unpinned |
+| e1e76ca41a5a2771d35fc50b00794e2b89bc884c4908b169b67f7794cf5d84cf.json | adversarial.json | 16208 | e1e76ca41a5a2771d35fc50b00794e2b89bc884c4908b169b67f7794cf5d84cf | pinned |
+| eb678c83afd319c370bc39cd766efaadc4e62d9d587511f12701bd5d49c6318a.json | numerical-invariants.json | 188 | eb678c83afd319c370bc39cd766efaadc4e62d9d587511f12701bd5d49c6318a | pinned |
+| ecbbc901634950f5f7150674511948629438e37266f3563bd369e919ea467af8.json | startup-controls.json | 17287 | ecbbc901634950f5f7150674511948629438e37266f3563bd369e919ea467af8 | pinned |
+| tests-default-receipt.json | mutable receipt/diagnostic | 232 | c687215be269bb55fd9fceca781635e6334082c375ea9308e3e60276d9206c58 | unpinned |
+| tests-reverse-receipt.json | mutable receipt/diagnostic | 232 | 1355ab807ee7fc0ec621b1aa59b5129cebfdddc02d12ea6930d36a6568666436 | unpinned |
+
+Total evidence-leaf size: **302,122 bytes**, below 256 MiB. No retained evidence is under /tmp. Historical 2r5 evidence was never opened for writing.
+
+FREEZE_CANDIDATE_MANIFEST.json SHA-256: 76681606ec16f3f61e30b98afbc2b9c1996d03df400fa758fcaab05c465945e9. PROGRESS.md self-hash is reported in the final response after this append-only entry is complete. The preceding modified/new frozen-file inventory remains current; these two excluded files complete the changed-file inventory.
+
+O21 verbatim locations: PROGRESS.md:1579; docs/research/paper-01-experimental-design.md:37 and :476; docs/research/paper-01-stage-minus-1-plan.md:35. No O21 decision text is in the author packet. Every preceding operator decision record and the original PROGRESS.md byte prefix are unchanged.
+
+Git status --porcelain (complete):
+
+```text
+ M PROGRESS.md
+ M docs/research/paper-01-experimental-design.md
+ M docs/research/paper-01-stage-minus-1-plan.md
+ M research-instruments/paper01_stage_minus1/FREEZE_CANDIDATE_MANIFEST.json
+ M research-instruments/paper01_stage_minus1/README.md
+ M research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md
+ M research-instruments/paper01_stage_minus1/holdout_author_materials/coverage_and_rejection_contract.md
+ M research-instruments/paper01_stage_minus1/holdout_author_materials/materials_manifest.json
+ M research-instruments/paper01_stage_minus1/holdout_author_materials/protocol_extracts.md
+ M research-instruments/paper01_stage_minus1/paper01_static/commands.py
+ M research-instruments/paper01_stage_minus1/paper01_static/evidence.py
+ M research-instruments/paper01_stage_minus1/tests/support.py
+ M research-instruments/paper01_stage_minus1/tests/test_o18.py
+ M research-instruments/paper01_stage_minus1/tests/test_o19.py
+ M research-instruments/paper01_stage_minus1/tests/test_o20.py
+?? research-instruments/paper01_stage_minus1/tests/test_o21.py
+```
+
+Git summary: 15 tracked modified files and one untracked new tests/test_o21.py; no staged changes. HEAD remains 1b4a39181fb191071216ff9a7897da703ae6f8c2 on main. All changes remain uncommitted and unstaged. No push, freeze, seal, panel/holdout authoring, blind-author session, runtime/Core/Docker, network access, package installation or download occurred.
+
+OPEN ITEMS: separate operator review and a later freeze decision remain required. The operator maintains both O21 dnf versionlocks through instrument acceptance; no optional RPM archive is claimed. Later freeze/seal/blind authoring/acceptance, runtime enforcement/provisioning, Stage 0, Part II/Stage -1b and Phase 6 retain their previous unauthorized, unresolved or deferred status. No F1–F5 correction remains open. Packaging is the final authorized operation after this verification; deleted-package paths, new ZIP and checksum are reported separately.
+
+Slice 2R6 is READY_FOR_REVIEW. Nothing is frozen.

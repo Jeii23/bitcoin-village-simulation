@@ -20,3 +20,10 @@ class TemporaryEvidenceCase(unittest.TestCase):
                         if p.is_file():ARTIFACTS[p.name]=p.read_bytes()
             finally:scratch.cleanup()
         self.addCleanup(finish)
+
+
+def normative_text(text):
+    """Candidate status is operator context; clause provenance does not alter grammar."""
+    import re
+    text=re.sub(r' ?<!-- Provenance: [^>]+ -->','',text)
+    return '\n'.join(line for line in text.splitlines() if line and not line.startswith('Status:'))

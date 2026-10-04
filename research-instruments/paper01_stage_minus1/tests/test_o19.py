@@ -1,3 +1,4 @@
+from tests import support
 """O19 regressions. All payloads below are development-fixture mutants, never a panel."""
 from copy import deepcopy
 from functools import lru_cache
@@ -278,10 +279,10 @@ class O19Regressions(TemporaryEvidenceCase):
                 with self.assertRaisesRegex(acceptance.IntegrityFailure,'field set'):acceptance.verify_record(path,checkout=checkout)
 
     def test_schema_uniqueness_and_verbatim_extract(self):
-        schema=(ROOT/'fixtures/observer_cases/SCHEMA.md').read_text();self.assertEqual(schema.count('## Bounded input and entry-point envelopes'),1);self.assertIn(schema,(ROOT/'holdout_author_materials/protocol_extracts.md').read_text())
+        schema=(ROOT/'fixtures/observer_cases/SCHEMA.md').read_text();self.assertEqual(schema.count('## Bounded input and entry-point envelopes'),1);self.assertIn(support.normative_text(schema),support.normative_text((ROOT/'holdout_author_materials/protocol_extracts.md').read_text()))
 
     def test_runner_constraints_equal_sealed_material_tables(self):
-        brief=(ROOT/'holdout_author_materials/coverage_and_rejection_contract.md').read_text();c=acceptance.coverage_contract();taxonomy=json.loads((ROOT/'paper01_static/rejection_contract.json').read_text())
+        brief=support.normative_text((ROOT/'holdout_author_materials/coverage_and_rejection_contract.md').read_text());c=acceptance.coverage_contract();taxonomy=json.loads((ROOT/'paper01_static/rejection_contract.json').read_text())
         expected_invalid=['| '+ ' | '.join([f,str(v['count']),', '.join(v['entry_points']),'; '.join(stage+'/'+code for stage,code in taxonomy['invalid_family_identities'][f])])+' |' for f,v in c['invalid'].items()]
         expected_focused=['| '+ ' | '.join([f,str(v['count']),'; '.join(v['mandatory_targets'])])+' |' for f,v in c['focused'].items()]
         actual_invalid=[line for line in brief.splitlines() if line.startswith('| invalid_') and len(line.split(' | '))==4]

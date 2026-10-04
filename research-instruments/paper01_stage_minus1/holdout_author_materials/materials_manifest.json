@@ -1,93 +1,119 @@
 {
-  "status": "draft_for_review_not_frozen",
+  "status": "normative_author_materials_pending_separate_seal",
+  "status_provenance": "O17(4\u20135)",
   "files": {
-    "research-instruments/paper01_stage_minus1/holdout_author_materials/protocol_extracts.md": "b9db037cc8f8de0773bda5a66b7545979ce1bbb2dad43643b61ca4540ad71c24",
-    "research-instruments/paper01_stage_minus1/holdout_author_materials/coverage_and_rejection_contract.md": "b1ca49a1b687adaed33b91c003cd0c0ef995522a38af4af9f6176e1579401c42",
-    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md": "eafaf51315c42885620a31c519ca2ffb6e3211ec2e1f81cb2efc7b0154231696"
+    "research-instruments/paper01_stage_minus1/holdout_author_materials/protocol_extracts.md": "f974253de49e43113c79c977f2df10888f20eb077abb6ae157a31e9398f0b71c",
+    "research-instruments/paper01_stage_minus1/holdout_author_materials/coverage_and_rejection_contract.md": "0dfa16b7330c30587ab45482208b4f5f7903121b4ad4485e40fb4200a4bd910b",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md": "9c5b4213e1ecba6ce446e0ab100d57bae169e9ecb3f5232f6e63f3c785c6c1bb"
   },
   "source_sections": [
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "e905bdfe631b54bfd4a870a67917b38265f1492648cbe062299b8b5b48f1ba0d",
-      "label": "Public-history observation fields and knowledge",
-      "start_line": 119,
-      "end_line": 129
+      "source_sha256": "da5749034eab170c6aac3a1d0d53dbac588c166016785f85c89569d4dec6d848",
+      "label": "Scope",
+      "start_line": 121,
+      "end_line": 132,
+      "provenance": "Protocol \u00a75"
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "e905bdfe631b54bfd4a870a67917b38265f1492648cbe062299b8b5b48f1ba0d",
-      "label": "Section 10 treatment-invariant cohort",
-      "start_line": 258,
-      "end_line": 264
+      "source_sha256": "da5749034eab170c6aac3a1d0d53dbac588c166016785f85c89569d4dec6d848",
+      "label": "Cohort",
+      "start_line": 256,
+      "end_line": 320,
+      "provenance": "Protocol \u00a710"
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "e905bdfe631b54bfd4a870a67917b38265f1492648cbe062299b8b5b48f1ba0d",
-      "label": "Section 12 observer rules",
-      "start_line": 347,
-      "end_line": 375
+      "source_sha256": "da5749034eab170c6aac3a1d0d53dbac588c166016785f85c89569d4dec6d848",
+      "label": "Observers",
+      "start_line": 349,
+      "end_line": 378,
+      "provenance": "Protocol \u00a712"
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "e905bdfe631b54bfd4a870a67917b38265f1492648cbe062299b8b5b48f1ba0d",
-      "label": "Section 13 metrics",
-      "start_line": 377,
-      "end_line": 419
-    },
-    {
-      "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "e905bdfe631b54bfd4a870a67917b38265f1492648cbe062299b8b5b48f1ba0d",
-      "label": "Applicable operator rule O14",
-      "start_line": 23,
-      "end_line": 23
-    },
-    {
-      "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "e905bdfe631b54bfd4a870a67917b38265f1492648cbe062299b8b5b48f1ba0d",
-      "label": "Applicable operator rule O16",
-      "start_line": 27,
-      "end_line": 27
-    },
-    {
-      "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "e905bdfe631b54bfd4a870a67917b38265f1492648cbe062299b8b5b48f1ba0d",
-      "label": "Applicable operator rule O17",
-      "start_line": 29,
-      "end_line": 29
-    },
-    {
-      "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "e905bdfe631b54bfd4a870a67917b38265f1492648cbe062299b8b5b48f1ba0d",
-      "label": "Applicable operator rule O18",
-      "start_line": 31,
-      "end_line": 31
-    },
-    {
-      "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "e905bdfe631b54bfd4a870a67917b38265f1492648cbe062299b8b5b48f1ba0d",
-      "label": "Applicable operator rule O19",
-      "start_line": 33,
-      "end_line": 33
-    },
-    {
-      "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "e905bdfe631b54bfd4a870a67917b38265f1492648cbe062299b8b5b48f1ba0d",
-      "label": "Applicable operator rule O20",
-      "start_line": 35,
-      "end_line": 35
+      "source_sha256": "da5749034eab170c6aac3a1d0d53dbac588c166016785f85c89569d4dec6d848",
+      "label": "Metrics",
+      "start_line": 379,
+      "end_line": 422,
+      "provenance": "Protocol \u00a713"
     },
     {
       "source": "research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md",
-      "source_sha256": "eafaf51315c42885620a31c519ca2ffb6e3211ec2e1f81cb2efc7b0154231696",
-      "label": "Complete schema",
-      "start_line": 1,
-      "end_line": 269
+      "source_sha256": "9c5b4213e1ecba6ce446e0ab100d57bae169e9ecb3f5232f6e63f3c785c6c1bb",
+      "label": "Complete normative schema, excluding candidate status paragraph",
+      "start_line": 5,
+      "end_line": 269,
+      "provenance": "SCHEMA v4"
+    },
+    {
+      "source": "research-instruments/paper01_stage_minus1/paper01_static/rejection_contract.json",
+      "source_sha256": "1e70c19e5e0c3ab006626918d1d112e760291b77b9c7f8089eac5f116485f0f8",
+      "label": "rejection_contract.json",
+      "provenance": "rejection_contract v2"
+    },
+    {
+      "source": "research-instruments/paper01_stage_minus1/paper01_static/coverage_contract.json",
+      "source_sha256": "1a159cfaaf746b5db68442b22aa876276adeb69648ca67c4c11c40c888aab362",
+      "label": "coverage_contract.json",
+      "provenance": "coverage_contract v2"
+    },
+    {
+      "source": "docs/research/paper-01-experimental-design.md",
+      "source_sha256": "da5749034eab170c6aac3a1d0d53dbac588c166016785f85c89569d4dec6d848",
+      "label": "Confirmed-history ordering",
+      "start_line": 23,
+      "end_line": 23,
+      "provenance": "O14(1)"
+    },
+    {
+      "source": "docs/research/paper-01-experimental-design.md",
+      "source_sha256": "da5749034eab170c6aac3a1d0d53dbac588c166016785f85c89569d4dec6d848",
+      "label": "Enrollment, panel allocation and adjudication",
+      "start_line": 27,
+      "end_line": 27,
+      "provenance": "O16(2,4)"
+    },
+    {
+      "source": "docs/research/paper-01-experimental-design.md",
+      "source_sha256": "da5749034eab170c6aac3a1d0d53dbac588c166016785f85c89569d4dec6d848",
+      "label": "Schema, rejection and isolated author access",
+      "start_line": 29,
+      "end_line": 29,
+      "provenance": "O17(2\u20135)"
+    },
+    {
+      "source": "docs/research/paper-01-experimental-design.md",
+      "source_sha256": "da5749034eab170c6aac3a1d0d53dbac588c166016785f85c89569d4dec6d848",
+      "label": "Input bounds and invariant-class allocation",
+      "start_line": 31,
+      "end_line": 31,
+      "provenance": "O18(2\u20133)"
+    },
+    {
+      "source": "docs/research/paper-01-experimental-design.md",
+      "source_sha256": "da5749034eab170c6aac3a1d0d53dbac588c166016785f85c89569d4dec6d848",
+      "label": "Runner transport and panel constraints",
+      "start_line": 33,
+      "end_line": 33,
+      "provenance": "O19(2)"
+    },
+    {
+      "source": "docs/research/paper-01-experimental-design.md",
+      "source_sha256": "da5749034eab170c6aac3a1d0d53dbac588c166016785f85c89569d4dec6d848",
+      "label": "Startup and bytecode-cache controls",
+      "start_line": 35,
+      "end_line": 35,
+      "provenance": "O20(2)"
     }
   ],
   "delivery": [
-    "protocol_extracts.md (includes verbatim SCHEMA.md)",
+    "protocol_extracts.md (complete normative schema with clause provenance)",
     "coverage_and_rejection_contract.md",
     "materials_manifest.json"
   ],
-  "blindness": "only these three sealed files in later separately authorized isolated session; no copies made now"
+  "delivery_provenance": "O17(4\u20135)",
+  "blindness": "Only these three sealed files may enter the separately authorized isolated session.",
+  "blindness_provenance": "O17(5)"
 }

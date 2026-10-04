@@ -11,7 +11,8 @@ from .evaluate import compute
 from .public import canonical_json
 from .rejection import strict_load
 
-STORE=Path('/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r5')
+STORE=Path('/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r6')
+PREFREEZE_BASELINE='1b4a39181fb191071216ff9a7897da703ae6f8c2'
 COMPUTE_DIGEST='5cdd62d58ea0faef109b12083147a225d0474e3b5bf3295cd718281cc93ecac8'
 CONFORMANCE_DIGEST='a482dc6bfc2d426dc7e851b3753d4d9f9153fc125ee301652fc4cba5343f49c1'
 
@@ -65,7 +66,25 @@ def read_test_run(order):
     return bundle,row
 
 
-def generate():
+def assert_development_rewrite(pre_freeze_development):
+    """Refuse before side effects unless both declarations authorize a draft rewrite."""
+    if not pre_freeze_development:raise acceptance.IntegrityFailure('evidence requires disposable checkout and --pre-freeze-development')
+    name=acceptance.INSTRUMENT+'/FREEZE_CANDIDATE_MANIFEST.json'
+    current=json.loads((acceptance.REPOSITORY/name).read_text())
+    committed=json.loads(subprocess.check_output(['git','show','HEAD:'+name],cwd=acceptance.REPOSITORY,env=acceptance.worker_environment()))
+    for candidate in (current,committed):
+        if candidate.get('status')!='draft_for_review_not_frozen' or candidate.get('operator_approval')!='PLACEHOLDER_SEPARATELY_APPROVED_FREEZE_ONLY':
+            raise acceptance.IntegrityFailure('evidence cannot rewrite a frozen or approved manifest')
+    head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=acceptance.REPOSITORY,env=acceptance.worker_environment()).decode('ascii').strip()
+    if head!=PREFREEZE_BASELINE:raise acceptance.IntegrityFailure('evidence rewrite outside authorized O21 pre-freeze baseline')
+    return current
+
+
+def generate(pre_freeze_development=False):
+    from .commands import interpreter_comparison
+    comparison=interpreter_comparison()
+    if comparison['status']!='match':raise acceptance.IntegrityFailure('evidence interpreter identity mismatch: '+canonical_json(comparison))
+    assert_development_rewrite(pre_freeze_development)
     # Witnesses are fresh outputs of the two declared test commands. Source hashes
     # and content addressing prevent reuse after any frozen-source edit. Replaying
     # an already passing expensive suite here would add no independent check.
@@ -87,6 +106,7 @@ def generate():
         fixture_hashes[name]=acceptance.sha(baseline)
     artifacts.update({'conformance.json':conformance,'byte-identity.json':canonical_json({'protected':protected,'fixture_count':25,'fixtures_byte_identical_to_HEAD':True,'fixtures':fixture_hashes}).encode(),
                       'tests-default.json':canonical_json(default).encode(),'tests-reverse.json':canonical_json(reverse).encode(),'numerical-invariants.json':canonical_json(digests).encode(),
+                      'interpreter-identity.json':canonical_json(comparison).encode(),
                       'startup-controls.json':canonical_json({'flags':acceptance.assert_startup_controls(),'bytecode':acceptance.assert_bytecode_controls(),'modules':normalize(acceptance.loaded_modules())}).encode()})
     # Timings and local paths are retained as separate unpinned diagnostics only.
     artifacts.pop('identity-timing.json',None)
@@ -117,5 +137,7 @@ def generate():
     manifest=acceptance.REPOSITORY/acceptance.INSTRUMENT/'FREEZE_CANDIDATE_MANIFEST.json'
     candidate=json.loads(manifest.read_text());candidate['content_addressed_development_evidence']=catalogue
     candidate['unpinned_diagnostics']={'path':str(diagnostic),'reason':'absolute checkout paths and measured timings; never identity or measurement semantics','test_receipts':['tests-default-receipt.json','tests-reverse-receipt.json'],'receipt_rule':'Mutable content-addressed bundle references only; bundles are pinned, receipts are not'}
+    assert_development_rewrite(pre_freeze_development)
+    candidate['validation_summary'].update({'tests':default['tests'],'failures':default['failures'],'errors':default['errors'],'skipped':default['skipped'],'modules':default['modules'],'interpreter_identity':comparison,'compute_concatenation_sha256':digests['compute_concatenation_sha256'],'conformance_sha256':digests['conformance_sha256']})
     manifest.write_text(json.dumps(candidate,indent=2)+'\n')
     print(canonical_json({'evidence':catalogue,'total_size_bytes':size,'numerical_digests':digests}),end='')

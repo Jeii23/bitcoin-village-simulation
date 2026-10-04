@@ -1,6 +1,7 @@
 """One audited entry point for tests, conformance, development evidence and acceptance."""
 import argparse
 import io
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -15,7 +16,14 @@ def flatten(suite):
         else:yield item
 
 
-def tests(reverse=False,order_child=False,cache_child=False,collect=False):
+def interpreter_comparison():
+    candidate=json.loads((acceptance.REPOSITORY/acceptance.INSTRUMENT/'FREEZE_CANDIDATE_MANIFEST.json').read_text())
+    expected=candidate['interpreter'];observed=acceptance.interpreter_identity()
+    differences={k:{'expected':expected.get(k),'observed':observed.get(k)} for k in sorted(set(expected)|set(observed)) if expected.get(k)!=observed.get(k)}
+    return {'status':'mismatch' if differences else 'match','differing_fields':differences}
+
+
+def tests(reverse=False,order_child=False,cache_child=False,collect=False,identity=None):
     from tests import support
     support.ORDER_CHILD=order_child;support.CACHE_CHILD=cache_child;support.COLLECT=collect
     suite=unittest.defaultTestLoader.discover(str(Path(__file__).resolve().parents[1]/'tests'),top_level_dir=str(Path(__file__).resolve().parents[1]))
@@ -24,15 +32,17 @@ def tests(reverse=False,order_child=False,cache_child=False,collect=False):
     modules={}
     class Result(unittest.TextTestResult):
         def startTest(self,test):
-            modules.setdefault(test.__class__.__module__,{'tests':0,'failures':0,'errors':0})['tests']+=1
+            modules.setdefault(test.__class__.__module__,{'tests':0,'failures':0,'errors':0,'skipped':0})['tests']+=1
             super().startTest(test)
         def addFailure(self,test,err):
             modules[test.__class__.__module__]['failures']+=1;super().addFailure(test,err)
         def addError(self,test,err):
             modules[test.__class__.__module__]['errors']+=1;super().addError(test,err)
+        def addSkip(self,test,reason):
+            modules[test.__class__.__module__]['skipped']+=1;super().addSkip(test,reason)
     stream=io.StringIO()
     result=unittest.TextTestRunner(stream=stream,resultclass=Result).run(unittest.TestSuite(items))
-    summary={'order':'reverse' if reverse else 'default','tests':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'skipped':len(result.skipped),'modules':modules,'pass':result.wasSuccessful()}
+    summary={'order':'reverse' if reverse else 'default','tests':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'skipped':len(result.skipped),'modules':modules,'pass':result.wasSuccessful() and not result.skipped,'interpreter_identity':identity if identity is not None else interpreter_comparison()}
     print(canonical_json(summary),end='')
     if not result.wasSuccessful():print(stream.getvalue(),file=sys.stderr)
     return summary
@@ -45,13 +55,18 @@ def main(argv=None):
     if sys.path!=acceptance.worker_roots():raise acceptance.IntegrityFailure('command path mismatch')
     acceptance.loaded_modules()
     command=args.pop(0)
+    identity=None
+    if command in {'tests','conformance','evidence'}:
+        identity=interpreter_comparison()
+        print(canonical_json({'command':command,'interpreter_identity':identity}),end='',file=sys.stderr)
+        if command=='evidence' and identity['status']!='match':raise acceptance.IntegrityFailure('evidence interpreter identity mismatch: '+canonical_json(identity))
     if command=='tests':
         parser=argparse.ArgumentParser();parser.add_argument('--reverse',action='store_true');parser.add_argument('--order-child',action='store_true');parser.add_argument('--cache-child',action='store_true')
         opts=parser.parse_args(args)
         from .evidence import source_hashes, persist_test_run
         from tests import support
         before=source_hashes();support.ARTIFACTS.clear()
-        summary=tests(opts.reverse,opts.order_child,opts.cache_child,collect=True)
+        summary=tests(opts.reverse,opts.order_child,opts.cache_child,collect=True,identity=identity)
         status=0 if summary['pass'] else 1
         acceptance.assert_startup_controls();acceptance.assert_bytecode_controls();acceptance.loaded_modules()
         if status==0 and not (opts.order_child or opts.cache_child):persist_test_run(summary,support.ARTIFACTS,before)
@@ -61,9 +76,10 @@ def main(argv=None):
         from .conformance import report
         result=report();print(canonical_json(result),end='');status=0 if result['case_count']==25 and result['mismatch_count']==0 else 1
     elif command=='evidence':
-        if args:raise ValueError('evidence destination is preregistered')
+        parser=argparse.ArgumentParser();parser.add_argument('--pre-freeze-development',action='store_true')
+        opts=parser.parse_args(args)
         from .evidence import generate
-        generate();status=0
+        generate(pre_freeze_development=opts.pre_freeze_development);status=0
     elif command=='acceptance':status=acceptance.main(args)
     else:raise ValueError('unregistered command: '+command)
     acceptance.assert_startup_controls();acceptance.assert_bytecode_controls();acceptance.loaded_modules()

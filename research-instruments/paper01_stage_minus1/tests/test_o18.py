@@ -1,3 +1,4 @@
+from tests import support
 """O18 development-only regressions, fixed-seed mutations and contract checks."""
 from copy import deepcopy
 from itertools import combinations
@@ -155,7 +156,7 @@ class O18Regressions(TemporaryEvidenceCase):
         contract=json.loads((ROOT/'paper01_static/rejection_contract.json').read_text());schema=(ROOT/'fixtures/observer_cases/SCHEMA.md').read_text()
         rows=[line for line in schema.splitlines() if line.startswith('| ') and line.split(' | ')[0][2:] in STAGES]
         expected=['| '+' | '.join([e['stage'],e['code'],e['class'],e['invariant'],e['location_rule'],', '.join(e['entry_points']) or 'none'])+' |' for e in contract['codes']]
-        self.assertEqual(rows,expected);self.assertIn(schema,(ROOT/'holdout_author_materials/protocol_extracts.md').read_text())
+        self.assertEqual(rows,expected);self.assertIn(support.normative_text(schema),support.normative_text((ROOT/'holdout_author_materials/protocol_extracts.md').read_text()))
 
     def test_exact_scope_41_of_50_and_extra_record_fields_refused(self):
         candidate=json.loads((ROOT/'FREEZE_CANDIDATE_MANIFEST.json').read_text())

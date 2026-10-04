@@ -132,8 +132,8 @@ class O20Regressions(unittest.TestCase):
                 evaluate.assert_not_called();worker.assert_not_called()
 
     def test_F7_schema_status_extract_and_hashes(self):
-        schema=(ROOT/'fixtures/observer_cases/SCHEMA.md').read_text();self.assertIn('Status: O20 slice 2R5',schema)
-        self.assertIn(schema,(ROOT/'holdout_author_materials/protocol_extracts.md').read_text())
+        schema=(ROOT/'fixtures/observer_cases/SCHEMA.md').read_text();self.assertIn('Status: O21 slice 2R6',schema)
+        self.assertIn(support.normative_text(schema),support.normative_text((ROOT/'holdout_author_materials/protocol_extracts.md').read_text()))
         manifest=json.loads((ROOT/'holdout_author_materials/materials_manifest.json').read_text())
         checkout=ROOT.parents[1]
         for name,digest in manifest['files'].items():self.assertEqual(acceptance.sha((checkout/name).read_bytes()),digest)
@@ -159,6 +159,6 @@ class O20Regressions(unittest.TestCase):
         self.assertIn('O15 durable evidence store',manifest['evidence_persistence'])
         self.assertIn('diagnostics.json',manifest['evidence_persistence'])
         for row in manifest['content_addressed_development_evidence'].values():
-            self.assertTrue(row['path'].startswith('/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r5/'))
+            self.assertTrue(row['path'].startswith('/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r6/'))
             self.assertTrue(Path(row['path']).name.startswith(row['sha256']))
         self.assertIn('evidence',manifest['commands'])
