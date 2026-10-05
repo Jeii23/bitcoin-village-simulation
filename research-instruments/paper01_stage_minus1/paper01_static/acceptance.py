@@ -96,7 +96,8 @@ def verify_record(path, checkout=REPOSITORY):
     if record['manifest_version']!='paper01_observer_freeze_record_v3':raise IntegrityFailure('freeze record version mismatch')
     assert_startup_controls();assert_bytecode_controls()
     if record.get('worker_sys_path')!=['stdlib','stdlib/lib-dynload',INSTRUMENT]:raise IntegrityFailure('unregistered worker path roots')
-    if record.get('interpreter')!=interpreter_identity():raise IntegrityFailure('interpreter/standard-library/platform mismatch')
+    if record.get('interpreter')!=candidate.get('interpreter') or record.get('interpreter')!=interpreter_identity():
+        raise IntegrityFailure('record/frozen candidate/live interpreter/standard-library/platform mismatch')
     if record.get('panel_counts')!={'valid':30,'invalid':12}:raise IntegrityFailure('unregistered holdout allocation')
     expected=record.get('file_hashes')
     if type(expected) is not dict or not expected:raise IntegrityFailure('missing observer scope hashes')

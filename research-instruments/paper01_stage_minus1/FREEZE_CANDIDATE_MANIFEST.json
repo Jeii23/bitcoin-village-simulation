@@ -9,91 +9,92 @@
     "conformance": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 python3.12 -s -S -B -P -X pycache_prefix=/dev/null/paper01-bootstrap research-instruments/paper01_stage_minus1/run_controlled.py conformance",
     "evidence": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 python3.12 -s -S -B -P -X pycache_prefix=/dev/null/paper01-bootstrap research-instruments/paper01_stage_minus1/run_controlled.py evidence --pre-freeze-development",
     "holdout_acceptance_after_separate_authorization": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 python3.12 -s -S -B -P -X pycache_prefix=/dev/null/paper01-bootstrap research-instruments/paper01_stage_minus1/run_controlled.py acceptance --panel /EXTERNAL/SEALED-PANEL --freeze-record /EXTERNAL/APPROVED-RECORD.json --report /EXTERNAL/NEW-ACCEPTANCE.json",
-    "frozen_reproduction": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 python3.12 -s -S -B -P -X pycache_prefix=/dev/null/paper01-bootstrap research-instruments/paper01_stage_minus1/run_controlled.py evidence --frozen-reproduction --freeze-record /EXTERNAL/APPROVED-RECORD.json --destination /EXTERNAL/NEW-REPRODUCTION"
+    "frozen_reproduction": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 python3.12 -s -S -B -P -X pycache_prefix=/dev/null/paper01-bootstrap research-instruments/paper01_stage_minus1/run_controlled.py evidence --frozen-reproduction --freeze-record /EXTERNAL/APPROVED-RECORD.json --destination /EXTERNAL/NEW-REPRODUCTION",
+    "startup_controls": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 python3.12 -s -S -B -P -X pycache_prefix=/dev/null/paper01-bootstrap research-instruments/paper01_stage_minus1/run_controlled.py startup-controls"
   },
   "content_addressed_development_evidence": {
     "adversarial.json": {
-      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7/e1e76ca41a5a2771d35fc50b00794e2b89bc884c4908b169b67f7794cf5d84cf.json",
+      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8/e1e76ca41a5a2771d35fc50b00794e2b89bc884c4908b169b67f7794cf5d84cf.json",
       "sha256": "e1e76ca41a5a2771d35fc50b00794e2b89bc884c4908b169b67f7794cf5d84cf",
       "size_bytes": 16208
     },
     "byte-identity.json": {
-      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7/c9ef58179158c304dfccd09265e58c6e0a201edcaf3a3a38c9f65e50ac79a4d6.json",
+      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8/c9ef58179158c304dfccd09265e58c6e0a201edcaf3a3a38c9f65e50ac79a4d6.json",
       "sha256": "c9ef58179158c304dfccd09265e58c6e0a201edcaf3a3a38c9f65e50ac79a4d6",
       "size_bytes": 4701
     },
     "conformance.json": {
-      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7/a482dc6bfc2d426dc7e851b3753d4d9f9153fc125ee301652fc4cba5343f49c1.json",
+      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8/a482dc6bfc2d426dc7e851b3753d4d9f9153fc125ee301652fc4cba5343f49c1.json",
       "sha256": "a482dc6bfc2d426dc7e851b3753d4d9f9153fc125ee301652fc4cba5343f49c1",
       "size_bytes": 3891
     },
     "family-witnesses.json": {
-      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7/aa87fc43de2b474e49f999164b82772c17c66245e44361ad6ee0e75df73088ea.json",
+      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8/aa87fc43de2b474e49f999164b82772c17c66245e44361ad6ee0e75df73088ea.json",
       "sha256": "aa87fc43de2b474e49f999164b82772c17c66245e44361ad6ee0e75df73088ea",
       "size_bytes": 22655
     },
     "interpreter-identity.json": {
-      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7/d3d54704e880efcb3aa1f26c4be4e1e456f7f559b335465d67a8daab04e2545e.json",
+      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8/d3d54704e880efcb3aa1f26c4be4e1e456f7f559b335465d67a8daab04e2545e.json",
       "sha256": "d3d54704e880efcb3aa1f26c4be4e1e456f7f559b335465d67a8daab04e2545e",
       "size_bytes": 41
     },
     "isolated-modules.json": {
-      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7/1d290c27f44acb3e0b9bd46fc286acb06658293bb9ecc26710d23b999c504685.json",
-      "sha256": "1d290c27f44acb3e0b9bd46fc286acb06658293bb9ecc26710d23b999c504685",
+      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8/f72ecd3087bccebab798aeb65ae098248519ff7d3ce08cdadf6632f21d9663f0.json",
+      "sha256": "f72ecd3087bccebab798aeb65ae098248519ff7d3ce08cdadf6632f21d9663f0",
       "size_bytes": 14713
     },
     "numerical-invariants.json": {
-      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7/eb678c83afd319c370bc39cd766efaadc4e62d9d587511f12701bd5d49c6318a.json",
+      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8/eb678c83afd319c370bc39cd766efaadc4e62d9d587511f12701bd5d49c6318a.json",
       "sha256": "eb678c83afd319c370bc39cd766efaadc4e62d9d587511f12701bd5d49c6318a",
       "size_bytes": 188
     },
     "pointer-witnesses.json": {
-      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7/c22941ab552ceeeefda8da9a7af26991aeb0f16cca2b0446d0c57806499fa538.json",
+      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8/c22941ab552ceeeefda8da9a7af26991aeb0f16cca2b0446d0c57806499fa538.json",
       "sha256": "c22941ab552ceeeefda8da9a7af26991aeb0f16cca2b0446d0c57806499fa538",
       "size_bytes": 29401
     },
     "precedence.json": {
-      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7/688b5e182722a42a8baad3f72a439d76b1036db411a42155856af002792962a8.json",
+      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8/688b5e182722a42a8baad3f72a439d76b1036db411a42155856af002792962a8.json",
       "sha256": "688b5e182722a42a8baad3f72a439d76b1036db411a42155856af002792962a8",
       "size_bytes": 256
     },
     "registry-exercised.json": {
-      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7/cfa491caaca77dd5cc52d3a4b1b088e436dd2afeaa4d9028d61d155c41f364a2.json",
+      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8/cfa491caaca77dd5cc52d3a4b1b088e436dd2afeaa4d9028d61d155c41f364a2.json",
       "sha256": "cfa491caaca77dd5cc52d3a4b1b088e436dd2afeaa4d9028d61d155c41f364a2",
       "size_bytes": 204
     },
     "registry-static.json": {
-      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7/ad8aa8326baec9253a1b64236acb4a42e6fa1ea16c00caee40788de9589a1231.json",
+      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8/ad8aa8326baec9253a1b64236acb4a42e6fa1ea16c00caee40788de9589a1231.json",
       "sha256": "ad8aa8326baec9253a1b64236acb4a42e6fa1ea16c00caee40788de9589a1231",
       "size_bytes": 61
     },
     "startup-controls.json": {
-      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7/72caf65477e967dbf01a12488fe649c4dee669418140c645a27353062cb000f1.json",
-      "sha256": "72caf65477e967dbf01a12488fe649c4dee669418140c645a27353062cb000f1",
+      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8/c6143194ca69eb52d06f26362ea667444bfaaf6bb5dcc804740244625e207fdd.json",
+      "sha256": "c6143194ca69eb52d06f26362ea667444bfaaf6bb5dcc804740244625e207fdd",
       "size_bytes": 17696
     },
     "tests-default.json": {
-      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7/750dcb7d732a048f2e5a28ef8ee9de512cab6f64d24aa9215cfd9392efacc7a6.json",
-      "sha256": "750dcb7d732a048f2e5a28ef8ee9de512cab6f64d24aa9215cfd9392efacc7a6",
-      "size_bytes": 697
+      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8/e3e21529a4d89f494a62f936ecaa0beb5e1c14ac44cb08f1be18923cf3f24693.json",
+      "sha256": "e3e21529a4d89f494a62f936ecaa0beb5e1c14ac44cb08f1be18923cf3f24693",
+      "size_bytes": 762
     },
     "tests-reverse.json": {
-      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7/8524b7626c00fa0a65e9462914c0c5b49c2f89818189c3acfef32bad6703ef3f.json",
-      "sha256": "8524b7626c00fa0a65e9462914c0c5b49c2f89818189c3acfef32bad6703ef3f",
-      "size_bytes": 697
+      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8/5823ac44f2e0186bb20310b5673613e4047d5404aa76d29e06c7085ddab52d24.json",
+      "sha256": "5823ac44f2e0186bb20310b5673613e4047d5404aa76d29e06c7085ddab52d24",
+      "size_bytes": 762
     },
     "test-bundle-default.json": {
-      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7/3f7dcd31e1ce67c8802e3674b97d2c130c09335a7548bf05bcaad3efc1df6f3e.json",
-      "sha256": "3f7dcd31e1ce67c8802e3674b97d2c130c09335a7548bf05bcaad3efc1df6f3e",
-      "size_bytes": 93644
+      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8/5a06df0be5c2dbcbd8791a646f6bd0ea78d3cd61207d41dce23bbb2664031b8c.json",
+      "sha256": "5a06df0be5c2dbcbd8791a646f6bd0ea78d3cd61207d41dce23bbb2664031b8c",
+      "size_bytes": 93838
     },
     "test-bundle-reverse.json": {
-      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7/52cd5ce3114ae7287246571b57e7e4393e222a3cde577b49a675e64eb75bf8d9.json",
-      "sha256": "52cd5ce3114ae7287246571b57e7e4393e222a3cde577b49a675e64eb75bf8d9",
-      "size_bytes": 93644
+      "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8/1495fa55004164f3a7d26cbe43fa61d2525f42e0262e4e204bfdff33a986d91d.json",
+      "sha256": "1495fa55004164f3a7d26cbe43fa61d2525f42e0262e4e204bfdff33a986d91d",
+      "size_bytes": 93838
     }
   },
-  "decision": "O21; slice 2R6 last pre-freeze corrections only; no freeze or acceptance claim",
+  "decision": "O23; slice 2R8 last pre-freeze corrections only; no freeze or acceptance claim",
   "environment_controls": {
     "PYTHONDONTWRITEBYTECODE": "1",
     "PYTHONHASHSEED": "0",
@@ -127,7 +128,7 @@
     "bytecode_cache_reads": "Launcher: -X pycache_prefix=/dev/null/paper01-bootstrap (non-directory root, no possible cache files), -B. Every command child and worker: -X pycache_prefix=<fresh empty owned TemporaryDirectory outside checkout>, -B; assert at startup and after evaluation, prefix must remain empty; every loaded module spec cached path must not exist, no .pyc/.pyo origin.",
     "git_lookup": "Parent and workers use exactly registered PATH=/usr/bin:/bin independently of sys.executable; git subprocesses explicitly receive worker_environment()."
   },
-  "evidence_persistence": "O15 durable evidence store /home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7/; SHA-256 filenames; total under 256 MiB. Pinned bytes exclude absolute checkout paths and measured timings. diagnostics.json is explicitly unpinned. Temporary test scratch files are owned per-test and removed; no development evidence is retained under /tmp. Default/reverse declared test commands persist content-addressed test bundles after audits; the registered evidence command checks their frozen-source hashes before regenerating the evidence catalogue. Mutable tests-default-receipt.json and tests-reverse-receipt.json are explicitly unpinned references; the bundles themselves are pinned.",
+  "evidence_persistence": "O15 durable evidence store /home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8/; SHA-256 filenames; total under 256 MiB. Pinned bytes exclude absolute checkout paths and measured timings. diagnostics.json is explicitly unpinned. Temporary test scratch files are owned per-test and removed; no development evidence is retained under /tmp. Default/reverse declared test commands persist content-addressed test bundles after audits; the registered evidence command checks their frozen-source hashes before regenerating the evidence catalogue. Mutable tests-default-receipt.json and tests-reverse-receipt.json are explicitly unpinned references; the bundles themselves are pinned.",
   "excluded_paths": [
     "research-instruments/paper01_stage_minus1/FREEZE_CANDIDATE_MANIFEST.json",
     "PROGRESS.md",
@@ -169,9 +170,9 @@
     "startup": "flags, hash seed, PYTHON environment, sys.path, site absence and pre/post module audits; controlled worker_integrity_failure"
   },
   "file_hashes": {
-    "docs/research/paper-01-experimental-design.md": "d9471de8647c1ba7609a6af362da31277b9756f515f129f67b1f12254b1e2e54",
-    "docs/research/paper-01-stage-minus-1-plan.md": "916c95d1d3712d344620b5735f4eeb24e6a2ddb97b8f9207aa7a746ab97ca043",
-    "research-instruments/paper01_stage_minus1/README.md": "f3eda32ee7e159a01168001bcce82100a6a3d15957b88e55c66f745881c9761c",
+    "docs/research/paper-01-experimental-design.md": "116e4ef9fb3f7e0f461e64a426474f8ea77e1d12027c9b6b24adcd84490091d0",
+    "docs/research/paper-01-stage-minus-1-plan.md": "f29d83477caa50492d4115100b9f88b889ec938d9bf44f3c30cf4152c33272f6",
+    "research-instruments/paper01_stage_minus1/README.md": "f7b3e88c3ac0a7f1b86b92692a2cc699d4694a9b56f71e76120ba5996650af0b",
     "research-instruments/paper01_stage_minus1/fixtures/observer_cases/01_same_owner_cospend.json": "5296f1684c80f5ca4bdaf59489891fcd14909881ac34a3862db422ac6dd5a47e",
     "research-instruments/paper01_stage_minus1/fixtures/observer_cases/02_separate_owners.json": "2533684c8ec6cd106e1a61f4d765d264d0d33f36781a01998dab97d98da0f099",
     "research-instruments/paper01_stage_minus1/fixtures/observer_cases/03_two_fresh_outputs.json": "8c468286fdd0a548cdc0c533205cfc56c7d4418e0f710269463f126d2bc384cf",
@@ -198,20 +199,20 @@
     "research-instruments/paper01_stage_minus1/fixtures/observer_cases/24_noncohort_connector.json": "e7f2d6bc18eb4aafe6f1d41948c466bc0d590f66f4af037222767890dc340d1a",
     "research-instruments/paper01_stage_minus1/fixtures/observer_cases/25_protocol_enrollment.json": "c93e4bfac7fc4eabcd232eba56cc5115e0f63952a331f1d3e32032cf3a473c20",
     "research-instruments/paper01_stage_minus1/fixtures/observer_cases/DEVELOPMENT_NOTES.md": "c3dafc97663881c37ae6397517c445b2cdbbe2c01c5d6e151a7a9fda9810cc58",
-    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md": "ef8c029d8e41253e7da0bbd7fe2ebae8c8083166e9a883988c7050d81d6d1c69",
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md": "5a6769f3c596f2b271a419863dbc76110c9389621e2c008eb07612158ea3ca39",
     "research-instruments/paper01_stage_minus1/fixtures/observer_cases/changed_literal_register.md": "d7284ca2b0b8fa7f6c2b104d76c13668cbac5ff696dd09b5045bebf50b2d8460",
     "research-instruments/paper01_stage_minus1/holdout_author_materials/coverage_and_rejection_contract.md": "0dfa16b7330c30587ab45482208b4f5f7903121b4ad4485e40fb4200a4bd910b",
-    "research-instruments/paper01_stage_minus1/holdout_author_materials/materials_manifest.json": "509b5d34395a480cc039ace047dd41bc0947e164b3dd82fdc145424ed1317578",
+    "research-instruments/paper01_stage_minus1/holdout_author_materials/materials_manifest.json": "13e68fabe2cee8dca6aa3cc0a55ddafcc71e608c04873378be9bd971a1378bfe",
     "research-instruments/paper01_stage_minus1/holdout_author_materials/protocol_extracts.md": "d1e82cc45a4f8fa1f7f554d6f11fa5bc232546390ba2a81d3b415c8881e1ff33",
     "research-instruments/paper01_stage_minus1/paper01_static/__init__.py": "2672d40e82419d871224061398d86cc20b1dd21087d8dc679a434f6b68a2b3d0",
     "research-instruments/paper01_stage_minus1/paper01_static/__main__.py": "8b4da493b5f004a7f4ac58d59514e9b495fd4245207703a1e5a84fd2fc1459e1",
-    "research-instruments/paper01_stage_minus1/paper01_static/acceptance.py": "858ca7f2f9f4838fa35b5c0ad0012103bd914b8593d16828cdf92eed362da7ef",
-    "research-instruments/paper01_stage_minus1/paper01_static/commands.py": "2fd4c495ba00fa15a776fde82f0a1c98a3979a1d89a373ef9b9fb85522d24210",
+    "research-instruments/paper01_stage_minus1/paper01_static/acceptance.py": "cd08e43dafc7289d84b3fab77389729474086c3b1b8c5d5057225a45cc978631",
+    "research-instruments/paper01_stage_minus1/paper01_static/commands.py": "48408babd618522454a63e91d037b4aa4190429e5a31f9657273b03a25dfd56e",
     "research-instruments/paper01_stage_minus1/paper01_static/conformance.py": "507c7a0986da55c212632b55f86870ad847ec1e8a492db301ba7f67fe0d5ec2e",
     "research-instruments/paper01_stage_minus1/paper01_static/contracts.py": "0719f20482223f431110fa6b0ee4b1b4e9e28473c0f29aa11b70d009ac35c393",
     "research-instruments/paper01_stage_minus1/paper01_static/coverage_contract.json": "1a159cfaaf746b5db68442b22aa876276adeb69648ca67c4c11c40c888aab362",
     "research-instruments/paper01_stage_minus1/paper01_static/evaluate.py": "08c9b56b661a91b6bf4805e31ddd0310cf4ae3691c86f8e08b5da3ab5041edf7",
-    "research-instruments/paper01_stage_minus1/paper01_static/evidence.py": "fd488ed04569dfaa6b5aa4227390af888d19374c3d4baebcc4a1961751a6557b",
+    "research-instruments/paper01_stage_minus1/paper01_static/evidence.py": "f04ddb102af8ce2bd2b96ccbe747eeb8c10c646a4cb8ffbc6ca0840bade15c72",
     "research-instruments/paper01_stage_minus1/paper01_static/metrics.py": "8989c94c2afb846713bc1c92c69616e59ce39d9b391782818e7b8852da512752",
     "research-instruments/paper01_stage_minus1/paper01_static/observers.py": "ca8a590ff6ede26a890a7fabe92b934cf69106b9dfc3d957e07222beb5260a2b",
     "research-instruments/paper01_stage_minus1/paper01_static/public.py": "4c33c7f93265bc489025b19d8b57c264cb41bce2648dab6c3ce1e24a0e98246b",
@@ -225,12 +226,13 @@
     "research-instruments/paper01_stage_minus1/tests/support.py": "77a983873336bc9477a3f8ef24c29aa1a79fcac6c7fde9c1eb4fe32a0db41091",
     "research-instruments/paper01_stage_minus1/tests/test_contracts.py": "0b811a36c7a477879eb00542db9ebba706918dbb5e141eb3fc6178e9f671bbdd",
     "research-instruments/paper01_stage_minus1/tests/test_instrument.py": "22af7f086b0386111b51c939aa568d093d26d0f56cdc449a2e3cf3d2e44cbb67",
-    "research-instruments/paper01_stage_minus1/tests/test_o17.py": "67bdd430896ff2194846d8ba9cb7dc0233addc8e5bde1576a74d1532769711c1",
+    "research-instruments/paper01_stage_minus1/tests/test_o17.py": "1942a7b5fd4f10ed78d42c1a9e0b84e709d0c12ff12680e441a86b832a04884f",
     "research-instruments/paper01_stage_minus1/tests/test_o18.py": "d29780580ed215af74f05194e34c8dda98dd14a4d05fe2e43a4cda39897ad861",
     "research-instruments/paper01_stage_minus1/tests/test_o19.py": "c1000002dd63b9e87d32bf38c81ef5a31b1aabadd6e8eadca1c2c8a906d7e890",
-    "research-instruments/paper01_stage_minus1/tests/test_o20.py": "6d40a265013c27a1c4406860d509cab3da50e5c2be78f1d026e8c8217fcb50dd",
-    "research-instruments/paper01_stage_minus1/tests/test_o21.py": "8b0f90a63df2966b6ba2a6040c52c1b173fda0191d3eaef382392968e0317689",
-    "research-instruments/paper01_stage_minus1/tests/test_o22.py": "a36ceb194ecd246b689c7a698c439f430afb1b2529b7c509b770491b602397dd"
+    "research-instruments/paper01_stage_minus1/tests/test_o20.py": "07d659337c92c2595058cbfddd8ea8f7e15a0aa7e098583587d8a20925a872ec",
+    "research-instruments/paper01_stage_minus1/tests/test_o21.py": "b0c45572044988a0678168c303f3ee04f432b9df756c6c72d054a13ccfef6d8b",
+    "research-instruments/paper01_stage_minus1/tests/test_o22.py": "83a6f4faacafbe08bf03d3b5244248162423eab9d121dc29432b8135e8881ade",
+    "research-instruments/paper01_stage_minus1/tests/test_o23.py": "17bcf80232cfeb9803f3519639f2e3c3b6c37339552b9c91a03b3d46bc0a7d3d"
   },
   "freeze_identity": {
     "commit": "PLACEHOLDER_NORMAL_FREEZE_COMMIT",
@@ -256,7 +258,7 @@
   "operator_approval": "PLACEHOLDER_SEPARATELY_APPROVED_FREEZE_ONLY",
   "output_policy": {
     "allowed": [
-      "O15 durable development evidence store /home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7/",
+      "O15 durable development evidence store /home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8/",
       "owned TemporaryDirectory scratch, removed on completion",
       "operator-owned external durable evidence directory for separately authorized acceptance"
     ],
@@ -394,7 +396,8 @@
     "research-instruments/paper01_stage_minus1/tests/test_o19.py",
     "research-instruments/paper01_stage_minus1/tests/test_o20.py",
     "research-instruments/paper01_stage_minus1/tests/test_o21.py",
-    "research-instruments/paper01_stage_minus1/tests/test_o22.py"
+    "research-instruments/paper01_stage_minus1/tests/test_o22.py",
+    "research-instruments/paper01_stage_minus1/tests/test_o23.py"
   ],
   "diagnostic_environment": {
     "platform": "Linux-7.2.8-200.fc44.x86_64-x86_64-with-glibc2.43",
@@ -408,7 +411,7 @@
   "panel_file_size_cap_bytes": 8388608,
   "transport_header_size_cap_bytes": 65536,
   "validation_summary": {
-    "tests": 174,
+    "tests": 181,
     "failures": 0,
     "errors": 0,
     "family_dispatch_witnesses": 96,
@@ -467,6 +470,12 @@
         "failures": 0,
         "skipped": 0,
         "tests": 17
+      },
+      "tests.test_o23": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 7
       }
     },
     "interpreter_identity": {
@@ -476,7 +485,7 @@
   },
   "post_freeze_continuation": "Frozen documents never edited. Later operator decisions verbatim in PROGRESS.md and versioned docs/research/paper-01-addenda/ outside frozen scope; open decisions only, no frozen measurement semantic changes; new instrument version and fresh blind acceptance required for those changes. Acceptance from clean checkout of freeze commit.",
   "unpinned_diagnostics": {
-    "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7/diagnostics.json",
+    "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8/diagnostics.json",
     "reason": "absolute checkout paths and measured timings; never identity or measurement semantics",
     "test_receipts": [
       "tests-default-receipt.json",
@@ -516,16 +525,112 @@
       "sudo dnf reinstall /home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/python3.12-3.12.14-1.fc44.x86_64.rpm /home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/python3.12-libs-3.12.14-1.fc44.x86_64.rpm",
       "sudo dnf downgrade /home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/python3.12-3.12.14-1.fc44.x86_64.rpm /home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/python3.12-libs-3.12.14-1.fc44.x86_64.rpm"
     ],
-    "restoration": "Stop reproduction on identity mismatch; verify the two registered archived RPM SHA-256 values, restore these exact packages and manifest-matching stdlib sources/extensions and system/architecture on a disposable host, reapply versionlocks and rerun tests/conformance. Never repin to make a mismatch pass.",
-    "frozen_reproduction_rule": "All interpreter identity fields must match the manifest; tests/conformance report comparison on stderr, tests retain it in summary and bundle; evidence refuses before side effects; acceptance enforces sealed-record identity.",
-    "archive_provenance": "Verified by the orchestrator 2026-10-04: Fedora Koji signed copies (key 6d9f90a6); rpm -K digests and signatures OK; SHA256HEADER equal to the installed packages; rpm --dump file lists identical; extracted /usr/bin/python3.12 and libpython3.12.so.1.0 match the manifest identity. SHA256SUMS is alongside the RPMs. The operator archives and maintains both RPMs and versionlocks through the end of Paper 1 review and reproduction."
+    "restoration": "Stop reproduction on identity mismatch; verify the two registered archived RPM SHA-256 values, restore these exact packages and manifest-matching stdlib sources/extensions and system/architecture on a disposable host, reapply versionlocks and rerun tests/conformance. Never repin to make a mismatch pass. If runtime dependencies changed, verify and restore the exact registered dependency_rpms alongside archived_rpms on a disposable Fedora 44 container or host. Frozen reproduction requires manifest-matching interpreter identity; never repin.",
+    "frozen_reproduction_rule": "All interpreter identity fields must match the manifest; tests/conformance report comparison on stderr, tests retain it in summary and bundle; evidence refuses before side effects; acceptance enforces sealed-record identity. Acceptance requires equality of the external record, committed candidate interpreter pin and live identity.",
+    "archive_provenance": "Verified by the orchestrator 2026-10-04: Fedora Koji signed copies (key 6d9f90a6); rpm -K digests and signatures OK; SHA256HEADER equal to the installed packages; rpm --dump file lists identical; extracted /usr/bin/python3.12 and libpython3.12.so.1.0 match the manifest identity. SHA256SUMS is alongside the RPMs. The operator archives and maintains both RPMs and versionlocks through the end of Paper 1 review and reproduction.",
+    "dependency_rpms": [
+      {
+        "package_nevra": "bzip2-libs-1.0.8-23.fc44.x86_64",
+        "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/deps/bzip2-libs-1.0.8-23.fc44.x86_64.rpm",
+        "sha256": "ead652ccea75f1345305c82e97759a360da5e4f46b2f1862a18ebf0f8547d2b9"
+      },
+      {
+        "package_nevra": "expat-2.8.3-1.fc44.x86_64",
+        "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/deps/expat-2.8.3-1.fc44.x86_64.rpm",
+        "sha256": "e33cc17f17d2b45c7ed2c62eff063737b8d0e0ff8479ed80efcdaf01159d5e25"
+      },
+      {
+        "package_nevra": "gdbm-libs-1.23-11.fc44.x86_64",
+        "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/deps/gdbm-libs-1.23-11.fc44.x86_64.rpm",
+        "sha256": "3fb13a4e2d4292ef3482732f51de572ded34bdf4c657c2dc4dbafe8d0ba2d4b8"
+      },
+      {
+        "package_nevra": "glibc-2.43-9.fc44.x86_64",
+        "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/deps/glibc-2.43-9.fc44.x86_64.rpm",
+        "sha256": "594ef5114f0713bdba2a819b70e662e67321755889247ffec2bed31ad6ca4d9f"
+      },
+      {
+        "package_nevra": "libb2-0.98.1-15.fc44.x86_64",
+        "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/deps/libb2-0.98.1-15.fc44.x86_64.rpm",
+        "sha256": "00566517f36595c3187a19634bd54359197879ce909431cf73a2c71779962e86"
+      },
+      {
+        "package_nevra": "libffi-3.5.2-2.fc44.x86_64",
+        "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/deps/libffi-3.5.2-2.fc44.x86_64.rpm",
+        "sha256": "a7dae96d30d007140c7dab605df40e55f90ef16f04392dd8ded32fa230c10dd6"
+      },
+      {
+        "package_nevra": "libnsl2-2.0.1-5.fc44.x86_64",
+        "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/deps/libnsl2-2.0.1-5.fc44.x86_64.rpm",
+        "sha256": "23373b28ffac80ed35b4d39f0e7133c05b9cf72b7e45811ecda1decd3489ad1a"
+      },
+      {
+        "package_nevra": "libtirpc-1.3.8-0.fc44.x86_64",
+        "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/deps/libtirpc-1.3.8-0.fc44.x86_64.rpm",
+        "sha256": "3a9bb07325da4ca2d3ff3e2a44cd758f5a67c4e8b300ef34e1878e10cdbafa4e"
+      },
+      {
+        "package_nevra": "libuuid-2.41.5-1.fc44.x86_64",
+        "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/deps/libuuid-2.41.5-1.fc44.x86_64.rpm",
+        "sha256": "766313b4be6b60e5f4ef22346f29aeb2c0b6a4d2d13931733ba7e6111f401c3a"
+      },
+      {
+        "package_nevra": "libxcrypt-4.5.2-3.fc44.x86_64",
+        "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/deps/libxcrypt-4.5.2-3.fc44.x86_64.rpm",
+        "sha256": "4be1ebfa6079b11d5b4e5119c702df69153788cef8c5b71600482617bdc4ab25"
+      },
+      {
+        "package_nevra": "mpdecimal-4.0.1-3.fc44.x86_64",
+        "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/deps/mpdecimal-4.0.1-3.fc44.x86_64.rpm",
+        "sha256": "f9495b4a3f05e370f6ad6fea7632c83473d94609fe9f8d508a8696bcecf5ab6f"
+      },
+      {
+        "package_nevra": "ncurses-libs-6.6-1.fc44.x86_64",
+        "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/deps/ncurses-libs-6.6-1.fc44.x86_64.rpm",
+        "sha256": "d9afd13714bac08fdfbe9b9f5bc5d298497fc1c3fee31fb2e1274ed95ab3d96a"
+      },
+      {
+        "package_nevra": "openssl-libs-3.5.8-1.fc44.x86_64",
+        "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/deps/openssl-libs-3.5.8-1.fc44.x86_64.rpm",
+        "sha256": "b77403edb99b33c5e9cc5956b84323b6f3dcf26db5c7ca3a194b9c526108b408"
+      },
+      {
+        "package_nevra": "readline-8.3-4.fc44.x86_64",
+        "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/deps/readline-8.3-4.fc44.x86_64.rpm",
+        "sha256": "d1f99a29cb7d03781bdf69ae8dcc7aebe7fe45205a36f3756bc67bbe26609608"
+      },
+      {
+        "package_nevra": "sqlite-libs-3.51.2-2.fc44.x86_64",
+        "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/deps/sqlite-libs-3.51.2-2.fc44.x86_64.rpm",
+        "sha256": "c1c6c6cb5258e361068379c9eeef6897e256b3d99a8d65cbb9c3cff29d9bf775"
+      },
+      {
+        "package_nevra": "tzdata-2026c-2.fc44.noarch",
+        "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/deps/tzdata-2026c-2.fc44.noarch.rpm",
+        "sha256": "ba94cb4a2601ee913801ceee8213614563c2dc7277e941431892e73bc9176ce9"
+      },
+      {
+        "package_nevra": "xz-libs-5.8.2-2.fc44.x86_64",
+        "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/deps/xz-libs-5.8.2-2.fc44.x86_64.rpm",
+        "sha256": "dfe774d950f79fd04deb36c3ff3863c6b8072a41ba578de1c20d33b8e2c2aa45"
+      },
+      {
+        "package_nevra": "zlib-ng-compat-2.3.3-3.fc44.x86_64",
+        "path": "/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/deps/zlib-ng-compat-2.3.3-3.fc44.x86_64.rpm",
+        "sha256": "53ee3cd7082b1a34e4901f13079b1840648113c809effb5b78e7725235a7d939"
+      }
+    ],
+    "dependency_derivation": "RPM requirements of python3.12 and python3.12-libs resolved with rpm --whatprovides on this host; exclude i686 and python3.12-libs itself. python-pip-wheel is required but not installed and therefore not archived.",
+    "dependency_archive_provenance": "Verified by the orchestrator 2026-10-05: Fedora Koji signed copies (key 6d9f90a6) of the exact installed builds; rpm -K digests and signatures OK; SHA256HEADER equal to the installed packages; rpm --dump file lists identical. SHA256SUMS is alongside the dependency RPMs."
   },
   "evidence_regeneration": {
     "checkout": "disposable for pre-freeze development; clean freeze checkout for external frozen reproduction",
-    "command_guard": "--pre-freeze-development requires working and committed manifest draft status and placeholder approval before side effects and before rewriting; HEAD must equal authorized O22 baseline, so later freeze checkouts refuse even if their candidate still has draft placeholders",
+    "command_guard": "--pre-freeze-development requires working and committed manifest draft status and placeholder approval before side effects and before rewriting; HEAD must equal authorized O23 baseline, so later freeze checkouts refuse even if their candidate still has draft placeholders",
     "materialization": "Python TemporaryDirectory containing all frozen files, candidate and protected notes, plus .git text pointer for read-only baseline git show; validate copied hashes, run registered evidence command and copy generated manifest back only to pre-freeze review tree",
-    "pre_freeze_baseline": "7113a62acf7aa5099cea0da183f1455317551ddd",
-    "frozen_reproduction": "--frozen-reproduction requires a sealed external freeze record and explicit new absolute external --destination. verify_record and assert_clean_freeze_checkout gate before writes. Regenerate both test bundles and every pinned evidence object; compare the exact object set, SHA-256 and size to the candidate at the sealed commit. Only the external destination is written; manifest and checkout remain unchanged."
+    "pre_freeze_baseline": "e73621c1a229dbe267effc60d2d1490a8c09a2f9",
+    "frozen_reproduction": "--frozen-reproduction requires a sealed external freeze record and explicit new absolute external --destination. verify_record and assert_clean_freeze_checkout gate before writes. Regenerate both test bundles and every pinned evidence object; compare the exact object set, SHA-256 and size to the candidate at the sealed commit. Only the external destination is written; manifest and checkout remain unchanged.",
+    "startup_controls": "Both modes invoke the registered startup_controls fresh controlled subprocess. Fixed import sequence: run_controlled launcher, commands, evidence, startup_snapshot. Caller module inventory never enters the pin. Existing live startup/module/cache audits before and after commands and acceptance remain mandatory.",
+    "comparison": "Report all object-set, SHA-256 and size comparison results to stderr and external evidence-comparisons.json before refusing any mismatches; successful reproduction.json includes all comparison results."
   },
   "decision_record_locations": "From O21 onward: verbatim PROGRESS.md, protocol and plan; never author packet. After freeze, immutable documents require versioned protocol/plan addenda under docs/research/paper-01-addenda/."
 }

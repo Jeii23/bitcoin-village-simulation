@@ -121,7 +121,7 @@ def synthetic_reproduction(*,dirty=False,wrong_commit=False,bad_seal=False,bad_p
         base=Path(d);repo=base/'checkout';repo.mkdir();destination=base/'reproduction'
         instrument=repo/acceptance.INSTRUMENT;instrument.mkdir(parents=True)
         (repo/'frozen.txt').write_text('synthetic immutable source\n')
-        candidate={'frozen_scope':['frozen.txt'],'required_record_fields':[],
+        candidate={'interpreter':{'synthetic':True},'frozen_scope':['frozen.txt'],'required_record_fields':[],
                    'commands':{'tests':'synthetic controlled tests'},'content_addressed_development_evidence':{}}
         sample=canonical_json({'synthetic_result':42}).encode()
         bundles={order:canonical_json({'summary':{'order':order,'pass':True},'source_hashes':{},'artifacts':{}}).encode() for order in ('default','reverse')}
@@ -311,8 +311,8 @@ class O22Regressions(unittest.TestCase):
 
     def test_F7_evidence_leaf_diagnostics_and_baseline_registration(self):
         m=json.loads((ROOT/'FREEZE_CANDIDATE_MANIFEST.json').read_text())
-        self.assertEqual(evidence.STORE,Path('/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7'))
-        self.assertEqual(evidence.PREFREEZE_BASELINE,'7113a62acf7aa5099cea0da183f1455317551ddd')
+        self.assertEqual(evidence.STORE,Path('/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8'))
+        self.assertEqual(evidence.PREFREEZE_BASELINE,'e73621c1a229dbe267effc60d2d1490a8c09a2f9')
         self.assertEqual(m['evidence_regeneration']['pre_freeze_baseline'],evidence.PREFREEZE_BASELINE)
         self.assertEqual(m['commands']['frozen_reproduction'],m['commands']['evidence'].replace('--pre-freeze-development','--frozen-reproduction --freeze-record /EXTERNAL/APPROVED-RECORD.json --destination /EXTERNAL/NEW-REPRODUCTION'))
         self.assertTrue(m['diagnostic_environment']['platform']);self.assertTrue(m['diagnostic_environment']['kernel_release'])

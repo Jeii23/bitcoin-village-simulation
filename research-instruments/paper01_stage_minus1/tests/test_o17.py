@@ -260,6 +260,9 @@ class SyntheticPanels(unittest.TestCase):
                    'strict_json':'utf8_duplicate_keys_nonfinite_surrogates_rejected_exact_types_rationals','case_timeout_seconds':10,'panel_counts':{'valid':30,'invalid':12},'manifest_version':'paper01_observer_freeze_record_v3','diagnostic_environment':{'synthetic':True},'worker_sys_path':['stdlib','stdlib/lib-dynload',prefix]}
         def git(args,**kwargs):
             if args[1]=='rev-parse':return SimpleNamespace(returncode=0,stdout='2'*40+'\n')
+            if args[-1].endswith('/FREEZE_CANDIDATE_MANIFEST.json'):
+                pinned=dict(candidate,interpreter={'synthetic':True})
+                return SimpleNamespace(returncode=0,stdout=canonical_json(pinned).encode())
             return SimpleNamespace(returncode=0,stdout=(repo/args[-1].split(':',1)[1]).read_bytes())
         with tempfile.TemporaryDirectory(dir='/tmp') as tmp:
             p=Path(tmp)/'synthetic-record.json'

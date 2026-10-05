@@ -94,6 +94,10 @@ def main(argv=None):
             if opts.freeze_record is not None or opts.destination is not None:parser.error('external reproduction arguments require --frozen-reproduction')
             generate(pre_freeze_development=True)
         status=0
+    elif command=='startup-controls':
+        if args:raise ValueError('startup-controls has no arguments')
+        from .evidence import startup_snapshot
+        print(canonical_json(startup_snapshot()),end='');status=0
     elif command=='acceptance':status=acceptance.main(args)
     else:raise ValueError('unregistered command: '+command)
     acceptance.assert_startup_controls();acceptance.assert_bytecode_controls();acceptance.loaded_modules()
