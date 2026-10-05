@@ -1576,7 +1576,7 @@ Slice 2R5 is READY_FOR_REVIEW. Nothing is frozen.
 
 ## Paper 1 Stage −1a slice 2R6 — O21, 2026-10-04
 
-O21 — 2026-10-04. Freeze of slice 2R5 is declined. Approved: (1) the operator commits the reviewed slice-2R5 working tree as a non-frozen baseline (expected tree e51cb23a5e12a6da0ba636c66763f404d6892430); (2) slice 2R6, last pre-freeze corrections: a sanitized blind-author packet with only operative normative clauses (each with a provenance reference), the complete schema, coverage and rejection requirements, the panel allocation (24 focused valid, 6 composite, 12 invalid) and the current runner constraints, without decision records, review or development history or result claims, with regression checks; decisions from O21 on are recorded verbatim in PROGRESS.md and the protocol and plan, not in the author packet; a preregistered interpreter preservation and restoration procedure, with interpreter-identity status reported by the tests and conformance commands and enforced by the evidence command; documented disposable checkouts for evidence regeneration; a corrected validation summary; development evidence regenerated in a new 2r6 evidence leaf; (3) the operator locks python3.12 and python3.12-libs 3.12.14-1.fc44 with dnf versionlock from now until Paper 1 instrument acceptance. Observer, metric, public-export and rejection semantics, the 25 fixtures and all compute outputs stay unchanged. No freeze, seal, holdout authoring, runtime, Core, Docker or network execution is authorized.
+O21 — 2026-10-04. Freeze of slice 2R5 is declined. Approved: (1) the operator commits the reviewed slice-2R5 working tree as a non-frozen baseline (expected tree e51cb23a5e12a6da0ba636c66763f404d6892430); (2) slice 2R6, last pre-freeze corrections: a sanitized blind-author packet with only operative normative clauses (each with a provenance reference), the complete schema, coverage and rejection requirements, the panel allocation and current runner constraints, without decision records, review or development history or result claims, with regression checks; decisions from O21 on are recorded verbatim in PROGRESS.md and the protocol and plan, not in the author packet; a preregistered interpreter preservation and restoration procedure, with interpreter-identity status reported by the tests and conformance commands and enforced by the evidence command; documented disposable checkouts for evidence regeneration; a corrected validation summary; development evidence regenerated in a new 2r6 evidence leaf; (3) the operator locks python3.12 and python3.12-libs 3.12.14-1.fc44 with dnf versionlock from now until Paper 1 instrument acceptance. Observer, metric, public-export and rejection semantics, the 25 fixtures and all compute outputs stay unchanged. No freeze, seal, holdout authoring, runtime, Core, Docker or network execution is authorized.
 
 STEP 0 PASS (verification only): branch main; HEAD 1b4a39181fb191071216ff9a7897da703ae6f8c2; HEAD^{tree} e51cb23a5e12a6da0ba636c66763f404d6892430; HEAD^ 4e615f2b747aeda2d95f6747ac89afc547c2ca2b; exact message "Paper 1 Stage -1a: reviewed slice 2R5 baseline (not frozen)". The index and git status --porcelain were empty. The operator baseline already existed. No Git write operation was performed.
 
@@ -1777,3 +1777,241 @@ Git summary: 15 tracked modified files and one untracked new tests/test_o21.py; 
 OPEN ITEMS: separate operator review and a later freeze decision remain required. The operator maintains both O21 dnf versionlocks through instrument acceptance; no optional RPM archive is claimed. Later freeze/seal/blind authoring/acceptance, runtime enforcement/provisioning, Stage 0, Part II/Stage -1b and Phase 6 retain their previous unauthorized, unresolved or deferred status. No F1–F5 correction remains open. Packaging is the final authorized operation after this verification; deleted-package paths, new ZIP and checksum are reported separately.
 
 Slice 2R6 is READY_FOR_REVIEW. Nothing is frozen.
+
+## Paper 1 Stage −1a slice 2R7 — O22, 2026-10-04
+
+O22 — 2026-10-04. Freeze of slice 2R6 is declined. Approved: (1) the operator commits the reviewed slice-2R6 working tree as a non-frozen baseline (expected tree d6a51718680ed63a021247c18caee077c07bc5d8); (2) slice 2R7, final pre-freeze corrections: the normative annotation-output vocabulary (every exact abstention reason, change rule, edge-rule tag and status string that goldens must reproduce, their precedence, and the applicability definitions) disclosed in the schema and the blind-author packet, with a regression that every compared literal is disclosed; weight-map membership defined as exactly the eligible actors, with the empty map permitted, and validation aligned, without changing observer or metric code; retrospective sentences removed from the schema and the packet, with regressions; the O21 records corrected to the exact approved text; a frozen-reproduction evidence mode that verifies the sealed freeze identity and writes only to an explicit external destination; registration of the operator-archived interpreter RPMs with SHA-256 and a preservation period through the end of Paper 1 review and reproduction; development evidence regenerated in a new 2r7 evidence leaf; (3) before the slice, the operator archives the exact python3.12 and python3.12-libs 3.12.14-1.fc44 RPMs in the durable evidence store and keeps the versionlock through the end of Paper 1 review and reproduction. Observer, metric, public-export and rejection semantics, the 25 fixtures and all compute outputs stay unchanged. No freeze, seal, holdout authoring, runtime, Core, Docker or developer network execution is authorized.
+
+STEP 0 PASS (verification before changes): branch main; HEAD 7113a62acf7aa5099cea0da183f1455317551ddd; HEAD^{tree} d6a51718680ed63a021247c18caee077c07bc5d8; HEAD^ 1b4a39181fb191071216ff9a7897da703ae6f8c2; exact commit message "Paper 1 Stage -1a: reviewed slice 2R6 baseline (not frozen)"; empty index and empty git status --porcelain. Both archived interpreter RPMs existed and matched their supplied SHA-256 values. Python 3.12.14 executable/libpython matched the required identity. No Git write operation was performed.
+
+F1 discloses the complete computed annotation/report literal vocabulary, abstention precedence, observer applicability and every compared-array ordering rule in the normative schema and packet. The regression resolves literals from observer/evaluator/metric code and all 25 supplied/computed fixtures; mention-only text and new literal branches, helper arguments, constructors and assignments do not satisfy the table. Alternate-cohort membership arrays explicitly retain supplied actor-address order.
+
+F2 defines equal_actor_weights keys as exactly eligible_actors, permits the empty map and aligns contracts.py without changing metrics.py. Every other actor-keyed output map was checked: count/component/recovery/resolution/pair-set maps retain every applicable actor; bootstrap/receipt membership and subset maps use actors with nonempty subset membership. Mixed, empty and all-25 exact computed weight targets pass.
+
+F3 removes retrospective corpus, unchanged-target and code-change-history sentences while preserving bounds and operative rules; marker regressions cover all examples. F4 corrects only the four O21 records to the approved text and records O22 verbatim at the same operator-document locations, never in the author packet.
+
+F5 registers --frozen-reproduction with an explicit new absolute external destination. It reuses verify_record and assert_clean_freeze_checkout before writes, reads evidence pins from the sealed commit, regenerates both test bundles and every pinned object, compares exact object sets/SHA-256/sizes, and checks the checkout remains clean. It never rewrites the checkout or manifest. Synthetic temporary repositories use a read-only fake Git backend, exercising the real seal/record/clean-checkout gates without any Git write. Only expensive suite collection and small synthetic evidence generation are substituted in these regression tests; no real study freeze, seal, panel or blind-author session exists.
+
+F6 registers both operator archives and their supplied provenance. Archives and both operator-maintained versionlocks are preserved through the end of Paper 1 review and reproduction. Restoration uses these verified archives on a disposable host, with no repinning; no package or versionlock operation was executed by this agent.
+
+F7 uses one STORE constant for the new 2r7 leaf. Current host diagnostics: Linux-7.2.8-200.fc44.x86_64-x86_64-with-glibc2.43; kernel 7.2.8-200.fc44.x86_64. Historical 2r5/2r6 leaves, RPM archives, workspace-level PROGRESS.md/PROJECTS.md and unrelated files were not modified.
+
+Final verification PASS: registered tests in default and reverse order each ran 174 tests with zero failures, errors and skips. Both pre-run /tmp scans and the final scan found no paper01 directories. Registered conformance reports 25 cases / 0 mismatches. The registered pre-freeze-development evidence command succeeded in a tempfile-owned disposable checkout; its verified manifest alone was copied back. Every one of the 62 frozen-scope hashes and 16 evidence pins, including sizes, verifies against disk. Both bundles match all current frozen-source hashes. Protected bytes and all 25 fixture JSON files remain identical to HEAD. Expected draft/tamper messages are synthetic negative-test diagnostics. Earlier passing bundles superseded by the strengthened regressions and ordering clause were removed only from this run's new leaf; the listed final evidence uses the current source snapshot.
+
+Interpreter-identity status for both test orders, conformance and evidence: **match**, differing_fields={}.
+
+Compute concatenation SHA-256: `5cdd62d58ea0faef109b12083147a225d0474e3b5bf3295cd718281cc93ecac8`.
+
+Canonical conformance SHA-256: `a482dc6bfc2d426dc7e851b3753d4d9f9153fc125ee301652fc4cba5343f49c1`.
+
+Interpreter identity:
+
+```json
+{
+  "implementation": "CPython",
+  "version": "3.12.14",
+  "executable_sha256": "3d585b127a6fc88525560c544348226a8d96a026672e399146d604d27dbb6658",
+  "libpython_sha256": "5fc77810923339733798abd1e9c08bd41cf77b0872a7b5c5ef71acc651b3d197",
+  "stdlib_py_digest": "072712f38048f36feeb5dd624ce5d3cc0df5985e8b6d978ebb7f41e4ec95df71",
+  "stdlib_native_digest": "86dc261db8b63994de052806f0d92b8f6fb33cef5d96b0415145463dd8b79588",
+  "system": "Linux",
+  "machine": "x86_64"
+}
+```
+
+### Test counts and F1–F7 regression mapping
+
+| Module | Tests in each order | Failures | Errors | Skips |
+| --- | ---: | ---: | ---: | ---: |
+| tests.test_contracts | 39 | 0 | 0 | 0 |
+| tests.test_instrument | 25 | 0 | 0 | 0 |
+| tests.test_o17 | 27 | 0 | 0 | 0 |
+| tests.test_o18 | 30 | 0 | 0 | 0 |
+| tests.test_o19 | 12 | 0 | 0 | 0 |
+| tests.test_o20 | 12 | 0 | 0 | 0 |
+| tests.test_o21 | 12 | 0 | 0 | 0 |
+| tests.test_o22 | 17 | 0 | 0 | 0 |
+| TOTAL | 174 | 0 | 0 | 0 |
+
+| Finding | tests/test_o22.py test names |
+| --- | --- |
+| F1 | `test_F1_every_emitted_literal_has_contract_table_entry`; `test_F1_new_literal_and_mention_only_refuse`; `test_F1_applicability_precedence_and_array_rules_disclosed` |
+| F2 | `test_F2_mixed_eligibility_weight_membership`; `test_F2_zero_eligible_empty_weight_map_passes`; `test_F2_exact_computed_weights_and_other_actor_maps` |
+| F3 | `test_F3_retrospective_markers_removed_and_detected` |
+| F4 | `test_F4_O21_and_O22_records_exact` |
+| F5 | `test_F5_reproduction_identical_pins_and_read_only_checkout`; `test_F5_dirty_checkout_refuses_before_output`; `test_F5_wrong_commit_refuses_before_output`; `test_F5_repository_destination_refuses`; `test_F5_bad_seal_refuses_before_output`; `test_F5_different_pin_refuses`; `test_F5_registered_command_routes_external_mode` |
+| F6 | `test_F6_registered_archives_hashes_provenance_and_period` |
+| F7 | `test_F7_evidence_leaf_diagnostics_and_baseline_registration` |
+
+Additional existing O20/O21 regressions were updated for current status/leaf, the archive registration and the new baseline. Rejection dispatch witnesses: 96; single-violation pointer checks: 7013.
+
+### Complete annotation-output contract as delivered in the packet
+
+
+The following table defines the finite literal vocabulary of computed annotation and report values. Identifiers (addresses, actors, transaction IDs, outpoints and declared labels) are copied from validated inputs, and ratios use reduced Fraction strings. Golden comparison is literal; a well-formed alternative string is a mismatch rather than a new output value. <!-- Provenance: SCHEMA v4 -->
+
+| Compared field | Exact literal | Production condition | <!-- Provenance: SCHEMA v4 -->
+| --- | --- | --- |
+| observer identity | `H_std` | Public CIOH plus the defined change predicate. | <!-- Provenance: SCHEMA v4 -->
+| observer identity | `CIOH_only` | Public CIOH without change prediction. | <!-- Provenance: SCHEMA v4 -->
+| observer identity | `ORACLE_OWN_OUTPUT` | CIOH plus independently verified payer-owned outputs. | <!-- Provenance: SCHEMA v4 -->
+| freshness and output_freshness.status | `fresh` | Address has no strictly preceding output. | <!-- Provenance: SCHEMA v4 -->
+| freshness and output_freshness.status | `seen` | Address has at least one strictly preceding output. | <!-- Provenance: SCHEMA v4 -->
+| H_std.abstention_reason | `coinbase` | Coinbase; first precedence. | <!-- Provenance: SCHEMA v4 -->
+| H_std.abstention_reason | `output_count_not_two` | Ordinary transaction with output count other than two; second precedence. | <!-- Provenance: SCHEMA v4 -->
+| H_std.abstention_reason | `distinct_address_script_count_not_two` | Two outputs but other than two distinct address/script pairs; third precedence. | <!-- Provenance: SCHEMA v4 -->
+| H_std.abstention_reason | `script_type_predicate_fails` | Two distinct pairs but at least one script type is not P2WPKH; fourth precedence. | <!-- Provenance: SCHEMA v4 -->
+| H_std.abstention_reason | `both_outputs_fresh` | All previous gates pass and both outputs are fresh; fifth precedence. | <!-- Provenance: SCHEMA v4 -->
+| H_std.abstention_reason | `zero_fresh_outputs` | All previous gates pass and neither output is fresh; fifth precedence, mutually exclusive with both_outputs_fresh. | <!-- Provenance: SCHEMA v4 -->
+| H_std.abstention_reason | `output_equals_current_input_address_despite_exactly_one_fresh` | All previous gates pass, exactly one output is fresh, and either output address equals a current input address; sixth precedence. | <!-- Provenance: SCHEMA v4 -->
+| CIOH_only.change_rule | `disabled` | Always; predicted_change is null. | <!-- Provenance: SCHEMA v4 -->
+| ORACLE_OWN_OUTPUT.change_rule | `not_used` | Always; predicted_change is null. | <!-- Provenance: SCHEMA v4 -->
+| union_edges rule | `CIOH` | Star edge from first distinct input address to each later distinct input address of an ordinary transaction. | <!-- Provenance: SCHEMA v4 -->
+| union_edges rule | `change_prediction` | H_std passes all abstention gates; first distinct input address to the fresh output address. | <!-- Provenance: SCHEMA v4 -->
+| union_edges rule | `verified_own_output` | Oracle verified output address differs from the first distinct input address and has not already produced an owned-output edge in this transaction. | <!-- Provenance: SCHEMA v4 -->
+| metric null_reasons value | `undefined_denominator` | Ratio denominator is zero, including no eligible actors/pairs, no component headroom, empty B3 universe or no largest cluster; used for every otherwise undefined metric. | <!-- Provenance: SCHEMA v4 -->
+| metric null_reasons value | `not_computed` | reporting.b3 is false: cohort B3 and both full-history B3 sections are null. Overrides the generic null reason. | <!-- Provenance: SCHEMA v4 -->
+| metric null_reasons value | `not_applicable` | C_run in this structural instrument; change_prediction_count and change_prediction_coverage for CIOH_only and ORACLE_OWN_OUTPUT; null recovery values of an empty enrollment subset. Overrides the generic null reason. | <!-- Provenance: SCHEMA v4 -->
+| alternate_cohorts.*.opportunity_status | `unreachable; development only; D10 eligibility unresolved` | Every declared arithmetic alternate-cohort report; this literal is an output label, not an authoring-history claim. | <!-- Provenance: SCHEMA v4 -->
+| H_std_common_cohort_comparison.definition | `Final linkage evaluated on H_std baseline eligible pairs; includes pairs already linked by a compared observer at baseline. Separate observer-incremental count is also retained.` | Always in the common-cohort comparison report. | <!-- Provenance: SCHEMA v4 -->
+| validation.level | `structural_ownership` | Valid arbitrary_set_arithmetic cohort. | <!-- Provenance: SCHEMA v4 -->
+| validation.level | `protocol_enrollment` | Valid protocol_enrollment cohort, after certification. | <!-- Provenance: SCHEMA v4 -->
+
+H_std applicable is true exactly when a change prediction is emitted; then predicted_change is the fresh output address and abstention_reason is null. Otherwise applicable is false, predicted_change is null and the first matching abstention reason in the precedence above is emitted. CIOH_only applicable is bool(cioh): true exactly when there are at least two distinct input addresses on an ordinary transaction. ORACLE_OWN_OUTPUT applicable is bool(cioh or verified_payer_owned_outpoints): a verified output suffices even if every proposed own-output edge is suppressed or deduplicated. Coinbase has no CIOH or owned-output merges and all three applicability flags are false. Applicability coverage counts these flags on ordinary transactions only; H_std change_prediction_count equals its applicable count. <!-- Provenance: SCHEMA v4 -->
+
+Compared arrays use these rules: output_freshness follows output/vout order; each prior_outputs array and each strictly_preceding_output_evidence value follows confirmed transaction order then output/vout order. Distinct input addresses retain first occurrence in input order. union_edges lists the CIOH star in that order, followed by the H_std change edge or Oracle owned-output edges in output order; redundant closure edges remain. verified_payer_owned_outpoints, local suppressed_identity_edges and local deduplicated_own_output_edges follow output order; report-level suppressed/deduplicated triples concatenate transaction order then output order, with triples [first input address, output address, outpoint]. Identity suppression precedes duplicate suppression. All address universes, conceptual_singletons, namespace arrays, receipt_completed_before_t0, precommitted_future_receipts_at_t0, subset addresses and eligible_actors are lexical. Each eligible_pair_sets actor array enumerates combinations of lexically sorted addresses, excluding baseline-linked pairs. Each closure_pairs true/false array filters the combinations of all lexically sorted cohort addresses without reordering; pair members are lexical. Partition members and groups are emitted lexically but compare as sets of sets. Bootstrap/receipt membership address arrays are lexical. The alternate_cohorts.*.cohort actor-address arrays copy the supplied actor-address order exactly. Input block, transaction, input, output, receipt, purpose and explanatory arrays retain supplied order under their input grammar; object member order has no comparison significance. Every remaining compared array contains input identifiers under one of these rules; no unspecified array ordering is permitted. <!-- Provenance: SCHEMA v4 -->
+
+### Protected bytes and fixture identities
+
+| Protected file | SHA-256 |
+| --- | --- |
+| notes/scientific-review-2026-09-30.md | `3d5d424db0a38eb6611aac527526ce6df060ca7fd6fab0f9d19c3914f024359a` |
+| notes/scientific-review-sources-2026-09-30.json | `49253bf30d38d1c2874c8970ea984174b62b1e06ff6e11d34f373179f4f4b505` |
+| research-instruments/paper01_stage_minus1/paper01_static/metrics.py | `8989c94c2afb846713bc1c92c69616e59ce39d9b391782818e7b8852da512752` |
+| research-instruments/paper01_stage_minus1/paper01_static/observers.py | `ca8a590ff6ede26a890a7fabe92b934cf69106b9dfc3d957e07222beb5260a2b` |
+
+All 25 fixtures are byte-identical to HEAD:
+
+| Fixture | SHA-256 |
+| --- | --- |
+| 01_same_owner_cospend.json | `5296f1684c80f5ca4bdaf59489891fcd14909881ac34a3862db422ac6dd5a47e` |
+| 02_separate_owners.json | `2533684c8ec6cd106e1a61f4d765d264d0d33f36781a01998dab97d98da0f099` |
+| 03_two_fresh_outputs.json | `8c468286fdd0a548cdc0c533205cfc56c7d4418e0f710269463f126d2bc384cf` |
+| 04_fresh_change_reused_recipient.json | `9c2a7a9c322a64d1e3ab546d367cdf54e911af6fb77e16783c3fe8b25b65c245` |
+| 05_fresh_recipient_reused_change.json | `ecb7086308d83d73bac40f085aca1f6f4361d9c4afd16b61035af5956465e865` |
+| 06_change_to_input_address.json | `dacbc8b8f579b1eac067d723997ddd0c01f1a6b6ad5f599cec6c2047c4dbaa3c` |
+| 07_no_change.json | `69948f51a3591cebe3daf9da8b3c322cc0ec2a92cd1ba41573286352bb9b04df` |
+| 08_extra_owned_outputs.json | `f9fc91a3bc8d38b5256e015cd8b07bb6da31a72cbb973c33f381db7042bcf595` |
+| 09_three_outputs_two_owned_same_address.json | `448e91b03f611a93ff7c7010e8a160fd34144f7957ad5e4d9bfcbb6f4f6ba6d6` |
+| 10_delayed_change_cospend.json | `e58d193563cb94e97f50883dbe1af20865dfc70f4bb465c515bda10c5203b503` |
+| 11_transitive_false_merge.json | `64e3016e47192813e107d8b573e2ab6a993e4f4d6eec68c05c44e3823cb1cc73` |
+| 12_technical_source_bootstrap.json | `9779546647bd2e9c0c6796bd0c0e11d8e51bf9bc38ef328788b2e8bfcca41423` |
+| 13_empty_unreachable_pairs.json | `51bb31ee442f557e53bf2c772a86677a8fd77872d224e7338499e6603a37a306` |
+| 14_no_predictions.json | `73f2bc3642f71175b340c814d54c19fcae24a00188d98e98e5a2bdaa51b0590d` |
+| 15_saturation.json | `fec18c6c4a8af258a2be021f4f8ef3ee64f0388ac6fe4a87c361a10e77ba4716` |
+| 16_same_block_reuse.json | `1e9846371cd5f80f7745c11b4b82a4e5300bde8ed7a30d0d33d5afad1995dfb8` |
+| 17_same_block_chained_spend.json | `9a8c2b842070e0a80b909b0d2c58a6442463e500fae0f69bd31a01f00c15d7c5` |
+| 18_macro_versus_pooled.json | `805562ac77b0a711d6ed6abb6af20f393dc2cba8e5743c20c9a66ebc31b1a63b` |
+| 19_observer_baseline_exclusions.json | `16e35e75b8d0b7fbcc628e6c5ea994e177fb6467216e73f672735cc57c5b5e64` |
+| 20_script_type_gate.json | `71d2e24198a6b7e056ff3f7a22b74b71258c431db40c01a13092edbb3ea6fa8e` |
+| 21_duplicate_output_address.json | `99e94dd4fbad16fae2961a054e06d74677f7b15cd57a9b85c20c6aaf53b7737b` |
+| 22_zero_fresh_outputs.json | `8c3260952e449d54a326edda5c618ea61836a4ce7ddc756ef453b2c0f418ba6a` |
+| 23_distinct_input_star.json | `49a4efaa70e192a13f003f5cf59bc72f42fe1fd17c52b97fc7b8916a2b6be9d5` |
+| 24_noncohort_connector.json | `e7f2d6bc18eb4aafe6f1d41948c466bc0d590f66f4af037222767890dc340d1a` |
+| 25_protocol_enrollment.json | `c93e4bfac7fc4eabcd232eba56cc5115e0f63952a331f1d3e32032cf3a473c20` |
+
+### Interpreter archives
+
+Provenance: Verified by the orchestrator 2026-10-04: Fedora Koji signed copies (key 6d9f90a6); rpm -K digests and signatures OK; SHA256HEADER equal to the installed packages; rpm --dump file lists identical; extracted /usr/bin/python3.12 and libpython3.12.so.1.0 match the manifest identity. SHA256SUMS is alongside the RPMs. The operator archives and maintains both RPMs and versionlocks through the end of Paper 1 review and reproduction.
+
+| Package NEVRA | Durable path | SHA-256 |
+| --- | --- | --- |
+| python3.12-3.12.14-1.fc44.x86_64 | /home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/python3.12-3.12.14-1.fc44.x86_64.rpm | `93e6c00596cdb5fb19747d80382a34039ff7bdf64c342175e248f51661d3531c` |
+| python3.12-libs-3.12.14-1.fc44.x86_64 | /home/jeii/feina/bvs-paper01-evidence/stage-minus1a/interpreter/python3.12-libs-3.12.14-1.fc44.x86_64.rpm | `eac23f6d96051e1c41ad72e332e5a58a43590ec6259248b794ef46ced28f8b59` |
+
+### Changed/new file inventory
+
+| File | SHA-256 |
+| --- | --- |
+| PROGRESS.md | Final SHA-256 reported in the task response after this append; a self-containing digest is not embedded here. |
+| docs/research/paper-01-experimental-design.md | `d9471de8647c1ba7609a6af362da31277b9756f515f129f67b1f12254b1e2e54` |
+| docs/research/paper-01-stage-minus-1-plan.md | `916c95d1d3712d344620b5735f4eeb24e6a2ddb97b8f9207aa7a746ab97ca043` |
+| research-instruments/paper01_stage_minus1/FREEZE_CANDIDATE_MANIFEST.json | `5f984cb9cd2d02d27c021a44b9360b03ff42a9a03022f01dd7f0083baba0eb41` |
+| research-instruments/paper01_stage_minus1/README.md | `f3eda32ee7e159a01168001bcce82100a6a3d15957b88e55c66f745881c9761c` |
+| research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md | `ef8c029d8e41253e7da0bbd7fe2ebae8c8083166e9a883988c7050d81d6d1c69` |
+| research-instruments/paper01_stage_minus1/holdout_author_materials/materials_manifest.json | `509b5d34395a480cc039ace047dd41bc0947e164b3dd82fdc145424ed1317578` |
+| research-instruments/paper01_stage_minus1/holdout_author_materials/protocol_extracts.md | `d1e82cc45a4f8fa1f7f554d6f11fa5bc232546390ba2a81d3b415c8881e1ff33` |
+| research-instruments/paper01_stage_minus1/paper01_static/commands.py | `2fd4c495ba00fa15a776fde82f0a1c98a3979a1d89a373ef9b9fb85522d24210` |
+| research-instruments/paper01_stage_minus1/paper01_static/contracts.py | `0719f20482223f431110fa6b0ee4b1b4e9e28473c0f29aa11b70d009ac35c393` |
+| research-instruments/paper01_stage_minus1/paper01_static/evidence.py | `fd488ed04569dfaa6b5aa4227390af888d19374c3d4baebcc4a1961751a6557b` |
+| research-instruments/paper01_stage_minus1/tests/test_o20.py | `6d40a265013c27a1c4406860d509cab3da50e5c2be78f1d026e8c8217fcb50dd` |
+| research-instruments/paper01_stage_minus1/tests/test_o21.py | `8b0f90a63df2966b6ba2a6040c52c1b173fda0191d3eaef382392968e0317689` |
+| research-instruments/paper01_stage_minus1/tests/test_o22.py | `a36ceb194ecd246b689c7a698c439f430afb1b2529b7c509b770491b602397dd` |
+
+### Complete 2r7 evidence-leaf listing
+
+Leaf: `/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7/`.
+
+| File | Evidence name | Size (bytes) | SHA-256 | Pin status |
+| --- | --- | ---: | --- | --- |
+| 1d290c27f44acb3e0b9bd46fc286acb06658293bb9ecc26710d23b999c504685.json | isolated-modules.json | 14713 | `1d290c27f44acb3e0b9bd46fc286acb06658293bb9ecc26710d23b999c504685` | pinned |
+| 3f7dcd31e1ce67c8802e3674b97d2c130c09335a7548bf05bcaad3efc1df6f3e.json | test-bundle-default.json | 93644 | `3f7dcd31e1ce67c8802e3674b97d2c130c09335a7548bf05bcaad3efc1df6f3e` | pinned |
+| 52cd5ce3114ae7287246571b57e7e4393e222a3cde577b49a675e64eb75bf8d9.json | test-bundle-reverse.json | 93644 | `52cd5ce3114ae7287246571b57e7e4393e222a3cde577b49a675e64eb75bf8d9` | pinned |
+| 688b5e182722a42a8baad3f72a439d76b1036db411a42155856af002792962a8.json | precedence.json | 256 | `688b5e182722a42a8baad3f72a439d76b1036db411a42155856af002792962a8` | pinned |
+| 72caf65477e967dbf01a12488fe649c4dee669418140c645a27353062cb000f1.json | startup-controls.json | 17696 | `72caf65477e967dbf01a12488fe649c4dee669418140c645a27353062cb000f1` | pinned |
+| 750dcb7d732a048f2e5a28ef8ee9de512cab6f64d24aa9215cfd9392efacc7a6.json | tests-default.json | 697 | `750dcb7d732a048f2e5a28ef8ee9de512cab6f64d24aa9215cfd9392efacc7a6` | pinned |
+| 8524b7626c00fa0a65e9462914c0c5b49c2f89818189c3acfef32bad6703ef3f.json | tests-reverse.json | 697 | `8524b7626c00fa0a65e9462914c0c5b49c2f89818189c3acfef32bad6703ef3f` | pinned |
+| a482dc6bfc2d426dc7e851b3753d4d9f9153fc125ee301652fc4cba5343f49c1.json | conformance.json | 3891 | `a482dc6bfc2d426dc7e851b3753d4d9f9153fc125ee301652fc4cba5343f49c1` | pinned |
+| aa87fc43de2b474e49f999164b82772c17c66245e44361ad6ee0e75df73088ea.json | family-witnesses.json | 22655 | `aa87fc43de2b474e49f999164b82772c17c66245e44361ad6ee0e75df73088ea` | pinned |
+| ad8aa8326baec9253a1b64236acb4a42e6fa1ea16c00caee40788de9589a1231.json | registry-static.json | 61 | `ad8aa8326baec9253a1b64236acb4a42e6fa1ea16c00caee40788de9589a1231` | pinned |
+| c22941ab552ceeeefda8da9a7af26991aeb0f16cca2b0446d0c57806499fa538.json | pointer-witnesses.json | 29401 | `c22941ab552ceeeefda8da9a7af26991aeb0f16cca2b0446d0c57806499fa538` | pinned |
+| c9ef58179158c304dfccd09265e58c6e0a201edcaf3a3a38c9f65e50ac79a4d6.json | byte-identity.json | 4701 | `c9ef58179158c304dfccd09265e58c6e0a201edcaf3a3a38c9f65e50ac79a4d6` | pinned |
+| cfa491caaca77dd5cc52d3a4b1b088e436dd2afeaa4d9028d61d155c41f364a2.json | registry-exercised.json | 204 | `cfa491caaca77dd5cc52d3a4b1b088e436dd2afeaa4d9028d61d155c41f364a2` | pinned |
+| d3d54704e880efcb3aa1f26c4be4e1e456f7f559b335465d67a8daab04e2545e.json | interpreter-identity.json | 41 | `d3d54704e880efcb3aa1f26c4be4e1e456f7f559b335465d67a8daab04e2545e` | pinned |
+| diagnostics.json | receipt/diagnostic | 3886 | `a780af1a58c1c9fbe6aa72fc2692134a9336db65ea44a2ebb0fb619f5ed88425` | unpinned |
+| e1e76ca41a5a2771d35fc50b00794e2b89bc884c4908b169b67f7794cf5d84cf.json | adversarial.json | 16208 | `e1e76ca41a5a2771d35fc50b00794e2b89bc884c4908b169b67f7794cf5d84cf` | pinned |
+| eb678c83afd319c370bc39cd766efaadc4e62d9d587511f12701bd5d49c6318a.json | numerical-invariants.json | 188 | `eb678c83afd319c370bc39cd766efaadc4e62d9d587511f12701bd5d49c6318a` | pinned |
+| tests-default-receipt.json | receipt/diagnostic | 232 | `0b9ad8d8da11975714adf4948d9ba7604d84011ec6c306932ff1c58da8b23628` | unpinned |
+| tests-reverse-receipt.json | receipt/diagnostic | 232 | `173710c57e5995e54fd91ffdd75344b78ede8ff5229192140babce749ea9fa5c` | unpinned |
+
+Total leaf size: **303,047 bytes**, below 256 MiB. Receipts and diagnostics are explicitly unpinned; their final hashes above describe observed bytes.
+
+### Exact decision records
+
+Line SHA-256 values use UTF-8 logical line bytes, excluding the LF terminator. Each O21/O22 row was checked against the exact test-embedded approved string.
+
+| Record | Location | Line SHA-256 |
+| --- | --- | --- |
+| O21 | PROGRESS.md:1579 | `89a9c60f17104aaba465e03580348eb694bd01de2e4c55c7a4ef6b19883ca04a` |
+| O22 | PROGRESS.md:1783 | `9d8c81ad4639dc53c37b0276791c3783b015ee34782b6999ec535543e5b6eb25` |
+| O21 | docs/research/paper-01-experimental-design.md:37 | `89a9c60f17104aaba465e03580348eb694bd01de2e4c55c7a4ef6b19883ca04a` |
+| O22 | docs/research/paper-01-experimental-design.md:39 | `9d8c81ad4639dc53c37b0276791c3783b015ee34782b6999ec535543e5b6eb25` |
+| O21 | docs/research/paper-01-experimental-design.md:478 | `89a9c60f17104aaba465e03580348eb694bd01de2e4c55c7a4ef6b19883ca04a` |
+| O22 | docs/research/paper-01-experimental-design.md:480 | `9d8c81ad4639dc53c37b0276791c3783b015ee34782b6999ec535543e5b6eb25` |
+| O21 | docs/research/paper-01-stage-minus-1-plan.md:35 | `89a9c60f17104aaba465e03580348eb694bd01de2e4c55c7a4ef6b19883ca04a` |
+| O22 | docs/research/paper-01-stage-minus-1-plan.md:37 | `9d8c81ad4639dc53c37b0276791c3783b015ee34782b6999ec535543e5b6eb25` |
+
+### Git state and open items
+
+git status --porcelain summary: 13 modified tracked files and one new untracked test file; all unstaged, none committed. HEAD/branch and the empty index remain unchanged.
+
+```text
+ M PROGRESS.md
+ M docs/research/paper-01-experimental-design.md
+ M docs/research/paper-01-stage-minus-1-plan.md
+ M research-instruments/paper01_stage_minus1/FREEZE_CANDIDATE_MANIFEST.json
+ M research-instruments/paper01_stage_minus1/README.md
+ M research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md
+ M research-instruments/paper01_stage_minus1/holdout_author_materials/materials_manifest.json
+ M research-instruments/paper01_stage_minus1/holdout_author_materials/protocol_extracts.md
+ M research-instruments/paper01_stage_minus1/paper01_static/commands.py
+ M research-instruments/paper01_stage_minus1/paper01_static/contracts.py
+ M research-instruments/paper01_stage_minus1/paper01_static/evidence.py
+ M research-instruments/paper01_stage_minus1/tests/test_o20.py
+ M research-instruments/paper01_stage_minus1/tests/test_o21.py
+?? research-instruments/paper01_stage_minus1/tests/test_o22.py
+```
+
+OPEN ITEMS: separate operator review and a later freeze decision remain required; the operator preserves both archived RPMs and versionlocks through the end of Paper 1 review and reproduction. Freeze/seal, blind authoring/acceptance, runtime enforcement/provisioning, Core/Docker/network execution, Stage 0, Part II/Stage -1b and Phase 6 retain their prior unauthorized, unresolved or deferred status; D10 eligibility remains unresolved as disclosed. No F1–F7 correction remains open. Packaging is the final authorized operation after these checks; deleted packages, the new ZIP and its SHA-256 are reported in the task response.
+
+Slice 2R7 is READY_FOR_REVIEW. Nothing is frozen.

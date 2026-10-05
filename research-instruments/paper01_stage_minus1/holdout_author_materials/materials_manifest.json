@@ -2,49 +2,49 @@
   "status": "normative_author_materials_pending_separate_seal",
   "status_provenance": "O17(4\u20135)",
   "files": {
-    "research-instruments/paper01_stage_minus1/holdout_author_materials/protocol_extracts.md": "f974253de49e43113c79c977f2df10888f20eb077abb6ae157a31e9398f0b71c",
+    "research-instruments/paper01_stage_minus1/holdout_author_materials/protocol_extracts.md": "d1e82cc45a4f8fa1f7f554d6f11fa5bc232546390ba2a81d3b415c8881e1ff33",
     "research-instruments/paper01_stage_minus1/holdout_author_materials/coverage_and_rejection_contract.md": "0dfa16b7330c30587ab45482208b4f5f7903121b4ad4485e40fb4200a4bd910b",
-    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md": "9c5b4213e1ecba6ce446e0ab100d57bae169e9ecb3f5232f6e63f3c785c6c1bb"
+    "research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md": "ef8c029d8e41253e7da0bbd7fe2ebae8c8083166e9a883988c7050d81d6d1c69"
   },
   "source_sections": [
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "da5749034eab170c6aac3a1d0d53dbac588c166016785f85c89569d4dec6d848",
+      "source_sha256": "d9471de8647c1ba7609a6af362da31277b9756f515f129f67b1f12254b1e2e54",
       "label": "Scope",
-      "start_line": 121,
-      "end_line": 132,
+      "start_line": 123,
+      "end_line": 134,
       "provenance": "Protocol \u00a75"
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "da5749034eab170c6aac3a1d0d53dbac588c166016785f85c89569d4dec6d848",
+      "source_sha256": "d9471de8647c1ba7609a6af362da31277b9756f515f129f67b1f12254b1e2e54",
       "label": "Cohort",
-      "start_line": 256,
-      "end_line": 320,
+      "start_line": 258,
+      "end_line": 322,
       "provenance": "Protocol \u00a710"
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "da5749034eab170c6aac3a1d0d53dbac588c166016785f85c89569d4dec6d848",
+      "source_sha256": "d9471de8647c1ba7609a6af362da31277b9756f515f129f67b1f12254b1e2e54",
       "label": "Observers",
-      "start_line": 349,
-      "end_line": 378,
+      "start_line": 351,
+      "end_line": 380,
       "provenance": "Protocol \u00a712"
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "da5749034eab170c6aac3a1d0d53dbac588c166016785f85c89569d4dec6d848",
+      "source_sha256": "d9471de8647c1ba7609a6af362da31277b9756f515f129f67b1f12254b1e2e54",
       "label": "Metrics",
-      "start_line": 379,
-      "end_line": 422,
+      "start_line": 381,
+      "end_line": 424,
       "provenance": "Protocol \u00a713"
     },
     {
       "source": "research-instruments/paper01_stage_minus1/fixtures/observer_cases/SCHEMA.md",
-      "source_sha256": "9c5b4213e1ecba6ce446e0ab100d57bae169e9ecb3f5232f6e63f3c785c6c1bb",
+      "source_sha256": "ef8c029d8e41253e7da0bbd7fe2ebae8c8083166e9a883988c7050d81d6d1c69",
       "label": "Complete normative schema, excluding candidate status paragraph",
       "start_line": 5,
-      "end_line": 269,
+      "end_line": 304,
       "provenance": "SCHEMA v4"
     },
     {
@@ -61,7 +61,7 @@
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "da5749034eab170c6aac3a1d0d53dbac588c166016785f85c89569d4dec6d848",
+      "source_sha256": "d9471de8647c1ba7609a6af362da31277b9756f515f129f67b1f12254b1e2e54",
       "label": "Confirmed-history ordering",
       "start_line": 23,
       "end_line": 23,
@@ -69,7 +69,7 @@
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "da5749034eab170c6aac3a1d0d53dbac588c166016785f85c89569d4dec6d848",
+      "source_sha256": "d9471de8647c1ba7609a6af362da31277b9756f515f129f67b1f12254b1e2e54",
       "label": "Enrollment, panel allocation and adjudication",
       "start_line": 27,
       "end_line": 27,
@@ -77,7 +77,7 @@
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "da5749034eab170c6aac3a1d0d53dbac588c166016785f85c89569d4dec6d848",
+      "source_sha256": "d9471de8647c1ba7609a6af362da31277b9756f515f129f67b1f12254b1e2e54",
       "label": "Schema, rejection and isolated author access",
       "start_line": 29,
       "end_line": 29,
@@ -85,7 +85,7 @@
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "da5749034eab170c6aac3a1d0d53dbac588c166016785f85c89569d4dec6d848",
+      "source_sha256": "d9471de8647c1ba7609a6af362da31277b9756f515f129f67b1f12254b1e2e54",
       "label": "Input bounds and invariant-class allocation",
       "start_line": 31,
       "end_line": 31,
@@ -93,7 +93,7 @@
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "da5749034eab170c6aac3a1d0d53dbac588c166016785f85c89569d4dec6d848",
+      "source_sha256": "d9471de8647c1ba7609a6af362da31277b9756f515f129f67b1f12254b1e2e54",
       "label": "Runner transport and panel constraints",
       "start_line": 33,
       "end_line": 33,
@@ -101,7 +101,7 @@
     },
     {
       "source": "docs/research/paper-01-experimental-design.md",
-      "source_sha256": "da5749034eab170c6aac3a1d0d53dbac588c166016785f85c89569d4dec6d848",
+      "source_sha256": "d9471de8647c1ba7609a6af362da31277b9756f515f129f67b1f12254b1e2e54",
       "label": "Startup and bytecode-cache controls",
       "start_line": 35,
       "end_line": 35,

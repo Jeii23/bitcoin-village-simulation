@@ -61,25 +61,39 @@ def main(argv=None):
         print(canonical_json({'command':command,'interpreter_identity':identity}),end='',file=sys.stderr)
         if command=='evidence' and identity['status']!='match':raise acceptance.IntegrityFailure('evidence interpreter identity mismatch: '+canonical_json(identity))
     if command=='tests':
-        parser=argparse.ArgumentParser();parser.add_argument('--reverse',action='store_true');parser.add_argument('--order-child',action='store_true');parser.add_argument('--cache-child',action='store_true')
+        parser=argparse.ArgumentParser();parser.add_argument('--reverse',action='store_true');parser.add_argument('--order-child',action='store_true');parser.add_argument('--cache-child',action='store_true');parser.add_argument('--evidence-destination',type=Path)
         opts=parser.parse_args(args)
         from .evidence import source_hashes, persist_test_run
         from tests import support
+        if opts.evidence_destination is not None:
+            if not opts.evidence_destination.is_absolute():raise PermissionError('explicit absolute evidence destination required')
+            opts.evidence_destination=opts.evidence_destination.resolve()
+            if opts.evidence_destination==acceptance.REPOSITORY or acceptance.REPOSITORY in opts.evidence_destination.parents:raise PermissionError('test evidence destination must be outside repository')
         before=source_hashes();support.ARTIFACTS.clear()
         summary=tests(opts.reverse,opts.order_child,opts.cache_child,collect=True,identity=identity)
         status=0 if summary['pass'] else 1
         acceptance.assert_startup_controls();acceptance.assert_bytecode_controls();acceptance.loaded_modules()
-        if status==0 and not (opts.order_child or opts.cache_child):persist_test_run(summary,support.ARTIFACTS,before)
+        if status==0 and not (opts.order_child or opts.cache_child):
+            if opts.evidence_destination is None:persist_test_run(summary,support.ARTIFACTS,before)
+            else:persist_test_run(summary,support.ARTIFACTS,before,store=opts.evidence_destination)
         support.COLLECT=False
     elif command=='conformance':
         if args:raise ValueError('conformance has no ambient output destination')
         from .conformance import report
         result=report();print(canonical_json(result),end='');status=0 if result['case_count']==25 and result['mismatch_count']==0 else 1
     elif command=='evidence':
-        parser=argparse.ArgumentParser();parser.add_argument('--pre-freeze-development',action='store_true')
+        parser=argparse.ArgumentParser();mode=parser.add_mutually_exclusive_group(required=True)
+        mode.add_argument('--pre-freeze-development',action='store_true');mode.add_argument('--frozen-reproduction',action='store_true')
+        parser.add_argument('--freeze-record',type=Path);parser.add_argument('--destination',type=Path)
         opts=parser.parse_args(args)
-        from .evidence import generate
-        generate(pre_freeze_development=opts.pre_freeze_development);status=0
+        from .evidence import generate, reproduce
+        if opts.frozen_reproduction:
+            if opts.freeze_record is None or opts.destination is None:parser.error('frozen reproduction requires --freeze-record and --destination')
+            reproduce(opts.freeze_record,opts.destination)
+        else:
+            if opts.freeze_record is not None or opts.destination is not None:parser.error('external reproduction arguments require --frozen-reproduction')
+            generate(pre_freeze_development=True)
+        status=0
     elif command=='acceptance':status=acceptance.main(args)
     else:raise ValueError('unregistered command: '+command)
     acceptance.assert_startup_controls();acceptance.assert_bytecode_controls();acceptance.loaded_modules()

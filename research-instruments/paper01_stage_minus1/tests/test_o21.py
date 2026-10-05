@@ -31,6 +31,7 @@ MARKERS={
     r'\b(?:development mutation witness|tested for exact equality)': 'These phrases claim development verification results.',
     r'\b(?:tests?|conformance|witnesses?) (?:PASS|passed|results?|found)': 'These phrases claim observed verification results.',
     r'\b(?:defect|correction|development) history': 'Explicit retrospective history is excluded from the packet.',
+    r'(?:exceed the entire legitimate development corpus|by wide margins|development case identities and all numerical targets|complete old-to-new identity reconciliation|unreachable branch retirement|prospective rejection-contract revision)': 'Retrospective corpus, result and code-change claims are excluded.',
 }
 PROVENANCE=re.compile(r'<!-- Provenance: (?:Protocol §\d+|SCHEMA v4|O\d+\([^)]*\)).*? -->')
 
@@ -124,7 +125,8 @@ class O21Regressions(unittest.TestCase):
     def test_F3_preservation_and_restoration_preregistered(self):
         m=json.loads((ROOT/'FREEZE_CANDIDATE_MANIFEST.json').read_text());p=m['interpreter_preservation'];readme=(ROOT/'README.md').read_text()
         self.assertEqual(p['packages'],{'python3.12':'3.12.14-1.fc44','python3.12-libs':'3.12.14-1.fc44'})
-        self.assertEqual(p['archived_rpms'],[])
+        self.assertEqual(len(p['archived_rpms']),2)
+        for row in p['archived_rpms']:self.assertEqual(acceptance.sha(Path(row['path']).read_bytes()),row['sha256'])
         for command in p['preservation_commands']:self.assertIn(command,readme)
         for command in p['restoration_commands']:self.assertIn(command,readme)
         self.assertIn('only when every interpreter identity field matches',readme)
@@ -142,12 +144,12 @@ class O21Regressions(unittest.TestCase):
             with patch.object(evidence.json,'loads',side_effect=[current,committed]),patch.object(evidence.subprocess,'check_output',return_value=b'{}'):
                 with self.assertRaisesRegex(acceptance.IntegrityFailure,'frozen or approved'):evidence.assert_development_rewrite(True)
         with patch.object(evidence.json,'loads',side_effect=[m,m]),patch.object(evidence.subprocess,'check_output',side_effect=[b'{}',b'2'*40]):
-            with self.assertRaisesRegex(acceptance.IntegrityFailure,'outside authorized O21'):evidence.assert_development_rewrite(True)
+            with self.assertRaisesRegex(acceptance.IntegrityFailure,'outside authorized O22'):evidence.assert_development_rewrite(True)
         self.assertIn('never in the clean checkout used for acceptance',(ROOT/'README.md').read_text())
 
     def test_F5_new_evidence_leaf_and_summary(self):
         m=json.loads((ROOT/'FREEZE_CANDIDATE_MANIFEST.json').read_text())
-        self.assertEqual(evidence.STORE,Path('/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r6'))
+        self.assertEqual(evidence.STORE,Path('/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7'))
         for row in m['content_addressed_development_evidence'].values():self.assertEqual(Path(row['path']).parent,evidence.STORE)
         suite=unittest.defaultTestLoader.discover(str(ROOT/'tests'),top_level_dir=str(ROOT))
         self.assertEqual(m['validation_summary']['tests'],suite.countTestCases())

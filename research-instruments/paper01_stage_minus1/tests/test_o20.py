@@ -38,6 +38,7 @@ class O20Regressions(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             copy=Path(d)/'checkout';instrument=copy/acceptance.INSTRUMENT
             shutil.copytree(ROOT,instrument,ignore=shutil.ignore_patterns('__pycache__'))
+            shutil.copy2(REPO/'PROGRESS.md',copy/'PROGRESS.md')
             (copy/'docs/research').mkdir(parents=True)
             for name in ('paper-01-experimental-design.md','paper-01-stage-minus-1-plan.md'):
                 shutil.copy2(REPO/'docs/research'/name,copy/'docs/research'/name)
@@ -132,7 +133,7 @@ class O20Regressions(unittest.TestCase):
                 evaluate.assert_not_called();worker.assert_not_called()
 
     def test_F7_schema_status_extract_and_hashes(self):
-        schema=(ROOT/'fixtures/observer_cases/SCHEMA.md').read_text();self.assertIn('Status: O21 slice 2R6',schema)
+        schema=(ROOT/'fixtures/observer_cases/SCHEMA.md').read_text();self.assertIn('Status: O22 slice 2R7',schema)
         self.assertIn(support.normative_text(schema),support.normative_text((ROOT/'holdout_author_materials/protocol_extracts.md').read_text()))
         manifest=json.loads((ROOT/'holdout_author_materials/materials_manifest.json').read_text())
         checkout=ROOT.parents[1]
@@ -159,6 +160,6 @@ class O20Regressions(unittest.TestCase):
         self.assertIn('O15 durable evidence store',manifest['evidence_persistence'])
         self.assertIn('diagnostics.json',manifest['evidence_persistence'])
         for row in manifest['content_addressed_development_evidence'].values():
-            self.assertTrue(row['path'].startswith('/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r6/'))
+            self.assertTrue(row['path'].startswith('/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r7/'))
             self.assertTrue(Path(row['path']).name.startswith(row['sha256']))
         self.assertIn('evidence',manifest['commands'])

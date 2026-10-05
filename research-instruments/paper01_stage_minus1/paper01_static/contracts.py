@@ -595,6 +595,8 @@ def report_tree(v, owners, path, key=''):
         allowed = COUNTS | RATIOS | MAP_COUNTS | MAP_RATIOS | STRING_ARRAYS | TEXT_KEYS | set(OBS) | {'actor_components', 'cohort', 'metrics', 'all_observers_metrics', 'all_observers', 'true', 'false', 'bootstrap_only', 'receipt_only', 'C_run'}
         required = set()
         optional |= allowed
+    if type(v) is dict and 'equal_actor_weights' in v:
+        required |= {'eligible_actors'}
     obj(v, required, path, optional=optional)
     if not required and (not set(v) - {'null_reasons'}):
         raise Paper01Rejection('case_contract', 'EMPTY_TARGET', path, 'comparison target requires at least one field')
@@ -602,7 +604,10 @@ def report_tree(v, owners, path, key=''):
     for k in sorted(v):
         if k == 'null_reasons':
             continue
-        report_tree(v[k], owners, pointer(path, k), k)
+        if k == 'equal_actor_weights':
+            actor_map(v[k], v['eligible_actors'], pointer(path, k), 'ratio')
+        else:
+            report_tree(v[k], owners, pointer(path, k), k)
 
 def annotation(v, outputs, path):
     obj(v, {'output_count', 'distinct_address_script_count', 'predicates', 'freshness', 'strictly_preceding_output_evidence', 'output_freshness', *OBS}, path)
