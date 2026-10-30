@@ -61,7 +61,11 @@ def compare(expected, actual, path=''):
     """Report every mismatch, using escaped JSON pointers. Extra computed fields are allowed."""
     mismatches = []
     segments = path.split('/')
-    is_partition = segments[-1] in {'public_partitions', 'evaluator_completion'} or (len(segments) > 1 and segments[-2] in {'final_partitions', 'final_evaluator_completion'})
+    # Partition reports are selected by structural position only; identifiers never select a comparison rule.
+    is_partition = segments[:2] == ['', 'expectations'] and (
+        (len(segments) == 4 and segments[2] in {'final_partitions', 'final_evaluator_completion'} and segments[3] in OBSERVERS)
+        or (len(segments) == 5 and segments[2] != 'final_partitions' and segments[2].endswith('_partitions')
+            and segments[3] in OBSERVERS and segments[4] in {'public_partitions', 'evaluator_completion'}))
     if is_partition and isinstance(expected, list) and isinstance(actual, list):
         expected, actual = (sorted((sorted(c) for c in expected)), sorted((sorted(c) for c in actual)))
     if isinstance(expected, dict) and isinstance(actual, dict):

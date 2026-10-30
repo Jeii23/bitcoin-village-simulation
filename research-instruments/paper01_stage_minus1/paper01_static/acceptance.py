@@ -19,7 +19,7 @@ from .public import canonical_json
 REPOSITORY = Path(__file__).resolve().parents[3]
 INSTRUMENT = 'research-instruments/paper01_stage_minus1'
 MAX_PANEL_FILE_BYTES = 8 * 1024 * 1024
-MAX_TRANSPORT_HEADER_BYTES = 64 * 1024
+MAX_TRANSPORT_HEADER_BYTES = 4 * 1024 * 1024
 WORKER_FLAGS = ('-s', '-S', '-B', '-P')
 DECLARED_PYTHON_ENV = {'PYTHONHASHSEED': '0', 'PYTHONDONTWRITEBYTECODE': '1', 'PYTHONNOUSERSITE': '1'}
 ENTRY_POINTS = ('check_case', 'compute', 'export_blocks', 'validate_truth', 'certify_protocol_enrollment', 'strict_json')
@@ -333,8 +333,10 @@ def validate_targets(golden, targets):
         matches=[v for p,v in nodes if len(p.split('/'))==len(target.split('/')) and all(fnmatch.fnmatchcase(a,b) for a,b in zip(p.split('/'),target.split('/')))]
         if not matches:raise IntegrityFailure('missing mandatory golden target: '+target)
         # Empty edge/prior-output lists and explicitly permitted freshness-evidence
-        # maps carry a comparison. Empty mechanism/report objects do not.
-        if any(type(v) is dict and not v for v in matches) and not target.endswith('strictly_preceding_output_evidence'):raise IntegrityFailure('empty mandatory comparison object: '+target)
+        # maps carry a comparison. Empty mechanism/report objects do not, except an
+        # empty enrollment subset section beside a non-empty one (D7; O35).
+        empty=[v for v in matches if type(v) is dict and not v]
+        if empty and not target.endswith('strictly_preceding_output_evidence') and not (target=='/expectations/cohort_subsets*' and len(empty)<len(matches)):raise IntegrityFailure('empty mandatory comparison object: '+target)
 
 
 def validate_entry_envelope(entry, payload):
@@ -403,7 +405,7 @@ def target_set(targets):
 
 def encode_transport(header,payload):
     data=canonical_json(header).encode('utf-8')
-    if len(data)>MAX_TRANSPORT_HEADER_BYTES:raise TransportFailure('header exceeds 64 KiB cap')
+    if len(data)>MAX_TRANSPORT_HEADER_BYTES:raise TransportFailure('header exceeds 4 MiB cap')
     if len(payload)>MAX_PANEL_FILE_BYTES:raise TransportFailure('payload exceeds panel-file cap')
     return struct.pack('!I',len(data))+data+payload
 
@@ -412,7 +414,7 @@ def read_transport(stream):
     prefix=stream.read(4)
     if len(prefix)!=4:raise TransportFailure('missing four-byte header length')
     size=struct.unpack('!I',prefix)[0]
-    if not 0<size<=MAX_TRANSPORT_HEADER_BYTES:raise TransportFailure('header length outside 64 KiB bound')
+    if not 0<size<=MAX_TRANSPORT_HEADER_BYTES:raise TransportFailure('header length outside 4 MiB bound')
     data=stream.read(size)
     if len(data)!=size:raise TransportFailure('truncated header')
     try:header=strict_loads(data)

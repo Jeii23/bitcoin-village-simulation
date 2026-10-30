@@ -85,6 +85,7 @@ def compute(blocks=None, truth=None, cohort=None, reporting=None, **extra):
         full = dict(all_full[0])
         full.update({"addresses": len(universe), "pairs": full["total_pairs"],
                      "recall": full["pair_recall"], "coverage": full["link_coverage"]})
+        null_reasons(full)
         full_counts["all_observers"] = full
     e["full_history_pair_counts"] = full_counts
     if not compute_b3:

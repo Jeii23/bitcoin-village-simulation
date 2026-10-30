@@ -311,8 +311,8 @@ class O22Regressions(unittest.TestCase):
 
     def test_F7_evidence_leaf_diagnostics_and_baseline_registration(self):
         m=json.loads((ROOT/'FREEZE_CANDIDATE_MANIFEST.json').read_text())
-        self.assertEqual(evidence.STORE,Path('/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8'))
-        self.assertEqual(evidence.PREFREEZE_BASELINE,'e73621c1a229dbe267effc60d2d1490a8c09a2f9')
+        self.assertEqual(evidence.STORE,Path('/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r9'))
+        self.assertEqual(evidence.PREFREEZE_BASELINE,'049bdcd2bdb02b6e4a0c9a6b5e0edb0317f9cba5')
         self.assertEqual(m['evidence_regeneration']['pre_freeze_baseline'],evidence.PREFREEZE_BASELINE)
         self.assertEqual(m['commands']['frozen_reproduction'],m['commands']['evidence'].replace('--pre-freeze-development','--frozen-reproduction --freeze-record /EXTERNAL/APPROVED-RECORD.json --destination /EXTERNAL/NEW-REPRODUCTION'))
         self.assertTrue(m['diagnostic_environment']['platform']);self.assertTrue(m['diagnostic_environment']['kernel_release'])

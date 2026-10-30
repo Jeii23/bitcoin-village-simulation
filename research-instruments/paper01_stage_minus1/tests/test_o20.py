@@ -74,7 +74,7 @@ class O20Regressions(unittest.TestCase):
             self.assertEqual(tests.returncode,0,tests.stderr.decode());self.assertTrue(json.loads(tests.stdout)['pass'])
             conformance=command('conformance',cwd=copy)
             self.assertEqual(conformance.returncode,0,conformance.stderr.decode())
-            self.assertEqual(acceptance.sha(conformance.stdout),'a482dc6bfc2d426dc7e851b3753d4d9f9153fc125ee301652fc4cba5343f49c1')
+            self.assertEqual(acceptance.sha(conformance.stdout),'35ea700df8da134b871116a901ac9bde1fe05fb2fe873b0413bde60918add200')
             self.assertEqual(source.read_text(),original)
 
     def test_F1_worker_without_cache_control_refuses(self):
@@ -128,8 +128,10 @@ class O20Regressions(unittest.TestCase):
             panel=Path(d);helper=test_o17.SyntheticPanels();row=helper.panel(panel)
             inv=json.loads((panel/'inventory.json').read_text())
             last=deepcopy(row);last.update(case_id='last',golden='large-golden.json')
-            golden=json.loads((panel/'golden.json').read_text());golden['padding']='x'*acceptance.MAX_TRANSPORT_HEADER_BYTES
-            data=canonical_json(golden).encode();(panel/last['golden']).write_bytes(data)
+            golden=json.loads((panel/'golden.json').read_text());# The header escapes non-ASCII text, so a sidecar under the 4 MiB parse bound can exceed the header cap.
+            golden['padding']='\u00e9'*(acceptance.MAX_TRANSPORT_HEADER_BYTES//6+1)
+            data=json.dumps(golden,ensure_ascii=False,separators=(',',':')).encode()
+            self.assertLess(len(data),acceptance.MAX_TRANSPORT_HEADER_BYTES);self.assertGreater(len(canonical_json(golden).encode()),acceptance.MAX_TRANSPORT_HEADER_BYTES);(panel/last['golden']).write_bytes(data)
             inv['files'][last['golden']]=acceptance.sha(data);inv['cases'].append(last)
             (panel/'inventory.json').write_text(canonical_json(inv));(panel/'inventory.json.sha256').write_text(acceptance.sha((panel/'inventory.json').read_bytes()))
             with patch.object(acceptance,'validate_allocation'),patch.object(acceptance,'verify_record',return_value={'freeze_identity':{'commit':'1'*40}}),patch.object(acceptance,'assert_clean_freeze_checkout'),patch.object(acceptance,'evaluate_payload') as evaluate,patch.object(acceptance,'subprocess_case') as worker:
@@ -137,7 +139,7 @@ class O20Regressions(unittest.TestCase):
                 evaluate.assert_not_called();worker.assert_not_called()
 
     def test_F7_schema_status_extract_and_hashes(self):
-        schema=(ROOT/'fixtures/observer_cases/SCHEMA.md').read_text();self.assertIn('Status: O23 slice 2R8',schema)
+        schema=(ROOT/'fixtures/observer_cases/SCHEMA.md').read_text();self.assertIn('Status: O31 slice 2R9',schema)
         self.assertIn(support.normative_text(schema),support.normative_text((ROOT/'holdout_author_materials/protocol_extracts.md').read_text()))
         manifest=json.loads((ROOT/'holdout_author_materials/materials_manifest.json').read_text())
         checkout=ROOT.parents[1]
@@ -164,6 +166,6 @@ class O20Regressions(unittest.TestCase):
         self.assertIn('O15 durable evidence store',manifest['evidence_persistence'])
         self.assertIn('diagnostics.json',manifest['evidence_persistence'])
         for row in manifest['content_addressed_development_evidence'].values():
-            self.assertTrue(row['path'].startswith('/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8/'))
+            self.assertTrue(row['path'].startswith('/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r9/'))
             self.assertTrue(Path(row['path']).name.startswith(row['sha256']))
         self.assertIn('evidence',manifest['commands'])

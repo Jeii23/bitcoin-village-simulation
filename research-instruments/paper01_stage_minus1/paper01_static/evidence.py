@@ -14,10 +14,10 @@ from .evaluate import compute
 from .public import canonical_json
 from .rejection import strict_load, strict_loads
 
-STORE=Path('/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8')
-PREFREEZE_BASELINE='e73621c1a229dbe267effc60d2d1490a8c09a2f9'
-COMPUTE_DIGEST='5cdd62d58ea0faef109b12083147a225d0474e3b5bf3295cd718281cc93ecac8'
-CONFORMANCE_DIGEST='a482dc6bfc2d426dc7e851b3753d4d9f9153fc125ee301652fc4cba5343f49c1'
+STORE=Path('/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r9')
+PREFREEZE_BASELINE='049bdcd2bdb02b6e4a0c9a6b5e0edb0317f9cba5'
+COMPUTE_DIGEST='f73f8d89ff76ddb14ca154e2a797d843b7c25b839ec3480812a00b5753128643'
+CONFORMANCE_DIGEST='35ea700df8da134b871116a901ac9bde1fe05fb2fe873b0413bde60918add200'
 
 
 def normalize(value):
@@ -79,7 +79,7 @@ def assert_development_rewrite(pre_freeze_development):
         if candidate.get('status')!='draft_for_review_not_frozen' or candidate.get('operator_approval')!='PLACEHOLDER_SEPARATELY_APPROVED_FREEZE_ONLY':
             raise acceptance.IntegrityFailure('evidence cannot rewrite a frozen or approved manifest')
     head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=acceptance.REPOSITORY,env=acceptance.worker_environment()).decode('ascii').strip()
-    if head!=PREFREEZE_BASELINE:raise acceptance.IntegrityFailure('evidence rewrite outside authorized O23 pre-freeze baseline')
+    if head!=PREFREEZE_BASELINE:raise acceptance.IntegrityFailure('evidence rewrite outside authorized O31 pre-freeze baseline')
     return current
 
 

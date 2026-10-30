@@ -108,7 +108,7 @@
     "family": "invalid_03",
     "stage": "case_contract",
     "code": "EMPTY_TARGET",
-    "candidate": "sweep:check_case:25:[\"expectations\",\"cohort_subsets_all_observers\",\"bootstrap_only\"]:empty",
+    "candidate": "sweep:check_case:25:[\"expectations\",\"full_history_pair_counts\"]:empty",
     "entry_point": "check_case"
   },
   {

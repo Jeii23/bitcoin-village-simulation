@@ -288,10 +288,10 @@ class O19Regressions(TemporaryEvidenceCase):
         actual_invalid=[line for line in brief.splitlines() if line.startswith('| invalid_') and len(line.split(' | '))==4]
         actual_focused=[line for line in brief.splitlines() if line.startswith('| ') and line.split(' | ')[0][2:] in c['focused'] and len(line.split(' | '))==3 and ' | /' in line]
         self.assertEqual(actual_invalid,expected_invalid);self.assertEqual(actual_focused,expected_focused)
-        statements=['exact sets','duplicates are refused','union','empty root pointer','8 MiB (8388608 bytes)','64 KiB (65536 bytes)','four-byte unsigned big-endian','six composites','exactly one','at least three distinct','no extra files or symlinks','all sealed files are referenced','zero recorded function calls','10-second timeout','stage and code gate']
+        statements=['exact sets','duplicates are refused','union','empty root pointer','8 MiB (8388608 bytes)','4 MiB (4194304 bytes)','four-byte unsigned big-endian','six composites','exactly one','at least three distinct','no extra files or symlinks','all sealed files are referenced','zero recorded function calls','10-second timeout','stage and code gate']
         for statement in statements:self.assertIn(statement.lower(),brief.lower())
         composite=c['composite'];self.assertIn('; '.join(composite['mandatory_targets']),brief);self.assertEqual(composite['count'],6);self.assertEqual(composite['minimum_mechanisms'],3)
-        self.assertEqual(acceptance.MAX_PANEL_FILE_BYTES,8388608);self.assertEqual(acceptance.MAX_TRANSPORT_HEADER_BYTES,65536)
+        self.assertEqual(acceptance.MAX_PANEL_FILE_BYTES,8388608);self.assertEqual(acceptance.MAX_TRANSPORT_HEADER_BYTES,4194304)
 
     def test_verify_panel_refuses_file_above_cap_before_parsing(self):
         with tempfile.TemporaryDirectory(dir='/tmp') as d:

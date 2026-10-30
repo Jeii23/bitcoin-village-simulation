@@ -86,7 +86,7 @@ class DevelopmentConformance(unittest.TestCase):
         self.assertEqual(compare({"a/b~c": 1}, {} )[0]["path"], "/a~1b~0c")
 
     def test_partition_order_is_not_edge_trace_order(self):
-        self.assertEqual(compare([["b"], ["a"]], [["a"], ["b"]], "/final_partitions/H_std"), [])
+        self.assertEqual(compare([["b"], ["a"]], [["a"], ["b"]], "/expectations/final_partitions/H_std"), [])
         self.assertTrue(compare([["a", "b", "CIOH"], ["a", "c", "CIOH"]],
                                 [["a", "c", "CIOH"], ["a", "b", "CIOH"]], "/union_edges"))
 

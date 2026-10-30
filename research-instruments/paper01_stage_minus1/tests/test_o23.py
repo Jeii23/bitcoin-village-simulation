@@ -101,7 +101,7 @@ print(canonical_json({name:json.loads(objects[name]) for name in ('startup-contr
 
     def test_F3_current_decision_and_operator_only_records(self):
         m=json.loads((ROOT/'FREEZE_CANDIDATE_MANIFEST.json').read_text())
-        self.assertEqual(m['decision'],'O23; slice 2R8 last pre-freeze corrections only; no freeze or acceptance claim')
+        self.assertEqual(m['decision'],'O31; slice 2R9 pre-freeze determinacy corrections only; no freeze or acceptance claim')
         records=[]
         for name,count in [('PROGRESS.md',1),('docs/research/paper-01-experimental-design.md',2),
                            ('docs/research/paper-01-stage-minus-1-plan.md',1)]:
@@ -134,8 +134,8 @@ print(canonical_json({name:json.loads(objects[name]) for name in ('startup-contr
 
     def test_F5_single_new_leaf_and_current_baseline(self):
         m=json.loads((ROOT/'FREEZE_CANDIDATE_MANIFEST.json').read_text())
-        self.assertEqual(evidence.STORE,Path('/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8'))
-        self.assertEqual(evidence.PREFREEZE_BASELINE,'e73621c1a229dbe267effc60d2d1490a8c09a2f9')
+        self.assertEqual(evidence.STORE,Path('/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r9'))
+        self.assertEqual(evidence.PREFREEZE_BASELINE,'049bdcd2bdb02b6e4a0c9a6b5e0edb0317f9cba5')
         self.assertEqual(m['evidence_regeneration']['pre_freeze_baseline'],evidence.PREFREEZE_BASELINE)
         for row in m['content_addressed_development_evidence'].values():
             self.assertEqual(Path(row['path']).parent,evidence.STORE)

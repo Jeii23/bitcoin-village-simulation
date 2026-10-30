@@ -144,12 +144,12 @@ class O21Regressions(unittest.TestCase):
             with patch.object(evidence.json,'loads',side_effect=[current,committed]),patch.object(evidence.subprocess,'check_output',return_value=b'{}'):
                 with self.assertRaisesRegex(acceptance.IntegrityFailure,'frozen or approved'):evidence.assert_development_rewrite(True)
         with patch.object(evidence.json,'loads',side_effect=[m,m]),patch.object(evidence.subprocess,'check_output',side_effect=[b'{}',b'2'*40]):
-            with self.assertRaisesRegex(acceptance.IntegrityFailure,'outside authorized O23'):evidence.assert_development_rewrite(True)
+            with self.assertRaisesRegex(acceptance.IntegrityFailure,'outside authorized O31'):evidence.assert_development_rewrite(True)
         self.assertIn('never in the clean checkout used for acceptance',(ROOT/'README.md').read_text())
 
     def test_F5_new_evidence_leaf_and_summary(self):
         m=json.loads((ROOT/'FREEZE_CANDIDATE_MANIFEST.json').read_text())
-        self.assertEqual(evidence.STORE,Path('/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r8'))
+        self.assertEqual(evidence.STORE,Path('/home/jeii/feina/bvs-paper01-evidence/stage-minus1a/2r9'))
         for row in m['content_addressed_development_evidence'].values():self.assertEqual(Path(row['path']).parent,evidence.STORE)
         suite=unittest.defaultTestLoader.discover(str(ROOT/'tests'),top_level_dir=str(ROOT))
         self.assertEqual(m['validation_summary']['tests'],suite.countTestCases())

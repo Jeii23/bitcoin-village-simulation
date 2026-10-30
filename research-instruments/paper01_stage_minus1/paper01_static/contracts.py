@@ -424,14 +424,32 @@ def manifest_shapes(m):
         obj(m[k], {'after_transaction', 'height'}, pointer(p, k), 'protocol_enrollment')
         scalar(m[k]['after_transaction'], str, pointer(pointer(p, k), 'after_transaction'), 'protocol_enrollment')
         integer(m[k]['height'], pointer(pointer(p, k), 'height'), 'protocol_enrollment')
-COUNTS = set('cohort_addresses total_pairs true_pairs cross_owner_pairs TP FP predicted_pairs cross_owner_false_links global_cohort_component_count k0 kT headroom addresses pairs ordinary_transactions applicable_transactions change_prediction_count eligible_pair_count linked_count observer_baseline_linked_count newly_linked_since_observer_baseline eligible_pairs newly_linked_eligible_pairs'.split())
+COUNTS = set('component_eligible_actor_count incremental_TP incremental_FP cohort_addresses total_pairs true_pairs cross_owner_pairs TP FP predicted_pairs cross_owner_false_links global_cohort_component_count k0 kT headroom addresses pairs ordinary_transactions applicable_transactions change_prediction_count eligible_pair_count linked_count observer_baseline_linked_count newly_linked_since_observer_baseline eligible_pairs newly_linked_eligible_pairs'.split())
 RATIOS = set('pair_recall precision recall F1 FDR cross_owner_false_link_rate link_coverage non_singleton_address_fraction largest_cluster_owner_purity component_merge_fraction one_join_component_resolution R_run R_micro B3 component_merge_run_mean applicability_coverage change_prediction_coverage incremental_R_run incremental_R_micro coverage actor_weight'.split())
 MAP_COUNTS = {'baseline_linked_by_actor', 'final_linked_by_actor', 'newly_linked_since_own_baseline_by_actor', 'eligible_pairs_by_actor', 'newly_linked_eligible_pairs_by_actor', 'linked_H_std_eligible_pairs_by_actor', 'observer_baseline_linked_H_std_eligible_pairs_by_actor', 'newly_linked_H_std_eligible_pairs_since_observer_baseline_by_actor'}
 MAP_RATIOS = {'pair_recovery_by_actor', 'one_pair_resolution_by_actor', 'equal_actor_weights', 'recovery_by_actor', 'incremental_recovery_by_actor'}
 STRING_ARRAYS = {'final_observed_universe', 'conceptual_singletons', 'eligible_actors', 'universe', 'change_namespace', 'invoice_namespace', 'receipt_completed_before_t0', 'precommitted_future_receipts_at_t0', 'verified_payer_owned_outpoints'}
 TEXT_KEYS = {'definition', 'opportunity_status', 'level'}
 
-def nulls(value, path):
+REGISTERED_SUBSETS = ('bootstrap_only', 'receipt_only')
+
+def at(path, *pattern):
+    """Structural position: the escaped pointer has exactly these segments below the root. A string matches
+    one segment exactly, a tuple any of its members, None any segment. Identifiers never select a grammar."""
+    segments = path.split('/')
+    if segments[0] != '' or len(segments) != len(pattern) + 1:
+        return False
+    return all(q is None or (s == q if isinstance(q, str) else s in q) for s, q in zip(segments[1:], pattern))
+
+def checkpoint_view(path):
+    """An observer entry of baseline_partitions or of a named checkpoint view (top-level name ending _partitions)."""
+    segments = path.split('/')
+    return at(path, 'expectations', None, OBS) and segments[2].endswith('_partitions') and segments[2] != 'final_partitions'
+
+def subset_object(path):
+    return at(path, 'expectations', 'cohort_subsets_all_observers', REGISTERED_SUBSETS) or at(path, 'expectations', 'cohort_subsets', REGISTERED_SUBSETS, OBS)
+
+def nulls(value, path, actors=()):
     reasons = value.get('null_reasons', {})
     obj(reasons, None, pointer(path, 'null_reasons'))
     for k in sorted(reasons):
@@ -440,11 +458,15 @@ def nulls(value, path):
     for k in sorted(value):
         if value[k] is None:
             allowed = {'undefined_denominator'}
-            if k == 'B3' or (k in OBS and path.endswith('history_B3')):
+            if k in actors:
+                pass
+            elif k == 'B3' or (k in OBS and at(path, 'expectations', ('full_history_B3', 'baseline_full_history_B3'))):
                 allowed = {'not_computed'}
-            elif k == 'C_run' or (k in {'change_prediction_count', 'change_prediction_coverage'} and '/observer_diagnostics/' in path):
+            elif k == 'C_run' or (k in {'change_prediction_count', 'change_prediction_coverage'} and at(path, 'expectations', 'observer_diagnostics', OBS)):
                 allowed = {'not_applicable'}
-            elif k in {'R_run', 'R_micro'} and '/cohort_subsets' in path:
+                if k == 'change_prediction_coverage' and at(path, 'expectations', 'observer_diagnostics', 'H_std'):
+                    allowed |= {'undefined_denominator'}
+            elif k in {'R_run', 'R_micro'} and subset_object(path):
                 allowed |= {'not_applicable'}
             if reasons.get(k) not in allowed:
                 raise Paper01Rejection('case_contract', 'FIELD_NULLABILITY', pointer(path, k), 'null_reason is not permitted for this field')
@@ -467,10 +489,10 @@ def actor_map(value, owners, path, mode):
                 strings(pair, pointer(pointer(path, a), i), nonempty=True)
                 if len(pair) != 2:
                     raise Paper01Rejection('case_contract', 'PAIR_SHAPE', pointer(path, a), 'pair must have two strings')
-    nulls(value, path)
+    nulls(value, path, set(owners))
 
 def report_tree(v, owners, path, key=''):
-    if key == 'B3' or (key in OBS and ('/full_history_B3/' in path or '/baseline_full_history_B3/' in path)):
+    if key == 'B3' or at(path, 'expectations', ('full_history_B3', 'baseline_full_history_B3'), OBS):
         if v is None:
             return
         obj(v, {'precision', 'recall', 'F1'}, path, optional={'null_reasons'})
@@ -478,17 +500,17 @@ def report_tree(v, owners, path, key=''):
             rational(v[k], pointer(path, k))
         nulls(v, path)
         return
-    if key in OBS and '/eligible_pair_sets/' in path:
+    if at(path, 'expectations', 'eligible_pair_sets', OBS):
         actor_map(v, owners, path, 'pairs')
         return
-    if key == 'deduplicated_own_output_edges' or (key in OBS and '/suppressed_identity_edges/' in path):
+    if key == 'deduplicated_own_output_edges' or at(path, 'expectations', 'suppressed_identity_edges', OBS):
         sequence(v, path)
         for i, edge in enumerate(v):
             strings(edge, pointer(path, i), unique=False)
             if len(edge) != 3:
                 raise Paper01Rejection('case_contract', 'EDGE_TRIPLE', path, 'edge must be a triple')
         return
-    if key in {'public_partitions', 'evaluator_completion'} or (key in OBS and ('/final_partitions' in path or '/final_evaluator_completion' in path)):
+    if (key in {'public_partitions', 'evaluator_completion'} and checkpoint_view(path.rsplit('/', 1)[0])) or at(path, 'expectations', ('final_partitions', 'final_evaluator_completion'), OBS):
         partition(v, path)
         return
     if key in MAP_COUNTS:
@@ -505,11 +527,11 @@ def report_tree(v, owners, path, key=''):
         if key == 'eligible_actors' and (not set(v) <= set(owners)):
             raise Paper01Rejection('case_contract', 'ELIGIBLE_ACTOR', path, 'unknown eligible actor')
         return
-    if key == 'addresses' and type(v) is list:
+    if key == 'addresses' and subset_object(path.rsplit('/', 1)[0]):
         strings(v, path)
         return
     if key in COUNTS:
-        if v is None and (key != 'change_prediction_count' or '/observer_diagnostics/' not in path):
+        if v is None and not at(path, 'expectations', 'observer_diagnostics', OBS, 'change_prediction_count'):
             raise Paper01Rejection('case_contract', 'FIELD_NULLABILITY', path, 'mandatory count cannot be null')
         if v is not None:
             integer(v, path)
@@ -542,17 +564,17 @@ def report_tree(v, owners, path, key=''):
         return
     required = None
     optional = {'null_reasons'}
-    if key in {'baseline_partitions'} or key.endswith('_partitions') or key == 'final_evaluator_completion':
+    if at(path, 'expectations', None) and (key.endswith('_partitions') or key == 'final_evaluator_completion'):
         required = set(OBS)
     elif key in {'baseline_metrics', 'metrics', 'full_history_B3', 'baseline_full_history_B3'}:
         required = set(OBS)
-    elif key in OBS and any(('/' + k + '/' in path for k in ('baseline_partitions',))) or (key in OBS and path.split('/')[-2].endswith('_partitions')):
+    elif checkpoint_view(path):
         required = {'public_partitions', 'evaluator_completion', 'conceptual_singletons', 'final_observed_universe'}
-    elif key in OBS and any(('/' + k + '/' in path for k in ('baseline_metrics', 'metrics'))):
+    elif at(path, 'expectations', ('baseline_metrics', 'metrics'), OBS) or at(path, 'expectations', 'alternate_cohorts', None, 'metrics', OBS):
         from .conformance import METRIC_KEYS
         required = set(METRIC_KEYS)
-        optional |= {'equal_actor_weights', 'component_merge_run_mean'}
-    elif key in {'bootstrap_only', 'receipt_only'} and '/cohort_subsets_all_observers/' in path:
+        optional |= {'equal_actor_weights', 'component_merge_run_mean', 'component_eligible_actor_count', 'incremental_TP', 'incremental_FP'}
+    elif at(path, 'expectations', 'cohort_subsets_all_observers', REGISTERED_SUBSETS):
         required = {'addresses', 'total_pairs', 'true_pairs', 'TP', 'FP', 'eligible_pairs_by_actor', 'newly_linked_eligible_pairs_by_actor', 'R_run', 'R_micro'}
     elif key == 'cohort_membership':
         required = {'bootstrap', 'receipts', 'change_namespace', 'invoice_namespace', 'enrollment_cutoff', 'measurement_end_height', 'receipt_completed_before_t0', 'precommitted_future_receipts_at_t0'}
@@ -562,11 +584,11 @@ def report_tree(v, owners, path, key=''):
     elif key == 'closure_pairs':
         required = set()
         optional |= set(OBS)
-    elif key in OBS and '/closure_pairs/' in path:
+    elif at(path, 'expectations', 'closure_pairs', OBS):
         required = {'true', 'false'}
     elif key == 'H_std_common_cohort_comparison':
         required = {'definition', 'CIOH_only', 'ORACLE_OWN_OUTPUT'}
-    elif key in OBS and '/H_std_common_cohort_comparison/' in path:
+    elif at(path, 'expectations', 'H_std_common_cohort_comparison', OBS):
         required = {'eligible_pairs_by_actor', 'baseline_linked_by_actor', 'final_linked_by_actor', 'newly_linked_since_own_baseline_by_actor', 'R_run', 'R_micro', 'incremental_R_run', 'incremental_R_micro'}
     elif key == 'full_history_pair_counts':
         required = set()
@@ -577,15 +599,15 @@ def report_tree(v, owners, path, key=''):
         required = {'ORACLE_OWN_OUTPUT'}
     elif key == 'cohort_subsets':
         required = {'bootstrap_only', 'receipt_only'}
-    elif key in {'bootstrap_only', 'receipt_only'} and '/cohort_subsets/' in path:
+    elif at(path, 'expectations', 'cohort_subsets', REGISTERED_SUBSETS):
         required = set(OBS)
-    elif key in OBS and '/cohort_subsets/' in path:
+    elif at(path, 'expectations', 'cohort_subsets', REGISTERED_SUBSETS, OBS):
         required = {'addresses', 'total_pairs', 'true_pairs', 'TP', 'FP', 'eligible_pairs_by_actor', 'newly_linked_eligible_pairs_by_actor', 'R_run', 'R_micro'}
     elif key == 'validation':
         required = {'level'}
     elif key == 'operational_completion':
         required = {'C_run'}
-    elif key in OBS and '/observer_diagnostics/' in path:
+    elif at(path, 'expectations', 'observer_diagnostics', OBS):
         required = {'ordinary_transactions', 'applicable_transactions', 'applicability_coverage', 'change_prediction_count', 'change_prediction_coverage'}
     if key == 'C_run':
         if v is not None:
@@ -646,7 +668,7 @@ def annotation(v, outputs, path):
         keys = {'applicable', 'predicted_change', 'union_edges', 'abstention_reason' if name == 'H_std' else 'change_rule'}
         if name == 'ORACLE_OWN_OUTPUT':
             keys.add('verified_payer_owned_outpoints')
-        obj(item, keys, q)
+        obj(item, keys, q, optional={'suppressed_identity_edges', 'deduplicated_own_output_edges'} if name == 'ORACLE_OWN_OUTPUT' else ())
         scalar(item['applicable'], bool, pointer(q, 'applicable'))
         if name == 'H_std':
             if (item['predicted_change'] is None) == item['applicable']:
@@ -667,6 +689,13 @@ def annotation(v, outputs, path):
                 raise Paper01Rejection('case_contract', 'EDGE_TRIPLE', pointer(q, 'union_edges'), 'edge must be a triple')
         if name == 'ORACLE_OWN_OUTPUT':
             strings(item['verified_payer_owned_outpoints'], pointer(q, 'verified_payer_owned_outpoints'))
+            for k in ('suppressed_identity_edges', 'deduplicated_own_output_edges'):
+                if k in item:
+                    sequence(item[k], pointer(q, k))
+                    for i, edge in enumerate(item[k]):
+                        strings(edge, pointer(pointer(q, k), i), unique=False)
+                        if len(edge) != 3:
+                            raise Paper01Rejection('case_contract', 'EDGE_TRIPLE', pointer(q, k), 'edge must be a triple')
 
 def case_shapes(case):
     obj(case, {'schema_version', 'case_id', 'status', 'provenance', 'blocks', 'truth', 'cohort', 'reporting', 'expectations', 'derivation', 'discriminates'}, '')
@@ -686,6 +715,7 @@ def case_shapes(case):
                         annotation(t['expectation'], t.get('outputs'), pointer(pointer(pointer(pointer(pointer('', 'blocks'), bi), 'transactions'), ti), 'expectation'))
     mandatory = {'baseline_partitions', 'final_partitions', 'baseline_metrics', 'metrics', 'final_observed_universe', 'full_history_B3'}
     allowed = {'final_evaluator_completion', 'baseline_full_history_B3', 'eligible_pair_sets', 'H_std_common_cohort_comparison', 'closure_pairs', 'suppressed_identity_edges', 'deduplicated_own_output_edges', 'observer_diagnostics', 'operational_completion', 'validation', 'full_history_pair_counts', 'alternate_cohorts', 'cohort_membership', 'cohort_subsets', 'cohort_subsets_all_observers'}
+    builtin = mandatory | allowed
     reporting = case['reporting'] if type(case['reporting']) is dict else {}
     named = reporting.get('named_checkpoints', {})
     if type(named) is dict:
@@ -732,6 +762,7 @@ def case_shapes(case):
                     for r in receipts if type(receipts) is list else []:
                         if type(r) is dict and type(r.get('actor')) is str:
                             members[r['actor']] = []
-                report_tree(v[label], members, pointer(pointer('/expectations', k), label))
+                report_tree(v[label], members, pointer(pointer('/expectations', k), label), label if label in {'bootstrap_only', 'receipt_only'} else '')
         else:
-            report_tree(v, owners, pointer('/expectations', k), k)
+            # A declared checkpoint name without the suffix never takes the grammar of a field with its spelling.
+            report_tree(v, owners, pointer('/expectations', k), k if k in builtin or k.endswith('_partitions') else '')
