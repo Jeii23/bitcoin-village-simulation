@@ -1,0 +1,1613 @@
+{
+ "checks": [
+  "input_count",
+  "input_set",
+  "recipient",
+  "change_position",
+  "change_script",
+  "extra_output",
+  "version",
+  "locktime",
+  "sequence",
+  "conservation",
+  "reported_fee",
+  "negative_excess",
+  "unknown_surplus"
+ ],
+ "vectors": [
+  {
+   "expect": "PASS",
+   "expected": {
+    "change_sats": null,
+    "change_used": false,
+    "excess_sats": 0,
+    "fee_sats": 110,
+    "modeled_vsize": 110
+   },
+   "id": "T6-P01",
+   "intent_id": "I1",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAFICAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsAAAAAAD+////ARAnAAAAAAAAFgAUoGZHnhn0qPM9l/T5mmsgiefDNScAAAAAAAEBH34nAAAAAAAAFgAUEIHTjQA0NXSbn4uGG3NN1MahVN8AAA==",
+   "registry": "S1-c1",
+   "reported_changepos": -1,
+   "reported_fee": 110,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1qearhuqyyv7zj2g4edwxfwpyt254u528n92882l",
+     "changePosition": 0,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1q5pny08se7j50x0vh7nue56eq38nuxdf8lu0tyc": "0.00010000"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "S1-c1 D: u1 alone, no change, fee 110"
+  },
+  {
+   "expect": "PASS",
+   "expected": {
+    "change_sats": null,
+    "change_used": false,
+    "excess_sats": 0,
+    "fee_sats": 110,
+    "modeled_vsize": 110
+   },
+   "id": "T6-P02",
+   "intent_id": "I1",
+   "mode": "exact",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAFICAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsAAAAAAD+////ARAnAAAAAAAAFgAUoGZHnhn0qPM9l/T5mmsgiefDNScAAAAAAAEBH34nAAAAAAAAFgAUEIHTjQA0NXSbn4uGG3NN1MahVN8AAA==",
+   "registry": "S1-c1",
+   "reported_changepos": -1,
+   "reported_fee": 110,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 0
+     }
+    ],
+    "locktime": 0,
+    "options": {
+     "add_inputs": false,
+     "changeAddress": "bcrt1qearhuqyyv7zj2g4edwxfwpyt254u528n92882l",
+     "changePosition": 0,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1q5pny08se7j50x0vh7nue56eq38nuxdf8lu0tyc": "0.00010000"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "S1-c1 X_D {u1}"
+  },
+  {
+   "expect": "PASS",
+   "expected": {
+    "change_sats": null,
+    "change_used": false,
+    "excess_sats": 104,
+    "fee_sats": 350,
+    "modeled_vsize": 245
+   },
+   "id": "T6-P03",
+   "intent_id": "I1",
+   "mode": "automatic",
+   "original_input_count": 3,
+   "psbt_b64": "cHNidP8BAKQCAAAAA0xJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsAQAAAAD+////TEk3awz4Ty+b1sM18QbO2ZT5W+iw6BKkFJDBCBFDiWwCAAAAAP7///9MSTdrDPhPL5vWwzXxBs7ZlPlb6LDoEqQUkMEIEUOJbAMAAAAA/v///wEQJwAAAAAAABYAFKBmR54Z9KjzPZf0+ZprIInnwzUnAAAAAAABAR96DQAAAAAAABYAFM9VvHya0iwbmFPaxrlmdD8nTrmUAAEBH3oNAAAAAAAAFgAUPzbdpSVKh/GHPVjgDi2YD7buXMMAAQEfeg0AAAAAAAAWABTpT/vNFiGOzINCgDbjtX1QY6Hd5gAA",
+   "registry": "S1-c10",
+   "reported_changepos": -1,
+   "reported_fee": 350,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1qearhuqyyv7zj2g4edwxfwpyt254u528n92882l",
+     "changePosition": 0,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1q5pny08se7j50x0vh7nue56eq38nuxdf8lu0tyc": "0.00010000"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "S1-c10 D: u2,u3,u4, no change, fee 350 (excess 104)"
+  },
+  {
+   "expect": "PASS",
+   "expected": {
+    "change_sats": null,
+    "change_used": false,
+    "excess_sats": 104,
+    "fee_sats": 350,
+    "modeled_vsize": 245
+   },
+   "id": "T6-P04",
+   "intent_id": "I1",
+   "mode": "exact",
+   "original_input_count": 3,
+   "psbt_b64": "cHNidP8BAKQCAAAAA0xJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsAQAAAAD+////TEk3awz4Ty+b1sM18QbO2ZT5W+iw6BKkFJDBCBFDiWwCAAAAAP7///9MSTdrDPhPL5vWwzXxBs7ZlPlb6LDoEqQUkMEIEUOJbAMAAAAA/v///wEQJwAAAAAAABYAFKBmR54Z9KjzPZf0+ZprIInnwzUnAAAAAAABAR96DQAAAAAAABYAFM9VvHya0iwbmFPaxrlmdD8nTrmUAAEBH3oNAAAAAAAAFgAUPzbdpSVKh/GHPVjgDi2YD7buXMMAAQEfeg0AAAAAAAAWABTpT/vNFiGOzINCgDbjtX1QY6Hd5gAA",
+   "registry": "S1-c10",
+   "reported_changepos": -1,
+   "reported_fee": 350,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 1
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 2
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 3
+     }
+    ],
+    "locktime": 0,
+    "options": {
+     "add_inputs": false,
+     "changeAddress": "bcrt1qearhuqyyv7zj2g4edwxfwpyt254u528n92882l",
+     "changePosition": 0,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1q5pny08se7j50x0vh7nue56eq38nuxdf8lu0tyc": "0.00010000"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "S1-c10 X_D {u2,u3,u4}"
+  },
+  {
+   "expect": "PASS",
+   "expected": {
+    "change_sats": null,
+    "change_used": false,
+    "excess_sats": 40,
+    "fee_sats": 150,
+    "modeled_vsize": 110
+   },
+   "id": "T6-P05",
+   "intent_id": "I2",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAFICAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsBAAAAAD+////ARAnAAAAAAAAFgAU9QcRHAfP9hA+V4Hed4rzHfrtguQAAAAAAAEBH6YnAAAAAAAAFgAUkrF01i2d1stdRIm8Oo+x/DgDVVEAAA==",
+   "registry": "S2-c10",
+   "reported_changepos": -1,
+   "reported_fee": 150,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1qc0n6zcml076mp57tl9t85qqxug4483sdw2nuve",
+     "changePosition": 1,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1q75r3z8q8elmpq0jhs8080zhnrhawmqhyv3qa29": "0.00010000"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "S2 D: no change, fee 150"
+  },
+  {
+   "expect": "PASS",
+   "expected": {
+    "change_sats": null,
+    "change_used": false,
+    "excess_sats": 1010,
+    "fee_sats": 1120,
+    "modeled_vsize": 110
+   },
+   "id": "T6-P06",
+   "intent_id": "I3-below",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAFICAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsBQAAAAD+////AVAyAAAAAAAAFgAUB1+eeP4WKOexVttoeYrJfMtk50MAAAAAAAEBH7A2AAAAAAAAFgAU7lpgb7IQOd5PDAfnWhEDnRjKMhkAAA==",
+   "registry": "S3-c10",
+   "reported_changepos": -1,
+   "reported_fee": 1120,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1qyd2kck2zc8dv8knaf6k7nahq2ypufz35xp53m4",
+     "changePosition": 0,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1qqa0eu787zc5w0v2kmd58nzkf0n9kfe6revatc3": "0.00012880"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "S3 I3-below D: no change, fee 1120 (excess 1010, 979 below 980)"
+  },
+  {
+   "expect": "PASS",
+   "expected": {
+    "change_sats": 980,
+    "change_used": true,
+    "excess_sats": 1011,
+    "fee_sats": 141,
+    "modeled_vsize": 141
+   },
+   "id": "T6-P07",
+   "intent_id": "I3-at",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAHECAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsBQAAAAD+////Ak8yAAAAAAAAFgAUY54x5Kuc6sY5+CDNYq8uKTiXA/jUAwAAAAAAABYAFD67S1A0VZmFHZxgQRHDCq3ta13qAAAAAAABAR+wNgAAAAAAABYAFO5aYG+yEDneTwwH51oRA50YyjIZAAAA",
+   "registry": "S3-c10",
+   "reported_changepos": 1,
+   "reported_fee": 141,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1q86a5k5p52kvc28vuvpq3rsc24hkkkh02ea5x3e",
+     "changePosition": 1,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1qvw0rre9tnn4vvw0cyrxk9tew9yufwqlcdf3l20": "0.00012879"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "S3 I3-at D: fee 141, change 980 at position 1"
+  },
+  {
+   "expect": "PASS",
+   "expected": {
+    "change_sats": 981,
+    "change_used": true,
+    "excess_sats": 1012,
+    "fee_sats": 141,
+    "modeled_vsize": 141
+   },
+   "id": "T6-P08",
+   "intent_id": "I3-above",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAHECAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsBQAAAAD+////AtUDAAAAAAAAFgAUaWuRhEanTQHQCJsyI5qvPzLIAt5OMgAAAAAAABYAFDxVaHgj26MjE6pXrtUd34vZTAxnAAAAAAABAR+wNgAAAAAAABYAFO5aYG+yEDneTwwH51oRA50YyjIZAAAA",
+   "registry": "S3-c1",
+   "reported_changepos": 0,
+   "reported_fee": 141,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1qd94erpzx5axsr5qgnvez8x408uevsqk7fhns4c",
+     "changePosition": 0,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1q832ks7prmw3jxya227hd28wl30v5crr8xtsxr3": "0.00012878"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "S3 I3-above D: fee 141, change 981 at position 0"
+  },
+  {
+   "expect": "PASS",
+   "expected": {
+    "change_sats": 5830,
+    "change_used": true,
+    "excess_sats": 5857,
+    "fee_sats": 1157,
+    "modeled_vsize": 1157
+   },
+   "id": "T6-P09",
+   "intent_id": "I4",
+   "mode": "exact",
+   "original_input_count": 16,
+   "psbt_b64": "cHNidP8BAP3YAgIAAAAQTEk3awz4Ty+b1sM18QbO2ZT5W+iw6BKkFJDBCBFDiWwGAAAAAP7///9MSTdrDPhPL5vWwzXxBs7ZlPlb6LDoEqQUkMEIEUOJbAcAAAAA/v///0xJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsCAAAAAD+////TEk3awz4Ty+b1sM18QbO2ZT5W+iw6BKkFJDBCBFDiWwJAAAAAP7///9MSTdrDPhPL5vWwzXxBs7ZlPlb6LDoEqQUkMEIEUOJbAoAAAAA/v///0xJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsCwAAAAD+////TEk3awz4Ty+b1sM18QbO2ZT5W+iw6BKkFJDBCBFDiWwMAAAAAP7///9MSTdrDPhPL5vWwzXxBs7ZlPlb6LDoEqQUkMEIEUOJbA0AAAAA/v///0xJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsDgAAAAD+////TEk3awz4Ty+b1sM18QbO2ZT5W+iw6BKkFJDBCBFDiWwPAAAAAP7///9MSTdrDPhPL5vWwzXxBs7ZlPlb6LDoEqQUkMEIEUOJbBAAAAAA/v///0xJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsEQAAAAD+////TEk3awz4Ty+b1sM18QbO2ZT5W+iw6BKkFJDBCBFDiWwSAAAAAP7///9MSTdrDPhPL5vWwzXxBs7ZlPlb6LDoEqQUkMEIEUOJbBMAAAAA/v///0xJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsFAAAAAD+////TEk3awz4Ty+b1sM18QbO2ZT5W+iw6BKkFJDBCBFDiWwVAAAAAP7///8CtWEAAAAAAAAWABQvCPSDHzSgitV0teyKljtQ41q208YWAAAAAAAAFgAUlPrPjPMDzTbTIHrcGagV/Jn5ZswAAAAAAAEBH9AHAAAAAAAAFgAUrRGxikgpi1lA4gpf4yntrSX4kWEAAQEf0AcAAAAAAAAWABQJLjVFxxveL3vWcglSTRete/47PQABAR/QBwAAAAAAABYAFEEw0Opk9FR6lAe45vDmgXHeCuTrAAEBH9AHAAAAAAAAFgAUIjUZKqPVOgtgf3id8NON9Rj3nb4AAQEf0AcAAAAAAAAWABSpL2LOD7FWpMgzb6NA8XtJA6+ZyQABAR/QBwAAAAAAABYAFKi59mfdbiRAg+al1Gmmz+RirADTAAEBH9AHAAAAAAAAFgAUVFCuQX7dvKFIqfhr25bry2bfnzYAAQEf0AcAAAAAAAAWABQ1r5tuUPE21RpmUM4kdDOXKdQapQABAR/QBwAAAAAAABYAFHfc1H7wB1z3UbyaseoERumaZoL/AAEBH9AHAAAAAAAAFgAUWl1EXws+jcSYWAUP28DgPn0fuw0AAQEf0AcAAAAAAAAWABQPlFdUWMKIoWGwg9n6G3NXr4Pp4wABAR/QBwAAAAAAABYAFODTXoabkmmUlPt/WsVjUEf8MIYCAAEBH9AHAAAAAAAAFgAUSbyyna8I8aiJRCkaHHqrK5o35a4AAQEf0AcAAAAAAAAWABRyJbEyzerkdnUFwuvldu5QBYMvGAABAR/QBwAAAAAAABYAFIX8FkJoXlqsO2dMXXWGpHeXtF/ZAAEBH9AHAAAAAAAAFgAUztt9wroe/V0tTbWROElFEtpZIXAAAAA=",
+   "registry": "S4-c1",
+   "reported_changepos": 1,
+   "reported_fee": 1157,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 6
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 7
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 8
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 9
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 10
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 11
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 12
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 13
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 14
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 15
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 16
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 17
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 18
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 19
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 20
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 21
+     }
+    ],
+    "locktime": 0,
+    "options": {
+     "add_inputs": false,
+     "changeAddress": "bcrt1qjnavlr8nq0xnd5eq0twpn2q4ljvljekvf998sn",
+     "changePosition": 1,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1q9uy0fqclxjsg44t5khkg493m2r344dkn0vtpfl": "0.00025013"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "S4-c1 X_all: sixteen inputs, fee 1157, change 5830 at position 1"
+  },
+  {
+   "base_id": "T6-P02",
+   "expect": "FAIL",
+   "failing_checks": [
+    "input_set"
+   ],
+   "id": "T6-F01",
+   "intent_id": "I1",
+   "mode": "exact",
+   "original_input_count": 2,
+   "psbt_b64": "cHNidP8BAJoCAAAAAkxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsAAAAAAD+////TEk3awz4Ty+b1sM18QbO2ZT5W+iw6BKkFJDBCBFDiWwBAAAAAP7///8CGA0AAAAAAAAWABTPR34AhGeFJSK5a4yXBItVK8oo8xAnAAAAAAAAFgAUoGZHnhn0qPM9l/T5mmsgiefDNScAAAAAAAEBH34nAAAAAAAAFgAUEIHTjQA0NXSbn4uGG3NN1MahVN8AAQEfeg0AAAAAAAAWABTPVbx8mtIsG5hT2sa5ZnQ/J065lAAAAA==",
+   "registry": "S1-c1",
+   "reported_changepos": 0,
+   "reported_fee": 208,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 0
+     }
+    ],
+    "locktime": 0,
+    "options": {
+     "add_inputs": false,
+     "changeAddress": "bcrt1qearhuqyyv7zj2g4edwxfwpyt254u528n92882l",
+     "changePosition": 0,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1q5pny08se7j50x0vh7nue56eq38nuxdf8lu0tyc": "0.00010000"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "added input u2 to X_D {u1} (change 3352 at the keyed position keeps the arithmetic)"
+  },
+  {
+   "base_id": "T6-P09",
+   "expect": "FAIL",
+   "failing_checks": [
+    "input_set"
+   ],
+   "id": "T6-F02",
+   "intent_id": "I4",
+   "mode": "exact",
+   "original_input_count": 15,
+   "psbt_b64": "cHNidP8BAP2vAgIAAAAPTEk3awz4Ty+b1sM18QbO2ZT5W+iw6BKkFJDBCBFDiWwGAAAAAP7///9MSTdrDPhPL5vWwzXxBs7ZlPlb6LDoEqQUkMEIEUOJbAcAAAAA/v///0xJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsCAAAAAD+////TEk3awz4Ty+b1sM18QbO2ZT5W+iw6BKkFJDBCBFDiWwJAAAAAP7///9MSTdrDPhPL5vWwzXxBs7ZlPlb6LDoEqQUkMEIEUOJbAoAAAAA/v///0xJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsCwAAAAD+////TEk3awz4Ty+b1sM18QbO2ZT5W+iw6BKkFJDBCBFDiWwMAAAAAP7///9MSTdrDPhPL5vWwzXxBs7ZlPlb6LDoEqQUkMEIEUOJbA0AAAAA/v///0xJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsDgAAAAD+////TEk3awz4Ty+b1sM18QbO2ZT5W+iw6BKkFJDBCBFDiWwPAAAAAP7///9MSTdrDPhPL5vWwzXxBs7ZlPlb6LDoEqQUkMEIEUOJbBAAAAAA/v///0xJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsEQAAAAD+////TEk3awz4Ty+b1sM18QbO2ZT5W+iw6BKkFJDBCBFDiWwSAAAAAP7///9MSTdrDPhPL5vWwzXxBs7ZlPlb6LDoEqQUkMEIEUOJbBMAAAAA/v///0xJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsFAAAAAD+////ArVhAAAAAAAAFgAULwj0gx80oIrVdLXsipY7UONattM6DwAAAAAAABYAFJT6z4zzA8020yB63BmoFfyZ+WbMAAAAAAABAR/QBwAAAAAAABYAFK0RsYpIKYtZQOIKX+Mp7a0l+JFhAAEBH9AHAAAAAAAAFgAUCS41Rccb3i971nIJUk0XrXv+Oz0AAQEf0AcAAAAAAAAWABRBMNDqZPRUepQHuObw5oFx3grk6wABAR/QBwAAAAAAABYAFCI1GSqj1ToLYH94nfDTjfUY952+AAEBH9AHAAAAAAAAFgAUqS9izg+xVqTIM2+jQPF7SQOvmckAAQEf0AcAAAAAAAAWABSoufZn3W4kQIPmpdRpps/kYqwA0wABAR/QBwAAAAAAABYAFFRQrkF+3byhSKn4a9uW68tm3582AAEBH9AHAAAAAAAAFgAUNa+bblDxNtUaZlDOJHQzlynUGqUAAQEf0AcAAAAAAAAWABR33NR+8Adc91G8mrHqBEbpmmaC/wABAR/QBwAAAAAAABYAFFpdRF8LPo3EmFgFD9vA4D59H7sNAAEBH9AHAAAAAAAAFgAUD5RXVFjCiKFhsIPZ+htzV6+D6eMAAQEf0AcAAAAAAAAWABTg016Gm5JplJT7f1rFY1BH/DCGAgABAR/QBwAAAAAAABYAFEm8sp2vCPGoiUQpGhx6qyuaN+WuAAEBH9AHAAAAAAAAFgAUciWxMs3q5HZ1BcLr5XbuUAWDLxgAAQEf0AcAAAAAAAAWABSF/BZCaF5arDtnTF11hqR3l7Rf2QAAAA==",
+   "registry": "S4-c1",
+   "reported_changepos": 1,
+   "reported_fee": 1089,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 6
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 7
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 8
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 9
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 10
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 11
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 12
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 13
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 14
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 15
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 16
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 17
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 18
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 19
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 20
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 21
+     }
+    ],
+    "locktime": 0,
+    "options": {
+     "add_inputs": false,
+     "changeAddress": "bcrt1qjnavlr8nq0xnd5eq0twpn2q4ljvljekvf998sn",
+     "changePosition": 1,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1q9uy0fqclxjsg44t5khkg493m2r344dkn0vtpfl": "0.00025013"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "X_all with u16 dropped (15 inputs, fee 1089, change 3898)"
+  },
+  {
+   "base_id": "T6-P09",
+   "expect": "FAIL",
+   "failing_checks": [
+    "input_set"
+   ],
+   "id": "T6-F03",
+   "intent_id": "I4",
+   "mode": "exact",
+   "original_input_count": 16,
+   "psbt_b64": "cHNidP8BAP3YAgIAAAAQTEk3awz4Ty+b1sM18QbO2ZT5W+iw6BKkFJDBCBFDiWwGAAAAAP7///9MSTdrDPhPL5vWwzXxBs7ZlPlb6LDoEqQUkMEIEUOJbAcAAAAA/v///0xJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsCAAAAAD+////TEk3awz4Ty+b1sM18QbO2ZT5W+iw6BKkFJDBCBFDiWwJAAAAAP7///9MSTdrDPhPL5vWwzXxBs7ZlPlb6LDoEqQUkMEIEUOJbAoAAAAA/v///0xJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsCwAAAAD+////TEk3awz4Ty+b1sM18QbO2ZT5W+iw6BKkFJDBCBFDiWwMAAAAAP7///9MSTdrDPhPL5vWwzXxBs7ZlPlb6LDoEqQUkMEIEUOJbA0AAAAA/v///0xJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsDgAAAAD+////TEk3awz4Ty+b1sM18QbO2ZT5W+iw6BKkFJDBCBFDiWwPAAAAAP7///9MSTdrDPhPL5vWwzXxBs7ZlPlb6LDoEqQUkMEIEUOJbBAAAAAA/v///0xJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsEQAAAAD+////TEk3awz4Ty+b1sM18QbO2ZT5W+iw6BKkFJDBCBFDiWwSAAAAAP7///9MSTdrDPhPL5vWwzXxBs7ZlPlb6LDoEqQUkMEIEUOJbBMAAAAA/v///0xJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsFAAAAAD+////7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u4AAAAAAP7///8CtWEAAAAAAAAWABQvCPSDHzSgitV0teyKljtQ41q208YWAAAAAAAAFgAUlPrPjPMDzTbTIHrcGagV/Jn5ZswAAAAAAAEBH9AHAAAAAAAAFgAUrRGxikgpi1lA4gpf4yntrSX4kWEAAQEf0AcAAAAAAAAWABQJLjVFxxveL3vWcglSTRete/47PQABAR/QBwAAAAAAABYAFEEw0Opk9FR6lAe45vDmgXHeCuTrAAEBH9AHAAAAAAAAFgAUIjUZKqPVOgtgf3id8NON9Rj3nb4AAQEf0AcAAAAAAAAWABSpL2LOD7FWpMgzb6NA8XtJA6+ZyQABAR/QBwAAAAAAABYAFKi59mfdbiRAg+al1Gmmz+RirADTAAEBH9AHAAAAAAAAFgAUVFCuQX7dvKFIqfhr25bry2bfnzYAAQEf0AcAAAAAAAAWABQ1r5tuUPE21RpmUM4kdDOXKdQapQABAR/QBwAAAAAAABYAFHfc1H7wB1z3UbyaseoERumaZoL/AAEBH9AHAAAAAAAAFgAUWl1EXws+jcSYWAUP28DgPn0fuw0AAQEf0AcAAAAAAAAWABQPlFdUWMKIoWGwg9n6G3NXr4Pp4wABAR/QBwAAAAAAABYAFODTXoabkmmUlPt/WsVjUEf8MIYCAAEBH9AHAAAAAAAAFgAUSbyyna8I8aiJRCkaHHqrK5o35a4AAQEf0AcAAAAAAAAWABRyJbEyzerkdnUFwuvldu5QBYMvGAABAR/QBwAAAAAAABYAFIX8FkJoXlqsO2dMXXWGpHeXtF/ZAAEBH9AHAAAAAAAAFgAUztt9wroe/V0tTbWROElFEtpZIXAAAAA=",
+   "registry": "S4-c1",
+   "reported_changepos": 1,
+   "reported_fee": 1157,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 6
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 7
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 8
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 9
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 10
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 11
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 12
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 13
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 14
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 15
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 16
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 17
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 18
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 19
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 20
+     },
+     {
+      "sequence": 4294967294,
+      "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+      "vout": 21
+     }
+    ],
+    "locktime": 0,
+    "options": {
+     "add_inputs": false,
+     "changeAddress": "bcrt1qjnavlr8nq0xnd5eq0twpn2q4ljvljekvf998sn",
+     "changePosition": 1,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1q9uy0fqclxjsg44t5khkg493m2r344dkn0vtpfl": "0.00025013"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "X_all with u16 replaced by a foreign outpoint of the same value and script"
+  },
+  {
+   "base_id": "T6-P06",
+   "expect": "FAIL",
+   "failing_checks": [
+    "input_set"
+   ],
+   "id": "T6-F04",
+   "intent_id": "I3-below",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAFICAAAAAd3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3dBQAAAAD+////AVAyAAAAAAAAFgAUB1+eeP4WKOexVttoeYrJfMtk50MAAAAAAAEBH7A2AAAAAAAAFgAU7lpgb7IQOd5PDAfnWhEDnRjKMhkAAA==",
+   "registry": "S3-c10",
+   "reported_changepos": -1,
+   "reported_fee": 1120,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1qyd2kck2zc8dv8knaf6k7nahq2ypufz35xp53m4",
+     "changePosition": 0,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1qqa0eu787zc5w0v2kmd58nzkf0n9kfe6revatc3": "0.00012880"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "automatic D containing an outpoint outside the wallet's registry"
+  },
+  {
+   "base_id": "T6-P01",
+   "expect": "FAIL",
+   "failing_checks": [
+    "recipient"
+   ],
+   "id": "T6-F05",
+   "intent_id": "I1",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAFICAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsAAAAAAD+////ARAnAAAAAAAAFgAUpcaH6X4rPUtoDsRfnL6gxEhwPKgAAAAAAAEBH34nAAAAAAAAFgAUEIHTjQA0NXSbn4uGG3NN1MahVN8AAA==",
+   "registry": "S1-c1",
+   "reported_changepos": -1,
+   "reported_fee": 110,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1qearhuqyyv7zj2g4edwxfwpyt254u528n92882l",
+     "changePosition": 0,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1q5pny08se7j50x0vh7nue56eq38nuxdf8lu0tyc": "0.00010000"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "recipient script replaced by an unregistered script, same amount"
+  },
+  {
+   "base_id": "T6-P01",
+   "expect": "FAIL",
+   "failing_checks": [
+    "recipient",
+    "unknown_surplus"
+   ],
+   "id": "T6-F06",
+   "intent_id": "I1",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAFICAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsAAAAAAD+////AREnAAAAAAAAFgAUoGZHnhn0qPM9l/T5mmsgiefDNScAAAAAAAEBH34nAAAAAAAAFgAUEIHTjQA0NXSbn4uGG3NN1MahVN8AAA==",
+   "registry": "S1-c1",
+   "reported_changepos": -1,
+   "reported_fee": 109,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1qearhuqyyv7zj2g4edwxfwpyt254u528n92882l",
+     "changePosition": 0,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1q5pny08se7j50x0vh7nue56eq38nuxdf8lu0tyc": "0.00010000"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "recipient amount 10001, fee 109"
+  },
+  {
+   "base_id": "T6-P07",
+   "expect": "FAIL",
+   "failing_checks": [
+    "change_script"
+   ],
+   "id": "T6-F07",
+   "intent_id": "I3-at",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAHECAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsBQAAAAD+////Ak8yAAAAAAAAFgAUY54x5Kuc6sY5+CDNYq8uKTiXA/jUAwAAAAAAABYAFNrrrdYsBhQqwws/O0xlIb3LGsAkAAAAAAABAR+wNgAAAAAAABYAFO5aYG+yEDneTwwH51oRA50YyjIZAAAA",
+   "registry": "S3-c10",
+   "reported_changepos": 1,
+   "reported_fee": 141,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1q86a5k5p52kvc28vuvpq3rsc24hkkkh02ea5x3e",
+     "changePosition": 1,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1qvw0rre9tnn4vvw0cyrxk9tew9yufwqlcdf3l20": "0.00012879"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "change 980 sent to an unregistered script at the keyed position"
+  },
+  {
+   "base_id": "T6-P07",
+   "expect": "FAIL",
+   "failing_checks": [
+    "change_position",
+    "change_script",
+    "unknown_surplus"
+   ],
+   "id": "T6-F08",
+   "intent_id": "I3-at",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAHECAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsBQAAAAD+////AtQDAAAAAAAAFgAUPrtLUDRVmYUdnGBBEcMKre1rXepPMgAAAAAAABYAFGOeMeSrnOrGOfggzWKvLik4lwP4AAAAAAABAR+wNgAAAAAAABYAFO5aYG+yEDneTwwH51oRA50YyjIZAAAA",
+   "registry": "S3-c10",
+   "reported_changepos": 0,
+   "reported_fee": 141,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1q86a5k5p52kvc28vuvpq3rsc24hkkkh02ea5x3e",
+     "changePosition": 1,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1qvw0rre9tnn4vvw0cyrxk9tew9yufwqlcdf3l20": "0.00012879"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "change at position 0 instead of the keyed 1, reported_changepos 0"
+  },
+  {
+   "base_id": "T6-P07",
+   "expect": "FAIL",
+   "failing_checks": [
+    "extra_output",
+    "unknown_surplus"
+   ],
+   "id": "T6-F09",
+   "intent_id": "I3-at",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAJACAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsBQAAAAD+////A08yAAAAAAAAFgAUY54x5Kuc6sY5+CDNYq8uKTiXA/jqAQAAAAAAABYAFD67S1A0VZmFHZxgQRHDCq3ta13q6gEAAAAAAAAWABTMHzlM3RDraCPTDyiLcREM2gvyQAAAAAAAAQEfsDYAAAAAAAAWABTuWmBvshA53k8MB+daEQOdGMoyGQAAAAA=",
+   "registry": "S3-c10",
+   "reported_changepos": 1,
+   "reported_fee": 141,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1q86a5k5p52kvc28vuvpq3rsc24hkkkh02ea5x3e",
+     "changePosition": 1,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1qvw0rre9tnn4vvw0cyrxk9tew9yufwqlcdf3l20": "0.00012879"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "extra third output (change 980 split 490 and 490 to the change script)"
+  },
+  {
+   "base_id": "T6-P01",
+   "expect": "FAIL",
+   "failing_checks": [
+    "version"
+   ],
+   "id": "T6-F10",
+   "intent_id": "I1",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAFIBAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsAAAAAAD+////ARAnAAAAAAAAFgAUoGZHnhn0qPM9l/T5mmsgiefDNScAAAAAAAEBH34nAAAAAAAAFgAUEIHTjQA0NXSbn4uGG3NN1MahVN8AAA==",
+   "registry": "S1-c1",
+   "reported_changepos": -1,
+   "reported_fee": 110,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1qearhuqyyv7zj2g4edwxfwpyt254u528n92882l",
+     "changePosition": 0,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1q5pny08se7j50x0vh7nue56eq38nuxdf8lu0tyc": "0.00010000"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "version 1"
+  },
+  {
+   "base_id": "T6-P01",
+   "expect": "FAIL",
+   "failing_checks": [
+    "locktime"
+   ],
+   "id": "T6-F11",
+   "intent_id": "I1",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAFICAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsAAAAAAD+////ARAnAAAAAAAAFgAUoGZHnhn0qPM9l/T5mmsgiefDNScBAAAAAAEBH34nAAAAAAAAFgAUEIHTjQA0NXSbn4uGG3NN1MahVN8AAA==",
+   "registry": "S1-c1",
+   "reported_changepos": -1,
+   "reported_fee": 110,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1qearhuqyyv7zj2g4edwxfwpyt254u528n92882l",
+     "changePosition": 0,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1q5pny08se7j50x0vh7nue56eq38nuxdf8lu0tyc": "0.00010000"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "locktime 1"
+  },
+  {
+   "base_id": "T6-P01",
+   "expect": "FAIL",
+   "failing_checks": [
+    "sequence"
+   ],
+   "id": "T6-F12",
+   "intent_id": "I1",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAFICAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsAAAAAAD/////ARAnAAAAAAAAFgAUoGZHnhn0qPM9l/T5mmsgiefDNScAAAAAAAEBH34nAAAAAAAAFgAUEIHTjQA0NXSbn4uGG3NN1MahVN8AAA==",
+   "registry": "S1-c1",
+   "reported_changepos": -1,
+   "reported_fee": 110,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1qearhuqyyv7zj2g4edwxfwpyt254u528n92882l",
+     "changePosition": 0,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1q5pny08se7j50x0vh7nue56eq38nuxdf8lu0tyc": "0.00010000"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "sequence 4294967295"
+  },
+  {
+   "base_id": "T6-P07",
+   "expect": "FAIL",
+   "failing_checks": [
+    "change_position"
+   ],
+   "id": "T6-F13",
+   "intent_id": "I3-at",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAHECAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsBQAAAAD+////Ak8yAAAAAAAAFgAUY54x5Kuc6sY5+CDNYq8uKTiXA/jUAwAAAAAAABYAFD67S1A0VZmFHZxgQRHDCq3ta13qAAAAAAABAR+wNgAAAAAAABYAFO5aYG+yEDneTwwH51oRA50YyjIZAAAA",
+   "registry": "S3-c10",
+   "reported_changepos": -1,
+   "reported_fee": 141,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1q86a5k5p52kvc28vuvpq3rsc24hkkkh02ea5x3e",
+     "changePosition": 1,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1qvw0rre9tnn4vvw0cyrxk9tew9yufwqlcdf3l20": "0.00012879"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "reported_changepos -1 while the transaction has change"
+  },
+  {
+   "base_id": "T6-P01",
+   "expect": "FAIL",
+   "failing_checks": [
+    "change_position"
+   ],
+   "id": "T6-F14",
+   "intent_id": "I1",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAFICAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsAAAAAAD+////ARAnAAAAAAAAFgAUoGZHnhn0qPM9l/T5mmsgiefDNScAAAAAAAEBH34nAAAAAAAAFgAUEIHTjQA0NXSbn4uGG3NN1MahVN8AAA==",
+   "registry": "S1-c1",
+   "reported_changepos": 0,
+   "reported_fee": 110,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1qearhuqyyv7zj2g4edwxfwpyt254u528n92882l",
+     "changePosition": 0,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1q5pny08se7j50x0vh7nue56eq38nuxdf8lu0tyc": "0.00010000"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "reported_changepos 0 while the transaction has one output"
+  },
+  {
+   "base_id": "T6-P06",
+   "expect": "FAIL",
+   "failing_checks": [
+    "unknown_surplus"
+   ],
+   "id": "T6-W01",
+   "intent_id": "I3-below",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAHECAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsBQAAAAD+////AtMDAAAAAAAAFgAUI1VsWULB2sPafU6t6fbgUQPEijRQMgAAAAAAABYAFAdfnnj+FijnsVbbaHmKyXzLZOdDAAAAAAABAR+wNgAAAAAAABYAFO5aYG+yEDneTwwH51oRA50YyjIZAAAA",
+   "registry": "S3-c10",
+   "reported_changepos": 0,
+   "reported_fee": 141,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1qyd2kck2zc8dv8knaf6k7nahq2ypufz35xp53m4",
+     "changePosition": 0,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1qqa0eu787zc5w0v2kmd58nzkf0n9kfe6revatc3": "0.00012880"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "S3 I3-below with change 979 and fee 141"
+  },
+  {
+   "base_id": "T6-P07",
+   "expect": "FAIL",
+   "failing_checks": [
+    "unknown_surplus"
+   ],
+   "id": "T6-W02",
+   "intent_id": "I3-at",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAFICAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsBQAAAAD+////AU8yAAAAAAAAFgAUY54x5Kuc6sY5+CDNYq8uKTiXA/gAAAAAAAEBH7A2AAAAAAAAFgAU7lpgb7IQOd5PDAfnWhEDnRjKMhkAAA==",
+   "registry": "S3-c10",
+   "reported_changepos": -1,
+   "reported_fee": 1121,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1q86a5k5p52kvc28vuvpq3rsc24hkkkh02ea5x3e",
+     "changePosition": 1,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1qvw0rre9tnn4vvw0cyrxk9tew9yufwqlcdf3l20": "0.00012879"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "S3 I3-at without change at excess 1011 (fee 1121)"
+  },
+  {
+   "base_id": "T6-P01",
+   "expect": "FAIL",
+   "failing_checks": [
+    "reported_fee"
+   ],
+   "id": "T6-W03",
+   "intent_id": "I1",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAFICAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsAAAAAAD+////ARAnAAAAAAAAFgAUoGZHnhn0qPM9l/T5mmsgiefDNScAAAAAAAEBH34nAAAAAAAAFgAUEIHTjQA0NXSbn4uGG3NN1MahVN8AAA==",
+   "registry": "S1-c1",
+   "reported_changepos": -1,
+   "reported_fee": 111,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1qearhuqyyv7zj2g4edwxfwpyt254u528n92882l",
+     "changePosition": 0,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1q5pny08se7j50x0vh7nue56eq38nuxdf8lu0tyc": "0.00010000"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "reported fee 111, transaction fee 110"
+  },
+  {
+   "base_id": "T6-P01",
+   "expect": "FAIL",
+   "failing_checks": [
+    "reported_fee"
+   ],
+   "id": "T6-W04",
+   "intent_id": "I1",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAFICAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsAAAAAAD+////ARAnAAAAAAAAFgAUoGZHnhn0qPM9l/T5mmsgiefDNScAAAAAAAEBH34nAAAAAAAAFgAUEIHTjQA0NXSbn4uGG3NN1MahVN8AAA==",
+   "registry": "S1-c1",
+   "reported_changepos": -1,
+   "reported_fee": 109,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1qearhuqyyv7zj2g4edwxfwpyt254u528n92882l",
+     "changePosition": 0,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1q5pny08se7j50x0vh7nue56eq38nuxdf8lu0tyc": "0.00010000"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "reported fee 109, transaction fee 110"
+  },
+  {
+   "base_id": "T6-P07",
+   "expect": "FAIL",
+   "failing_checks": [
+    "unknown_surplus"
+   ],
+   "id": "T6-W05",
+   "intent_id": "I3-at",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAHECAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsBQAAAAD+////Ak8yAAAAAAAAFgAUY54x5Kuc6sY5+CDNYq8uKTiXA/jTAwAAAAAAABYAFD67S1A0VZmFHZxgQRHDCq3ta13qAAAAAAABAR+wNgAAAAAAABYAFO5aYG+yEDneTwwH51oRA50YyjIZAAAA",
+   "registry": "S3-c10",
+   "reported_changepos": 1,
+   "reported_fee": 142,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1q86a5k5p52kvc28vuvpq3rsc24hkkkh02ea5x3e",
+     "changePosition": 1,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1qvw0rre9tnn4vvw0cyrxk9tew9yufwqlcdf3l20": "0.00012879"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "S3 I3-at with change 979 and fee 142 (fee one above the whole vsize)"
+  },
+  {
+   "base_id": "T6-P07",
+   "expect": "FAIL",
+   "failing_checks": [
+    "unknown_surplus"
+   ],
+   "id": "T6-W06",
+   "intent_id": "I3-at",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAHECAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsBQAAAAD+////Ak8yAAAAAAAAFgAUY54x5Kuc6sY5+CDNYq8uKTiXA/jVAwAAAAAAABYAFD67S1A0VZmFHZxgQRHDCq3ta13qAAAAAAABAR+wNgAAAAAAABYAFO5aYG+yEDneTwwH51oRA50YyjIZAAAA",
+   "registry": "S3-c10",
+   "reported_changepos": 1,
+   "reported_fee": 140,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1q86a5k5p52kvc28vuvpq3rsc24hkkkh02ea5x3e",
+     "changePosition": 1,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1qvw0rre9tnn4vvw0cyrxk9tew9yufwqlcdf3l20": "0.00012879"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "S3 I3-at with change 981 and fee 140 (fee one below the whole vsize)"
+  },
+  {
+   "base_id": "T6-P01",
+   "expect": "FAIL",
+   "failing_checks": [
+    "negative_excess"
+   ],
+   "id": "T6-W07",
+   "intent_id": "I1",
+   "mode": "automatic",
+   "original_input_count": 1,
+   "psbt_b64": "cHNidP8BAFICAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsAAAAAAD+////ARAnAAAAAAAAFgAUoGZHnhn0qPM9l/T5mmsgiefDNScAAAAAAAEBH3knAAAAAAAAFgAUEIHTjQA0NXSbn4uGG3NN1MahVN8AAA==",
+   "registry": "S1-c1",
+   "registry_ops": [
+    {
+     "op": "set",
+     "path": [
+      "outpoints",
+      0,
+      "value_sats"
+     ],
+     "value": 10105
+    }
+   ],
+   "reported_changepos": -1,
+   "reported_fee": 105,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1qearhuqyyv7zj2g4edwxfwpyt254u528n92882l",
+     "changePosition": 0,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1q5pny08se7j50x0vh7nue56eq38nuxdf8lu0tyc": "0.00010000"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "negative excess: registry u1 patched to 10105 sats, fee 105 (excess -5)"
+  },
+  {
+   "base_id": "T6-P07",
+   "expect": "FAIL",
+   "failing_checks": [
+    "input_count",
+    "unknown_surplus"
+   ],
+   "id": "T6-N01",
+   "intent_id": "I3-at",
+   "mode": "automatic",
+   "original_input_count": 2,
+   "psbt_b64": "cHNidP8BAFICAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsBQAAAAD+////AU8yAAAAAAAAFgAUY54x5Kuc6sY5+CDNYq8uKTiXA/gAAAAAAAEBH7A2AAAAAAAAFgAU7lpgb7IQOd5PDAfnWhEDnRjKMhkAAA==",
+   "registry": "S3-c10",
+   "reported_changepos": -1,
+   "reported_fee": 1121,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1q86a5k5p52kvc28vuvpq3rsc24hkkkh02ea5x3e",
+     "changePosition": 1,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1qvw0rre9tnn4vvw0cyrxk9tew9yufwqlcdf3l20": "0.00012879"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "count binding counterexample of review 265: one decoded input, original_input_count 2, no change, fee 1121"
+  },
+  {
+   "base_id": "T6-P07",
+   "expect": "FAIL",
+   "failing_checks": [
+    "input_count"
+   ],
+   "id": "T6-N02",
+   "intent_id": "I3-at",
+   "mode": "automatic",
+   "original_input_count": 2,
+   "psbt_b64": "cHNidP8BAHECAAAAAUxJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsBQAAAAD+////Ak8yAAAAAAAAFgAUY54x5Kuc6sY5+CDNYq8uKTiXA/jUAwAAAAAAABYAFD67S1A0VZmFHZxgQRHDCq3ta13qAAAAAAABAR+wNgAAAAAAABYAFO5aYG+yEDneTwwH51oRA50YyjIZAAAA",
+   "registry": "S3-c10",
+   "reported_changepos": 1,
+   "reported_fee": 141,
+   "request_params": {
+    "bip32derivs": false,
+    "inputs": [],
+    "locktime": 0,
+    "options": {
+     "add_inputs": true,
+     "changeAddress": "bcrt1q86a5k5p52kvc28vuvpq3rsc24hkkkh02ea5x3e",
+     "changePosition": 1,
+     "fee_rate": 1,
+     "include_unsafe": false,
+     "lockUnspents": false,
+     "max_tx_weight": 400000,
+     "maxconf": 9999999,
+     "minconf": 1,
+     "replaceable": false,
+     "subtractFeeFromOutputs": []
+    },
+    "outputs": [
+     {
+      "bcrt1qvw0rre9tnn4vvw0cyrxk9tew9yufwqlcdf3l20": "0.00012879"
+     }
+    ],
+    "version": 2
+   },
+   "rule": "correct S3 I3-at proposal with original_input_count 2"
+  }
+ ]
+}

@@ -1,0 +1,961 @@
+{
+ "binding": [
+  {
+   "bound_set": [
+    "u1"
+   ],
+   "d": {
+    "context": "S1-c1",
+    "intent": "I1",
+    "mode": "automatic",
+    "set": [
+     "u1"
+    ],
+    "validated": true
+   },
+   "expect": "BOUND",
+   "id": "T7-B01",
+   "rule": "S1-c1 X_D bound to a passed automatic S1-c1 D selecting u1",
+   "x_d": "S1-c1/I1"
+  },
+  {
+   "d": {
+    "context": "S1-c1",
+    "intent": "I1",
+    "mode": "automatic",
+    "set": null,
+    "validated": false
+   },
+   "expect": "INCOMPLETE",
+   "id": "T7-B02",
+   "rule": "D failed (no proposal)",
+   "x_d": "S1-c1/I1"
+  },
+  {
+   "d": {
+    "context": "S1-c1",
+    "intent": "I1",
+    "mode": "automatic",
+    "set": [
+     "u1"
+    ],
+    "validated": true
+   },
+   "expect": "INCOMPLETE",
+   "id": "T7-B03",
+   "rule": "c1 D offered to the c10 X_D (selection keys differ)",
+   "x_d": "S1-c10/I1"
+  },
+  {
+   "d": {
+    "context": "S1-c1",
+    "intent": "I1",
+    "mode": "exact",
+    "set": [
+     "u1"
+    ],
+    "validated": true
+   },
+   "expect": "INCOMPLETE",
+   "id": "T7-B04",
+   "rule": "an exact-mode proposal offered as D",
+   "x_d": "S1-c1/I1"
+  },
+  {
+   "d": {
+    "context": "S3-c10",
+    "intent": "I3-below",
+    "mode": "automatic",
+    "set": [
+     "u1"
+    ],
+    "validated": true
+   },
+   "expect": "INCOMPLETE",
+   "id": "T7-B05",
+   "rule": "D of another intent in the same context (I3-below D to the I3-at X_D)",
+   "x_d": "S3-c10/I3-at"
+  },
+  {
+   "bound_set": [
+    "u01",
+    "u02",
+    "u03",
+    "u04",
+    "u05",
+    "u06",
+    "u07",
+    "u08",
+    "u09",
+    "u10",
+    "u11",
+    "u12",
+    "u13",
+    "u14",
+    "u15",
+    "u16"
+   ],
+   "d": {
+    "context": "S4-c1",
+    "intent": "I4",
+    "mode": "automatic",
+    "set": [
+     "u01",
+     "u02",
+     "u03",
+     "u04",
+     "u05",
+     "u06",
+     "u07",
+     "u08",
+     "u09",
+     "u10",
+     "u11",
+     "u12",
+     "u13",
+     "u14",
+     "u15",
+     "u16"
+    ],
+    "validated": true
+   },
+   "expect": "BOUND_SAME_AS_X_ALL",
+   "id": "T7-B06",
+   "rule": "S4 D selecting all sixteen: X_D equals X_all and is the same identity (catalogue of that setting has 3 identities, total at most 27)",
+   "x_d": "S4-c1/I4"
+  },
+  {
+   "expect": "REFUSED",
+   "id": "T7-B07",
+   "request_set": {
+    "context": "S4-c1",
+    "intent": "I4",
+    "mode": "exact",
+    "set": [
+     "u01",
+     "u02"
+    ]
+   },
+   "rule": "a submitted set outside the catalogue (S4 {u01,u02}) refused"
+  }
+ ],
+ "context_order": [
+  "S1-c10",
+  "S1-c1",
+  "S2-c10",
+  "S2-c1",
+  "S3-c10",
+  "S3-c1",
+  "S4-c10",
+  "S4-c1"
+ ],
+ "dependencies": [
+  {
+   "after": [
+    {
+     "intent": "I1",
+     "mode": "automatic",
+     "setting": "c10",
+     "state": "S1",
+     "submitted_set": null
+    }
+   ],
+   "identity": {
+    "intent": "I1",
+    "mode": "exact",
+    "setting": "c10",
+    "state": "S1",
+    "submitted_set": {
+     "ref": "X_D"
+    }
+   },
+   "kind": "binds retained D"
+  },
+  {
+   "after": [
+    {
+     "intent": "I1",
+     "mode": "automatic",
+     "setting": "c1",
+     "state": "S1",
+     "submitted_set": null
+    }
+   ],
+   "identity": {
+    "intent": "I1",
+    "mode": "exact",
+    "setting": "c1",
+    "state": "S1",
+    "submitted_set": {
+     "ref": "X_D"
+    }
+   },
+   "kind": "binds retained D"
+  },
+  {
+   "after": [
+    {
+     "intent": "I2",
+     "mode": "automatic",
+     "setting": "c10",
+     "state": "S2",
+     "submitted_set": null
+    }
+   ],
+   "identity": {
+    "intent": "I2",
+    "mode": "exact",
+    "setting": "c10",
+    "state": "S2",
+    "submitted_set": {
+     "ref": "X_D"
+    }
+   },
+   "kind": "binds retained D"
+  },
+  {
+   "after": [
+    {
+     "intent": "I2",
+     "mode": "automatic",
+     "setting": "c1",
+     "state": "S2",
+     "submitted_set": null
+    }
+   ],
+   "identity": {
+    "intent": "I2",
+    "mode": "exact",
+    "setting": "c1",
+    "state": "S2",
+    "submitted_set": {
+     "ref": "X_D"
+    }
+   },
+   "kind": "binds retained D"
+  },
+  {
+   "after": [
+    {
+     "intent": "I3-below",
+     "mode": "automatic",
+     "setting": "c10",
+     "state": "S3",
+     "submitted_set": null
+    }
+   ],
+   "identity": {
+    "intent": "I3-below",
+    "mode": "exact",
+    "setting": "c10",
+    "state": "S3",
+    "submitted_set": {
+     "ref": "X_D"
+    }
+   },
+   "kind": "binds retained D"
+  },
+  {
+   "after": [
+    {
+     "intent": "I3-at",
+     "mode": "automatic",
+     "setting": "c10",
+     "state": "S3",
+     "submitted_set": null
+    }
+   ],
+   "identity": {
+    "intent": "I3-at",
+    "mode": "exact",
+    "setting": "c10",
+    "state": "S3",
+    "submitted_set": {
+     "ref": "X_D"
+    }
+   },
+   "kind": "binds retained D"
+  },
+  {
+   "after": [
+    {
+     "intent": "I3-above",
+     "mode": "automatic",
+     "setting": "c10",
+     "state": "S3",
+     "submitted_set": null
+    }
+   ],
+   "identity": {
+    "intent": "I3-above",
+    "mode": "exact",
+    "setting": "c10",
+    "state": "S3",
+    "submitted_set": {
+     "ref": "X_D"
+    }
+   },
+   "kind": "binds retained D"
+  },
+  {
+   "after": [
+    {
+     "intent": "I3-below",
+     "mode": "automatic",
+     "setting": "c1",
+     "state": "S3",
+     "submitted_set": null
+    }
+   ],
+   "identity": {
+    "intent": "I3-below",
+    "mode": "exact",
+    "setting": "c1",
+    "state": "S3",
+    "submitted_set": {
+     "ref": "X_D"
+    }
+   },
+   "kind": "binds retained D"
+  },
+  {
+   "after": [
+    {
+     "intent": "I3-at",
+     "mode": "automatic",
+     "setting": "c1",
+     "state": "S3",
+     "submitted_set": null
+    }
+   ],
+   "identity": {
+    "intent": "I3-at",
+    "mode": "exact",
+    "setting": "c1",
+    "state": "S3",
+    "submitted_set": {
+     "ref": "X_D"
+    }
+   },
+   "kind": "binds retained D"
+  },
+  {
+   "after": [
+    {
+     "intent": "I3-above",
+     "mode": "automatic",
+     "setting": "c1",
+     "state": "S3",
+     "submitted_set": null
+    }
+   ],
+   "identity": {
+    "intent": "I3-above",
+    "mode": "exact",
+    "setting": "c1",
+    "state": "S3",
+    "submitted_set": {
+     "ref": "X_D"
+    }
+   },
+   "kind": "binds retained D"
+  },
+  {
+   "after": [
+    {
+     "intent": "I4",
+     "mode": "automatic",
+     "setting": "c10",
+     "state": "S4",
+     "submitted_set": null
+    }
+   ],
+   "identity": {
+    "intent": "I4",
+    "mode": "exact",
+    "setting": "c10",
+    "state": "S4",
+    "submitted_set": {
+     "ref": "X_D"
+    }
+   },
+   "kind": "binds retained D"
+  },
+  {
+   "after": [
+    {
+     "intent": "I4",
+     "mode": "automatic",
+     "setting": "c10",
+     "state": "S4",
+     "submitted_set": null
+    },
+    {
+     "intent": "I4",
+     "mode": "exact",
+     "setting": "c10",
+     "state": "S4",
+     "submitted_set": [
+      "u01",
+      "u02",
+      "u03",
+      "u04",
+      "u05",
+      "u06",
+      "u07",
+      "u08",
+      "u09",
+      "u10",
+      "u11",
+      "u12",
+      "u13",
+      "u14",
+      "u15",
+      "u16"
+     ]
+    }
+   ],
+   "identity": {
+    "intent": "I4",
+    "mode": "exact",
+    "setting": "c10",
+    "state": "S4",
+    "submitted_set": [
+     "u01"
+    ]
+   },
+   "kind": "after the S4 cold-cache concurrency barrier"
+  },
+  {
+   "concurrent": [
+    {
+     "intent": "I4",
+     "mode": "automatic",
+     "setting": "c10",
+     "state": "S4",
+     "submitted_set": null
+    },
+    {
+     "intent": "I4",
+     "mode": "exact",
+     "setting": "c10",
+     "state": "S4",
+     "submitted_set": [
+      "u01",
+      "u02",
+      "u03",
+      "u04",
+      "u05",
+      "u06",
+      "u07",
+      "u08",
+      "u09",
+      "u10",
+      "u11",
+      "u12",
+      "u13",
+      "u14",
+      "u15",
+      "u16"
+     ]
+    }
+   ],
+   "kind": "S4 cold-cache concurrent pair"
+  },
+  {
+   "after": [
+    {
+     "intent": "I4",
+     "mode": "automatic",
+     "setting": "c1",
+     "state": "S4",
+     "submitted_set": null
+    }
+   ],
+   "identity": {
+    "intent": "I4",
+    "mode": "exact",
+    "setting": "c1",
+    "state": "S4",
+    "submitted_set": {
+     "ref": "X_D"
+    }
+   },
+   "kind": "binds retained D"
+  },
+  {
+   "after": [
+    {
+     "intent": "I4",
+     "mode": "automatic",
+     "setting": "c1",
+     "state": "S4",
+     "submitted_set": null
+    },
+    {
+     "intent": "I4",
+     "mode": "exact",
+     "setting": "c1",
+     "state": "S4",
+     "submitted_set": [
+      "u01",
+      "u02",
+      "u03",
+      "u04",
+      "u05",
+      "u06",
+      "u07",
+      "u08",
+      "u09",
+      "u10",
+      "u11",
+      "u12",
+      "u13",
+      "u14",
+      "u15",
+      "u16"
+     ]
+    }
+   ],
+   "identity": {
+    "intent": "I4",
+    "mode": "exact",
+    "setting": "c1",
+    "state": "S4",
+    "submitted_set": [
+     "u01"
+    ]
+   },
+   "kind": "after the S4 cold-cache concurrency barrier"
+  },
+  {
+   "concurrent": [
+    {
+     "intent": "I4",
+     "mode": "automatic",
+     "setting": "c1",
+     "state": "S4",
+     "submitted_set": null
+    },
+    {
+     "intent": "I4",
+     "mode": "exact",
+     "setting": "c1",
+     "state": "S4",
+     "submitted_set": [
+      "u01",
+      "u02",
+      "u03",
+      "u04",
+      "u05",
+      "u06",
+      "u07",
+      "u08",
+      "u09",
+      "u10",
+      "u11",
+      "u12",
+      "u13",
+      "u14",
+      "u15",
+      "u16"
+     ]
+    }
+   ],
+   "kind": "S4 cold-cache concurrent pair"
+  }
+ ],
+ "identities": [
+  {
+   "intent": "I1",
+   "mode": "automatic",
+   "setting": "c10",
+   "state": "S1",
+   "submitted_set": null
+  },
+  {
+   "intent": "I1",
+   "mode": "exact",
+   "setting": "c10",
+   "state": "S1",
+   "submitted_set": {
+    "ref": "X_D"
+   }
+  },
+  {
+   "intent": "I1",
+   "mode": "automatic",
+   "setting": "c1",
+   "state": "S1",
+   "submitted_set": null
+  },
+  {
+   "intent": "I1",
+   "mode": "exact",
+   "setting": "c1",
+   "state": "S1",
+   "submitted_set": {
+    "ref": "X_D"
+   }
+  },
+  {
+   "intent": "I2",
+   "mode": "automatic",
+   "setting": "c10",
+   "state": "S2",
+   "submitted_set": null
+  },
+  {
+   "intent": "I2",
+   "mode": "exact",
+   "setting": "c10",
+   "state": "S2",
+   "submitted_set": {
+    "ref": "X_D"
+   }
+  },
+  {
+   "intent": "I2",
+   "mode": "automatic",
+   "setting": "c1",
+   "state": "S2",
+   "submitted_set": null
+  },
+  {
+   "intent": "I2",
+   "mode": "exact",
+   "setting": "c1",
+   "state": "S2",
+   "submitted_set": {
+    "ref": "X_D"
+   }
+  },
+  {
+   "intent": "I3-below",
+   "mode": "automatic",
+   "setting": "c10",
+   "state": "S3",
+   "submitted_set": null
+  },
+  {
+   "intent": "I3-below",
+   "mode": "exact",
+   "setting": "c10",
+   "state": "S3",
+   "submitted_set": {
+    "ref": "X_D"
+   }
+  },
+  {
+   "intent": "I3-at",
+   "mode": "automatic",
+   "setting": "c10",
+   "state": "S3",
+   "submitted_set": null
+  },
+  {
+   "intent": "I3-at",
+   "mode": "exact",
+   "setting": "c10",
+   "state": "S3",
+   "submitted_set": {
+    "ref": "X_D"
+   }
+  },
+  {
+   "intent": "I3-above",
+   "mode": "automatic",
+   "setting": "c10",
+   "state": "S3",
+   "submitted_set": null
+  },
+  {
+   "intent": "I3-above",
+   "mode": "exact",
+   "setting": "c10",
+   "state": "S3",
+   "submitted_set": {
+    "ref": "X_D"
+   }
+  },
+  {
+   "intent": "I3-below",
+   "mode": "automatic",
+   "setting": "c1",
+   "state": "S3",
+   "submitted_set": null
+  },
+  {
+   "intent": "I3-below",
+   "mode": "exact",
+   "setting": "c1",
+   "state": "S3",
+   "submitted_set": {
+    "ref": "X_D"
+   }
+  },
+  {
+   "intent": "I3-at",
+   "mode": "automatic",
+   "setting": "c1",
+   "state": "S3",
+   "submitted_set": null
+  },
+  {
+   "intent": "I3-at",
+   "mode": "exact",
+   "setting": "c1",
+   "state": "S3",
+   "submitted_set": {
+    "ref": "X_D"
+   }
+  },
+  {
+   "intent": "I3-above",
+   "mode": "automatic",
+   "setting": "c1",
+   "state": "S3",
+   "submitted_set": null
+  },
+  {
+   "intent": "I3-above",
+   "mode": "exact",
+   "setting": "c1",
+   "state": "S3",
+   "submitted_set": {
+    "ref": "X_D"
+   }
+  },
+  {
+   "intent": "I4",
+   "mode": "automatic",
+   "setting": "c10",
+   "state": "S4",
+   "submitted_set": null
+  },
+  {
+   "intent": "I4",
+   "mode": "exact",
+   "setting": "c10",
+   "state": "S4",
+   "submitted_set": {
+    "ref": "X_D"
+   }
+  },
+  {
+   "intent": "I4",
+   "mode": "exact",
+   "setting": "c10",
+   "state": "S4",
+   "submitted_set": [
+    "u01",
+    "u02",
+    "u03",
+    "u04",
+    "u05",
+    "u06",
+    "u07",
+    "u08",
+    "u09",
+    "u10",
+    "u11",
+    "u12",
+    "u13",
+    "u14",
+    "u15",
+    "u16"
+   ]
+  },
+  {
+   "intent": "I4",
+   "mode": "exact",
+   "setting": "c10",
+   "state": "S4",
+   "submitted_set": [
+    "u01"
+   ]
+  },
+  {
+   "intent": "I4",
+   "mode": "automatic",
+   "setting": "c1",
+   "state": "S4",
+   "submitted_set": null
+  },
+  {
+   "intent": "I4",
+   "mode": "exact",
+   "setting": "c1",
+   "state": "S4",
+   "submitted_set": {
+    "ref": "X_D"
+   }
+  },
+  {
+   "intent": "I4",
+   "mode": "exact",
+   "setting": "c1",
+   "state": "S4",
+   "submitted_set": [
+    "u01",
+    "u02",
+    "u03",
+    "u04",
+    "u05",
+    "u06",
+    "u07",
+    "u08",
+    "u09",
+    "u10",
+    "u11",
+    "u12",
+    "u13",
+    "u14",
+    "u15",
+    "u16"
+   ]
+  },
+  {
+   "intent": "I4",
+   "mode": "exact",
+   "setting": "c1",
+   "state": "S4",
+   "submitted_set": [
+    "u01"
+   ]
+  }
+ ],
+ "signing": {
+  "refused": [
+   {
+    "id": "T7-S01",
+    "proposal": {
+     "context": "S1-c10",
+     "intent": "I1",
+     "mode": "automatic"
+    },
+    "rule": "S1-c10 D is not the S1-c1 slot"
+   },
+   {
+    "id": "T7-S02",
+    "proposal": {
+     "context": "S1-c1",
+     "intent": "I1",
+     "mode": "exact",
+     "set": {
+      "ref": "X_D"
+     }
+    },
+    "rule": "S1-c1 X_D does not substitute for the D slot"
+   },
+   {
+    "id": "T7-S03",
+    "proposal": {
+     "context": "S3-c1",
+     "intent": "I3-at",
+     "mode": "automatic"
+    },
+    "rule": "S3-c1 I3-at D is not the S3-c10 slot"
+   },
+   {
+    "id": "T7-S04",
+    "proposal": {
+     "context": "S3-c10",
+     "intent": "I3-above",
+     "mode": "automatic"
+    },
+    "rule": "another intent of S3-c10"
+   },
+   {
+    "id": "T7-S05",
+    "proposal": {
+     "context": "S4-c10",
+     "intent": "I4",
+     "mode": "exact",
+     "set": [
+      "u01",
+      "u02",
+      "u03",
+      "u04",
+      "u05",
+      "u06",
+      "u07",
+      "u08",
+      "u09",
+      "u10",
+      "u11",
+      "u12",
+      "u13",
+      "u14",
+      "u15",
+      "u16"
+     ]
+    },
+    "rule": "S4-c10 X_all is not the S4-c1 slot"
+   },
+   {
+    "id": "T7-S06",
+    "proposal": {
+     "context": "S4-c1",
+     "intent": "I4",
+     "mode": "automatic"
+    },
+    "rule": "S4-c1 D does not substitute for X_all"
+   }
+  ],
+  "slots": [
+   {
+    "proposal": {
+     "kind": "preparation"
+    },
+    "slot": "preparation",
+    "validation_wallet": "technical"
+   },
+   {
+    "proposal": {
+     "context": "S1-c1",
+     "intent": "I1",
+     "mode": "automatic"
+    },
+    "slot": "S1-c1 D no-change",
+    "validation_wallet": "S1"
+   },
+   {
+    "proposal": {
+     "context": "S3-c10",
+     "intent": "I3-at",
+     "mode": "automatic"
+    },
+    "slot": "S3-c10 I3-at D",
+    "validation_wallet": "S3"
+   },
+   {
+    "proposal": {
+     "context": "S4-c1",
+     "intent": "I4",
+     "mode": "exact",
+     "set": [
+      "u01",
+      "u02",
+      "u03",
+      "u04",
+      "u05",
+      "u06",
+      "u07",
+      "u08",
+      "u09",
+      "u10",
+      "u11",
+      "u12",
+      "u13",
+      "u14",
+      "u15",
+      "u16"
+     ]
+    },
+    "slot": "S4-c1 X_all",
+    "validation_wallet": "S4"
+   }
+  ]
+ }
+}
