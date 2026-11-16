@@ -1,0 +1,207 @@
+{
+ "admission": [
+  {
+   "committed": 267070495,
+   "expect": "admitted",
+   "held": 300000,
+   "new_reservation": 16384
+  },
+  {
+   "committed": 267070496,
+   "expect": "admitted",
+   "held": 300000,
+   "new_reservation": 16384
+  },
+  {
+   "committed": 267070497,
+   "expect": "BUDGET_REFUSAL",
+   "held": 300000,
+   "new_reservation": 16384
+  },
+  {
+   "committed": 267112447,
+   "expect": "admitted",
+   "held": 0,
+   "new_reservation": 274432,
+   "op": "begin_funding hold"
+  },
+  {
+   "committed": 266289151,
+   "expect": "admitted",
+   "held": 0,
+   "new_reservation": 1097728,
+   "op": "begin_signing hold"
+  },
+  {
+   "committed": 267112448,
+   "expect": "admitted",
+   "held": 0,
+   "new_reservation": 274432,
+   "op": "begin_funding hold"
+  },
+  {
+   "committed": 266289152,
+   "expect": "admitted",
+   "held": 0,
+   "new_reservation": 1097728,
+   "op": "begin_signing hold"
+  },
+  {
+   "committed": 267112449,
+   "expect": "BUDGET_REFUSAL",
+   "held": 0,
+   "new_reservation": 274432,
+   "op": "begin_funding hold"
+  },
+  {
+   "committed": 266289153,
+   "expect": "BUDGET_REFUSAL",
+   "held": 0,
+   "new_reservation": 1097728,
+   "op": "begin_signing hold"
+  }
+ ],
+ "allocation": [
+  {
+   "actual_file_charge": 20480,
+   "expect": "admitted",
+   "n": 5000
+  },
+  {
+   "actual_file_charge": 20481,
+   "expect": "ALLOCATION_MODEL (stop; file kept and charged)",
+   "n": 5000
+  }
+ ],
+ "bound": [
+  {
+   "bound": 8192,
+   "n": 0,
+   "reservation": 12288
+  },
+  {
+   "bound": 12288,
+   "n": 1,
+   "reservation": 16384
+  },
+  {
+   "bound": 12288,
+   "n": 4095,
+   "reservation": 16384
+  },
+  {
+   "bound": 12288,
+   "n": 4096,
+   "reservation": 16384
+  },
+  {
+   "bound": 16384,
+   "n": 4097,
+   "reservation": 20480
+  },
+  {
+   "bound": 270336,
+   "n": 262143,
+   "reservation": 274432
+  },
+  {
+   "bound": 270336,
+   "n": 262144,
+   "reservation": 274432
+  }
+ ],
+ "constants": {
+  "B": 4096,
+  "admission_limit": 267386880,
+  "budget": 268435456,
+  "dispatch_size": 15728640,
+  "failure_size": 1048576,
+  "hold_read_funding": {
+   "budget": 274432,
+   "room": 131152
+  },
+  "hold_signing": {
+   "budget": 1097728,
+   "room": 655760
+  },
+  "margin": 1048576,
+  "max_frame": 65576,
+  "payload_max": 262144,
+  "reservation": 16777216
+ },
+ "payload_size": [
+  {
+   "expect": "admitted",
+   "n": 262144
+  },
+  {
+   "expect": "refused before any write; OUTCOME without payload",
+   "n": 262145
+  }
+ ],
+ "room": [
+  {
+   "end": 1000000,
+   "expect": "RESERVATION_EXHAUSTED",
+   "file": "dispatch.log",
+   "held": 14597489,
+   "need": 131152,
+   "op": "begin_read"
+  },
+  {
+   "end": 15072881,
+   "expect": "RESERVATION_EXHAUSTED",
+   "file": "dispatch.log",
+   "held": 0,
+   "need": 655760,
+   "op": "begin_signing"
+  },
+  {
+   "end": 1000000,
+   "expect": "admitted",
+   "file": "dispatch.log",
+   "held": 14597488,
+   "need": 131152,
+   "op": "begin_read"
+  },
+  {
+   "end": 15072880,
+   "expect": "admitted",
+   "file": "dispatch.log",
+   "held": 0,
+   "need": 655760,
+   "op": "begin_signing"
+  },
+  {
+   "end": 1000000,
+   "expect": "admitted",
+   "file": "dispatch.log",
+   "held": 14597487,
+   "need": 131152,
+   "op": "begin_read"
+  },
+  {
+   "end": 15072879,
+   "expect": "admitted",
+   "file": "dispatch.log",
+   "held": 0,
+   "need": 655760,
+   "op": "begin_signing"
+  },
+  {
+   "end": 851848,
+   "expect": "admitted",
+   "file": "failure.reserve",
+   "frame": 300,
+   "op": "RECOVERY",
+   "rule": "after the RECOVERY at least two maximal frames remain"
+  },
+  {
+   "end": 917125,
+   "expect": "refused (not appended)",
+   "file": "failure.reserve",
+   "frame": 300,
+   "op": "RECOVERY"
+  }
+ ]
+}

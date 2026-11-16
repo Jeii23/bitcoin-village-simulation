@@ -1,0 +1,2634 @@
+{
+ "rows": [
+  {
+   "after": "E000",
+   "base": "E001",
+   "call": {
+    "args": {
+     "context": "preparation",
+     "input_hash": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+     "method": "walletprocesspsbt",
+     "slot": null
+    },
+    "op": "begin_read"
+   },
+   "expect": {
+    "refused": "METHOD_CLASS"
+   },
+   "id": "A01",
+   "rule": "begin_read with a non-read method",
+   "setup": []
+  },
+  {
+   "after": "E000",
+   "base": "E001",
+   "call": {
+    "args": {
+     "context": "preparation",
+     "input_hash": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+     "method": "finalizepsbt",
+     "slot": null
+    },
+    "op": "begin_read"
+   },
+   "expect": {
+    "refused": "METHOD_CLASS"
+   },
+   "id": "A02",
+   "rule": "begin_read with a non-read method",
+   "setup": []
+  },
+  {
+   "after": "E000",
+   "base": "E001",
+   "call": {
+    "args": {
+     "context": "preparation",
+     "input_hash": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+     "method": "decoderawtransaction",
+     "slot": null
+    },
+    "op": "begin_read"
+   },
+   "expect": {
+    "refused": "METHOD_CLASS"
+   },
+   "id": "A03",
+   "rule": "begin_read with a non-read method",
+   "setup": []
+  },
+  {
+   "after": "E000",
+   "base": "E001",
+   "call": {
+    "args": {
+     "context": "preparation",
+     "input_hash": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+     "method": "testmempoolaccept",
+     "slot": null
+    },
+    "op": "begin_read"
+   },
+   "expect": {
+    "refused": "METHOD_CLASS"
+   },
+   "id": "A04",
+   "rule": "begin_read with a non-read method",
+   "setup": []
+  },
+  {
+   "after": "E000",
+   "base": "E001",
+   "call": {
+    "args": {
+     "context": "preparation",
+     "input_hash": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+     "method": "walletcreatefundedpsbt",
+     "slot": null
+    },
+    "op": "begin_read"
+   },
+   "expect": {
+    "refused": "METHOD_CLASS"
+   },
+   "id": "A05",
+   "rule": "begin_read with a non-read method",
+   "setup": []
+  },
+  {
+   "after": "E000",
+   "base": "E001",
+   "call": {
+    "args": {
+     "context": "preparation",
+     "input_hash": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+     "method": "sendrawtransaction",
+     "slot": null
+    },
+    "op": "begin_read"
+   },
+   "expect": {
+    "refused": "METHOD_CLASS"
+   },
+   "id": "A06",
+   "rule": "begin_read with a non-read method",
+   "setup": []
+  },
+  {
+   "after": "E000",
+   "base": "E001",
+   "call": {
+    "args": {
+     "context": "preparation",
+     "input_hash": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+     "method": "stop",
+     "slot": null
+    },
+    "op": "begin_read"
+   },
+   "expect": {
+    "refused": "METHOD_CLASS"
+   },
+   "id": "A07",
+   "rule": "begin_read with a non-read method",
+   "setup": []
+  },
+  {
+   "after": "E000",
+   "base": "E001",
+   "call": {
+    "args": {
+     "context": "preparation",
+     "input_hash": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+     "method": "loadwallet",
+     "slot": null
+    },
+    "op": "begin_read"
+   },
+   "expect": {
+    "refused": "METHOD_CLASS"
+   },
+   "id": "A08",
+   "rule": "begin_read with a non-read method",
+   "setup": []
+  },
+  {
+   "after": "E000",
+   "base": "E001",
+   "call": {
+    "args": {
+     "context": "preparation",
+     "input_hash": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+     "method": "unloadwallet",
+     "slot": null
+    },
+    "op": "begin_read"
+   },
+   "expect": {
+    "refused": "METHOD_CLASS"
+   },
+   "id": "A09",
+   "rule": "begin_read with a non-read method",
+   "setup": []
+  },
+  {
+   "after": "E000",
+   "base": "E001",
+   "call": {
+    "args": {
+     "context": "preparation",
+     "input_hash": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+     "method": "createpsbt",
+     "slot": null
+    },
+    "op": "begin_read"
+   },
+   "expect": {
+    "refused": "METHOD_CLASS"
+   },
+   "id": "A10",
+   "rule": "begin_read with a non-read method",
+   "setup": []
+  },
+  {
+   "after": "E000",
+   "base": "E001",
+   "call": {
+    "args": {
+     "context": "preparation",
+     "input_hash": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+     "method": "GetBlockchainInfo",
+     "slot": null
+    },
+    "op": "begin_read"
+   },
+   "expect": {
+    "refused": "METHOD_CLASS"
+   },
+   "id": "A11",
+   "rule": "begin_read with a non-read method",
+   "setup": []
+  },
+  {
+   "after": "E012",
+   "base": "E014",
+   "call": {
+    "args": {
+     "context": "S1-c10",
+     "input_hash": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+     "method": "listunspent",
+     "slot": null
+    },
+    "op": "begin_read"
+   },
+   "expect": {
+    "refused": "SEAL_MISSING"
+   },
+   "id": "A12",
+   "rule": "quote-context read before its context seal",
+   "setup": []
+  },
+  {
+   "after": "E130",
+   "call": {
+    "args": {
+     "context": "validation",
+     "input_hash": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+     "method": "getwalletinfo",
+     "slot": null
+    },
+    "op": "begin_read"
+   },
+   "expect": {
+    "refused": "SEAL_MISSING"
+   },
+   "id": "A13",
+   "rule": "validation read without a slot",
+   "setup": []
+  },
+  {
+   "after": "E012",
+   "call": {
+    "args": {
+     "context": "validation",
+     "input_hash": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+     "method": "getwalletinfo",
+     "slot": "S1-c1 D no-change"
+    },
+    "op": "begin_read"
+   },
+   "expect": {
+    "refused": "SEAL_MISSING"
+   },
+   "id": "A14",
+   "rule": "validation read for a slot before its validation seal",
+   "setup": []
+  },
+  {
+   "after": "E000",
+   "call": {
+    "args": {
+     "context": "S5-c1",
+     "input_hash": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+     "method": "getwalletinfo",
+     "slot": null
+    },
+    "op": "begin_read"
+   },
+   "expect": {
+    "refused": "SEAL_MISSING"
+   },
+   "id": "A15",
+   "rule": "read in an unknown context",
+   "setup": []
+  },
+  {
+   "after": "E000",
+   "call": {
+    "args": {
+     "context": "preparation",
+     "input_hash": "0eed3df934fb459f13dc2fa9ca842217275338db6fef4be81c27f1dedd380e5b",
+     "method": "getblockchaininfo",
+     "slot": null
+    },
+    "op": "begin_read"
+   },
+   "expect": {
+    "admitted": 1
+   },
+   "id": "A16",
+   "rule": "read in the preparation context needs no seal",
+   "setup": []
+  },
+  {
+   "after": "E013",
+   "base": "E016",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "template": {
+      "intent": "I1",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": [
+       "u2"
+      ]
+     }
+    },
+    "op": "begin_funding"
+   },
+   "expect": {
+    "refused": "CATALOGUE"
+   },
+   "id": "A17",
+   "rule": "begin_funding: S1 exact (u2): accepted by R1a check_identity, absent from templates()",
+   "setup": []
+  },
+  {
+   "after": "E013",
+   "base": "E016",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "template": {
+      "intent": "I1",
+      "mode": "automatic",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": [
+       "u1"
+      ]
+     }
+    },
+    "op": "begin_funding"
+   },
+   "expect": {
+    "refused": "CATALOGUE"
+   },
+   "id": "A18",
+   "rule": "begin_funding: automatic entry with a set",
+   "setup": []
+  },
+  {
+   "after": "E013",
+   "base": "E016",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "template": {
+      "intent": "I1",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": [
+       "u2",
+       "u3",
+       "u4"
+      ]
+     }
+    },
+    "op": "begin_funding"
+   },
+   "expect": {
+    "refused": "CATALOGUE"
+   },
+   "id": "A19",
+   "rule": "begin_funding: X_D entry given as a literal set",
+   "setup": []
+  },
+  {
+   "after": "E013",
+   "base": "E016",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "template": {
+      "intent": "I4",
+      "mode": "exact",
+      "setting": "c1",
+      "state": "S4",
+      "submitted_set": [
+       "u16",
+       "u15",
+       "u14",
+       "u13",
+       "u12",
+       "u11",
+       "u10",
+       "u09",
+       "u08",
+       "u07",
+       "u06",
+       "u05",
+       "u04",
+       "u03",
+       "u02",
+       "u01"
+      ]
+     }
+    },
+    "op": "begin_funding"
+   },
+   "expect": {
+    "refused": "CATALOGUE"
+   },
+   "id": "A20",
+   "rule": "begin_funding: S4 X_all with the set out of order",
+   "setup": []
+  },
+  {
+   "after": "E013",
+   "base": "E016",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "template": {
+      "intent": "I4",
+      "mode": "exact",
+      "setting": "c1",
+      "state": "S4",
+      "submitted_set": [
+       "u02"
+      ]
+     }
+    },
+    "op": "begin_funding"
+   },
+   "expect": {
+    "refused": "CATALOGUE"
+   },
+   "id": "A21",
+   "rule": "begin_funding: S4 exact (u02)",
+   "setup": []
+  },
+  {
+   "after": "E013",
+   "base": "E016",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "template": {
+      "intent": "I9",
+      "mode": "automatic",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": null
+     }
+    },
+    "op": "begin_funding"
+   },
+   "expect": {
+    "refused": "CATALOGUE"
+   },
+   "id": "A22",
+   "rule": "begin_funding: unknown intent",
+   "setup": []
+  },
+  {
+   "after": "E013",
+   "base": "E016",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "template": {
+      "intent": "I1",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": null
+     }
+    },
+    "op": "begin_funding"
+   },
+   "expect": {
+    "refused": "CATALOGUE"
+   },
+   "id": "A23",
+   "rule": "begin_funding: missing field",
+   "setup": []
+  },
+  {
+   "after": "E012",
+   "base": "E016",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "template": {
+      "intent": "I1",
+      "mode": "automatic",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": null
+     }
+    },
+    "op": "begin_funding"
+   },
+   "expect": {
+    "refused": "SEAL_MISSING"
+   },
+   "id": "A24",
+   "rule": "begin_funding before its context seal",
+   "setup": []
+  },
+  {
+   "after": "E017",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "template": {
+      "intent": "I1",
+      "mode": "automatic",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": null
+     }
+    },
+    "op": "begin_funding"
+   },
+   "expect": {
+    "refused": "CONSUMED"
+   },
+   "id": "A25",
+   "rule": "second funding attempt for the same D entry, after its OUTCOME",
+   "setup": []
+  },
+  {
+   "after": "E016",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "template": {
+      "intent": "I1",
+      "mode": "automatic",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": null
+     }
+    },
+    "op": "begin_funding"
+   },
+   "expect": {
+    "refused": "CONSUMED"
+   },
+   "id": "A26",
+   "rule": "second funding attempt for the same D entry, while in flight",
+   "setup": []
+  },
+  {
+   "after": "E019",
+   "call": {
+    "args": {
+     "d_outcome_seq": 18,
+     "template": {
+      "intent": "I1",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": "X_D"
+     }
+    },
+    "op": "begin_funding"
+   },
+   "expect": {
+    "refused": "CONSUMED"
+   },
+   "id": "A27",
+   "rule": "second funding attempt for the same X_D entry",
+   "setup": []
+  },
+  {
+   "after": "E017",
+   "base": "E018",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "template": {
+      "intent": "I1",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": "X_D"
+     }
+    },
+    "op": "begin_funding"
+   },
+   "expect": {
+    "refused": "BINDING"
+   },
+   "id": "A28",
+   "rule": "X_D binding: d_outcome_seq null",
+   "setup": []
+  },
+  {
+   "after": "E017",
+   "base": "E018",
+   "call": {
+    "args": {
+     "d_outcome_seq": 2,
+     "template": {
+      "intent": "I1",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": "X_D"
+     }
+    },
+    "op": "begin_funding"
+   },
+   "expect": {
+    "refused": "BINDING"
+   },
+   "id": "A29",
+   "rule": "X_D binding: d_outcome_seq of a read OUTCOME",
+   "setup": []
+  },
+  {
+   "after": "E017",
+   "base": "E018",
+   "call": {
+    "args": {
+     "d_outcome_seq": 0,
+     "template": {
+      "intent": "I1",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": "X_D"
+     }
+    },
+    "op": "begin_funding"
+   },
+   "expect": {
+    "refused": "BINDING"
+   },
+   "id": "A30",
+   "rule": "X_D binding: d_outcome_seq of a non-OUTCOME frame",
+   "setup": []
+  },
+  {
+   "after": "E017",
+   "base": "E018",
+   "call": {
+    "args": {
+     "d_outcome_seq": 1000000,
+     "template": {
+      "intent": "I1",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": "X_D"
+     }
+    },
+    "op": "begin_funding"
+   },
+   "expect": {
+    "refused": "BINDING"
+   },
+   "id": "A31",
+   "rule": "X_D binding: d_outcome_seq beyond the journal",
+   "setup": []
+  },
+  {
+   "after": "E024",
+   "call": {
+    "args": {
+     "d_outcome_seq": 18,
+     "template": {
+      "intent": "I1",
+      "mode": "exact",
+      "setting": "c1",
+      "state": "S1",
+      "submitted_set": "X_D"
+     }
+    },
+    "op": "begin_funding"
+   },
+   "expect": {
+    "refused": "BINDING"
+   },
+   "id": "A32",
+   "rule": "X_D binding: d_outcome_seq of another context's D",
+   "setup": []
+  },
+  {
+   "after": "E078",
+   "call": {
+    "args": {
+     "d_outcome_seq": 79,
+     "template": {
+      "intent": "I4",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S4",
+      "submitted_set": "X_D"
+     }
+    },
+    "op": "begin_funding"
+   },
+   "expect": {
+    "refused": "IN_FLIGHT"
+   },
+   "id": "A33",
+   "rule": "X_D bound to the X_all set while X_all is in flight",
+   "setup": []
+  },
+  {
+   "after": "E075",
+   "call": {
+    "args": {
+     "d_outcome_seq": 78,
+     "template": {
+      "intent": "I4",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S4",
+      "submitted_set": "X_D"
+     }
+    },
+    "op": "begin_funding"
+   },
+   "expect": {
+    "aliased": 80,
+    "body": {
+     "bound_set": [
+      "u01",
+      "u02",
+      "u03",
+      "u04",
+      "u05",
+      "u06",
+      "u07",
+      "u08",
+      "u09",
+      "u10",
+      "u11",
+      "u12",
+      "u13",
+      "u14",
+      "u15",
+      "u16"
+     ],
+     "key": {
+      "intent": "I4",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S4",
+      "submitted_set": "X_D"
+     },
+     "reason": "aliased",
+     "ref": 79,
+     "seq": 80,
+     "state": "ALIASED",
+     "triple": [
+      "paper01_o9_prototype_v1",
+      "construction",
+      "0627c4065ffa3bacf296f14b610022e9a99dcd2ae7e54d9806ca9f10214c85f8"
+     ],
+     "type": "TERMINAL"
+    }
+   },
+   "id": "A34",
+   "rule": "X_D bound to X_all after X_all's pre-attempt TERMINAL",
+   "setup": [
+    {
+     "args": {
+      "d_outcome_seq": null,
+      "template": {
+       "intent": "I4",
+       "mode": "automatic",
+       "setting": "c10",
+       "state": "S4",
+       "submitted_set": null
+      }
+     },
+     "expect": {
+      "admitted": 77
+     },
+     "op": "begin_funding"
+    },
+    {
+     "args": {
+      "attempt": 77,
+      "output_hash": "4c94485e0c21ae6c41ce1dfe7b6bfaceea5ab68e40a2476f50208e526f506080",
+      "payload_hex": "76",
+      "reason": null,
+      "selected_set": [
+       "u01",
+       "u02",
+       "u03",
+       "u04",
+       "u05",
+       "u06",
+       "u07",
+       "u08",
+       "u09",
+       "u10",
+       "u11",
+       "u12",
+       "u13",
+       "u14",
+       "u15",
+       "u16"
+      ],
+      "state": "PROPOSAL"
+     },
+     "expect": {
+      "frames": [
+       78
+      ]
+     },
+     "op": "complete"
+    },
+    {
+     "args": {
+      "d_outcome_seq": null,
+      "key": {
+       "intent": "I4",
+       "mode": "exact",
+       "setting": "c10",
+       "state": "S4",
+       "submitted_set": [
+        "u01",
+        "u02",
+        "u03",
+        "u04",
+        "u05",
+        "u06",
+        "u07",
+        "u08",
+        "u09",
+        "u10",
+        "u11",
+        "u12",
+        "u13",
+        "u14",
+        "u15",
+        "u16"
+       ]
+      },
+      "reason": "unspent",
+      "state": "INELIGIBLE"
+     },
+     "expect": {
+      "frames": [
+       79
+      ]
+     },
+     "op": "record_terminal"
+    }
+   ]
+  },
+  {
+   "after": "E075",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "key": {
+      "intent": "I4",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S4",
+      "submitted_set": [
+       "u01",
+       "u02",
+       "u03",
+       "u04",
+       "u05",
+       "u06",
+       "u07",
+       "u08",
+       "u09",
+       "u10",
+       "u11",
+       "u12",
+       "u13",
+       "u14",
+       "u15",
+       "u16"
+      ]
+     },
+     "reason": "observation_read_failed",
+     "state": "UNRESOLVED_VALIDATION"
+    },
+    "op": "record_terminal"
+   },
+   "expect": {
+    "refused": "CONSUMED"
+   },
+   "id": "A35",
+   "rule": "record_terminal for a key consumed by a TERMINAL",
+   "setup": [
+    {
+     "args": {
+      "d_outcome_seq": null,
+      "template": {
+       "intent": "I4",
+       "mode": "automatic",
+       "setting": "c10",
+       "state": "S4",
+       "submitted_set": null
+      }
+     },
+     "expect": {
+      "admitted": 77
+     },
+     "op": "begin_funding"
+    },
+    {
+     "args": {
+      "attempt": 77,
+      "output_hash": "4c94485e0c21ae6c41ce1dfe7b6bfaceea5ab68e40a2476f50208e526f506080",
+      "payload_hex": "76",
+      "reason": null,
+      "selected_set": [
+       "u01",
+       "u02",
+       "u03",
+       "u04",
+       "u05",
+       "u06",
+       "u07",
+       "u08",
+       "u09",
+       "u10",
+       "u11",
+       "u12",
+       "u13",
+       "u14",
+       "u15",
+       "u16"
+      ],
+      "state": "PROPOSAL"
+     },
+     "expect": {
+      "frames": [
+       78
+      ]
+     },
+     "op": "complete"
+    },
+    {
+     "args": {
+      "d_outcome_seq": null,
+      "key": {
+       "intent": "I4",
+       "mode": "exact",
+       "setting": "c10",
+       "state": "S4",
+       "submitted_set": [
+        "u01",
+        "u02",
+        "u03",
+        "u04",
+        "u05",
+        "u06",
+        "u07",
+        "u08",
+        "u09",
+        "u10",
+        "u11",
+        "u12",
+        "u13",
+        "u14",
+        "u15",
+        "u16"
+       ]
+      },
+      "reason": "unspent",
+      "state": "INELIGIBLE"
+     },
+     "expect": {
+      "frames": [
+       79
+      ]
+     },
+     "op": "record_terminal"
+    }
+   ]
+  },
+  {
+   "after": "E015",
+   "call": {
+    "args": {
+     "d_outcome_seq": 18,
+     "template": {
+      "intent": "I1",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": "X_D"
+     }
+    },
+    "op": "begin_funding"
+   },
+   "expect": {
+    "refused": "BINDING"
+   },
+   "id": "A36",
+   "rule": "X_D whose D ended in FAILURE",
+   "setup": [
+    {
+     "args": {
+      "d_outcome_seq": null,
+      "template": {
+       "intent": "I1",
+       "mode": "automatic",
+       "setting": "c10",
+       "state": "S1",
+       "submitted_set": null
+      }
+     },
+     "expect": {
+      "admitted": 17
+     },
+     "op": "begin_funding"
+    },
+    {
+     "args": {
+      "attempt": 17,
+      "output_hash": null,
+      "payload_hex": "65",
+      "reason": "rpc_error",
+      "selected_set": null,
+      "state": "FAILURE"
+     },
+     "expect": {
+      "frames": [
+       18
+      ]
+     },
+     "op": "complete"
+    }
+   ]
+  },
+  {
+   "after": "E015",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "key": {
+      "intent": "I1",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": "X_D"
+     },
+     "reason": "d_without_proposal",
+     "state": "INCOMPLETE"
+    },
+    "op": "record_terminal"
+   },
+   "expect": {
+    "body": {
+     "bound_set": null,
+     "key": {
+      "intent": "I1",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": "X_D"
+     },
+     "reason": "d_without_proposal",
+     "ref": null,
+     "seq": 19,
+     "state": "INCOMPLETE",
+     "triple": null,
+     "type": "TERMINAL"
+    },
+    "terminal": 19
+   },
+   "id": "A37",
+   "rule": "record_terminal INCOMPLETE for that X_D",
+   "setup": [
+    {
+     "args": {
+      "d_outcome_seq": null,
+      "template": {
+       "intent": "I1",
+       "mode": "automatic",
+       "setting": "c10",
+       "state": "S1",
+       "submitted_set": null
+      }
+     },
+     "expect": {
+      "admitted": 17
+     },
+     "op": "begin_funding"
+    },
+    {
+     "args": {
+      "attempt": 17,
+      "output_hash": null,
+      "payload_hex": "65",
+      "reason": "rpc_error",
+      "selected_set": null,
+      "state": "FAILURE"
+     },
+     "expect": {
+      "frames": [
+       18
+      ]
+     },
+     "op": "complete"
+    }
+   ]
+  },
+  {
+   "after": "E015",
+   "call": {
+    "args": {
+     "d_outcome_seq": 18,
+     "template": {
+      "intent": "I1",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": "X_D"
+     }
+    },
+    "op": "begin_funding"
+   },
+   "expect": {
+    "refused": "BINDING"
+   },
+   "id": "A38",
+   "rule": "X_D whose D selected a name outside the registry",
+   "setup": [
+    {
+     "args": {
+      "d_outcome_seq": null,
+      "template": {
+       "intent": "I1",
+       "mode": "automatic",
+       "setting": "c10",
+       "state": "S1",
+       "submitted_set": null
+      }
+     },
+     "expect": {
+      "admitted": 17
+     },
+     "op": "begin_funding"
+    },
+    {
+     "args": {
+      "attempt": 17,
+      "output_hash": "4c94485e0c21ae6c41ce1dfe7b6bfaceea5ab68e40a2476f50208e526f506080",
+      "payload_hex": "76",
+      "reason": null,
+      "selected_set": [
+       "u9"
+      ],
+      "state": "PROPOSAL"
+     },
+     "expect": {
+      "frames": [
+       18
+      ]
+     },
+     "op": "complete"
+    }
+   ]
+  },
+  {
+   "after": "E085",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "template": {
+      "intent": "I4",
+      "mode": "exact",
+      "setting": "c1",
+      "state": "S4",
+      "submitted_set": [
+       "u01"
+      ]
+     }
+    },
+    "op": "begin_funding"
+   },
+   "expect": {
+    "refused": "CONSUMED"
+   },
+   "id": "A39",
+   "rule": "X_short after an X_D bound to (u01): CONSUMED, and the X_short key stays unconsumed",
+   "setup": [
+    {
+     "args": {
+      "d_outcome_seq": null,
+      "template": {
+       "intent": "I4",
+       "mode": "automatic",
+       "setting": "c1",
+       "state": "S4",
+       "submitted_set": null
+      }
+     },
+     "expect": {
+      "admitted": 87
+     },
+     "op": "begin_funding"
+    },
+    {
+     "args": {
+      "attempt": 87,
+      "output_hash": "4c94485e0c21ae6c41ce1dfe7b6bfaceea5ab68e40a2476f50208e526f506080",
+      "payload_hex": "76",
+      "reason": null,
+      "selected_set": [
+       "u01"
+      ],
+      "state": "PROPOSAL"
+     },
+     "expect": {
+      "frames": [
+       88
+      ]
+     },
+     "op": "complete"
+    },
+    {
+     "args": {
+      "d_outcome_seq": 88,
+      "template": {
+       "intent": "I4",
+       "mode": "exact",
+       "setting": "c1",
+       "state": "S4",
+       "submitted_set": "X_D"
+      }
+     },
+     "expect": {
+      "admitted": 89
+     },
+     "op": "begin_funding"
+    }
+   ]
+  },
+  {
+   "after": "E015",
+   "call": {
+    "args": {
+     "d_outcome_seq": 18,
+     "key": {
+      "intent": "I1",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": "X_D"
+     },
+     "reason": "unspent",
+     "state": "INELIGIBLE"
+    },
+    "op": "record_terminal"
+   },
+   "expect": {
+    "body": {
+     "bound_set": [
+      "u2",
+      "u3",
+      "u4"
+     ],
+     "key": {
+      "intent": "I1",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": "X_D"
+     },
+     "reason": "unspent",
+     "ref": null,
+     "seq": 19,
+     "state": "INELIGIBLE",
+     "triple": [
+      "paper01_o9_prototype_v1",
+      "construction",
+      "3499f4314d2680e32ba39ba62d0a3e778ab7ad92ecdbfcf8056a6ef3e4caf3b8"
+     ],
+     "type": "TERMINAL"
+    },
+    "terminal": 19
+   },
+   "id": "A40",
+   "rule": "record_terminal INELIGIBLE for X_D: the bound set and its triple are derived and recorded",
+   "setup": [
+    {
+     "args": {
+      "d_outcome_seq": null,
+      "template": {
+       "intent": "I1",
+       "mode": "automatic",
+       "setting": "c10",
+       "state": "S1",
+       "submitted_set": null
+      }
+     },
+     "expect": {
+      "admitted": 17
+     },
+     "op": "begin_funding"
+    },
+    {
+     "args": {
+      "attempt": 17,
+      "output_hash": "4c94485e0c21ae6c41ce1dfe7b6bfaceea5ab68e40a2476f50208e526f506080",
+      "payload_hex": "76",
+      "reason": null,
+      "selected_set": [
+       "u2",
+       "u3",
+       "u4"
+      ],
+      "state": "PROPOSAL"
+     },
+     "expect": {
+      "frames": [
+       18
+      ]
+     },
+     "op": "complete"
+    }
+   ]
+  },
+  {
+   "after": "E015",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "key": {
+      "intent": "I1",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": "X_D"
+     },
+     "reason": "unspent",
+     "state": "INELIGIBLE"
+    },
+    "op": "record_terminal"
+   },
+   "expect": {
+    "refused": "BINDING"
+   },
+   "id": "A41",
+   "rule": "record_terminal INELIGIBLE for X_D without d_outcome_seq",
+   "setup": [
+    {
+     "args": {
+      "d_outcome_seq": null,
+      "template": {
+       "intent": "I1",
+       "mode": "automatic",
+       "setting": "c10",
+       "state": "S1",
+       "submitted_set": null
+      }
+     },
+     "expect": {
+      "admitted": 17
+     },
+     "op": "begin_funding"
+    },
+    {
+     "args": {
+      "attempt": 17,
+      "output_hash": "4c94485e0c21ae6c41ce1dfe7b6bfaceea5ab68e40a2476f50208e526f506080",
+      "payload_hex": "76",
+      "reason": null,
+      "selected_set": [
+       "u2",
+       "u3",
+       "u4"
+      ],
+      "state": "PROPOSAL"
+     },
+     "expect": {
+      "frames": [
+       18
+      ]
+     },
+     "op": "complete"
+    }
+   ]
+  },
+  {
+   "after": "E015",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "key": {
+      "intent": "I1",
+      "mode": "automatic",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": null
+     },
+     "reason": "safe",
+     "state": "INELIGIBLE"
+    },
+    "op": "record_terminal"
+   },
+   "expect": {
+    "body": {
+     "bound_set": null,
+     "key": {
+      "intent": "I1",
+      "mode": "automatic",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": null
+     },
+     "reason": "safe",
+     "ref": null,
+     "seq": 17,
+     "state": "INELIGIBLE",
+     "triple": [
+      "paper01_o9_prototype_v1",
+      "selection",
+      "cd6ea6d24d023cb52efac45c45f1a2f53e2c387ff9898797e29d8e25a3a3852c"
+     ],
+     "type": "TERMINAL"
+    },
+    "terminal": 17
+   },
+   "id": "A42",
+   "rule": "record_terminal INELIGIBLE for a D entry: the triple is derived",
+   "setup": []
+  },
+  {
+   "after": "E078",
+   "call": {
+    "args": {
+     "d_outcome_seq": 79,
+     "key": {
+      "intent": "I4",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S4",
+      "submitted_set": "X_D"
+     },
+     "reason": "unspent",
+     "state": "INELIGIBLE"
+    },
+    "op": "record_terminal"
+   },
+   "expect": {
+    "refused": "IN_FLIGHT"
+   },
+   "id": "A43",
+   "rule": "record_terminal for X_D while the bound X_all is in flight",
+   "setup": []
+  },
+  {
+   "after": "E079",
+   "call": {
+    "args": {
+     "d_outcome_seq": 79,
+     "key": {
+      "intent": "I4",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S4",
+      "submitted_set": "X_D"
+     },
+     "reason": "unspent",
+     "state": "INELIGIBLE"
+    },
+    "op": "record_terminal"
+   },
+   "expect": {
+    "aliased": 81,
+    "body": {
+     "bound_set": [
+      "u01",
+      "u02",
+      "u03",
+      "u04",
+      "u05",
+      "u06",
+      "u07",
+      "u08",
+      "u09",
+      "u10",
+      "u11",
+      "u12",
+      "u13",
+      "u14",
+      "u15",
+      "u16"
+     ],
+     "key": {
+      "intent": "I4",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S4",
+      "submitted_set": "X_D"
+     },
+     "reason": "aliased",
+     "ref": 80,
+     "seq": 81,
+     "state": "ALIASED",
+     "triple": [
+      "paper01_o9_prototype_v1",
+      "construction",
+      "0627c4065ffa3bacf296f14b610022e9a99dcd2ae7e54d9806ca9f10214c85f8"
+     ],
+     "type": "TERMINAL"
+    }
+   },
+   "id": "A44",
+   "rule": "record_terminal for X_D whose bound triple X_all consumed: the alias row applies",
+   "setup": []
+  },
+  {
+   "after": "E015",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "key": {
+      "intent": "I1",
+      "mode": "automatic",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": null
+     },
+     "reason": "insufficient_funds",
+     "state": "INELIGIBLE"
+    },
+    "op": "record_terminal"
+   },
+   "expect": {
+    "refused": "REASON"
+   },
+   "id": "A45",
+   "rule": "record_terminal with a reason outside the vocabulary",
+   "setup": []
+  },
+  {
+   "after": "E015",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "key": {
+      "intent": "I1",
+      "mode": "automatic",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": null
+     },
+     "reason": "observation_read_failed",
+     "state": "INELIGIBLE"
+    },
+    "op": "record_terminal"
+   },
+   "expect": {
+    "refused": "REASON"
+   },
+   "id": "A46",
+   "rule": "record_terminal with a reason of another state",
+   "setup": []
+  },
+  {
+   "after": "E000",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "key": "S1-c1 D no-change",
+     "reason": "observation",
+     "state": "UNRESOLVED_VALIDATION"
+    },
+    "op": "record_terminal"
+   },
+   "expect": {
+    "refused": "TERMINAL_STATE"
+   },
+   "id": "A47",
+   "rule": "record_terminal UNRESOLVED_VALIDATION for a slot",
+   "setup": []
+  },
+  {
+   "after": "E016",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "key": {
+      "intent": "I1",
+      "mode": "automatic",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": null
+     },
+     "reason": "unspent",
+     "state": "INELIGIBLE"
+    },
+    "op": "record_terminal"
+   },
+   "expect": {
+    "refused": "CONSUMED"
+   },
+   "id": "A48",
+   "rule": "record_terminal for a key with an INTENT",
+   "setup": []
+  },
+  {
+   "after": "E015",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "key": {
+      "intent": "I1",
+      "mode": "automatic",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": null
+     },
+     "reason": "signed",
+     "state": "SIGNED"
+    },
+    "op": "record_terminal"
+   },
+   "expect": {
+    "refused": "TERMINAL_STATE"
+   },
+   "id": "A49",
+   "rule": "record_terminal with a state outside its list",
+   "setup": []
+  },
+  {
+   "after": "E000",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "key": "S1-c1 D no-change",
+     "reason": "unspent",
+     "state": "INELIGIBLE"
+    },
+    "op": "record_terminal"
+   },
+   "expect": {
+    "refused": "TERMINAL_STATE"
+   },
+   "id": "A50",
+   "rule": "record_terminal INELIGIBLE for a slot",
+   "setup": []
+  },
+  {
+   "after": "E000",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "key": {
+      "intent": "I1",
+      "mode": "automatic",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": null
+     },
+     "reason": "unspent",
+     "state": "INELIGIBLE"
+    },
+    "op": "record_terminal"
+   },
+   "expect": {
+    "refused": "SEAL_MISSING"
+   },
+   "id": "A51",
+   "rule": "record_terminal INELIGIBLE before the context seal",
+   "setup": []
+  },
+  {
+   "after": "E015",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "key": {
+      "intent": "I1",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": [
+       "u2"
+      ]
+     },
+     "reason": "unspent",
+     "state": "INELIGIBLE"
+    },
+    "op": "record_terminal"
+   },
+   "expect": {
+    "refused": "CATALOGUE"
+   },
+   "id": "A52",
+   "rule": "record_terminal for a non-catalogue key",
+   "setup": []
+  },
+  {
+   "after": "E000",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "key": "S1-c1 D no-change",
+     "reason": "proposal_missing",
+     "state": "INCOMPLETE"
+    },
+    "op": "record_terminal"
+   },
+   "expect": {
+    "body": {
+     "bound_set": null,
+     "key": "S1-c1 D no-change",
+     "reason": "proposal_missing",
+     "ref": null,
+     "seq": 1,
+     "state": "INCOMPLETE",
+     "triple": null,
+     "type": "TERMINAL"
+    },
+    "terminal": 1
+   },
+   "id": "A53",
+   "rule": "record_terminal INCOMPLETE for a slot",
+   "setup": []
+  },
+  {
+   "after": "E002",
+   "call": {
+    "args": {
+     "attempt": 1,
+     "output_hash": null,
+     "payload_hex": null,
+     "reason": null,
+     "selected_set": null,
+     "state": "OK"
+    },
+    "op": "complete"
+   },
+   "expect": {
+    "refused": "COMPLETED"
+   },
+   "id": "A54",
+   "rule": "complete() twice",
+   "setup": []
+  },
+  {
+   "after": "E002",
+   "call": {
+    "args": {
+     "attempt": 0,
+     "output_hash": null,
+     "payload_hex": null,
+     "reason": null,
+     "selected_set": null,
+     "state": "OK"
+    },
+    "op": "complete"
+   },
+   "expect": {
+    "refused": "COMPLETED"
+   },
+   "id": "A55",
+   "rule": "complete() of a frame that is not an INTENT",
+   "setup": []
+  },
+  {
+   "after": "E001",
+   "call": {
+    "args": {
+     "attempt": 1,
+     "output_hash": "4c94485e0c21ae6c41ce1dfe7b6bfaceea5ab68e40a2476f50208e526f506080",
+     "payload_hex": "76",
+     "reason": null,
+     "selected_set": null,
+     "state": "PROPOSAL"
+    },
+    "op": "complete"
+   },
+   "expect": {
+    "refused": "OUTCOME_FORM"
+   },
+   "id": "A56",
+   "rule": "complete(): read completed as PROPOSAL",
+   "setup": []
+  },
+  {
+   "after": "E016",
+   "call": {
+    "args": {
+     "attempt": 17,
+     "output_hash": null,
+     "payload_hex": "76",
+     "reason": null,
+     "selected_set": null,
+     "state": "OK"
+    },
+    "op": "complete"
+   },
+   "expect": {
+    "refused": "OUTCOME_FORM"
+   },
+   "id": "A57",
+   "rule": "complete(): funding completed as OK",
+   "setup": []
+  },
+  {
+   "after": "E016",
+   "call": {
+    "args": {
+     "attempt": 17,
+     "output_hash": "4c94485e0c21ae6c41ce1dfe7b6bfaceea5ab68e40a2476f50208e526f506080",
+     "payload_hex": null,
+     "reason": null,
+     "selected_set": [
+      "u2",
+      "u3",
+      "u4"
+     ],
+     "state": "PROPOSAL"
+    },
+    "op": "complete"
+   },
+   "expect": {
+    "refused": "OUTCOME_FORM"
+   },
+   "id": "A58",
+   "rule": "complete(): funding PROPOSAL without payload",
+   "setup": []
+  },
+  {
+   "after": "E016",
+   "call": {
+    "args": {
+     "attempt": 17,
+     "output_hash": "4c94485e0c21ae6c41ce1dfe7b6bfaceea5ab68e40a2476f50208e526f506080",
+     "payload_hex": "76",
+     "reason": null,
+     "selected_set": null,
+     "state": "PROPOSAL"
+    },
+    "op": "complete"
+   },
+   "expect": {
+    "refused": "OUTCOME_FORM"
+   },
+   "id": "A59",
+   "rule": "complete(): automatic PROPOSAL without selected_set",
+   "setup": []
+  },
+  {
+   "after": "E016",
+   "call": {
+    "args": {
+     "attempt": 17,
+     "output_hash": "4c94485e0c21ae6c41ce1dfe7b6bfaceea5ab68e40a2476f50208e526f506080",
+     "payload_hex": "76",
+     "reason": null,
+     "selected_set": [
+      "u3",
+      "u2"
+     ],
+     "state": "PROPOSAL"
+    },
+    "op": "complete"
+   },
+   "expect": {
+    "refused": "OUTCOME_FORM"
+   },
+   "id": "A60",
+   "rule": "complete(): automatic PROPOSAL with an unsorted selected_set",
+   "setup": []
+  },
+  {
+   "after": "E016",
+   "call": {
+    "args": {
+     "attempt": 17,
+     "output_hash": "4C94485E0C21AE6C41CE1DFE7B6BFACEEA5AB68E40A2476F50208E526F506080",
+     "payload_hex": "76",
+     "reason": null,
+     "selected_set": [
+      "u2",
+      "u3",
+      "u4"
+     ],
+     "state": "PROPOSAL"
+    },
+    "op": "complete"
+   },
+   "expect": {
+    "refused": "OUTCOME_FORM"
+   },
+   "id": "A61",
+   "rule": "complete(): PROPOSAL with an output_hash that is not 64 lowercase hex",
+   "setup": []
+  },
+  {
+   "after": "E016",
+   "call": {
+    "args": {
+     "attempt": 17,
+     "output_hash": null,
+     "payload_hex": "65",
+     "reason": "transport_unknown",
+     "selected_set": null,
+     "state": "FAILURE"
+    },
+    "op": "complete"
+   },
+   "expect": {
+    "refused": "OUTCOME_FORM"
+   },
+   "id": "A62",
+   "rule": "complete(): FAILURE with a reason of another state",
+   "setup": []
+  },
+  {
+   "after": "E001",
+   "call": {
+    "args": {
+     "attempt": 1,
+     "output_hash": null,
+     "payload_hex": "76",
+     "reason": "rpc_error",
+     "selected_set": null,
+     "state": "OK"
+    },
+    "op": "complete"
+   },
+   "expect": {
+    "refused": "OUTCOME_FORM"
+   },
+   "id": "A63",
+   "rule": "complete(): OK with a reason",
+   "setup": []
+  },
+  {
+   "after": "E001",
+   "call": {
+    "args": {
+     "attempt": 1,
+     "output_hash": null,
+     "payload_hex": "repeat:61:262145",
+     "reason": null,
+     "selected_set": null,
+     "state": "OK"
+    },
+    "op": "complete"
+   },
+   "expect": {
+    "body": {
+     "attempt": 1,
+     "mono_ns": 5002000000000,
+     "name": null,
+     "output_hash": null,
+     "reason": null,
+     "selected_set": null,
+     "seq": 2,
+     "sha256": "c592f4a6b099700b5050ce8bc67367f0c8f44810203124e86405c3e7b6f1a2ba",
+     "size": 262145,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794000002000000000
+    },
+    "files_absent": [
+     "private/out-2.json"
+    ],
+    "frames": [
+     2
+    ]
+   },
+   "id": "A64",
+   "rule": "complete() with a payload above 262144 bytes: OUTCOME without payload",
+   "setup": []
+  },
+  {
+   "after": "E024",
+   "call": {
+    "args": {
+     "generation": 1,
+     "key": {
+      "intent": "I1",
+      "mode": "automatic",
+      "setting": "c1",
+      "state": "S1",
+      "submitted_set": null
+     },
+     "normalized_psbt_sha256": "d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa",
+     "observed_digest": "9d1e311a3ea067958b476caaa905500fff1e532d66ea0b29704d529f3e85e6e4",
+     "outcome": 25,
+     "triple": [
+      "paper01_o9_prototype_v1",
+      "selection",
+      "7dbc46847d8f71bf28fd0cb3bd6c8385ec2751fa820bf53bae01731bc26b6413"
+     ]
+    },
+    "op": "record_accept"
+   },
+   "expect": {
+    "refused": "ACCEPT"
+   },
+   "id": "A65",
+   "rule": "record_accept with a psbt hash different from the OUTCOME's output_hash",
+   "setup": []
+  },
+  {
+   "after": "E025",
+   "call": {
+    "args": {
+     "generation": 1,
+     "key": {
+      "intent": "I1",
+      "mode": "automatic",
+      "setting": "c1",
+      "state": "S1",
+      "submitted_set": null
+     },
+     "normalized_psbt_sha256": "8e402b0146ceab6bf1cb005e9fd027804085286d0d80dd5ad846459d6dedd053",
+     "observed_digest": "9d1e311a3ea067958b476caaa905500fff1e532d66ea0b29704d529f3e85e6e4",
+     "outcome": 25,
+     "triple": [
+      "paper01_o9_prototype_v1",
+      "selection",
+      "7dbc46847d8f71bf28fd0cb3bd6c8385ec2751fa820bf53bae01731bc26b6413"
+     ]
+    },
+    "op": "record_accept"
+   },
+   "expect": {
+    "refused": "ACCEPT"
+   },
+   "id": "A66",
+   "rule": "record_accept twice for one triple",
+   "setup": []
+  },
+  {
+   "after": "E024",
+   "call": {
+    "args": {
+     "generation": 1,
+     "key": {
+      "intent": "I1",
+      "mode": "automatic",
+      "setting": "c1",
+      "state": "S1",
+      "submitted_set": null
+     },
+     "normalized_psbt_sha256": "8e402b0146ceab6bf1cb005e9fd027804085286d0d80dd5ad846459d6dedd053",
+     "observed_digest": "9d1e311a3ea067958b476caaa905500fff1e532d66ea0b29704d529f3e85e6e4",
+     "outcome": 23,
+     "triple": [
+      "paper01_o9_prototype_v1",
+      "selection",
+      "7dbc46847d8f71bf28fd0cb3bd6c8385ec2751fa820bf53bae01731bc26b6413"
+     ]
+    },
+    "op": "record_accept"
+   },
+   "expect": {
+    "refused": "ACCEPT"
+   },
+   "id": "A67",
+   "rule": "record_accept of an OUTCOME that is not that triple's PROPOSAL",
+   "setup": []
+  },
+  {
+   "after": "E092",
+   "call": {
+    "args": {
+     "generation": 1,
+     "key": {
+      "intent": "I4",
+      "mode": "exact",
+      "setting": "c1",
+      "state": "S4",
+      "submitted_set": [
+       "u01"
+      ]
+     },
+     "normalized_psbt_sha256": "4c94485e0c21ae6c41ce1dfe7b6bfaceea5ab68e40a2476f50208e526f506080",
+     "observed_digest": "65c74c15a686187bb6bbf9958f494fc6b80068034a659a9ad44991b08c58f2d2",
+     "outcome": 93,
+     "triple": [
+      "paper01_o9_prototype_v1",
+      "construction",
+      "973b0847b69a085462ff1c0c31c32a40ca60c6d48319b88f10f12c3d0e645365"
+     ]
+    },
+    "op": "record_accept"
+   },
+   "expect": {
+    "refused": "ACCEPT"
+   },
+   "id": "A68",
+   "rule": "record_accept of a FAILURE OUTCOME",
+   "setup": []
+  },
+  {
+   "after": "E002",
+   "call": {
+    "args": {
+     "slot": "preparation",
+     "start": "d99f760b1d0bc0931cc4ff5e3962746d8ca298e0c3b2b31081d5d2cc8080134b"
+    },
+    "op": "begin_signing"
+   },
+   "expect": {
+    "refused": "SEAL_MISSING"
+   },
+   "id": "A69",
+   "rule": "preparation signing before its seal",
+   "setup": []
+  },
+  {
+   "after": "E003",
+   "call": {
+    "args": {
+     "slot": "preparation",
+     "start": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+    },
+    "op": "begin_signing"
+   },
+   "expect": {
+    "refused": "CHAIN"
+   },
+   "id": "A70",
+   "rule": "preparation signing with a start different from its seal",
+   "setup": []
+  },
+  {
+   "after": "E003",
+   "call": {
+    "args": {
+     "slot": "S2-c1 D",
+     "start": "d99f760b1d0bc0931cc4ff5e3962746d8ca298e0c3b2b31081d5d2cc8080134b"
+    },
+    "op": "begin_signing"
+   },
+   "expect": {
+    "refused": "CONSUMED"
+   },
+   "id": "A71",
+   "rule": "signing for an unknown slot",
+   "setup": []
+  },
+  {
+   "after": "E012",
+   "call": {
+    "args": {
+     "slot": "preparation",
+     "start": "d99f760b1d0bc0931cc4ff5e3962746d8ca298e0c3b2b31081d5d2cc8080134b"
+    },
+    "op": "begin_signing"
+   },
+   "expect": {
+    "refused": "CONSUMED"
+   },
+   "id": "A72",
+   "rule": "second signing attempt for the preparation slot",
+   "setup": []
+  },
+  {
+   "after": "E094",
+   "call": {
+    "args": {
+     "slot": "S1-c1 D no-change",
+     "start": "8e402b0146ceab6bf1cb005e9fd027804085286d0d80dd5ad846459d6dedd053"
+    },
+    "op": "begin_signing"
+   },
+   "expect": {
+    "refused": "SEAL_MISSING"
+   },
+   "id": "A73",
+   "rule": "slot signing before its validation seal",
+   "setup": []
+  },
+  {
+   "after": "E095",
+   "call": {
+    "args": {
+     "slot": "S1-c1 D no-change",
+     "start": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+    },
+    "op": "begin_signing"
+   },
+   "expect": {
+    "refused": "CHAIN"
+   },
+   "id": "A74",
+   "rule": "slot signing with a start different from its ACCEPT",
+   "setup": []
+  },
+  {
+   "after": "E050",
+   "call": {
+    "args": {
+     "slot": "S3-c10 I3-at D",
+     "start": "f69bf74abe59b7de14ec466f902a7805aca07a4aec001fd329e32412f2f5ee7a"
+    },
+    "op": "begin_signing"
+   },
+   "expect": {
+    "refused": "CHAIN"
+   },
+   "id": "A75",
+   "rule": "slot signing without an ACCEPT for its proposal",
+   "setup": [
+    {
+     "args": {
+      "content": {
+       "registry": {
+        "addresses": [
+         {
+          "address": "bcrt1qaedxqmajzquauncvqln45ygrn5vv5vse2zpcld",
+          "owner": "S3",
+          "purpose": "state_receipt",
+          "script_hex": "0014ee5a606fb21039de4f0c07e75a11039d18ca3219"
+         },
+         {
+          "address": "bcrt1qqa0eu787zc5w0v2kmd58nzkf0n9kfe6revatc3",
+          "owner": "external",
+          "purpose": "recipient",
+          "script_hex": "0014075f9e78fe1628e7b156db68798ac97ccb64e743"
+         },
+         {
+          "address": "bcrt1qyd2kck2zc8dv8knaf6k7nahq2ypufz35xp53m4",
+          "owner": "S3",
+          "purpose": "change",
+          "script_hex": "001423556c5942c1dac3da7d4eade9f6e05103c48a34"
+         },
+         {
+          "address": "bcrt1qvw0rre9tnn4vvw0cyrxk9tew9yufwqlcdf3l20",
+          "owner": "external",
+          "purpose": "recipient",
+          "script_hex": "0014639e31e4ab9ceac639f820cd62af2e29389703f8"
+         },
+         {
+          "address": "bcrt1q86a5k5p52kvc28vuvpq3rsc24hkkkh02ea5x3e",
+          "owner": "S3",
+          "purpose": "change",
+          "script_hex": "00143ebb4b50345599851d9c604111c30aaded6b5dea"
+         },
+         {
+          "address": "bcrt1q832ks7prmw3jxya227hd28wl30v5crr8xtsxr3",
+          "owner": "external",
+          "purpose": "recipient",
+          "script_hex": "00143c55687823dba32313aa57aed51ddf8bd94c0c67"
+         },
+         {
+          "address": "bcrt1qd94erpzx5axsr5qgnvez8x408uevsqk7fhns4c",
+          "owner": "S3",
+          "purpose": "change",
+          "script_hex": "0014696b918446a74d01d0089b32239aaf3f32c802de"
+         }
+        ],
+        "context": "validation",
+        "effective_settings": {
+         "ancestor_count": 1000,
+         "ancestor_size": 1000,
+         "avoid_partial_spends": false,
+         "avoid_reuse": false,
+         "consolidation": 10000,
+         "descendant_count": 1000,
+         "descendant_size": 1000,
+         "discard": 1000,
+         "dust": 1000,
+         "long_term": 10000,
+         "mempool_minimum": 1000,
+         "relay": 1000
+        },
+        "history": [
+         {
+          "blockhash": "8858639d95e4bd75f1af3bccc3ba99d982e4d871c0448bfd0e7ad8de6f84e0bf",
+          "height": 1,
+          "position": 0,
+          "txid": "ee4fbbe6d74531260b87a9df1d29160ece6302969265a305e63c65932a7fdd06"
+         },
+         {
+          "blockhash": "d8cdc92653bd53ac557efba484184e607ae8b9dc7d82582b0f13a8ae8151a9e9",
+          "height": 102,
+          "position": 1,
+          "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c"
+         }
+        ],
+        "intents": [
+         {
+          "amount_sats": 12880,
+          "change_address": "bcrt1qyd2kck2zc8dv8knaf6k7nahq2ypufz35xp53m4",
+          "change_position": 0,
+          "intent_id": "I3-below",
+          "recipient_address": "bcrt1qqa0eu787zc5w0v2kmd58nzkf0n9kfe6revatc3"
+         },
+         {
+          "amount_sats": 12879,
+          "change_address": "bcrt1q86a5k5p52kvc28vuvpq3rsc24hkkkh02ea5x3e",
+          "change_position": 1,
+          "intent_id": "I3-at",
+          "recipient_address": "bcrt1qvw0rre9tnn4vvw0cyrxk9tew9yufwqlcdf3l20"
+         },
+         {
+          "amount_sats": 12878,
+          "change_address": "bcrt1qd94erpzx5axsr5qgnvez8x408uevsqk7fhns4c",
+          "change_position": 0,
+          "intent_id": "I3-above",
+          "recipient_address": "bcrt1q832ks7prmw3jxya227hd28wl30v5crr8xtsxr3"
+         }
+        ],
+        "mempool_size": 0,
+        "outpoints": [
+         {
+          "coinbase": false,
+          "confirmations": 1,
+          "locked": false,
+          "logical": "u1",
+          "origin_height": 102,
+          "reserved": false,
+          "safe": true,
+          "script_hex": "0014ee5a606fb21039de4f0c07e75a11039d18ca3219",
+          "solvable": true,
+          "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+          "value_sats": 14000,
+          "vout": 5
+         }
+        ],
+        "tip": {
+         "hash": "d8cdc92653bd53ac557efba484184e607ae8b9dc7d82582b0f13a8ae8151a9e9",
+         "height": 102
+        },
+        "wallet_flags": {
+         "avoid_reuse": false,
+         "descriptors": true,
+         "external_signer": false,
+         "private_keys_enabled": true
+        }
+       },
+       "tip_time": 1793999400
+      },
+      "key": "S3-c10 I3-at D",
+      "kind": "validation_registry"
+     },
+     "expect": {
+      "frames": [
+       52
+      ]
+     },
+     "op": "seal"
+    }
+   ]
+  },
+  {
+   "after": "E004",
+   "call": {
+    "args": {
+     "attempt": 4,
+     "index": 2,
+     "input_hash": "b6b42eeb30f1db6893c4ac61fe044104590fda1d17f9f9fdd40fb983af0d5e22",
+     "method": "finalizepsbt"
+    },
+    "op": "begin_signing_call"
+   },
+   "expect": {
+    "refused": "CONSUMED"
+   },
+   "id": "A76",
+   "rule": "begin_signing_call: call 2 before call 1",
+   "setup": []
+  },
+  {
+   "after": "E005",
+   "call": {
+    "args": {
+     "attempt": 4,
+     "index": 1,
+     "input_hash": "d99f760b1d0bc0931cc4ff5e3962746d8ca298e0c3b2b31081d5d2cc8080134b",
+     "method": "walletprocesspsbt"
+    },
+    "op": "begin_signing_call"
+   },
+   "expect": {
+    "refused": "CONSUMED"
+   },
+   "id": "A77",
+   "rule": "begin_signing_call: call 1 twice while it is in flight",
+   "setup": []
+  },
+  {
+   "after": "E006",
+   "call": {
+    "args": {
+     "attempt": 4,
+     "index": 1,
+     "input_hash": "d99f760b1d0bc0931cc4ff5e3962746d8ca298e0c3b2b31081d5d2cc8080134b",
+     "method": "walletprocesspsbt"
+    },
+    "op": "begin_signing_call"
+   },
+   "expect": {
+    "refused": "CONSUMED"
+   },
+   "id": "A78",
+   "rule": "begin_signing_call: call 1 again after its completion",
+   "setup": []
+  },
+  {
+   "after": "E004",
+   "call": {
+    "args": {
+     "attempt": 4,
+     "index": 1,
+     "input_hash": "d99f760b1d0bc0931cc4ff5e3962746d8ca298e0c3b2b31081d5d2cc8080134b",
+     "method": "finalizepsbt"
+    },
+    "op": "begin_signing_call"
+   },
+   "expect": {
+    "refused": "CHAIN"
+   },
+   "id": "A79",
+   "rule": "begin_signing_call: call 1 with the wrong method",
+   "setup": []
+  },
+  {
+   "after": "E004",
+   "call": {
+    "args": {
+     "attempt": 4,
+     "index": 1,
+     "input_hash": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+     "method": "walletprocesspsbt"
+    },
+    "op": "begin_signing_call"
+   },
+   "expect": {
+    "refused": "CHAIN"
+   },
+   "id": "A80",
+   "rule": "begin_signing_call: call 1 with an input other than start",
+   "setup": []
+  },
+  {
+   "after": "E006",
+   "call": {
+    "args": {
+     "attempt": 4,
+     "index": 2,
+     "input_hash": "d99f760b1d0bc0931cc4ff5e3962746d8ca298e0c3b2b31081d5d2cc8080134b",
+     "method": "finalizepsbt"
+    },
+    "op": "begin_signing_call"
+   },
+   "expect": {
+    "refused": "CHAIN"
+   },
+   "id": "A81",
+   "rule": "begin_signing_call: call 2 with an input other than call 1's output",
+   "setup": []
+  },
+  {
+   "after": "E008",
+   "call": {
+    "args": {
+     "attempt": 4,
+     "index": 3,
+     "input_hash": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+     "method": "decoderawtransaction"
+    },
+    "op": "begin_signing_call"
+   },
+   "expect": {
+    "refused": "CHAIN"
+   },
+   "id": "A82",
+   "rule": "begin_signing_call: call 3 with an input other than call 2's output",
+   "setup": []
+  },
+  {
+   "after": "E008",
+   "call": {
+    "args": {
+     "attempt": 4,
+     "index": 3,
+     "input_hash": "b6b42eeb30f1db6893c4ac61fe044104590fda1d17f9f9fdd40fb983af0d5e22",
+     "method": "decoderawtransaction"
+    },
+    "op": "begin_signing_call"
+   },
+   "expect": {
+    "refused": "CHAIN"
+   },
+   "id": "A83",
+   "rule": "begin_signing_call: call 3 with call 1's output",
+   "setup": []
+  },
+  {
+   "after": "E012",
+   "call": {
+    "args": {
+     "attempt": 4,
+     "index": 5,
+     "input_hash": "7f98658da7809767c6a4fe11fc46b111a0e36f214f7cd39dff42ddc290256a93",
+     "method": "testmempoolaccept"
+    },
+    "op": "begin_signing_call"
+   },
+   "expect": {
+    "refused": "CONSUMED"
+   },
+   "id": "A84",
+   "rule": "begin_signing_call: index 5 after the attempt's TERMINAL",
+   "setup": []
+  },
+  {
+   "after": "E001",
+   "call": {
+    "args": {
+     "attempt": 1,
+     "index": 1,
+     "input_hash": "d99f760b1d0bc0931cc4ff5e3962746d8ca298e0c3b2b31081d5d2cc8080134b",
+     "method": "walletprocesspsbt"
+    },
+    "op": "begin_signing_call"
+   },
+   "expect": {
+    "refused": "CONSUMED"
+   },
+   "id": "A85",
+   "rule": "begin_signing_call: a call on a read attempt",
+   "setup": []
+  },
+  {
+   "after": "E005",
+   "call": {
+    "args": {
+     "attempt": 4,
+     "index": 2,
+     "input_hash": "b6b42eeb30f1db6893c4ac61fe044104590fda1d17f9f9fdd40fb983af0d5e22",
+     "method": "finalizepsbt"
+    },
+    "op": "begin_signing_call"
+   },
+   "expect": {
+    "refused": "CONSUMED"
+   },
+   "id": "A86",
+   "rule": "begin_signing_call after a failed call",
+   "setup": [
+    {
+     "args": {
+      "attempt": 5,
+      "output_hash": null,
+      "payload_hex": "65",
+      "reason": "rpc_error",
+      "selected_set": null,
+      "state": "ERROR"
+     },
+     "expect": {
+      "frames": [
+       6,
+       7
+      ]
+     },
+     "op": "complete"
+    }
+   ]
+  },
+  {
+   "after": "E132",
+   "call": {
+    "args": {
+     "context": "preparation",
+     "input_hash": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+     "method": "getblockchaininfo",
+     "slot": null
+    },
+    "op": "begin_read"
+   },
+   "expect": {
+    "refused": "STORE_STATE"
+   },
+   "id": "A87",
+   "rule": "begin after CLOSED",
+   "setup": []
+  },
+  {
+   "after": "E015",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "template": {
+      "intent": "I1",
+      "mode": "automatic",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": null
+     }
+    },
+    "op": "begin_funding"
+   },
+   "expect": {
+    "refused": "CAP_REACHED"
+   },
+   "id": "A88",
+   "label": "fault injection: funding counter 32",
+   "rule": "funding cap: counter set to 32 by fault injection",
+   "setup": []
+  },
+  {
+   "after": "E003",
+   "call": {
+    "args": {
+     "slot": "preparation",
+     "start": "d99f760b1d0bc0931cc4ff5e3962746d8ca298e0c3b2b31081d5d2cc8080134b"
+    },
+    "op": "begin_signing"
+   },
+   "expect": {
+    "refused": "CAP_REACHED"
+   },
+   "id": "A89",
+   "label": "fault injection: signing counter 4",
+   "rule": "signing cap: counter set to 4 by fault injection",
+   "setup": []
+  }
+ ]
+}

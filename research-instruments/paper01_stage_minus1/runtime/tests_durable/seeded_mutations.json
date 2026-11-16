@@ -1,0 +1,519 @@
+[
+  {
+    "rule": "ST-1",
+    "file": "store.py",
+    "old": "        flags = os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW",
+    "new": "        flags = os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_overwrite_and_identity"
+    ]
+  },
+  {
+    "rule": "ST-2",
+    "file": "store.py",
+    "old": "        for name in ('', parent):",
+    "new": "        for name in ():",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_overwrite_and_identity"
+    ]
+  },
+  {
+    "rule": "ST-3",
+    "file": "store.py",
+    "old": "        if self.committed + self.held_budget + needed > LIMIT:",
+    "new": "        if self.committed + self.held_budget + needed > LIMIT + 1:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_capacity_vectors"
+    ]
+  },
+  {
+    "rule": "ST-4",
+    "file": "store.py",
+    "old": "            self.committed = sum(charge(fs.fstat(fd)) for fd in self.fds.values())",
+    "new": "            self.committed = sum(charge(fs.fstat(fd)) for key, fd in self.fds.items() if key not in SIZES)",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_capacity_vectors"
+    ]
+  },
+  {
+    "rule": "ST-5",
+    "file": "store.py",
+    "old": "        if len(data) > PAYLOAD_MAX:",
+    "new": "        if len(data) > PAYLOAD_MAX + 1:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_capacity_vectors"
+    ]
+  },
+  {
+    "rule": "ST-6",
+    "file": "store.py",
+    "old": "            if actual > reserve:",
+    "new": "            if actual > reserve + 1:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_capacity_vectors"
+    ]
+  },
+  {
+    "rule": "ST-7",
+    "file": "store.py",
+    "old": "        self._payload(fields['name'], data, owner); return self._append(fields, content, owner)",
+    "new": "        result = self._append(fields, content, owner); self._payload(fields['name'], data, owner); return result",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_payload_order"
+    ]
+  },
+  {
+    "rule": "ST-8",
+    "file": "store.py",
+    "old": "        room = (10 if signing else 2) * MAX_FRAME",
+    "new": "        room = (9 if signing else 2) * MAX_FRAME",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_capacity_vectors"
+    ]
+  },
+  {
+    "rule": "JO-1",
+    "file": "journal.py",
+    "old": "    hashed = hashlib.sha256(previous + raw).digest()",
+    "new": "    hashed = hashlib.sha256(raw).digest()",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_frames"
+    ]
+  },
+  {
+    "rule": "JO-2",
+    "file": "journal.py",
+    "old": "        if not 1 <= n <= MAX_BODY: return rows, offset, offset",
+    "new": "        if n == 0: return rows, offset + 40, None",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_unknown_and_zero_frames"
+    ]
+  },
+  {
+    "rule": "JO-3",
+    "file": "journal.py",
+    "old": "            if any(remaining):",
+    "new": "            if False:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_cuts"
+    ]
+  },
+  {
+    "rule": "JO-4",
+    "file": "journal.py",
+    "old": "    if type(kind) is not str or kind not in FIELDS: raise Refused('INTEGRITY_FAILURE')",
+    "new": "    if type(kind) is not str or kind not in FIELDS: return",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_unknown_and_zero_frames"
+    ]
+  },
+  {
+    "rule": "SE-1",
+    "file": "ledger.py",
+    "old": "            if (kind, key) in self.seals:",
+    "new": "            if False:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_seal_rules"
+    ]
+  },
+  {
+    "rule": "SE-2",
+    "file": "seals.py",
+    "old": "        _registry_payload(content)",
+    "new": "        content = dict(content, tip_time=content.get('tip_time', 1))",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_seal_rules"
+    ]
+  },
+  {
+    "rule": "SE-3",
+    "file": "seals.py",
+    "old": "            registry_schema(Registry.from_dict(content['registry']))",
+    "new": "            pass",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_seal_rules"
+    ]
+  },
+  {
+    "rule": "LE-1",
+    "file": "ledger.py",
+    "old": "    if t not in templates():",
+    "new": "    if check_identity(t) != t:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_admission"
+    ]
+  },
+  {
+    "rule": "LE-2",
+    "file": "ledger.py",
+    "old": "        key = snapshot(template)",
+    "new": "        key = template_dict(t)",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_admission"
+    ]
+  },
+  {
+    "rule": "LE-3",
+    "file": "ledger.py",
+    "old": "                triple = list(lookup('construction', construction_key(registry, t)))",
+    "new": "                triple = list(lookup('selection', selection_key(registry, t)))",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_e2e"
+    ]
+  },
+  {
+    "rule": "LE-4",
+    "file": "ledger.py",
+    "old": "        ref = self._consumption(key, triple)",
+    "new": "        ref = self._consumption(key, triple) if token(key) in self.keys else None",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_catalogue_and_triple_consumption"
+    ]
+  },
+  {
+    "rule": "LE-5",
+    "file": "ledger.py",
+    "old": "            raise Refused('IN_FLIGHT')",
+    "new": "            return other",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_admission"
+    ]
+  },
+  {
+    "rule": "LE-6",
+    "file": "ledger.py",
+    "old": "        if method not in READ_METHODS:",
+    "new": "        if method not in READ_METHODS | set(CALL_METHODS):",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_admission"
+    ]
+  },
+  {
+    "rule": "LE-7",
+    "file": "ledger.py",
+    "old": "        if self.counters['funding'] >= 32:",
+    "new": "        if self.counters['funding'] >= 33:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_admission"
+    ]
+  },
+  {
+    "rule": "LE-8",
+    "file": "ledger.py",
+    "old": "        if self.counters['signing'] >= 4:",
+    "new": "        if self.counters['signing'] >= 5:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_admission"
+    ]
+  },
+  {
+    "rule": "LE-9",
+    "file": "ledger.py",
+    "old": "        if (attempt, index) in self.calls: raise Refused('CONSUMED')",
+    "new": "        if (attempt, index) in self.calls: return self._intent('signing_call', parent['context'], slot=parent['slot'], parent=attempt, index=index, method=method, input_hash=input_hash)",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_admission"
+    ]
+  },
+  {
+    "rule": "LE-10",
+    "file": "ledger.py",
+    "old": "        expected = parent['input_hash'] if index == 1 else self.outcomes[self.calls[(attempt, 1 if index == 2 else 2)]]['output_hash']",
+    "new": "        expected = input_hash if index == 3 else parent['input_hash'] if index == 1 else self.outcomes[self.calls[(attempt, 1 if index == 2 else 2)]]['output_hash']",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_admission"
+    ]
+  },
+  {
+    "rule": "LE-11",
+    "file": "ledger.py",
+    "old": "        if start != expected:",
+    "new": "        if slot == 'preparation' and start != expected:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_admission"
+    ]
+  },
+  {
+    "rule": "LE-12",
+    "file": "ledger.py",
+    "old": "            return self._append(self._terminal(key, state, reason, d_outcome_seq))",
+    "new": "            return self._append(dict(type='TERMINAL', key=key, triple=None, bound_set=None, state=state, reason=reason, ref=None)) if type(key) is str and state == 'INELIGIBLE' else self._append(self._terminal(key, state, reason, d_outcome_seq))",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_admission"
+    ]
+  },
+  {
+    "rule": "LE-13",
+    "file": "ledger.py",
+    "old": "        if reason not in TERMINAL_REASONS[state]:",
+    "new": "        if False:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_admission"
+    ]
+  },
+  {
+    "rule": "LE-14",
+    "file": "ledger.py",
+    "old": "            or psbt_hash != b['output_hash'] or token(triple) in self.accepts",
+    "new": "            or token(triple) in self.accepts",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_admission"
+    ]
+  },
+  {
+    "rule": "LE-15",
+    "file": "ledger.py",
+    "old": "        if intent is None or attempt in self.outcomes or intent['kind'] == 'signing':",
+    "new": "        if intent is None or intent['kind'] == 'signing':",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_admission"
+    ]
+  },
+  {
+    "rule": "LE-16",
+    "file": "ledger.py",
+    "old": "        t, triple, bound = self._derive(template, d_outcome_seq)",
+    "new": "        t, triple, bound = self._derive(template, d_outcome_seq) if ('context_registry', template_value(template).context) in self.seals else (template_value(template), list(lookup('selection', '0'*64)), None)",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_admission"
+    ]
+  },
+  {
+    "rule": "CL-1",
+    "file": "clock.py",
+    "old": "        return wall < old_wall or mono < old_mono",
+    "new": "        return mono < old_mono",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_clock_vectors"
+    ]
+  },
+  {
+    "rule": "CL-2",
+    "file": "clock.py",
+    "old": "        if drift > self.record['tolerance_ns']:",
+    "new": "        if drift > self.record['tolerance_ns'] + 1:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_clock_vectors"
+    ]
+  },
+  {
+    "rule": "CL-3",
+    "file": "clock.py",
+    "old": "        if tip_time is not None and wall - tip_time * 1000000000 >= DAY:",
+    "new": "        if tip_time is not None and wall - tip_time * 1000000000 > DAY:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_clock_vectors"
+    ]
+  },
+  {
+    "rule": "CL-4",
+    "file": "clock.py",
+    "old": "        needed = 4 * reserve['signing_call'] if operation == 'begin_signing' else reserve[{",
+    "new": "        needed = 1 * reserve['signing_call'] if operation == 'begin_signing' else reserve[{",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_clock_vectors"
+    ]
+  },
+  {
+    "rule": "CL-5",
+    "file": "ledger.py",
+    "old": "            stop = self.guard.check(reading, 'complete', self._context(intent['context'], intent['slot']))",
+    "new": "            self._checked(reading, 'complete', self._context(intent['context'], intent['slot'])); stop = None",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_clock_vectors"
+    ]
+  },
+  {
+    "rule": "CL-6",
+    "file": "clock.py",
+    "old": "            return None",
+    "new": "            return 'DEADLINE_EXHAUSTED' if self.remaining(reading) < 0 else None",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_clock_vectors"
+    ]
+  },
+  {
+    "rule": "RE-1",
+    "file": "recovery.py",
+    "old": "    if names != set(PREFIX[:len(names)]):",
+    "new": "    if False:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_cuts"
+    ]
+  },
+  {
+    "rule": "RE-2",
+    "file": "recovery.py",
+    "old": "        if damage is not None:",
+    "new": "        if False:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_cuts"
+    ]
+  },
+  {
+    "rule": "RE-3",
+    "file": "recovery.py",
+    "old": "        _same(expected, body)",
+    "new": "        _same(dict(expected, bound_set=body['bound_set'], template=body['template'], triple=body['triple']), body)",
+    "count": 2,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_cuts"
+    ]
+  },
+  {
+    "rule": "RE-4",
+    "file": "recovery.py",
+    "old": "            state = model.outcomes.get(seq, {}).get('state', 'DERIVED_UNRESOLVED')",
+    "new": "            state = model.outcomes.get(seq, {}).get('state', 'UNRESOLVED')",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_many_unresolved"
+    ]
+  },
+  {
+    "rule": "RE-5",
+    "file": "recovery.py",
+    "old": "        orphans=sorted(name for name in files if not name.startswith('journal/') and name not in model.payloads),",
+    "new": "        orphans=[],",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_cuts"
+    ]
+  },
+  {
+    "rule": "RE-6",
+    "file": "recovery.py",
+    "old": "        if model.state != 'CLOSED' and last_recovery != result_sha256:",
+    "new": "        if model.state != 'CLOSED':",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_many_unresolved"
+    ]
+  },
+  {
+    "rule": "RE-7",
+    "file": "recovery.py",
+    "old": "        if model.state == 'CLOSED':",
+    "new": "        if False:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_cuts"
+    ]
+  },
+  {
+    "rule": "RE-8",
+    "file": "ledger.py",
+    "old": "                    payloads=sorted([name, *v] for name, v in self.payloads.items() if name != 'manifest.json'))",
+    "new": "                    payloads=sorted([[name, *v] for name, v in self.payloads.items()] + [['manifest.json', 0, digest(b'')]]))",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_e2e"
+    ]
+  },
+  {
+    "rule": "RE-9",
+    "file": "recovery.py",
+    "old": "        if model.state == 'STOPPED' and kind not in ('OUTCOME', 'TERMINAL', 'WRITE', 'RECOVERY', 'CLOSE'):",
+    "new": "        if False:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_intent_after_stop_no_recovery"
+    ]
+  },
+  {
+    "rule": "AS-1",
+    "file": "store.py",
+    "old": "import os",
+    "new": "import os; forbidden_unlink = lambda path: os.unlink(path)",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_ast_rules"
+    ]
+  }
+]

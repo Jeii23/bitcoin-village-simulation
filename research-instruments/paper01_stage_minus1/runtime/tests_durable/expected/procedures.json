@@ -1,0 +1,77 @@
+{
+ "rows": [
+  {
+   "example": 10,
+   "expect": "in each repetition exactly one is admitted (one INTENT, counter + 1) and the other is refused CONSUMED",
+   "id": "P1",
+   "rule": "two threads begin the same template",
+   "steps": [
+    "50 independent repetitions, each using a fresh OPEN store and an unconsumed template: after the S1-c10 context seal, thread A and thread B call begin_funding with the S1-c10 D template; a barrier releases both together"
+   ]
+  },
+  {
+   "example": 10,
+   "expect": "exactly one admitted, the other CONSUMED",
+   "id": "P2",
+   "rule": "two threads begin the same slot",
+   "steps": [
+    "after the preparation seal, threads A and B call begin_signing('preparation', start) together"
+   ]
+  },
+  {
+   "example": 10,
+   "expect": "B's first call waits for the admission lock and is admitted after the SEAL frame is durable; B's second call is also admitted. Each writes one read INTENT after the SEAL frame. Neither returns SEAL_MISSING.",
+   "id": "P3",
+   "rule": "a seal and a begin race",
+   "steps": [
+    "thread A calls seal(context_registry, S1-c10); a recording layer blocks A after the payload fsync and before the SEAL frame write, while A holds the admission lock",
+    "thread B calls begin_read(S1-c10, listunspent) while A is blocked",
+    "A is released; B calls begin_read again"
+   ]
+  },
+  {
+   "example": 6,
+   "expect": "The competing begin_read is refused RESERVATION_EXHAUSTED without an INTENT or use of the signing hold; a STOP frame is written to failure.reserve and the store becomes STOPPED. Call 1, already in flight, completes OK and writes its OUTCOME using held capacity. Beginning call 2 is refused because the store is STOPPED (STORE_STATE, FORMAT.md item 6); no INTENT for calls 2 to 4 and no TERMINAL for this signing attempt are written. Subsequent recovery reports call 1 OK, the signing attempt INCOMPLETE and the preparation slot INCOMPLETE and consumed; the signing counter increment is retained.",
+   "id": "P4",
+   "rule": "a competing writer between signing calls cannot use the signing hold",
+   "steps": [
+    "fill dispatch.log so that free room minus all holds is exactly 10 maximal frames",
+    "begin_signing(preparation) is admitted",
+    "begin_signing_call(attempt, 1, walletprocesspsbt, start) is admitted; call 1 is paused after its INTENT is durable and before its completion",
+    "a competing begin_read reaches admission while call 1 is in flight (less than two maximal frames of unheld journal room remain)",
+    "call 1 is then completed OK",
+    "begin_signing_call(attempt, 2, finalizepsbt, call 1's output) is attempted",
+    "recover(E)"
+   ]
+  },
+  {
+   "example": 6,
+   "expect": "begin_signing is refused RESERVATION_EXHAUSTED before writing its INTENT, consuming the slot, incrementing the signing counter or acquiring its hold. A STOP frame is written to failure.reserve and the store becomes STOPPED. No additional budget charge is incurred.",
+   "id": "P5",
+   "rule": "begin_signing refused when its INTENT plus nine maximal frames do not fit",
+   "steps": [
+    "fill dispatch.log so that free room minus holds is 10 maximal frames minus one byte",
+    "begin_signing(preparation)"
+   ]
+  },
+  {
+   "example": "6a",
+   "expect": "exactly one admitted, the other CONSUMED",
+   "id": "P6",
+   "rule": "the same signing call index begun concurrently",
+   "steps": [
+    "after begin_signing, threads A and B call begin_signing_call(attempt, 1, walletprocesspsbt, start) together"
+   ]
+  },
+  {
+   "example": 4,
+   "expect": "both refused without writing (lock busy)",
+   "id": "P7",
+   "rule": "OPEN or recovery while another process holds the directory lock",
+   "steps": [
+    "process A holds flock on E (OPEN in progress, blocked after journal/ is created)",
+    "process B calls OPEN on E, then recover(E)"
+   ]
+  }
+ ]
+}

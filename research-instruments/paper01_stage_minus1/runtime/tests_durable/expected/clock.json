@@ -1,0 +1,341 @@
+{
+ "base": {
+  "anchor": {
+   "mono_ns": 5000000000000,
+   "wall_ns": 1794000000000000000
+  },
+  "previous": {
+   "mono_ns": 5010000000000,
+   "wall_ns": 1794000010000000000
+  },
+  "reserve_ns": {
+   "funding": 30000000000,
+   "read": 10000000000,
+   "shutdown": 60000000000,
+   "signing_call": 30000000000,
+   "write": 10000000000
+  },
+  "tolerance_ns": 2000000000
+ },
+ "cases": [
+  {
+   "expect": "admitted",
+   "id": "C01",
+   "op": "begin_read",
+   "reading": {
+    "mono_ns": 5020000000000,
+    "wall_ns": 1794000020000000000
+   },
+   "rule": "normal reading",
+   "tip_time": null
+  },
+  {
+   "expect": "admitted",
+   "id": "C02",
+   "op": "begin_read",
+   "reading": {
+    "mono_ns": 5010000000000,
+    "wall_ns": 1794000010000000000
+   },
+   "rule": "wall equal to the previous reading",
+   "tip_time": null
+  },
+  {
+   "expect": "CLOCK_FAILURE",
+   "id": "C03",
+   "op": "begin_read",
+   "reading": {
+    "mono_ns": 5010000000000,
+    "wall_ns": 1794000009999999999
+   },
+   "rule": "wall below the previous reading",
+   "tip_time": null
+  },
+  {
+   "expect": "CLOCK_FAILURE",
+   "id": "C04",
+   "op": "begin_read",
+   "reading": {
+    "mono_ns": 5009999999999,
+    "wall_ns": 1794000010000000000
+   },
+   "rule": "monotonic below the previous reading",
+   "tip_time": null
+  },
+  {
+   "expect": "admitted",
+   "id": "C05",
+   "op": "begin_read",
+   "reading": {
+    "mono_ns": 5020000000000,
+    "wall_ns": 1794000022000000000
+   },
+   "rule": "drift equal to the tolerance",
+   "tip_time": null
+  },
+  {
+   "expect": "CLOCK_FAILURE",
+   "id": "C06",
+   "op": "begin_read",
+   "reading": {
+    "mono_ns": 5020000000000,
+    "wall_ns": 1794000022000000001
+   },
+   "rule": "drift one above the tolerance",
+   "tip_time": null
+  },
+  {
+   "expect": "CLOCK_FAILURE",
+   "id": "C07",
+   "op": "begin_read",
+   "reading": {
+    "mono_ns": 5022000000001,
+    "wall_ns": 1794000020000000000
+   },
+   "rule": "negative drift one above the tolerance",
+   "tip_time": null
+  },
+  {
+   "expect": "admitted",
+   "id": "C08",
+   "op": "begin_funding",
+   "reading": {
+    "mono_ns": 5019999999999,
+    "wall_ns": 1794000019999999999
+   },
+   "rule": "tip age one nanosecond below a day",
+   "tip_time": 1793913620
+  },
+  {
+   "expect": "TIP_AGE",
+   "id": "C09",
+   "op": "begin_funding",
+   "reading": {
+    "mono_ns": 5020000000000,
+    "wall_ns": 1794000020000000000
+   },
+   "rule": "tip age of exactly a day",
+   "tip_time": 1793913620
+  },
+  {
+   "expect": "admitted",
+   "id": "C10",
+   "op": "begin_read",
+   "reading": {
+    "mono_ns": 8530000000000,
+    "wall_ns": 1794003530000000000
+   },
+   "rule": "deadline boundary for begin_read",
+   "tip_time": null
+  },
+  {
+   "expect": "DEADLINE_EXHAUSTED",
+   "id": "C11",
+   "op": "begin_read",
+   "reading": {
+    "mono_ns": 8530000000001,
+    "wall_ns": 1794003530000000001
+   },
+   "rule": "deadline boundary for begin_read",
+   "tip_time": null
+  },
+  {
+   "expect": "admitted",
+   "id": "C12",
+   "op": "begin_funding",
+   "reading": {
+    "mono_ns": 8510000000000,
+    "wall_ns": 1794003510000000000
+   },
+   "rule": "deadline boundary for begin_funding",
+   "tip_time": null
+  },
+  {
+   "expect": "DEADLINE_EXHAUSTED",
+   "id": "C13",
+   "op": "begin_funding",
+   "reading": {
+    "mono_ns": 8510000000001,
+    "wall_ns": 1794003510000000001
+   },
+   "rule": "deadline boundary for begin_funding",
+   "tip_time": null
+  },
+  {
+   "expect": "admitted",
+   "id": "C14",
+   "op": "begin_signing_call",
+   "reading": {
+    "mono_ns": 8510000000000,
+    "wall_ns": 1794003510000000000
+   },
+   "rule": "deadline boundary for begin_signing_call",
+   "tip_time": null
+  },
+  {
+   "expect": "DEADLINE_EXHAUSTED",
+   "id": "C15",
+   "op": "begin_signing_call",
+   "reading": {
+    "mono_ns": 8510000000001,
+    "wall_ns": 1794003510000000001
+   },
+   "rule": "deadline boundary for begin_signing_call",
+   "tip_time": null
+  },
+  {
+   "expect": "admitted",
+   "id": "C16",
+   "op": "seal",
+   "reading": {
+    "mono_ns": 8530000000000,
+    "wall_ns": 1794003530000000000
+   },
+   "rule": "deadline boundary for seal",
+   "tip_time": null
+  },
+  {
+   "expect": "DEADLINE_EXHAUSTED",
+   "id": "C17",
+   "op": "seal",
+   "reading": {
+    "mono_ns": 8530000000001,
+    "wall_ns": 1794003530000000001
+   },
+   "rule": "deadline boundary for seal",
+   "tip_time": null
+  },
+  {
+   "expect": "admitted",
+   "id": "C18",
+   "op": "record_accept",
+   "reading": {
+    "mono_ns": 8530000000000,
+    "wall_ns": 1794003530000000000
+   },
+   "rule": "deadline boundary for record_accept",
+   "tip_time": null
+  },
+  {
+   "expect": "DEADLINE_EXHAUSTED",
+   "id": "C19",
+   "op": "record_accept",
+   "reading": {
+    "mono_ns": 8530000000001,
+    "wall_ns": 1794003530000000001
+   },
+   "rule": "deadline boundary for record_accept",
+   "tip_time": null
+  },
+  {
+   "expect": "admitted",
+   "id": "C20",
+   "op": "write_sanitized",
+   "reading": {
+    "mono_ns": 8530000000000,
+    "wall_ns": 1794003530000000000
+   },
+   "rule": "deadline boundary for write_sanitized",
+   "tip_time": null
+  },
+  {
+   "expect": "DEADLINE_EXHAUSTED",
+   "id": "C21",
+   "op": "write_sanitized",
+   "reading": {
+    "mono_ns": 8530000000001,
+    "wall_ns": 1794003530000000001
+   },
+   "rule": "deadline boundary for write_sanitized",
+   "tip_time": null
+  },
+  {
+   "expect": "admitted",
+   "id": "C22",
+   "op": "begin_signing",
+   "reading": {
+    "mono_ns": 8420000000000,
+    "wall_ns": 1794003420000000000
+   },
+   "rule": "deadline boundary for begin_signing",
+   "tip_time": null
+  },
+  {
+   "expect": "DEADLINE_EXHAUSTED",
+   "id": "C23",
+   "op": "begin_signing",
+   "reading": {
+    "mono_ns": 8420000000001,
+    "wall_ns": 1794003420000000001
+   },
+   "rule": "deadline boundary for begin_signing",
+   "tip_time": null
+  },
+  {
+   "expect": "admitted",
+   "id": "C24",
+   "op": "close",
+   "reading": {
+    "mono_ns": 8601000000000,
+    "wall_ns": 1794003601000000000
+   },
+   "rule": "close() past the deadline: not prevented",
+   "tip_time": null
+  },
+  {
+   "expect": "CLOCK_FAILURE",
+   "id": "C25",
+   "op": "close",
+   "reading": {
+    "mono_ns": 5020000000000,
+    "wall_ns": 1794000022000000001
+   },
+   "rule": "close() with a wall reading beyond the tolerance",
+   "tip_time": null
+  },
+  {
+   "expect": "recorded",
+   "id": "C26",
+   "op": "complete",
+   "reading": {
+    "mono_ns": 8530000000000,
+    "wall_ns": 1794003530000000000
+   },
+   "rule": "complete() at the deadline boundary (write + shutdown)",
+   "tip_time": null
+  },
+  {
+   "expect": "recorded, then DEADLINE_EXHAUSTED",
+   "id": "C27",
+   "op": "complete",
+   "reading": {
+    "mono_ns": 8530000000001,
+    "wall_ns": 1794003530000000001
+   },
+   "rule": "complete() at the deadline boundary (write + shutdown)",
+   "tip_time": null
+  },
+  {
+   "expect": "recorded, then TIP_AGE",
+   "id": "C28",
+   "op": "complete",
+   "reading": {
+    "mono_ns": 5020000000000,
+    "wall_ns": 1794000020000000000
+   },
+   "rule": "complete() with a tip age of a day: OUTCOME recorded, then TIP_AGE",
+   "tip_time": 1793913620
+  },
+  {
+   "expect": "recorded, then CLOCK_FAILURE",
+   "id": "C29",
+   "op": "complete",
+   "reading": {
+    "mono_ns": 5020000000000,
+    "wall_ns": 1794000022000000001
+   },
+   "rule": "complete() with a wall reading beyond the tolerance: OUTCOME recorded, then CLOCK_FAILURE stop",
+   "tip_time": null
+  }
+ ]
+}

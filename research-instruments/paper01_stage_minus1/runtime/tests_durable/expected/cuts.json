@@ -1,0 +1,5968 @@
+{
+ "rows": [
+  {
+   "entries": [],
+   "expect": {
+    "status": "OPEN_INCOMPLETE"
+   },
+   "id": "K01",
+   "rule": "E empty"
+  },
+  {
+   "entries": [
+    {
+     "path": "journal",
+     "type": "dir"
+    }
+   ],
+   "expect": {
+    "status": "OPEN_INCOMPLETE"
+   },
+   "id": "K02",
+   "rule": "creation prefix of 1 entries"
+  },
+  {
+   "entries": [
+    {
+     "path": "journal",
+     "type": "dir"
+    },
+    {
+     "path": "journal/dispatch.log",
+     "type": "file",
+     "zero_bytes": 15728640
+    }
+   ],
+   "expect": {
+    "status": "OPEN_INCOMPLETE"
+   },
+   "id": "K03",
+   "rule": "creation prefix of 2 entries"
+  },
+  {
+   "entries": [
+    {
+     "path": "journal",
+     "type": "dir"
+    },
+    {
+     "path": "journal/dispatch.log",
+     "type": "file",
+     "zero_bytes": 15728640
+    },
+    {
+     "path": "journal/failure.reserve",
+     "type": "file",
+     "zero_bytes": 1048576
+    }
+   ],
+   "expect": {
+    "status": "OPEN_INCOMPLETE"
+   },
+   "id": "K04",
+   "rule": "creation prefix of 3 entries"
+  },
+  {
+   "entries": [
+    {
+     "path": "journal",
+     "type": "dir"
+    },
+    {
+     "path": "journal/dispatch.log",
+     "type": "file",
+     "zero_bytes": 15728640
+    },
+    {
+     "path": "journal/failure.reserve",
+     "type": "file",
+     "zero_bytes": 1048576
+    },
+    {
+     "path": "private",
+     "type": "dir"
+    }
+   ],
+   "expect": {
+    "status": "OPEN_INCOMPLETE"
+   },
+   "id": "K05",
+   "rule": "creation prefix of 4 entries"
+  },
+  {
+   "entries": [
+    {
+     "path": "journal",
+     "type": "dir"
+    },
+    {
+     "path": "journal/dispatch.log",
+     "type": "file",
+     "zero_bytes": 15728640
+    },
+    {
+     "path": "journal/failure.reserve",
+     "type": "file",
+     "zero_bytes": 1048576
+    },
+    {
+     "path": "private",
+     "type": "dir"
+    },
+    {
+     "path": "sanitized",
+     "type": "dir"
+    }
+   ],
+   "expect": {
+    "status": "OPEN_INCOMPLETE"
+   },
+   "id": "K06",
+   "rule": "creation prefix of 5 entries"
+  },
+  {
+   "entries": [
+    {
+     "path": "journal",
+     "type": "dir"
+    },
+    {
+     "path": "journal/dispatch.log",
+     "type": "file",
+     "zero_bytes": 15728640
+    },
+    {
+     "path": "journal/failure.reserve",
+     "type": "file",
+     "zero_bytes": 1048576
+    },
+    {
+     "path": "private",
+     "type": "dir"
+    },
+    {
+     "path": "sanitized",
+     "type": "dir"
+    },
+    {
+     "hex": "706170657230315f6f395f6f70656e5f7631007b22616e63686f72223a7b226d6f6e6f5f6e73223a353030303030303030303030302c2277616c6c5f6e73223a313739343030303030303030303030303030307d2c22636f64655f646967657374223a2266373163323430613361666664313435396236623862316232663765613335383235326166363434633238623336303065656637613639303734313635613636222c2265787065637465645f6964656e74697479223a7b22636861696e223a2272656774657374222c22656e64706f696e74223a223132372e302e302e313a3139343433222c2265786563757461626c655f646967657374223a2233306434666138373161353434376265316635376631393563336664303231633666613434663932303639336161343635306536313736393332366564636138222c2267656e657369735f68617368223a2230663931383866313363623762326337316632613333356533613466633332386266356265623433363031326166636135393062316131313436366532323036222c2276657273696f6e223a3330303330307d2c2266735f6d6f64656c223a2265787434222c22726573657276655f6e73223a7b2266756e64696e67223a33303030303030303030302c2272656164223a31303030303030303030302c2273687574646f776e223a36303030303030303030302c227369676e696e675f63616c6c223a33303030303030303030302c227772697465223a31303030303030303030307d2c22746f6c6572616e63655f6e73223a323030303030303030307d",
+     "path": "private/open.json",
+     "type": "file"
+    }
+   ],
+   "expect": {
+    "status": "OPEN_INCOMPLETE"
+   },
+   "id": "K07",
+   "rule": "creation prefix of 6 entries"
+  },
+  {
+   "entries": [
+    {
+     "path": "journal",
+     "type": "dir"
+    },
+    {
+     "path": "journal/dispatch.log",
+     "type": "file",
+     "zero_bytes": 0
+    }
+   ],
+   "expect": {
+    "status": "OPEN_INCOMPLETE"
+   },
+   "id": "K08",
+   "rule": "dispatch.log created, not yet allocated (size 0)"
+  },
+  {
+   "entries": [
+    {
+     "path": "journal",
+     "type": "dir"
+    },
+    {
+     "path": "journal/dispatch.log",
+     "type": "file",
+     "zero_bytes": 15728640
+    },
+    {
+     "path": "journal/failure.reserve",
+     "type": "file",
+     "zero_bytes": 4096
+    }
+   ],
+   "expect": {
+    "status": "OPEN_INCOMPLETE"
+   },
+   "id": "K09",
+   "rule": "failure.reserve partly allocated"
+  },
+  {
+   "entries": [
+    {
+     "path": "journal",
+     "type": "dir"
+    },
+    {
+     "path": "journal/dispatch.log",
+     "type": "file",
+     "zero_bytes": 15728640
+    },
+    {
+     "path": "journal/failure.reserve",
+     "type": "file",
+     "zero_bytes": 1048576
+    },
+    {
+     "path": "private",
+     "type": "dir"
+    },
+    {
+     "path": "sanitized",
+     "type": "dir"
+    },
+    {
+     "hex": "",
+     "path": "private/open.json",
+     "type": "file"
+    }
+   ],
+   "expect": {
+    "status": "OPEN_INCOMPLETE"
+   },
+   "id": "K10",
+   "rule": "open.json partial, 0 bytes"
+  },
+  {
+   "entries": [
+    {
+     "path": "journal",
+     "type": "dir"
+    },
+    {
+     "path": "journal/dispatch.log",
+     "type": "file",
+     "zero_bytes": 15728640
+    },
+    {
+     "path": "journal/failure.reserve",
+     "type": "file",
+     "zero_bytes": 1048576
+    },
+    {
+     "path": "private",
+     "type": "dir"
+    },
+    {
+     "path": "sanitized",
+     "type": "dir"
+    },
+    {
+     "hex": "706170657230315f6f39",
+     "path": "private/open.json",
+     "type": "file"
+    }
+   ],
+   "expect": {
+    "status": "OPEN_INCOMPLETE"
+   },
+   "id": "K11",
+   "rule": "open.json partial, 10 bytes"
+  },
+  {
+   "entries": [
+    {
+     "path": "journal",
+     "type": "dir"
+    },
+    {
+     "path": "journal/failure.reserve",
+     "type": "file",
+     "zero_bytes": 1048576
+    },
+    {
+     "path": "private",
+     "type": "dir"
+    },
+    {
+     "path": "sanitized",
+     "type": "dir"
+    },
+    {
+     "hex": "706170657230315f6f395f6f70656e5f7631007b22616e63686f72223a7b226d6f6e6f5f6e73223a353030303030303030303030302c2277616c6c5f6e73223a313739343030303030303030303030303030307d2c22636f64655f646967657374223a2266373163323430613361666664313435396236623862316232663765613335383235326166363434633238623336303065656637613639303734313635613636222c2265787065637465645f6964656e74697479223a7b22636861696e223a2272656774657374222c22656e64706f696e74223a223132372e302e302e313a3139343433222c2265786563757461626c655f646967657374223a2233306434666138373161353434376265316635376631393563336664303231633666613434663932303639336161343635306536313736393332366564636138222c2267656e657369735f68617368223a2230663931383866313363623762326337316632613333356533613466633332386266356265623433363031326166636135393062316131313436366532323036222c2276657273696f6e223a3330303330307d2c2266735f6d6f64656c223a2265787434222c22726573657276655f6e73223a7b2266756e64696e67223a33303030303030303030302c2272656164223a31303030303030303030302c2273687574646f776e223a36303030303030303030302c227369676e696e675f63616c6c223a33303030303030303030302c227772697465223a31303030303030303030307d2c22746f6c6572616e63655f6e73223a323030303030303030307d",
+     "path": "private/open.json",
+     "type": "file"
+    }
+   ],
+   "expect": {
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K12",
+   "rule": "dispatch.log missing, later entries present"
+  },
+  {
+   "entries": [
+    {
+     "path": "journal",
+     "type": "dir"
+    },
+    {
+     "path": "journal/dispatch.log",
+     "type": "file",
+     "zero_bytes": 15728640
+    },
+    {
+     "path": "private",
+     "type": "dir"
+    }
+   ],
+   "expect": {
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K13",
+   "rule": "private/ present while journal/failure.reserve is absent"
+  },
+  {
+   "entries": [
+    {
+     "path": "journal",
+     "type": "dir"
+    },
+    {
+     "path": "journal/dispatch.log",
+     "type": "file",
+     "zero_bytes": 15728640
+    },
+    {
+     "path": "journal/failure.reserve",
+     "type": "file",
+     "zero_bytes": 1048576
+    },
+    {
+     "path": "private",
+     "type": "dir"
+    },
+    {
+     "path": "sanitized",
+     "type": "dir"
+    },
+    {
+     "hex": "706170657230315f6f395f6f70656e5f7631007b22616e63686f72223a7b226d6f6e6f5f6e73223a353030303030303030303030302c2277616c6c5f6e73223a313739343030303030303030303030303030307d2c22636f64655f646967657374223a2266373163323430613361666664313435396236623862316232663765613335383235326166363434633238623336303065656637613639303734313635613636222c2265787065637465645f6964656e74697479223a7b22636861696e223a2272656774657374222c22656e64706f696e74223a223132372e302e302e313a3139343433222c2265786563757461626c655f646967657374223a2233306434666138373161353434376265316635376631393563336664303231633666613434663932303639336161343635306536313736393332366564636138222c2267656e657369735f68617368223a2230663931383866313363623762326337316632613333356533613466633332386266356265623433363031326166636135393062316131313436366532323036222c2276657273696f6e223a3330303330307d2c2266735f6d6f64656c223a2265787434222c22726573657276655f6e73223a7b2266756e64696e67223a33303030303030303030302c2272656164223a31303030303030303030302c2273687574646f776e223a36303030303030303030302c227369676e696e675f63616c6c223a33303030303030303030302c227772697465223a31303030303030303030307d2c22746f6c6572616e63655f6e73223a323030303030303030307d",
+     "path": "private/open.json",
+     "type": "file"
+    },
+    {
+     "hex": "00",
+     "path": "private/seal-1.json",
+     "type": "file"
+    }
+   ],
+   "expect": {
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K14",
+   "rule": "unexpected entry private/seal-1.json"
+  },
+  {
+   "entries": [
+    {
+     "path": "journal",
+     "type": "dir"
+    },
+    {
+     "path": "journal/dispatch.log",
+     "type": "file",
+     "zero_bytes": 15728640
+    },
+    {
+     "path": "journal/failure.reserve",
+     "type": "file",
+     "zero_bytes": 1048576
+    },
+    {
+     "path": "private",
+     "type": "dir"
+    },
+    {
+     "path": "sanitized",
+     "type": "dir"
+    },
+    {
+     "hex": "706170657230315f6f395f6f70656e5f7631007b22616e63686f72223a7b226d6f6e6f5f6e73223a353030303030303030303030302c2277616c6c5f6e73223a313739343030303030303030303030303030307d2c22636f64655f646967657374223a2266373163323430613361666664313435396236623862316232663765613335383235326166363434633238623336303065656637613639303734313635613636222c2265787065637465645f6964656e74697479223a7b22636861696e223a2272656774657374222c22656e64706f696e74223a223132372e302e302e313a3139343433222c2265786563757461626c655f646967657374223a2233306434666138373161353434376265316635376631393563336664303231633666613434663932303639336161343635306536313736393332366564636138222c2267656e657369735f68617368223a2230663931383866313363623762326337316632613333356533613466633332386266356265623433363031326166636135393062316131313436366532323036222c2276657273696f6e223a3330303330307d2c2266735f6d6f64656c223a2265787434222c22726573657276655f6e73223a7b2266756e64696e67223a33303030303030303030302c2272656164223a31303030303030303030302c2273687574646f776e223a36303030303030303030302c227369676e696e675f63616c6c223a33303030303030303030302c227772697465223a31303030303030303030307d2c22746f6c6572616e63655f6e73223a323030303030303030307d",
+     "path": "private/open.json",
+     "type": "file"
+    },
+    {
+     "hex": "00",
+     "path": "sanitized/s-1.json",
+     "type": "file"
+    }
+   ],
+   "expect": {
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K15",
+   "rule": "sanitized/ not empty"
+  },
+  {
+   "entries": [
+    {
+     "path": "journal",
+     "type": "dir"
+    },
+    {
+     "path": "journal/dispatch.log",
+     "type": "file",
+     "zero_bytes": 15728640
+    },
+    {
+     "path": "journal/failure.reserve",
+     "type": "file",
+     "zero_bytes": 1048576
+    },
+    {
+     "path": "private",
+     "type": "dir"
+    },
+    {
+     "path": "sanitized",
+     "type": "dir"
+    },
+    {
+     "hex": "706170657230315f6f395f6f70656e5f7631007b22616e63686f72223a7b226d6f6e6f5f6e73223a353030303030303030303030302c2277616c6c5f6e73223a313739343030303030303030303030303030307d2c22636f64655f646967657374223a2266373163323430613361666664313435396236623862316232663765613335383235326166363434633238623336303065656637613639303734313635613636222c2265787065637465645f6964656e74697479223a7b22636861696e223a2272656774657374222c22656e64706f696e74223a223132372e302e302e313a3139343433222c2265786563757461626c655f646967657374223a2233306434666138373161353434376265316635376631393563336664303231633666613434663932303639336161343635306536313736393332366564636138222c2267656e657369735f68617368223a2230663931383866313363623762326337316632613333356533613466633332386266356265623433363031326166636135393062316131313436366532323036222c2276657273696f6e223a3330303330307d2c2266735f6d6f64656c223a2265787434222c22726573657276655f6e73223a7b2266756e64696e67223a33303030303030303030302c2272656164223a31303030303030303030302c2273687574646f776e223a36303030303030303030302c227369676e696e675f63616c6c223a33303030303030303030302c227772697465223a31303030303030303030307d2c22746f6c6572616e63655f6e73223a323030303030303030307d",
+     "path": "private/open.json",
+     "type": "file"
+    },
+    {
+     "hex": "00",
+     "path": "manifest.json",
+     "type": "file"
+    }
+   ],
+   "expect": {
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K16",
+   "rule": "manifest.json present"
+  },
+  {
+   "entries": [
+    {
+     "path": "journal",
+     "type": "dir"
+    },
+    {
+     "path": "journal/dispatch.log",
+     "type": "file",
+     "zero_bytes": 15728640
+    },
+    {
+     "path": "journal/failure.reserve",
+     "type": "file",
+     "zero_bytes": 1048576
+    },
+    {
+     "path": "private",
+     "type": "dir"
+    },
+    {
+     "path": "sanitized",
+     "type": "dir"
+    },
+    {
+     "hex": "706170657230315f6f395f6f70656e5f7631007b22616e63686f72223a7b226d6f6e6f5f6e73223a353030303030303030303030302c2277616c6c5f6e73223a313739343030303030303030303030303030307d2c22636f64655f646967657374223a2266373163323430613361666664313435396236623862316232663765613335383235326166363434633238623336303065656637613639303734313635613636222c2265787065637465645f6964656e74697479223a7b22636861696e223a2272656774657374222c22656e64706f696e74223a223132372e302e302e313a3139343433222c2265786563757461626c655f646967657374223a2233306434666138373161353434376265316635376631393563336664303231633666613434663932303639336161343635306536313736393332366564636138222c2267656e657369735f68617368223a2230663931383866313363623762326337316632613333356533613466633332386266356265623433363031326166636135393062316131313436366532323036222c2276657273696f6e223a3330303330307d2c2266735f6d6f64656c223a2265787434222c22726573657276655f6e73223a7b2266756e64696e67223a33303030303030303030302c2272656164223a31303030303030303030302c2273687574646f776e223a36303030303030303030302c227369676e696e675f63616c6c223a33303030303030303030302c227772697465223a31303030303030303030307d2c22746f6c6572616e63655f6e73223a323030303030303030307d",
+     "path": "private/open.json",
+     "type": "file"
+    },
+    {
+     "hex": "",
+     "path": "extra",
+     "type": "file"
+    }
+   ],
+   "expect": {
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K17",
+   "rule": "unexpected entry in E"
+  },
+  {
+   "entries": [
+    {
+     "path": "journal",
+     "type": "dir"
+    },
+    {
+     "path": "journal/dispatch.log",
+     "set_byte": {
+      "offset": 100,
+      "value": 1
+     },
+     "type": "file",
+     "zero_bytes": 15728640
+    },
+    {
+     "path": "journal/failure.reserve",
+     "type": "file",
+     "zero_bytes": 1048576
+    },
+    {
+     "path": "private",
+     "type": "dir"
+    },
+    {
+     "path": "sanitized",
+     "type": "dir"
+    },
+    {
+     "hex": "706170657230315f6f395f6f70656e5f7631007b22616e63686f72223a7b226d6f6e6f5f6e73223a353030303030303030303030302c2277616c6c5f6e73223a313739343030303030303030303030303030307d2c22636f64655f646967657374223a2266373163323430613361666664313435396236623862316232663765613335383235326166363434633238623336303065656637613639303734313635613636222c2265787065637465645f6964656e74697479223a7b22636861696e223a2272656774657374222c22656e64706f696e74223a223132372e302e302e313a3139343433222c2265786563757461626c655f646967657374223a2233306434666138373161353434376265316635376631393563336664303231633666613434663932303639336161343635306536313736393332366564636138222c2267656e657369735f68617368223a2230663931383866313363623762326337316632613333356533613466633332386266356265623433363031326166636135393062316131313436366532323036222c2276657273696f6e223a3330303330307d2c2266735f6d6f64656c223a2265787434222c22726573657276655f6e73223a7b2266756e64696e67223a33303030303030303030302c2272656164223a31303030303030303030302c2273687574646f776e223a36303030303030303030302c227369676e696e675f63616c6c223a33303030303030303030302c227772697465223a31303030303030303030307d2c22746f6c6572616e63655f6e73223a323030303030303030307d",
+     "path": "private/open.json",
+     "type": "file"
+    }
+   ],
+   "expect": {
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K18",
+   "rule": "non-zero byte in dispatch.log, no OPEN frame"
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 0
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K20",
+   "rule": "kill inside the OPEN frame (8 bytes written)",
+   "store": {
+    "crafted": [],
+    "frames": {
+     "dispatch.log": [],
+     "failure.reserve": []
+    },
+    "partial": {
+     "bytes": 8,
+     "file": "dispatch.log",
+     "seq": 0
+    },
+    "payloads": [
+     "private/open.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 6273
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K21",
+   "rule": "kill inside a funding INTENT frame, 1 bytes written",
+   "store": {
+    "crafted": [],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "failure.reserve": []
+    },
+    "partial": {
+     "bytes": 1,
+     "file": "dispatch.log",
+     "seq": 17
+    },
+    "payloads": [
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-12.json",
+     "private/out-16.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-14.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 6273
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K22",
+   "rule": "kill inside a funding INTENT frame, 4 bytes written",
+   "store": {
+    "crafted": [],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "failure.reserve": []
+    },
+    "partial": {
+     "bytes": 4,
+     "file": "dispatch.log",
+     "seq": 17
+    },
+    "payloads": [
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-12.json",
+     "private/out-16.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-14.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 6273
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K23",
+   "rule": "kill inside a funding INTENT frame, 8 bytes written",
+   "store": {
+    "crafted": [],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "failure.reserve": []
+    },
+    "partial": {
+     "bytes": 8,
+     "file": "dispatch.log",
+     "seq": 17
+    },
+    "payloads": [
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-12.json",
+     "private/out-16.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-14.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 6273
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K24",
+   "rule": "kill inside a funding INTENT frame, 100 bytes written",
+   "store": {
+    "crafted": [],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "failure.reserve": []
+    },
+    "partial": {
+     "bytes": 100,
+     "file": "dispatch.log",
+     "seq": 17
+    },
+    "payloads": [
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-12.json",
+     "private/out-16.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-14.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 6273
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K25",
+   "rule": "kill inside a funding INTENT frame, 650 bytes written",
+   "store": {
+    "crafted": [],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "failure.reserve": []
+    },
+    "partial": {
+     "bytes": 650,
+     "file": "dispatch.log",
+     "seq": 17
+    },
+    "payloads": [
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-12.json",
+     "private/out-16.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-14.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 1,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "530315cfb200ec4f4e8f786645f8d4a43020f5c707efa88dfe37c1090186228a",
+      "seq": 18,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a312c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2235333033313563666232303065633466346538663738363634356638643461343330323066356337303765666138386466653337633130393031383632323861222c22736571223a31382c2274797065223a225245434f56455259227d65162d4afbdbc493abceaad31a60a77379c66a5c061ecec8d3f35f4a41a5c6e2",
+     "offset": 0
+    },
+    "result": {
+     "attempts": [
+      [
+       1,
+       "read",
+       "OK"
+      ],
+      [
+       4,
+       "signing",
+       "SIGNED"
+      ],
+      [
+       5,
+       "signing_call",
+       "OK"
+      ],
+      [
+       7,
+       "signing_call",
+       "OK"
+      ],
+      [
+       9,
+       "signing_call",
+       "OK"
+      ],
+      [
+       11,
+       "signing_call",
+       "OK"
+      ],
+      [
+       15,
+       "read",
+       "OK"
+      ],
+      [
+       17,
+       "funding",
+       "DERIVED_UNRESOLVED"
+      ]
+     ],
+     "counters": {
+      "funding": 1,
+      "signing": 1
+     },
+     "damage": null,
+     "keys": [
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "DERIVED_UNRESOLVED",
+       17
+      ]
+     ],
+     "orphans": [],
+     "seals": [
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "preparation_psbt",
+       "preparation",
+       "c06c8c7f3fb7ebfa9afb7187ca83ae2dac51d7dba10818a21f6168d5e11e265a"
+      ]
+     ],
+     "slots": [
+      [
+       "preparation",
+       "SIGNED",
+       4
+      ]
+     ]
+    },
+    "result_sha256": "530315cfb200ec4f4e8f786645f8d4a43020f5c707efa88dfe37c1090186228a",
+    "status": "RECOVERED"
+   },
+   "id": "K30",
+   "rule": "after a funding INTENT, before its payload",
+   "store": {
+    "crafted": [],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "failure.reserve": []
+    },
+    "partial": null,
+    "payloads": [
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-12.json",
+     "private/out-16.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-14.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 1,
+       "orphans": 1,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "3822d2b54e82e72e54ba24b35e25f07730594ad281abc44a7b0cf80f7b8b4c50",
+      "seq": 18,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a312c226f727068616e73223a312c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2233383232643262353465383265373265353462613234623335653235663037373330353934616432383161626334346137623063663830663762386234633530222c22736571223a31382c2274797065223a225245434f56455259227d00cb47c183448b1569e380b91d88e34a02a8ea1245805f30bb0585c584980766",
+     "offset": 0
+    },
+    "result": {
+     "attempts": [
+      [
+       1,
+       "read",
+       "OK"
+      ],
+      [
+       4,
+       "signing",
+       "SIGNED"
+      ],
+      [
+       5,
+       "signing_call",
+       "OK"
+      ],
+      [
+       7,
+       "signing_call",
+       "OK"
+      ],
+      [
+       9,
+       "signing_call",
+       "OK"
+      ],
+      [
+       11,
+       "signing_call",
+       "OK"
+      ],
+      [
+       15,
+       "read",
+       "OK"
+      ],
+      [
+       17,
+       "funding",
+       "DERIVED_UNRESOLVED"
+      ]
+     ],
+     "counters": {
+      "funding": 1,
+      "signing": 1
+     },
+     "damage": null,
+     "keys": [
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "DERIVED_UNRESOLVED",
+       17
+      ]
+     ],
+     "orphans": [
+      "private/out-18.json"
+     ],
+     "seals": [
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "preparation_psbt",
+       "preparation",
+       "c06c8c7f3fb7ebfa9afb7187ca83ae2dac51d7dba10818a21f6168d5e11e265a"
+      ]
+     ],
+     "slots": [
+      [
+       "preparation",
+       "SIGNED",
+       4
+      ]
+     ]
+    },
+    "result_sha256": "3822d2b54e82e72e54ba24b35e25f07730594ad281abc44a7b0cf80f7b8b4c50",
+    "status": "RECOVERED"
+   },
+   "id": "K31",
+   "rule": "after the payload, before its OUTCOME frame",
+   "store": {
+    "crafted": [],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "failure.reserve": []
+    },
+    "partial": null,
+    "payloads": [
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-12.json",
+     "private/out-16.json",
+     "private/out-18.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-14.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "7ac51b0f54bbaa7ff0da547d9e648f600b23c97502f297434e1afe086131ce99",
+      "seq": 19,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2237616335316230663534626261613766663064613534376439653634386636303062323363393735303266323937343334653161666530383631333163653939222c22736571223a31392c2274797065223a225245434f56455259227dac43c8412b96f7894db6af2ef211ad0244d2bf87417d9f44e49adfa5a56eba86",
+     "offset": 0
+    },
+    "result": {
+     "attempts": [
+      [
+       1,
+       "read",
+       "OK"
+      ],
+      [
+       4,
+       "signing",
+       "SIGNED"
+      ],
+      [
+       5,
+       "signing_call",
+       "OK"
+      ],
+      [
+       7,
+       "signing_call",
+       "OK"
+      ],
+      [
+       9,
+       "signing_call",
+       "OK"
+      ],
+      [
+       11,
+       "signing_call",
+       "OK"
+      ],
+      [
+       15,
+       "read",
+       "OK"
+      ],
+      [
+       17,
+       "funding",
+       "PROPOSAL"
+      ]
+     ],
+     "counters": {
+      "funding": 1,
+      "signing": 1
+     },
+     "damage": null,
+     "keys": [
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       17
+      ]
+     ],
+     "orphans": [],
+     "seals": [
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "preparation_psbt",
+       "preparation",
+       "c06c8c7f3fb7ebfa9afb7187ca83ae2dac51d7dba10818a21f6168d5e11e265a"
+      ]
+     ],
+     "slots": [
+      [
+       "preparation",
+       "SIGNED",
+       4
+      ]
+     ]
+    },
+    "result_sha256": "7ac51b0f54bbaa7ff0da547d9e648f600b23c97502f297434e1afe086131ce99",
+    "status": "RECOVERED"
+   },
+   "id": "K32",
+   "rule": "after the OUTCOME",
+   "store": {
+    "crafted": [],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     "failure.reserve": []
+    },
+    "partial": null,
+    "payloads": [
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-12.json",
+     "private/out-16.json",
+     "private/out-18.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-14.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 1
+      },
+      "result_sha256": "4b46ecdbd52ab4ddf2c879b0bb35d66f88f64f02ce347930264f478bb5046623",
+      "seq": 9,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000ca706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a317d2c22726573756c745f736861323536223a2234623436656364626435326162346464663263383739623062623335643636663838663634663032636533343739333032363466343738626235303436363233222c22736571223a392c2274797065223a225245434f56455259227dfe46aa11e3ade347aa9969efbd021c25a88f5804ed8e30d2aac29121ec903bda",
+     "offset": 0
+    },
+    "result": {
+     "attempts": [
+      [
+       1,
+       "read",
+       "OK"
+      ],
+      [
+       4,
+       "signing",
+       "INCOMPLETE"
+      ],
+      [
+       5,
+       "signing_call",
+       "OK"
+      ],
+      [
+       7,
+       "signing_call",
+       "OK"
+      ]
+     ],
+     "counters": {
+      "funding": 0,
+      "signing": 1
+     },
+     "damage": null,
+     "keys": [],
+     "orphans": [],
+     "seals": [
+      [
+       "preparation_psbt",
+       "preparation",
+       "c06c8c7f3fb7ebfa9afb7187ca83ae2dac51d7dba10818a21f6168d5e11e265a"
+      ]
+     ],
+     "slots": [
+      [
+       "preparation",
+       "INCOMPLETE",
+       4
+      ]
+     ]
+    },
+    "result_sha256": "4b46ecdbd52ab4ddf2c879b0bb35d66f88f64f02ce347930264f478bb5046623",
+    "status": "RECOVERED"
+   },
+   "id": "K33",
+   "rule": "between signing calls (after call 2's OUTCOME)",
+   "store": {
+    "crafted": [],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "failure.reserve": []
+    },
+    "partial": null,
+    "payloads": [
+     "private/open.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 1,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "c093bf1e3153b51c11d41a026a29dd3ffc16aacde81683088b17a4f2da077858",
+      "seq": 136,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cc706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a312c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2263303933626631653331353362353163313164343161303236613239646433666663313661616364653831363833303838623137613466326461303737383538222c22736571223a3133362c2274797065223a225245434f56455259227df99c8a7e8e9f719934245e2edc4d309e4d17d970b6203907eb19562f6664ccd3",
+     "offset": 0
+    },
+    "result": {
+     "attempts": [
+      [
+       1,
+       "read",
+       "OK"
+      ],
+      [
+       4,
+       "signing",
+       "SIGNED"
+      ],
+      [
+       5,
+       "signing_call",
+       "OK"
+      ],
+      [
+       7,
+       "signing_call",
+       "OK"
+      ],
+      [
+       9,
+       "signing_call",
+       "OK"
+      ],
+      [
+       11,
+       "signing_call",
+       "OK"
+      ],
+      [
+       15,
+       "read",
+       "OK"
+      ],
+      [
+       17,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       19,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       22,
+       "read",
+       "OK"
+      ],
+      [
+       24,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       27,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       30,
+       "read",
+       "OK"
+      ],
+      [
+       32,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       34,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       37,
+       "read",
+       "OK"
+      ],
+      [
+       39,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       41,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       44,
+       "read",
+       "OK"
+      ],
+      [
+       46,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       48,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       50,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       53,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       55,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       57,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       60,
+       "read",
+       "OK"
+      ],
+      [
+       62,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       64,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       66,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       68,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       70,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       72,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       75,
+       "read",
+       "OK"
+      ],
+      [
+       77,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       78,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       81,
+       "funding",
+       "FAILURE"
+      ],
+      [
+       85,
+       "read",
+       "OK"
+      ],
+      [
+       87,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       88,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       92,
+       "funding",
+       "FAILURE"
+      ],
+      [
+       94,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       97,
+       "read",
+       "OK"
+      ],
+      [
+       99,
+       "signing",
+       "SIGNED"
+      ],
+      [
+       100,
+       "signing_call",
+       "OK"
+      ],
+      [
+       102,
+       "signing_call",
+       "OK"
+      ],
+      [
+       104,
+       "signing_call",
+       "OK"
+      ],
+      [
+       106,
+       "signing_call",
+       "OK"
+      ],
+      [
+       110,
+       "read",
+       "OK"
+      ],
+      [
+       112,
+       "signing",
+       "SIGNED"
+      ],
+      [
+       113,
+       "signing_call",
+       "OK"
+      ],
+      [
+       115,
+       "signing_call",
+       "OK"
+      ],
+      [
+       117,
+       "signing_call",
+       "OK"
+      ],
+      [
+       119,
+       "signing_call",
+       "OK"
+      ],
+      [
+       123,
+       "read",
+       "OK"
+      ],
+      [
+       125,
+       "signing",
+       "SIGNED"
+      ],
+      [
+       126,
+       "signing_call",
+       "OK"
+      ],
+      [
+       128,
+       "signing_call",
+       "OK"
+      ],
+      [
+       130,
+       "signing_call",
+       "OK"
+      ],
+      [
+       132,
+       "signing_call",
+       "OK"
+      ]
+     ],
+     "counters": {
+      "funding": 27,
+      "signing": 4
+     },
+     "damage": null,
+     "keys": [
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c1",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       24
+      ],
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       17
+      ],
+      [
+       {
+        "intent": "I1",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S1",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       27
+      ],
+      [
+       {
+        "intent": "I1",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       19
+      ],
+      [
+       {
+        "intent": "I2",
+        "mode": "automatic",
+        "setting": "c1",
+        "state": "S2",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       39
+      ],
+      [
+       {
+        "intent": "I2",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S2",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       32
+      ],
+      [
+       {
+        "intent": "I2",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S2",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       41
+      ],
+      [
+       {
+        "intent": "I2",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S2",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       34
+      ],
+      [
+       {
+        "intent": "I3-above",
+        "mode": "automatic",
+        "setting": "c1",
+        "state": "S3",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       70
+      ],
+      [
+       {
+        "intent": "I3-above",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S3",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       55
+      ],
+      [
+       {
+        "intent": "I3-above",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S3",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       72
+      ],
+      [
+       {
+        "intent": "I3-above",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S3",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       57
+      ],
+      [
+       {
+        "intent": "I3-at",
+        "mode": "automatic",
+        "setting": "c1",
+        "state": "S3",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       66
+      ],
+      [
+       {
+        "intent": "I3-at",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S3",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       50
+      ],
+      [
+       {
+        "intent": "I3-at",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S3",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       68
+      ],
+      [
+       {
+        "intent": "I3-at",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S3",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       53
+      ],
+      [
+       {
+        "intent": "I3-below",
+        "mode": "automatic",
+        "setting": "c1",
+        "state": "S3",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       62
+      ],
+      [
+       {
+        "intent": "I3-below",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S3",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       46
+      ],
+      [
+       {
+        "intent": "I3-below",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S3",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       64
+      ],
+      [
+       {
+        "intent": "I3-below",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S3",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       48
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "automatic",
+        "setting": "c1",
+        "state": "S4",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       87
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S4",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       77
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S4",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       94
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S4",
+        "submitted_set": [
+         "u01",
+         "u02",
+         "u03",
+         "u04",
+         "u05",
+         "u06",
+         "u07",
+         "u08",
+         "u09",
+         "u10",
+         "u11",
+         "u12",
+         "u13",
+         "u14",
+         "u15",
+         "u16"
+        ]
+       },
+       "PROPOSAL",
+       88
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S4",
+        "submitted_set": [
+         "u01"
+        ]
+       },
+       "FAILURE",
+       92
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S4",
+        "submitted_set": "X_D"
+       },
+       "ALIASED",
+       null
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S4",
+        "submitted_set": [
+         "u01",
+         "u02",
+         "u03",
+         "u04",
+         "u05",
+         "u06",
+         "u07",
+         "u08",
+         "u09",
+         "u10",
+         "u11",
+         "u12",
+         "u13",
+         "u14",
+         "u15",
+         "u16"
+        ]
+       },
+       "PROPOSAL",
+       78
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S4",
+        "submitted_set": [
+         "u01"
+        ]
+       },
+       "FAILURE",
+       81
+      ]
+     ],
+     "orphans": [
+      "manifest.json"
+     ],
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ],
+      [
+       "preparation_psbt",
+       "preparation",
+       "c06c8c7f3fb7ebfa9afb7187ca83ae2dac51d7dba10818a21f6168d5e11e265a"
+      ],
+      [
+       "validation_registry",
+       "S1-c1 D no-change",
+       "3b507ff26ba211161ef398c7652a55c1218c9b27193d534c6e59cb1c2bbc16e0"
+      ],
+      [
+       "validation_registry",
+       "S3-c10 I3-at D",
+       "1a0e942438435f5d77768935d98f6d6c399ee8bc0ebb6419346153209b6de6f1"
+      ],
+      [
+       "validation_registry",
+       "S4-c1 X_all",
+       "b209c479272f76acf4cabb43b9f3b2ff726353db96a61000ea188759cd1f4776"
+      ]
+     ],
+     "slots": [
+      [
+       "S1-c1 D no-change",
+       "SIGNED",
+       99
+      ],
+      [
+       "S3-c10 I3-at D",
+       "SIGNED",
+       112
+      ],
+      [
+       "S4-c1 X_all",
+       "SIGNED",
+       125
+      ],
+      [
+       "preparation",
+       "SIGNED",
+       4
+      ]
+     ]
+    },
+    "result_sha256": "c093bf1e3153b51c11d41a026a29dd3ffc16aacde81683088b17a4f2da077858",
+    "status": "RECOVERED"
+   },
+   "id": "K34",
+   "rule": "manifest written, no WRITE frame",
+   "store": {
+    "crafted": [],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135
+     ],
+     "failure.reserve": []
+    },
+    "partial": null,
+    "payloads": [
+     "manifest.json",
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-101.json",
+     "private/out-103.json",
+     "private/out-105.json",
+     "private/out-107.json",
+     "private/out-111.json",
+     "private/out-114.json",
+     "private/out-116.json",
+     "private/out-118.json",
+     "private/out-12.json",
+     "private/out-120.json",
+     "private/out-124.json",
+     "private/out-127.json",
+     "private/out-129.json",
+     "private/out-131.json",
+     "private/out-133.json",
+     "private/out-16.json",
+     "private/out-18.json",
+     "private/out-2.json",
+     "private/out-20.json",
+     "private/out-23.json",
+     "private/out-25.json",
+     "private/out-28.json",
+     "private/out-31.json",
+     "private/out-33.json",
+     "private/out-35.json",
+     "private/out-38.json",
+     "private/out-40.json",
+     "private/out-42.json",
+     "private/out-45.json",
+     "private/out-47.json",
+     "private/out-49.json",
+     "private/out-51.json",
+     "private/out-54.json",
+     "private/out-56.json",
+     "private/out-58.json",
+     "private/out-6.json",
+     "private/out-61.json",
+     "private/out-63.json",
+     "private/out-65.json",
+     "private/out-67.json",
+     "private/out-69.json",
+     "private/out-71.json",
+     "private/out-73.json",
+     "private/out-76.json",
+     "private/out-79.json",
+     "private/out-8.json",
+     "private/out-80.json",
+     "private/out-82.json",
+     "private/out-86.json",
+     "private/out-89.json",
+     "private/out-90.json",
+     "private/out-93.json",
+     "private/out-95.json",
+     "private/out-98.json",
+     "private/seal-109.json",
+     "private/seal-122.json",
+     "private/seal-14.json",
+     "private/seal-21.json",
+     "private/seal-29.json",
+     "private/seal-3.json",
+     "private/seal-36.json",
+     "private/seal-43.json",
+     "private/seal-59.json",
+     "private/seal-74.json",
+     "private/seal-84.json",
+     "private/seal-96.json",
+     "sanitized/s-135.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 60017
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K35",
+   "rule": "WRITE frame of the manifest damaged",
+   "store": {
+    "crafted": [],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135
+     ],
+     "failure.reserve": []
+    },
+    "partial": {
+     "bytes": 40,
+     "file": "dispatch.log",
+     "seq": 136
+    },
+    "payloads": [
+     "manifest.json",
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-101.json",
+     "private/out-103.json",
+     "private/out-105.json",
+     "private/out-107.json",
+     "private/out-111.json",
+     "private/out-114.json",
+     "private/out-116.json",
+     "private/out-118.json",
+     "private/out-12.json",
+     "private/out-120.json",
+     "private/out-124.json",
+     "private/out-127.json",
+     "private/out-129.json",
+     "private/out-131.json",
+     "private/out-133.json",
+     "private/out-16.json",
+     "private/out-18.json",
+     "private/out-2.json",
+     "private/out-20.json",
+     "private/out-23.json",
+     "private/out-25.json",
+     "private/out-28.json",
+     "private/out-31.json",
+     "private/out-33.json",
+     "private/out-35.json",
+     "private/out-38.json",
+     "private/out-40.json",
+     "private/out-42.json",
+     "private/out-45.json",
+     "private/out-47.json",
+     "private/out-49.json",
+     "private/out-51.json",
+     "private/out-54.json",
+     "private/out-56.json",
+     "private/out-58.json",
+     "private/out-6.json",
+     "private/out-61.json",
+     "private/out-63.json",
+     "private/out-65.json",
+     "private/out-67.json",
+     "private/out-69.json",
+     "private/out-71.json",
+     "private/out-73.json",
+     "private/out-76.json",
+     "private/out-79.json",
+     "private/out-8.json",
+     "private/out-80.json",
+     "private/out-82.json",
+     "private/out-86.json",
+     "private/out-89.json",
+     "private/out-90.json",
+     "private/out-93.json",
+     "private/out-95.json",
+     "private/out-98.json",
+     "private/seal-109.json",
+     "private/seal-122.json",
+     "private/seal-14.json",
+     "private/seal-21.json",
+     "private/seal-29.json",
+     "private/seal-3.json",
+     "private/seal-36.json",
+     "private/seal-43.json",
+     "private/seal-59.json",
+     "private/seal-74.json",
+     "private/seal-84.json",
+     "private/seal-96.json",
+     "sanitized/s-135.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "29ef42bee7732f2d08f2f3efe1b7ecc638c8c424b9651375b3be691c864dd40f",
+      "seq": 137,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cc706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2232396566343262656537373332663264303866326633656665316237656363363338633863343234623936353133373562336265363931633836346464343066222c22736571223a3133372c2274797065223a225245434f56455259227dfe01dc11759d88d691818af56f504cbc2c6ebb70f73144e8a9728ff0f8cd0650",
+     "offset": 0
+    },
+    "result": {
+     "attempts": [
+      [
+       1,
+       "read",
+       "OK"
+      ],
+      [
+       4,
+       "signing",
+       "SIGNED"
+      ],
+      [
+       5,
+       "signing_call",
+       "OK"
+      ],
+      [
+       7,
+       "signing_call",
+       "OK"
+      ],
+      [
+       9,
+       "signing_call",
+       "OK"
+      ],
+      [
+       11,
+       "signing_call",
+       "OK"
+      ],
+      [
+       15,
+       "read",
+       "OK"
+      ],
+      [
+       17,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       19,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       22,
+       "read",
+       "OK"
+      ],
+      [
+       24,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       27,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       30,
+       "read",
+       "OK"
+      ],
+      [
+       32,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       34,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       37,
+       "read",
+       "OK"
+      ],
+      [
+       39,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       41,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       44,
+       "read",
+       "OK"
+      ],
+      [
+       46,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       48,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       50,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       53,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       55,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       57,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       60,
+       "read",
+       "OK"
+      ],
+      [
+       62,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       64,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       66,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       68,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       70,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       72,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       75,
+       "read",
+       "OK"
+      ],
+      [
+       77,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       78,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       81,
+       "funding",
+       "FAILURE"
+      ],
+      [
+       85,
+       "read",
+       "OK"
+      ],
+      [
+       87,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       88,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       92,
+       "funding",
+       "FAILURE"
+      ],
+      [
+       94,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       97,
+       "read",
+       "OK"
+      ],
+      [
+       99,
+       "signing",
+       "SIGNED"
+      ],
+      [
+       100,
+       "signing_call",
+       "OK"
+      ],
+      [
+       102,
+       "signing_call",
+       "OK"
+      ],
+      [
+       104,
+       "signing_call",
+       "OK"
+      ],
+      [
+       106,
+       "signing_call",
+       "OK"
+      ],
+      [
+       110,
+       "read",
+       "OK"
+      ],
+      [
+       112,
+       "signing",
+       "SIGNED"
+      ],
+      [
+       113,
+       "signing_call",
+       "OK"
+      ],
+      [
+       115,
+       "signing_call",
+       "OK"
+      ],
+      [
+       117,
+       "signing_call",
+       "OK"
+      ],
+      [
+       119,
+       "signing_call",
+       "OK"
+      ],
+      [
+       123,
+       "read",
+       "OK"
+      ],
+      [
+       125,
+       "signing",
+       "SIGNED"
+      ],
+      [
+       126,
+       "signing_call",
+       "OK"
+      ],
+      [
+       128,
+       "signing_call",
+       "OK"
+      ],
+      [
+       130,
+       "signing_call",
+       "OK"
+      ],
+      [
+       132,
+       "signing_call",
+       "OK"
+      ]
+     ],
+     "counters": {
+      "funding": 27,
+      "signing": 4
+     },
+     "damage": null,
+     "keys": [
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c1",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       24
+      ],
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       17
+      ],
+      [
+       {
+        "intent": "I1",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S1",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       27
+      ],
+      [
+       {
+        "intent": "I1",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       19
+      ],
+      [
+       {
+        "intent": "I2",
+        "mode": "automatic",
+        "setting": "c1",
+        "state": "S2",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       39
+      ],
+      [
+       {
+        "intent": "I2",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S2",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       32
+      ],
+      [
+       {
+        "intent": "I2",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S2",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       41
+      ],
+      [
+       {
+        "intent": "I2",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S2",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       34
+      ],
+      [
+       {
+        "intent": "I3-above",
+        "mode": "automatic",
+        "setting": "c1",
+        "state": "S3",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       70
+      ],
+      [
+       {
+        "intent": "I3-above",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S3",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       55
+      ],
+      [
+       {
+        "intent": "I3-above",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S3",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       72
+      ],
+      [
+       {
+        "intent": "I3-above",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S3",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       57
+      ],
+      [
+       {
+        "intent": "I3-at",
+        "mode": "automatic",
+        "setting": "c1",
+        "state": "S3",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       66
+      ],
+      [
+       {
+        "intent": "I3-at",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S3",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       50
+      ],
+      [
+       {
+        "intent": "I3-at",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S3",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       68
+      ],
+      [
+       {
+        "intent": "I3-at",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S3",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       53
+      ],
+      [
+       {
+        "intent": "I3-below",
+        "mode": "automatic",
+        "setting": "c1",
+        "state": "S3",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       62
+      ],
+      [
+       {
+        "intent": "I3-below",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S3",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       46
+      ],
+      [
+       {
+        "intent": "I3-below",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S3",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       64
+      ],
+      [
+       {
+        "intent": "I3-below",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S3",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       48
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "automatic",
+        "setting": "c1",
+        "state": "S4",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       87
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S4",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       77
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S4",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       94
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S4",
+        "submitted_set": [
+         "u01",
+         "u02",
+         "u03",
+         "u04",
+         "u05",
+         "u06",
+         "u07",
+         "u08",
+         "u09",
+         "u10",
+         "u11",
+         "u12",
+         "u13",
+         "u14",
+         "u15",
+         "u16"
+        ]
+       },
+       "PROPOSAL",
+       88
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S4",
+        "submitted_set": [
+         "u01"
+        ]
+       },
+       "FAILURE",
+       92
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S4",
+        "submitted_set": "X_D"
+       },
+       "ALIASED",
+       null
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S4",
+        "submitted_set": [
+         "u01",
+         "u02",
+         "u03",
+         "u04",
+         "u05",
+         "u06",
+         "u07",
+         "u08",
+         "u09",
+         "u10",
+         "u11",
+         "u12",
+         "u13",
+         "u14",
+         "u15",
+         "u16"
+        ]
+       },
+       "PROPOSAL",
+       78
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S4",
+        "submitted_set": [
+         "u01"
+        ]
+       },
+       "FAILURE",
+       81
+      ]
+     ],
+     "orphans": [],
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ],
+      [
+       "preparation_psbt",
+       "preparation",
+       "c06c8c7f3fb7ebfa9afb7187ca83ae2dac51d7dba10818a21f6168d5e11e265a"
+      ],
+      [
+       "validation_registry",
+       "S1-c1 D no-change",
+       "3b507ff26ba211161ef398c7652a55c1218c9b27193d534c6e59cb1c2bbc16e0"
+      ],
+      [
+       "validation_registry",
+       "S3-c10 I3-at D",
+       "1a0e942438435f5d77768935d98f6d6c399ee8bc0ebb6419346153209b6de6f1"
+      ],
+      [
+       "validation_registry",
+       "S4-c1 X_all",
+       "b209c479272f76acf4cabb43b9f3b2ff726353db96a61000ea188759cd1f4776"
+      ]
+     ],
+     "slots": [
+      [
+       "S1-c1 D no-change",
+       "SIGNED",
+       99
+      ],
+      [
+       "S3-c10 I3-at D",
+       "SIGNED",
+       112
+      ],
+      [
+       "S4-c1 X_all",
+       "SIGNED",
+       125
+      ],
+      [
+       "preparation",
+       "SIGNED",
+       4
+      ]
+     ]
+    },
+    "result_sha256": "29ef42bee7732f2d08f2f3efe1b7ecc638c8c424b9651375b3be691c864dd40f",
+    "status": "RECOVERED"
+   },
+   "id": "K36",
+   "rule": "valid WRITE, no CLOSE bytes",
+   "store": {
+    "crafted": [],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136
+     ],
+     "failure.reserve": []
+    },
+    "partial": null,
+    "payloads": [
+     "manifest.json",
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-101.json",
+     "private/out-103.json",
+     "private/out-105.json",
+     "private/out-107.json",
+     "private/out-111.json",
+     "private/out-114.json",
+     "private/out-116.json",
+     "private/out-118.json",
+     "private/out-12.json",
+     "private/out-120.json",
+     "private/out-124.json",
+     "private/out-127.json",
+     "private/out-129.json",
+     "private/out-131.json",
+     "private/out-133.json",
+     "private/out-16.json",
+     "private/out-18.json",
+     "private/out-2.json",
+     "private/out-20.json",
+     "private/out-23.json",
+     "private/out-25.json",
+     "private/out-28.json",
+     "private/out-31.json",
+     "private/out-33.json",
+     "private/out-35.json",
+     "private/out-38.json",
+     "private/out-40.json",
+     "private/out-42.json",
+     "private/out-45.json",
+     "private/out-47.json",
+     "private/out-49.json",
+     "private/out-51.json",
+     "private/out-54.json",
+     "private/out-56.json",
+     "private/out-58.json",
+     "private/out-6.json",
+     "private/out-61.json",
+     "private/out-63.json",
+     "private/out-65.json",
+     "private/out-67.json",
+     "private/out-69.json",
+     "private/out-71.json",
+     "private/out-73.json",
+     "private/out-76.json",
+     "private/out-79.json",
+     "private/out-8.json",
+     "private/out-80.json",
+     "private/out-82.json",
+     "private/out-86.json",
+     "private/out-89.json",
+     "private/out-90.json",
+     "private/out-93.json",
+     "private/out-95.json",
+     "private/out-98.json",
+     "private/seal-109.json",
+     "private/seal-122.json",
+     "private/seal-14.json",
+     "private/seal-21.json",
+     "private/seal-29.json",
+     "private/seal-3.json",
+     "private/seal-36.json",
+     "private/seal-43.json",
+     "private/seal-59.json",
+     "private/seal-74.json",
+     "private/seal-84.json",
+     "private/seal-96.json",
+     "sanitized/s-135.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "failure.reserve",
+     "offset": 0
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K37",
+   "rule": "CLOSE damaged",
+   "store": {
+    "crafted": [],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136
+     ],
+     "failure.reserve": []
+    },
+    "partial": {
+     "bytes": 12,
+     "file": "failure.reserve",
+     "seq": 137
+    },
+    "payloads": [
+     "manifest.json",
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-101.json",
+     "private/out-103.json",
+     "private/out-105.json",
+     "private/out-107.json",
+     "private/out-111.json",
+     "private/out-114.json",
+     "private/out-116.json",
+     "private/out-118.json",
+     "private/out-12.json",
+     "private/out-120.json",
+     "private/out-124.json",
+     "private/out-127.json",
+     "private/out-129.json",
+     "private/out-131.json",
+     "private/out-133.json",
+     "private/out-16.json",
+     "private/out-18.json",
+     "private/out-2.json",
+     "private/out-20.json",
+     "private/out-23.json",
+     "private/out-25.json",
+     "private/out-28.json",
+     "private/out-31.json",
+     "private/out-33.json",
+     "private/out-35.json",
+     "private/out-38.json",
+     "private/out-40.json",
+     "private/out-42.json",
+     "private/out-45.json",
+     "private/out-47.json",
+     "private/out-49.json",
+     "private/out-51.json",
+     "private/out-54.json",
+     "private/out-56.json",
+     "private/out-58.json",
+     "private/out-6.json",
+     "private/out-61.json",
+     "private/out-63.json",
+     "private/out-65.json",
+     "private/out-67.json",
+     "private/out-69.json",
+     "private/out-71.json",
+     "private/out-73.json",
+     "private/out-76.json",
+     "private/out-79.json",
+     "private/out-8.json",
+     "private/out-80.json",
+     "private/out-82.json",
+     "private/out-86.json",
+     "private/out-89.json",
+     "private/out-90.json",
+     "private/out-93.json",
+     "private/out-95.json",
+     "private/out-98.json",
+     "private/seal-109.json",
+     "private/seal-122.json",
+     "private/seal-14.json",
+     "private/seal-21.json",
+     "private/seal-29.json",
+     "private/seal-3.json",
+     "private/seal-36.json",
+     "private/seal-43.json",
+     "private/seal-59.json",
+     "private/seal-74.json",
+     "private/seal-84.json",
+     "private/seal-96.json",
+     "sanitized/s-135.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "appended": null,
+    "result": {
+     "attempts": [
+      [
+       1,
+       "read",
+       "OK"
+      ],
+      [
+       4,
+       "signing",
+       "SIGNED"
+      ],
+      [
+       5,
+       "signing_call",
+       "OK"
+      ],
+      [
+       7,
+       "signing_call",
+       "OK"
+      ],
+      [
+       9,
+       "signing_call",
+       "OK"
+      ],
+      [
+       11,
+       "signing_call",
+       "OK"
+      ],
+      [
+       15,
+       "read",
+       "OK"
+      ],
+      [
+       17,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       19,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       22,
+       "read",
+       "OK"
+      ],
+      [
+       24,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       27,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       30,
+       "read",
+       "OK"
+      ],
+      [
+       32,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       34,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       37,
+       "read",
+       "OK"
+      ],
+      [
+       39,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       41,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       44,
+       "read",
+       "OK"
+      ],
+      [
+       46,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       48,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       50,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       53,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       55,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       57,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       60,
+       "read",
+       "OK"
+      ],
+      [
+       62,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       64,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       66,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       68,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       70,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       72,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       75,
+       "read",
+       "OK"
+      ],
+      [
+       77,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       78,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       81,
+       "funding",
+       "FAILURE"
+      ],
+      [
+       85,
+       "read",
+       "OK"
+      ],
+      [
+       87,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       88,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       92,
+       "funding",
+       "FAILURE"
+      ],
+      [
+       94,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       97,
+       "read",
+       "OK"
+      ],
+      [
+       99,
+       "signing",
+       "SIGNED"
+      ],
+      [
+       100,
+       "signing_call",
+       "OK"
+      ],
+      [
+       102,
+       "signing_call",
+       "OK"
+      ],
+      [
+       104,
+       "signing_call",
+       "OK"
+      ],
+      [
+       106,
+       "signing_call",
+       "OK"
+      ],
+      [
+       110,
+       "read",
+       "OK"
+      ],
+      [
+       112,
+       "signing",
+       "SIGNED"
+      ],
+      [
+       113,
+       "signing_call",
+       "OK"
+      ],
+      [
+       115,
+       "signing_call",
+       "OK"
+      ],
+      [
+       117,
+       "signing_call",
+       "OK"
+      ],
+      [
+       119,
+       "signing_call",
+       "OK"
+      ],
+      [
+       123,
+       "read",
+       "OK"
+      ],
+      [
+       125,
+       "signing",
+       "SIGNED"
+      ],
+      [
+       126,
+       "signing_call",
+       "OK"
+      ],
+      [
+       128,
+       "signing_call",
+       "OK"
+      ],
+      [
+       130,
+       "signing_call",
+       "OK"
+      ],
+      [
+       132,
+       "signing_call",
+       "OK"
+      ]
+     ],
+     "counters": {
+      "funding": 27,
+      "signing": 4
+     },
+     "damage": null,
+     "keys": [
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c1",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       24
+      ],
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       17
+      ],
+      [
+       {
+        "intent": "I1",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S1",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       27
+      ],
+      [
+       {
+        "intent": "I1",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       19
+      ],
+      [
+       {
+        "intent": "I2",
+        "mode": "automatic",
+        "setting": "c1",
+        "state": "S2",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       39
+      ],
+      [
+       {
+        "intent": "I2",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S2",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       32
+      ],
+      [
+       {
+        "intent": "I2",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S2",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       41
+      ],
+      [
+       {
+        "intent": "I2",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S2",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       34
+      ],
+      [
+       {
+        "intent": "I3-above",
+        "mode": "automatic",
+        "setting": "c1",
+        "state": "S3",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       70
+      ],
+      [
+       {
+        "intent": "I3-above",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S3",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       55
+      ],
+      [
+       {
+        "intent": "I3-above",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S3",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       72
+      ],
+      [
+       {
+        "intent": "I3-above",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S3",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       57
+      ],
+      [
+       {
+        "intent": "I3-at",
+        "mode": "automatic",
+        "setting": "c1",
+        "state": "S3",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       66
+      ],
+      [
+       {
+        "intent": "I3-at",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S3",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       50
+      ],
+      [
+       {
+        "intent": "I3-at",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S3",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       68
+      ],
+      [
+       {
+        "intent": "I3-at",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S3",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       53
+      ],
+      [
+       {
+        "intent": "I3-below",
+        "mode": "automatic",
+        "setting": "c1",
+        "state": "S3",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       62
+      ],
+      [
+       {
+        "intent": "I3-below",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S3",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       46
+      ],
+      [
+       {
+        "intent": "I3-below",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S3",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       64
+      ],
+      [
+       {
+        "intent": "I3-below",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S3",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       48
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "automatic",
+        "setting": "c1",
+        "state": "S4",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       87
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S4",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       77
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S4",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       94
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S4",
+        "submitted_set": [
+         "u01",
+         "u02",
+         "u03",
+         "u04",
+         "u05",
+         "u06",
+         "u07",
+         "u08",
+         "u09",
+         "u10",
+         "u11",
+         "u12",
+         "u13",
+         "u14",
+         "u15",
+         "u16"
+        ]
+       },
+       "PROPOSAL",
+       88
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "exact",
+        "setting": "c1",
+        "state": "S4",
+        "submitted_set": [
+         "u01"
+        ]
+       },
+       "FAILURE",
+       92
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S4",
+        "submitted_set": "X_D"
+       },
+       "ALIASED",
+       null
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S4",
+        "submitted_set": [
+         "u01",
+         "u02",
+         "u03",
+         "u04",
+         "u05",
+         "u06",
+         "u07",
+         "u08",
+         "u09",
+         "u10",
+         "u11",
+         "u12",
+         "u13",
+         "u14",
+         "u15",
+         "u16"
+        ]
+       },
+       "PROPOSAL",
+       78
+      ],
+      [
+       {
+        "intent": "I4",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S4",
+        "submitted_set": [
+         "u01"
+        ]
+       },
+       "FAILURE",
+       81
+      ]
+     ],
+     "orphans": [],
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ],
+      [
+       "preparation_psbt",
+       "preparation",
+       "c06c8c7f3fb7ebfa9afb7187ca83ae2dac51d7dba10818a21f6168d5e11e265a"
+      ],
+      [
+       "validation_registry",
+       "S1-c1 D no-change",
+       "3b507ff26ba211161ef398c7652a55c1218c9b27193d534c6e59cb1c2bbc16e0"
+      ],
+      [
+       "validation_registry",
+       "S3-c10 I3-at D",
+       "1a0e942438435f5d77768935d98f6d6c399ee8bc0ebb6419346153209b6de6f1"
+      ],
+      [
+       "validation_registry",
+       "S4-c1 X_all",
+       "b209c479272f76acf4cabb43b9f3b2ff726353db96a61000ea188759cd1f4776"
+      ]
+     ],
+     "slots": [
+      [
+       "S1-c1 D no-change",
+       "SIGNED",
+       99
+      ],
+      [
+       "S3-c10 I3-at D",
+       "SIGNED",
+       112
+      ],
+      [
+       "S4-c1 X_all",
+       "SIGNED",
+       125
+      ],
+      [
+       "preparation",
+       "SIGNED",
+       4
+      ]
+     ]
+    },
+    "result_sha256": "29ef42bee7732f2d08f2f3efe1b7ecc638c8c424b9651375b3be691c864dd40f",
+    "status": "CLOSED"
+   },
+   "id": "K38",
+   "rule": "valid CLOSE",
+   "store": {
+    "crafted": [],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136
+     ],
+     "failure.reserve": [
+      137
+     ]
+    },
+    "partial": null,
+    "payloads": [
+     "manifest.json",
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-101.json",
+     "private/out-103.json",
+     "private/out-105.json",
+     "private/out-107.json",
+     "private/out-111.json",
+     "private/out-114.json",
+     "private/out-116.json",
+     "private/out-118.json",
+     "private/out-12.json",
+     "private/out-120.json",
+     "private/out-124.json",
+     "private/out-127.json",
+     "private/out-129.json",
+     "private/out-131.json",
+     "private/out-133.json",
+     "private/out-16.json",
+     "private/out-18.json",
+     "private/out-2.json",
+     "private/out-20.json",
+     "private/out-23.json",
+     "private/out-25.json",
+     "private/out-28.json",
+     "private/out-31.json",
+     "private/out-33.json",
+     "private/out-35.json",
+     "private/out-38.json",
+     "private/out-40.json",
+     "private/out-42.json",
+     "private/out-45.json",
+     "private/out-47.json",
+     "private/out-49.json",
+     "private/out-51.json",
+     "private/out-54.json",
+     "private/out-56.json",
+     "private/out-58.json",
+     "private/out-6.json",
+     "private/out-61.json",
+     "private/out-63.json",
+     "private/out-65.json",
+     "private/out-67.json",
+     "private/out-69.json",
+     "private/out-71.json",
+     "private/out-73.json",
+     "private/out-76.json",
+     "private/out-79.json",
+     "private/out-8.json",
+     "private/out-80.json",
+     "private/out-82.json",
+     "private/out-86.json",
+     "private/out-89.json",
+     "private/out-90.json",
+     "private/out-93.json",
+     "private/out-95.json",
+     "private/out-98.json",
+     "private/seal-109.json",
+     "private/seal-122.json",
+     "private/seal-14.json",
+     "private/seal-21.json",
+     "private/seal-29.json",
+     "private/seal-3.json",
+     "private/seal-36.json",
+     "private/seal-43.json",
+     "private/seal-59.json",
+     "private/seal-74.json",
+     "private/seal-84.json",
+     "private/seal-96.json",
+     "sanitized/s-135.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "appended": null,
+    "result": {
+     "attempts": [
+      [
+       1,
+       "read",
+       "OK"
+      ],
+      [
+       4,
+       "signing",
+       "SIGNED"
+      ],
+      [
+       5,
+       "signing_call",
+       "OK"
+      ],
+      [
+       7,
+       "signing_call",
+       "OK"
+      ],
+      [
+       9,
+       "signing_call",
+       "OK"
+      ],
+      [
+       11,
+       "signing_call",
+       "OK"
+      ],
+      [
+       15,
+       "read",
+       "OK"
+      ],
+      [
+       17,
+       "funding",
+       "DERIVED_UNRESOLVED"
+      ]
+     ],
+     "counters": {
+      "funding": 1,
+      "signing": 1
+     },
+     "damage": null,
+     "keys": [
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "DERIVED_UNRESOLVED",
+       17
+      ]
+     ],
+     "orphans": [],
+     "seals": [
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "preparation_psbt",
+       "preparation",
+       "c06c8c7f3fb7ebfa9afb7187ca83ae2dac51d7dba10818a21f6168d5e11e265a"
+      ]
+     ],
+     "slots": [
+      [
+       "preparation",
+       "SIGNED",
+       4
+      ]
+     ]
+    },
+    "result_sha256": "530315cfb200ec4f4e8f786645f8d4a43020f5c707efa88dfe37c1090186228a",
+    "status": "RECOVERED"
+   },
+   "id": "K39",
+   "rule": "after a RECOVERY: a repeat appends nothing",
+   "store": {
+    "crafted": [
+     {
+      "file": "failure.reserve",
+      "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a312c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2235333033313563666232303065633466346538663738363634356638643461343330323066356337303765666138386466653337633130393031383632323861222c22736571223a31382c2274797065223a225245434f56455259227d65162d4afbdbc493abceaad31a60a77379c66a5c061ecec8d3f35f4a41a5c6e2"
+     }
+    ],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "failure.reserve": []
+    },
+    "partial": null,
+    "payloads": [
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-12.json",
+     "private/out-16.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-14.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 6273
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K40",
+   "rule": "stray non-zero byte in the free region",
+   "store": {
+    "crafted": [],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "failure.reserve": []
+    },
+    "partial": {
+     "file": "dispatch.log",
+     "stray_offset": 76273
+    },
+    "payloads": [
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-12.json",
+     "private/out-16.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-14.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 6273
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K41",
+   "rule": "corrupt frame followed by a valid frame",
+   "store": {
+    "crafted": [
+     {
+      "file": "dispatch.log",
+      "hex": "50394a3100000263706170657230315f6f395f6a6e75726e616c5f7631007b22626f756e645f736574223a6e756c6c2c22636f6e74657874223a2253312d633130222c22636f756e746572223a312c22645f6f7574636f6d655f736571223a6e756c6c2c22696e646578223a6e756c6c2c22696e7075745f68617368223a6e756c6c2c226b6579223a7b22696e74656e74223a224931222c226d6f6465223a226175746f6d61746963222c2273657474696e67223a22633130222c227374617465223a225331222c227375626d69747465645f736574223a6e756c6c7d2c226b696e64223a2266756e64696e67222c226d6574686f64223a2277616c6c657463726561746566756e64656470736274222c226d6f6e6f5f6e73223a353031363030303030303030302c22706172656e74223a6e756c6c2c2272656d61696e696e675f6e73223a333538343030303030303030302c22736571223a31372c22736c6f74223a6e756c6c2c2274656d706c617465223a7b22696e74656e74223a224931222c226d6f6465223a226175746f6d61746963222c2273657474696e67223a22633130222c227374617465223a225331222c227375626d69747465645f736574223a6e756c6c7d2c22747269706c65223a5b22706170657230315f6f395f70726f746f747970655f7631222c2273656c656374696f6e222c2263643665613664323464303233636235326566616334356334356631613266353365326333383766663938393837393765323964386532356133613338353263225d2c2274797065223a22494e54454e54222c2277616c6c5f6e73223a313739343030303031363030303030303030307d1f5f987ab5ebf5c442ed6ab29ea40bc54c8be6e2303921163a7f45f8801a5ff6"
+     },
+     {
+      "file": "dispatch.log",
+      "hex": "50394a3100000179706170657230315f6f395f6a6f75726e616c5f7631007b22617474656d7074223a31372c226d6f6e6f5f6e73223a353031373030303030303030302c226e616d65223a22707269766174652f6f75742d31382e6a736f6e222c226f75747075745f68617368223a2239323465353933316235613662303161343432656161386265333030303961666366653163663330376430636336303934643230616233643461636533396232222c22726561736f6e223a6e756c6c2c2273656c65637465645f736574223a5b227532222c227533222c227534225d2c22736571223a31382c22736861323536223a2266353665383838663335333536646339386635643335623637623335343566363234663762366663363031313561373339393564626166363461656638616634222c2273697a65223a32352c227374617465223a2250524f504f53414c222c2274797065223a224f5554434f4d45222c2277616c6c5f6e73223a313739343030303031373030303030303030307d055873e07c0d1ba56389c31467b6bda418d90fd67dcaaa981be44dcc66657cc6"
+     }
+    ],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "failure.reserve": []
+    },
+    "partial": null,
+    "payloads": [
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-12.json",
+     "private/out-16.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-14.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 6273
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K42",
+   "rule": "unknown frame type",
+   "store": {
+    "crafted": [
+     {
+      "file": "dispatch.log",
+      "hex": "50394a310000002e706170657230315f6f395f6a6f75726e616c5f7631007b22736571223a31372c2274797065223a224e4f5445227dc36ba473a5f5df74255847ab1c6e19a1ead0c7e35baf1c4fc9fe3a09a67fea70"
+     }
+    ],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "failure.reserve": []
+    },
+    "partial": null,
+    "payloads": [
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-12.json",
+     "private/out-16.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-14.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 6273
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K43",
+   "rule": "unknown field in an INTENT",
+   "store": {
+    "crafted": [
+     {
+      "file": "dispatch.log",
+      "hex": "50394a310000026e706170657230315f6f395f6a6f75726e616c5f7631007b22626f756e645f736574223a6e756c6c2c22636f6e74657874223a2253312d633130222c22636f756e746572223a312c22645f6f7574636f6d655f736571223a6e756c6c2c22696e646578223a6e756c6c2c22696e7075745f68617368223a6e756c6c2c226b6579223a7b22696e74656e74223a224931222c226d6f6465223a226175746f6d61746963222c2273657474696e67223a22633130222c227374617465223a225331222c227375626d69747465645f736574223a6e756c6c7d2c226b696e64223a2266756e64696e67222c226d6574686f64223a2277616c6c657463726561746566756e64656470736274222c226d6f6e6f5f6e73223a353031363030303030303030302c226e6f7465223a2278222c22706172656e74223a6e756c6c2c2272656d61696e696e675f6e73223a333538343030303030303030302c22736571223a31372c22736c6f74223a6e756c6c2c2274656d706c617465223a7b22696e74656e74223a224931222c226d6f6465223a226175746f6d61746963222c2273657474696e67223a22633130222c227374617465223a225331222c227375626d69747465645f736574223a6e756c6c7d2c22747269706c65223a5b22706170657230315f6f395f70726f746f747970655f7631222c2273656c656374696f6e222c2263643665613664323464303233636235326566616334356334356631613266353365326333383766663938393837393765323964386532356133613338353263225d2c2274797065223a22494e54454e54222c2277616c6c5f6e73223a313739343030303031363030303030303030307de0930a3e4eb328e8203b88414222d10d6638dc87af0f2beb304e5e48c8caaef9"
+     }
+    ],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "failure.reserve": []
+    },
+    "partial": null,
+    "payloads": [
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-12.json",
+     "private/out-16.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-14.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 5251
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K44",
+   "rule": "funding INTENT before its context seal",
+   "store": {
+    "crafted": [
+     {
+      "file": "dispatch.log",
+      "hex": "50394a3100000263706170657230315f6f395f6a6f75726e616c5f7631007b22626f756e645f736574223a6e756c6c2c22636f6e74657874223a2253312d633130222c22636f756e746572223a312c22645f6f7574636f6d655f736571223a6e756c6c2c22696e646578223a6e756c6c2c22696e7075745f68617368223a6e756c6c2c226b6579223a7b22696e74656e74223a224931222c226d6f6465223a226175746f6d61746963222c2273657474696e67223a22633130222c227374617465223a225331222c227375626d69747465645f736574223a6e756c6c7d2c226b696e64223a2266756e64696e67222c226d6574686f64223a2277616c6c657463726561746566756e64656470736274222c226d6f6e6f5f6e73223a353031363030303030303030302c22706172656e74223a6e756c6c2c2272656d61696e696e675f6e73223a333538343030303030303030302c22736571223a31342c22736c6f74223a6e756c6c2c2274656d706c617465223a7b22696e74656e74223a224931222c226d6f6465223a226175746f6d61746963222c2273657474696e67223a22633130222c227374617465223a225331222c227375626d69747465645f736574223a6e756c6c7d2c22747269706c65223a5b22706170657230315f6f395f70726f746f747970655f7631222c2273656c656374696f6e222c2263643665613664323464303233636235326566616334356334356631613266353365326333383766663938393837393765323964386532356133613338353263225d2c2274797065223a22494e54454e54222c2277616c6c5f6e73223a313739343030303031363030303030303030307dfacda6afafc975a8effc7e098d6650fdb90af7f4be1d404e679d488d23526ce1"
+     }
+    ],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "failure.reserve": []
+    },
+    "partial": null,
+    "payloads": [
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-12.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 60237
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K45",
+   "rule": "a frame after CLOSE",
+   "store": {
+    "crafted": [
+     {
+      "file": "dispatch.log",
+      "hex": "50394a31000000b9706170657230315f6f395f6a6f75726e616c5f7631007b226e616d65223a2273616e6974697a65642f732d3133382e6a736f6e222c22707572706f7365223a2273616e6974697a6564222c22736571223a3133382c22736861323536223a2234343133366661333535623336373861313134366164313666376538363439653934666234666332316665373765383331306330363066363163616166663861222c2273697a65223a322c2274797065223a225752495445227dd2e88ce658567d131445b87f77c5d0144005d5d72bec116c86e44d868cb1a5b7"
+     }
+    ],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136
+     ],
+     "failure.reserve": [
+      137
+     ]
+    },
+    "partial": null,
+    "payload_copies": {
+     "sanitized/s-138.json": "7b7d"
+    },
+    "payloads": [
+     "manifest.json",
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-101.json",
+     "private/out-103.json",
+     "private/out-105.json",
+     "private/out-107.json",
+     "private/out-111.json",
+     "private/out-114.json",
+     "private/out-116.json",
+     "private/out-118.json",
+     "private/out-12.json",
+     "private/out-120.json",
+     "private/out-124.json",
+     "private/out-127.json",
+     "private/out-129.json",
+     "private/out-131.json",
+     "private/out-133.json",
+     "private/out-16.json",
+     "private/out-18.json",
+     "private/out-2.json",
+     "private/out-20.json",
+     "private/out-23.json",
+     "private/out-25.json",
+     "private/out-28.json",
+     "private/out-31.json",
+     "private/out-33.json",
+     "private/out-35.json",
+     "private/out-38.json",
+     "private/out-40.json",
+     "private/out-42.json",
+     "private/out-45.json",
+     "private/out-47.json",
+     "private/out-49.json",
+     "private/out-51.json",
+     "private/out-54.json",
+     "private/out-56.json",
+     "private/out-58.json",
+     "private/out-6.json",
+     "private/out-61.json",
+     "private/out-63.json",
+     "private/out-65.json",
+     "private/out-67.json",
+     "private/out-69.json",
+     "private/out-71.json",
+     "private/out-73.json",
+     "private/out-76.json",
+     "private/out-79.json",
+     "private/out-8.json",
+     "private/out-80.json",
+     "private/out-82.json",
+     "private/out-86.json",
+     "private/out-89.json",
+     "private/out-90.json",
+     "private/out-93.json",
+     "private/out-95.json",
+     "private/out-98.json",
+     "private/seal-109.json",
+     "private/seal-122.json",
+     "private/seal-14.json",
+     "private/seal-21.json",
+     "private/seal-29.json",
+     "private/seal-3.json",
+     "private/seal-36.json",
+     "private/seal-43.json",
+     "private/seal-59.json",
+     "private/seal-74.json",
+     "private/seal-84.json",
+     "private/seal-96.json",
+     "sanitized/s-135.json",
+     "sanitized/s-138.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 7341
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K46",
+   "rule": "X_D INTENT whose bound set differs from the D outcome's selected_set",
+   "store": {
+    "crafted": [
+     {
+      "file": "dispatch.log",
+      "hex": "50394a310000026b706170657230315f6f395f6a6f75726e616c5f7631007b22626f756e645f736574223a5b227532222c227533225d2c22636f6e74657874223a2253312d633130222c22636f756e746572223a322c22645f6f7574636f6d655f736571223a31382c22696e646578223a6e756c6c2c22696e7075745f68617368223a6e756c6c2c226b6579223a7b22696e74656e74223a224931222c226d6f6465223a226578616374222c2273657474696e67223a22633130222c227374617465223a225331222c227375626d69747465645f736574223a22585f44227d2c226b696e64223a2266756e64696e67222c226d6574686f64223a2277616c6c657463726561746566756e64656470736274222c226d6f6e6f5f6e73223a353031383030303030303030302c22706172656e74223a6e756c6c2c2272656d61696e696e675f6e73223a333538323030303030303030302c22736571223a31392c22736c6f74223a6e756c6c2c2274656d706c617465223a7b22696e74656e74223a224931222c226d6f6465223a226578616374222c2273657474696e67223a22633130222c227374617465223a225331222c227375626d69747465645f736574223a5b227532222c227533225d7d2c22747269706c65223a5b22706170657230315f6f395f70726f746f747970655f7631222c22636f6e737472756374696f6e222c2233343939663433313464323638306533326261333962613632643061336537373861623761643932656364626663663830353661366566336534636166336238225d2c2274797065223a22494e54454e54222c2277616c6c5f6e73223a313739343030303031383030303030303030307d1c2d04af1f0655fa115ab12a0b8a35ec77ec41ac588b2d7117961fd13d66718d"
+     }
+    ],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     "failure.reserve": []
+    },
+    "partial": null,
+    "payloads": [
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-12.json",
+     "private/out-16.json",
+     "private/out-18.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-14.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 7341
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K47",
+   "rule": "second OUTCOME for one attempt",
+   "store": {
+    "crafted": [
+     {
+      "file": "dispatch.log",
+      "hex": "50394a3100000179706170657230315f6f395f6a6f75726e616c5f7631007b22617474656d7074223a31372c226d6f6e6f5f6e73223a353031373030303030303030302c226e616d65223a22707269766174652f6f75742d31382e6a736f6e222c226f75747075745f68617368223a2239323465353933316235613662303161343432656161386265333030303961666366653163663330376430636336303934643230616233643461636533396232222c22726561736f6e223a6e756c6c2c2273656c65637465645f736574223a5b227532222c227533222c227534225d2c22736571223a31392c22736861323536223a2266353665383838663335333536646339386635643335623637623335343566363234663762366663363031313561373339393564626166363461656638616634222c2273697a65223a32352c227374617465223a2250524f504f53414c222c2274797065223a224f5554434f4d45222c2277616c6c5f6e73223a313739343030303031373030303030303030307d706969db39dc437fa01528dce5dab1364086631808c0d6ddb672a61fc7c1db60"
+     }
+    ],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     "failure.reserve": []
+    },
+    "partial": null,
+    "payloads": [
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-12.json",
+     "private/out-16.json",
+     "private/out-18.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-14.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 1758
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K48",
+   "rule": "signing call 2 before call 1",
+   "store": {
+    "crafted": [
+     {
+      "file": "dispatch.log",
+      "hex": "50394a31000001a0706170657230315f6f395f6a6f75726e616c5f7631007b22626f756e645f736574223a6e756c6c2c22636f6e74657874223a227072657061726174696f6e222c22636f756e746572223a6e756c6c2c22645f6f7574636f6d655f736571223a6e756c6c2c22696e646578223a322c22696e7075745f68617368223a2262366234326565623330663164623638393363346163363166653034343130343539306664613164313766396639666464343066623938336166306435653232222c226b6579223a6e756c6c2c226b696e64223a227369676e696e675f63616c6c222c226d6574686f64223a2266696e616c697a6570736274222c226d6f6e6f5f6e73223a353030373030303030303030302c22706172656e74223a342c2272656d61696e696e675f6e73223a333539333030303030303030302c22736571223a352c22736c6f74223a227072657061726174696f6e222c2274656d706c617465223a6e756c6c2c22747269706c65223a6e756c6c2c2274797065223a22494e54454e54222c2277616c6c5f6e73223a313739343030303030373030303030303030307db8cdd28748ab8606bd194ebd68fa45b980f98fa74bee7b86a421e158bc862794"
+     }
+    ],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "failure.reserve": []
+    },
+    "partial": null,
+    "payloads": [
+     "private/open.json",
+     "private/out-2.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 6924
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K49",
+   "rule": "an INTENT after STOP",
+   "store": {
+    "crafted": [
+     {
+      "file": "failure.reserve",
+      "hex": "50394a31000000e6706170657230315f6f395f6a6f75726e616c5f7631007b2264657461696c223a22434c4f434b5f4641494c555245222c2265766964656e63655f736861323536223a6e756c6c2c226c6173745f64697370617463685f68617368223a2231663566393837616235656266356334343265643661623239656134306263353463386265366532333033393231313633613766343566383830316135666636222c226c6173745f64697370617463685f736571223a31372c22726561736f6e223a22434c4f434b5f4641494c555245222c22736571223a31382c2274797065223a2253544f50227d5407c79f9148abae6c54f0fc71a1407aa76464f28ec5108135ce5ac2e4453e93"
+     },
+     {
+      "file": "dispatch.log",
+      "hex": "50394a3100000260706170657230315f6f395f6a6f75726e616c5f7631007b22626f756e645f736574223a6e756c6c2c22636f6e74657874223a2253312d633130222c22636f756e746572223a312c22645f6f7574636f6d655f736571223a6e756c6c2c22696e646578223a6e756c6c2c22696e7075745f68617368223a6e756c6c2c226b6579223a7b22696e74656e74223a224931222c226d6f6465223a226578616374222c2273657474696e67223a22633130222c227374617465223a225331222c227375626d69747465645f736574223a22585f44227d2c226b696e64223a2266756e64696e67222c226d6574686f64223a2277616c6c657463726561746566756e64656470736274222c226d6f6e6f5f6e73223a353031363030303030303030302c22706172656e74223a6e756c6c2c2272656d61696e696e675f6e73223a333538343030303030303030302c22736571223a31392c22736c6f74223a6e756c6c2c2274656d706c617465223a7b22696e74656e74223a224931222c226d6f6465223a226175746f6d61746963222c2273657474696e67223a22633130222c227374617465223a225331222c227375626d69747465645f736574223a6e756c6c7d2c22747269706c65223a5b22706170657230315f6f395f70726f746f747970655f7631222c2273656c656374696f6e222c2263643665613664323464303233636235326566616334356334356631613266353365326333383766663938393837393765323964386532356133613338353263225d2c2274797065223a22494e54454e54222c2277616c6c5f6e73223a313739343030303031363030303030303030307d744eaadb4281d5dc41ef15b26da2cc51754aa86f3d0d898411f8483b70da21cb"
+     }
+    ],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "failure.reserve": []
+    },
+    "partial": null,
+    "payloads": [
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-12.json",
+     "private/out-16.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-14.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "7ac51b0f54bbaa7ff0da547d9e648f600b23c97502f297434e1afe086131ce99",
+      "seq": 20,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2237616335316230663534626261613766663064613534376439653634386636303062323363393735303266323937343334653161666530383631333163653939222c22736571223a32302c2274797065223a225245434f56455259227d3d92741e1cccdb9ac2f649a276983ca591f6e48e53222f55406874f96b7c325a",
+     "offset": 270
+    },
+    "result": {
+     "attempts": [
+      [
+       1,
+       "read",
+       "OK"
+      ],
+      [
+       4,
+       "signing",
+       "SIGNED"
+      ],
+      [
+       5,
+       "signing_call",
+       "OK"
+      ],
+      [
+       7,
+       "signing_call",
+       "OK"
+      ],
+      [
+       9,
+       "signing_call",
+       "OK"
+      ],
+      [
+       11,
+       "signing_call",
+       "OK"
+      ],
+      [
+       15,
+       "read",
+       "OK"
+      ],
+      [
+       17,
+       "funding",
+       "PROPOSAL"
+      ]
+     ],
+     "counters": {
+      "funding": 1,
+      "signing": 1
+     },
+     "damage": null,
+     "keys": [
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       17
+      ]
+     ],
+     "orphans": [],
+     "seals": [
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "preparation_psbt",
+       "preparation",
+       "c06c8c7f3fb7ebfa9afb7187ca83ae2dac51d7dba10818a21f6168d5e11e265a"
+      ]
+     ],
+     "slots": [
+      [
+       "preparation",
+       "SIGNED",
+       4
+      ]
+     ]
+    },
+    "result_sha256": "7ac51b0f54bbaa7ff0da547d9e648f600b23c97502f297434e1afe086131ce99",
+    "status": "RECOVERED"
+   },
+   "id": "K50",
+   "rule": "STOP with a funding attempt in flight, then its OUTCOME (legal)",
+   "store": {
+    "crafted": [
+     {
+      "file": "failure.reserve",
+      "hex": "50394a31000000e6706170657230315f6f395f6a6f75726e616c5f7631007b2264657461696c223a22434c4f434b5f4641494c555245222c2265766964656e63655f736861323536223a6e756c6c2c226c6173745f64697370617463685f68617368223a2231663566393837616235656266356334343265643661623239656134306263353463386265366532333033393231313633613766343566383830316135666636222c226c6173745f64697370617463685f736571223a31372c22726561736f6e223a22434c4f434b5f4641494c555245222c22736571223a31382c2274797065223a2253544f50227d5407c79f9148abae6c54f0fc71a1407aa76464f28ec5108135ce5ac2e4453e93"
+     },
+     {
+      "file": "dispatch.log",
+      "hex": "50394a3100000179706170657230315f6f395f6a6f75726e616c5f7631007b22617474656d7074223a31372c226d6f6e6f5f6e73223a353031373030303030303030302c226e616d65223a22707269766174652f6f75742d31392e6a736f6e222c226f75747075745f68617368223a2239323465353933316235613662303161343432656161386265333030303961666366653163663330376430636336303934643230616233643461636533396232222c22726561736f6e223a6e756c6c2c2273656c65637465645f736574223a5b227532222c227533222c227534225d2c22736571223a31392c22736861323536223a2266353665383838663335333536646339386635643335623637623335343566363234663762366663363031313561373339393564626166363461656638616634222c2273697a65223a32352c227374617465223a2250524f504f53414c222c2274797065223a224f5554434f4d45222c2277616c6c5f6e73223a313739343030303031373030303030303030307d8e26b5843691c2a387f7efcc097cdd6aca83aad37cc2e918051f54cd25f57579"
+     }
+    ],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "failure.reserve": []
+    },
+    "partial": null,
+    "payload_copies": {
+     "private/out-19.json": "66616b653a70726f706f73616c3a53312d6331303a49313a44"
+    },
+    "payloads": [
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-12.json",
+     "private/out-16.json",
+     "private/out-19.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-14.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "failure.reserve",
+     "offset": 0
+    },
+    "repeat": 2,
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K51",
+   "rule": "damaged failure.reserve, recovered twice: the same read-only report both times",
+   "store": {
+    "crafted": [],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "failure.reserve": []
+    },
+    "partial": {
+     "file": "failure.reserve",
+     "stray_offset": 5
+    },
+    "payloads": [
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-12.json",
+     "private/out-16.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-14.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "failure.reserve",
+     "offset": 0
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K52",
+   "rule": "the same seq in both files",
+   "store": {
+    "crafted": [
+     {
+      "file": "failure.reserve",
+      "hex": "50394a31000000e6706170657230315f6f395f6a6f75726e616c5f7631007b2264657461696c223a22434c4f434b5f4641494c555245222c2265766964656e63655f736861323536223a6e756c6c2c226c6173745f64697370617463685f68617368223a2231663566393837616235656266356334343265643661623239656134306263353463386265366532333033393231313633613766343566383830316135666636222c226c6173745f64697370617463685f736571223a31372c22726561736f6e223a22434c4f434b5f4641494c555245222c22736571223a31372c2274797065223a2253544f50227d808861c996e52ba0788bd061063f466f3aa1c3778ddf4e79a4c104e38aa77711"
+     }
+    ],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "failure.reserve": []
+    },
+    "partial": null,
+    "payloads": [
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-12.json",
+     "private/out-16.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-14.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": null
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K53",
+   "rule": "after an OPEN frame, dispatch.log is not 15728640 bytes",
+   "store": {
+    "crafted": [],
+    "dispatch_size": 15724544,
+    "frames": {
+     "dispatch.log": [
+      0,
+      1
+     ],
+     "failure.reserve": []
+    },
+    "partial": null,
+    "payloads": [
+     "private/open.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 6273
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K54",
+   "rule": "pre-attempt TERMINAL whose triple differs from the derived one",
+   "store": {
+    "crafted": [
+     {
+      "file": "dispatch.log",
+      "hex": "50394a3100000142706170657230315f6f395f6a6f75726e616c5f7631007b22626f756e645f736574223a6e756c6c2c226b6579223a7b22696e74656e74223a224931222c226d6f6465223a226175746f6d61746963222c2273657474696e67223a22633130222c227374617465223a225331222c227375626d69747465645f736574223a6e756c6c7d2c22726561736f6e223a2273616665222c22726566223a6e756c6c2c22736571223a31372c227374617465223a22494e454c494749424c45222c22747269706c65223a5b22706170657230315f6f395f70726f746f747970655f7631222c2273656c656374696f6e222c2264393239386131306431623037333538333764633462643835646163363431623066336365663237613437653564353361353466326633663562326663666661225d2c2274797065223a225445524d494e414c227debc87160c55eec8912fef31ca33f9e0caf6450ec6dda77cc4b7da4ca93be647e"
+     }
+    ],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "failure.reserve": []
+    },
+    "partial": null,
+    "payloads": [
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-12.json",
+     "private/out-16.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-14.json",
+     "private/seal-3.json"
+    ]
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 6924
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K55",
+   "rule": "OUTCOME whose reason does not belong to its state",
+   "store": {
+    "crafted": [
+     {
+      "file": "dispatch.log",
+      "hex": "50394a3100000188706170657230315f6f395f6a6f75726e616c5f7631007b22617474656d7074223a31372c226d6f6e6f5f6e73223a353031373030303030303030302c226e616d65223a22707269766174652f6f75742d31382e6a736f6e222c226f75747075745f68617368223a2239323465353933316235613662303161343432656161386265333030303961666366653163663330376430636336303934643230616233643461636533396232222c22726561736f6e223a227472616e73706f72745f756e6b6e6f776e222c2273656c65637465645f736574223a5b227532222c227533222c227534225d2c22736571223a31382c22736861323536223a2266353665383838663335333536646339386635643335623637623335343566363234663762366663363031313561373339393564626166363461656638616634222c2273697a65223a32352c227374617465223a2250524f504f53414c222c2274797065223a224f5554434f4d45222c2277616c6c5f6e73223a313739343030303031373030303030303030307d9c90e2b6643a1ec10223319d568c75c732aa8d7994da1ffba11e71d29c33cd4c"
+     }
+    ],
+    "frames": {
+     "dispatch.log": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "failure.reserve": []
+    },
+    "partial": null,
+    "payloads": [
+     "private/open.json",
+     "private/out-10.json",
+     "private/out-12.json",
+     "private/out-16.json",
+     "private/out-2.json",
+     "private/out-6.json",
+     "private/out-8.json",
+     "private/seal-14.json",
+     "private/seal-3.json"
+    ]
+   }
+  }
+ ]
+}
