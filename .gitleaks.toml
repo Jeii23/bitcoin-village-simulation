@@ -37,3 +37,9 @@ description = "Labelled seed or mnemonic material"
 regex = '''(?i)(?:seed|mnemonic)\s*[:=]\s*([a-z]+(?:\s+[a-z]+){3,23})'''
 secretGroup = 1
 keywords = ["seed", "mnemonic"]
+[[allowlists]]
+description = "D-311-2 A (2026-11-13): public SHA-256 of paper01_runtime/keys.py in the R1b-1 e2e fixture inventory, not a credential"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''tests_durable/expected/e2e\.json$''']
+regexes = ['''e6d760777d5c41a0c8bf1f70c5133705dccd6fbe1d8a4cd71a3926272a67db85''']
