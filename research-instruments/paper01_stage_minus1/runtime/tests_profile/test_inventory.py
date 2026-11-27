@@ -6,7 +6,7 @@ from paper01_durable.common import code_digest, digest
 
 INVENTORY = (
     'paper01_durable/__init__.py', 'paper01_durable/clock.py', 'paper01_durable/common.py',
-    'paper01_durable/derive.py', 'paper01_durable/journal.py', 'paper01_durable/ledger.py',
+    'paper01_durable/derive.py', 'paper01_durable/derive_signing.py', 'paper01_durable/journal.py', 'paper01_durable/ledger.py',
     'paper01_durable/profile.py', 'paper01_durable/recovery.py', 'paper01_durable/seals.py', 'paper01_durable/store.py',
     'paper01_runtime/__init__.py', 'paper01_runtime/catalogue.py', 'paper01_runtime/eligibility.py',
     'paper01_runtime/envelope.py', 'paper01_runtime/funded.py', 'paper01_runtime/inventory.py',

@@ -1,7 +1,8 @@
 """Profile admission and replay rules, without file access, clock reads or transport."""
 from paper01_runtime.inventory import QUOTE_CONTEXTS
-from .common import Refused, PROFILE, QUOTE_REASONS, enc, digest, integer, snapshot
-from . import derive
+from .common import Refused, PROFILE, SIGNING_PROFILE, QUOTE_REASONS, enc, digest, integer, snapshot, terminal_frame
+from .seals import SLOTS
+from . import derive, derive_signing
 
 
 def ident(value):
@@ -11,6 +12,7 @@ def ident(value):
 class Profile:
     def _profile_init(self):
         self.profile = False
+        self.signing_profile = False
         self.gates = {}
         self.gate_reads = set()
         self.restored = {}
@@ -25,7 +27,8 @@ class Profile:
     def _profile_apply(self, b, content):
         kind = b['type']
         if kind == 'OPEN':
-            self.profile = content.get('profile') == PROFILE
+            self.profile = content.get('profile') in (PROFILE, SIGNING_PROFILE)
+            self.signing_profile = content.get('profile') == SIGNING_PROFILE
         if kind == 'GATE':
             self.gate_reads.update(b['reads'])
             self.gates[b['context']] = b
@@ -54,16 +57,24 @@ class Profile:
         if not self.profile:
             raise Refused('PROFILE')
 
+    def _signing_gate(self, context):
+        return self.signing_profile and context in SLOTS
+
     def _gate(self, context, states):
-        if type(context) is not str or context not in QUOTE_CONTEXTS:
+        signing = self._signing_gate(context)
+        if type(context) is not str or not signing and context not in QUOTE_CONTEXTS:
             raise Refused('GATE')
         state = self.gates.get(context, {}).get('to', 'INACTIVE')
         if state not in states:
             raise Refused('GATE')
+        if signing:
+            return 0 if context == 'preparation' else 8 + SLOTS.index(context)
         return QUOTE_CONTEXTS.index(context) + 1
 
     def _restore(self, context, raw):
         generation = self._gate(context, ('INACTIVE',))
+        if self._signing_gate(context):
+            return generation, self._signing_attestation(context, generation, raw)
         self._context(context)
         if any(self.gates.get(c, {}).get('to') != 'DONE' for c in QUOTE_CONTEXTS[:generation - 1]):
             raise Refused('GATE')
@@ -74,10 +85,23 @@ class Profile:
         derive.attestation(raw)
         return generation, derive.attestation_detail(raw, context, generation, self.guard.record, r)
 
+    def _signing_attestation(self, gate, generation, raw, restored=None):
+        prep = gate == 'preparation'
+        key = ('preparation_config' if prep else 'validation_registry', gate)
+        if key not in self.seals:
+            raise Refused('SEAL_MISSING')
+        if not prep and len(self._slot_accepts(gate)) != 1:
+            raise Refused('GATE')
+        seal = self.seals[key][0]
+        return derive.attestation_detail(raw, 'preparation' if prep else 'validation',
+            generation, self.guard.record, seal if prep else seal['registry'], restored)
+
     def _recheck(self, context, raw):
         generation = self._gate(context, ('RESTORED', 'READY'))
         derive.attestation(raw)
         restored = self.gate_payloads[self.restored[context]['seq']]
+        if self._signing_gate(context):
+            return generation, self._signing_attestation(context, generation, raw, restored)
         return generation, derive.attestation_detail(raw, context, generation, self.guard.record, derive.registry(self, context).record, restored)
 
     def _profile_read(self, context, method):
@@ -116,11 +140,12 @@ class Profile:
             or (reads != sorted(set(reads)) if ordered else len(set(reads)) != len(reads))
             or len(reads) > len(specs) or not prefix and len(reads) != len(specs)):
             raise Refused('READS_FORM')
-        r = derive.registry(self, context).record
+        signing = self._signing_gate(context)
+        r = None if signing else derive.registry(self, context).record
         for n, (seq, (method, slots)) in enumerate(zip(reads, specs)):
             i = self.intents.get(seq)
-            if (i is None or i['kind'] != 'read' or i['context'] != context or seq not in self.outcomes or seq <= after
-                or i['method'] != method or i['input_hash'] != derive.params_digest(r, context, method, slots)):
+            if (i is None or i['kind'] != 'read' or self._read_gate(i) != context or seq not in self.outcomes or seq <= after
+                or i['method'] != method or i['input_hash'] != (slots if signing else derive.params_digest(r, context, method, slots))):
                 raise Refused('READS_FORM')
             if reuse and any(seq in o['reads'] for o in self.observations.values()):
                 raise Refused('READS_FORM')
@@ -134,6 +159,8 @@ class Profile:
             raise Refused('READS_FORM')
 
     def _observe(self, context, reads):
+        if self._signing_gate(context):
+            raise Refused('GATE')
         generation = self._gate(context, ('RESTORED', 'READY'))
         r = derive.registry(self, context).record
         self._reads(context, reads, derive.observation_specs(r, context), self.restored[context]['seq'], prefix=True, reuse=True, ordered=True)
@@ -144,6 +171,16 @@ class Profile:
 
     def _ready(self, context, reads, observation):
         generation = self._gate(context, ('RESTORED',))
+        if self._signing_gate(context):
+            if observation is not None:
+                raise Refused('READS_FORM')
+            self._reads(context, reads, derive_signing.readiness_specs(self, context),
+                        self.restored[context]['seq'], ordered=True)
+            for seq in reads:
+                detail = derive_signing.readiness_one(self, context, seq)
+                if detail is not None:
+                    return generation, (detail, seq)
+            return generation, (None, None)
         r = derive.registry(self, context).record
         self._reads(context, reads, derive.readiness_specs(r), self.restored[context]['seq'])
         if not self._current(context, observation):
@@ -183,6 +220,9 @@ class Profile:
         status, check = derive.eligibility(self, context, material, observation, reads)
         return dict(type='ELIGIBILITY', key=template, triple=triple, bound_set=bound, observation=observation, reads=reads, status=status, check=check)
 
+    def _eligibility_terminal(self, b, seq):
+        return terminal_frame(b['key'], b['status'], b['check'], seq, b['triple'], b['bound_set'])
+
     def _profile_terminal(self, context, state):
         if self.profile:
             if state in ('INELIGIBLE', 'UNRESOLVED_VALIDATION'):
@@ -210,6 +250,23 @@ class Profile:
 
     def _done(self, context, observation):
         generation = self._gate(context, ('READY',))
+        if self._signing_gate(context):
+            prep = context == 'preparation'
+            if any(self._read_gate(self.intents[s]) == context for s in self.in_flight()):
+                raise Refused('IN_FLIGHT')
+            if observation is not None or context not in self.slots:
+                raise Refused('GATE')
+            terminal = self.signing_terminal.get(self.slots[context][1])
+            if terminal is None or prep and terminal['state'] != 'SIGNED':
+                raise Refused('GATE')
+            if prep:
+                sent = next((o['seq'] for s, o in self.outcomes.items()
+                             if self.intents[s]['method'] == 'sendrawtransaction' and o['state'] == 'OK'), None)
+                mined = [s for s, i in self.intents.items() if
+                         sent is not None and s > sent and i['method'] == 'generatetoaddress']
+                if len(mined) != 1 or len(derive_signing.ok_result(self, mined[0]) or []) != 1:
+                    raise Refused('GATE')
+            return generation
         if any(s in self.in_flight() for s, i in self.intents.items() if i['context'] == context):
             raise Refused('IN_FLIGHT')
         if not self._current(context, observation, True):
@@ -241,7 +298,7 @@ class Profile:
             post = next(([n, b['status']] for n, b in sorted(self.observations.items()) if b['context'] == i['context'] and o is not None and b['reads'][0] > o['seq']), None)
             fundings.append([s, i['key'], o['state'] if o else 'DERIVED_UNRESOLVED', decision['stop'] if decision else None, post])
         stopped = self.stop_body
-        return dict(profile=PROFILE,
+        result = dict(profile=PROFILE,
             gates=[[c, b['generation'], 'INVALIDATED' if stopped is not None and b['to'] in ('RESTORED', 'READY') else b['to']] for c, b in sorted(self.gates.items(), key=lambda row: row[1]['generation'])],
             observations=[[s, b['context'], b['status'], b['detail'], b['observed_digest']] for s, b in sorted(self.observations.items())],
             eligibility=[[s, b['key'], b['status'], b['check']] for s, b in sorted(self.eligibilities.items())],
@@ -250,6 +307,13 @@ class Profile:
             owed_stop=sorted(self.pending_stop) if getattr(self, 'pending_stop', None) is not None else None,
             after_stop_dispatch=sorted(s for s, i in self.intents.items() if stopped is not None and i['kind'] in ('read', 'funding') and s < stopped['seq'] and (s not in self.outcomes or self.outcomes[s]['seq'] > stopped['seq'])),
             unreferenced_reads=self.unreferenced_reads())
+        if self.signing_profile:
+            result['profile'] = SIGNING_PROFILE
+            if stopped is not None:
+                result['after_stop_dispatch'] = sorted(result['after_stop_dispatch'] + [
+                    s for s, i in self.intents.items() if i['kind'] in ('signing_call', 'mutation')
+                    and s < stopped['seq'] and (s not in self.outcomes or self.outcomes[s]['seq'] > stopped['seq'])])
+        return result
 
     def _new_frame(self, b, raw):
         self._profile_required()
@@ -266,7 +330,8 @@ class Profile:
                 source, reads, observation = 'INACTIVE', [], None
             elif b['to'] == 'READY':
                 generation, (detail, _) = self._ready(context, b['reads'], b['observation'])
-                if detail is not None or reading[0] - self._tip(context) * 1000000000 > 82800000000000:
+                tip = self._tip(context)
+                if detail is not None or (tip is not None and reading[0] - tip * 1000000000 > 82800000000000):
                     raise Refused('GATE')
                 source, reads, observation = 'RESTORED', b['reads'], b['observation']
             elif b['to'] == 'DONE':
@@ -286,8 +351,7 @@ class Profile:
             d = self._bound_source(b['key'])
             expected = self._eligibility(b['key'], d, b['observation'], b['reads'])
             if expected['status'] != 'ELIGIBLE':
-                self.pending_eligibility = dict(type='TERMINAL', key=b['key'], triple=b['triple'], bound_set=b['bound_set'],
-                    state=expected['status'], reason=expected['check'], ref=b['seq'])
+                self.pending_eligibility = self._eligibility_terminal(expected, b['seq'])
         elif kind == 'EVIDENCE':
             if b['purpose'] == 'restore':
                 generation, detail = self._restore(context, raw)
@@ -324,7 +388,21 @@ class Profile:
             return 'O9_ASYMMETRY', next(v[0] for v in row[3] if v[1] == 'structural'), b['seq']
         return None
 
+    def _read_gate(self, intent):
+        return intent['slot'] if intent['context'] == 'validation' else intent['context']
+
     def _readiness_evidence(self, b):
+        if self.signing_profile:
+            seq = b['evidence_ref']
+            i = self.intents.get(seq, {})
+            if i.get('context') in ('preparation', 'validation'):
+                gate = self._read_gate(i)
+                self._gate(gate, ('RESTORED',))
+                spec = (i['method'], i['input_hash'])
+                if spec not in derive_signing.readiness_specs(self, gate):
+                    raise Refused('READS_FORM')
+                self._reads(gate, [seq], [spec], self.restored[gate]['seq'])
+                return derive_signing.readiness_one(self, gate, seq)
         context = self.intents.get(b['evidence_ref'], {}).get('context')
         self._gate(context, ('RESTORED',))
         r = derive.registry(self, context).record

@@ -9,14 +9,16 @@ CODE_TAG = 'paper01_o9_code_v1'
 RECOVERY_TAG = 'paper01_o9_recovery_v1'
 MANIFEST_TAG = 'paper01_o9_manifest_v1'
 PROFILE = 'paper01_o9_quote_profile_v1'
+SIGNING_PROFILE = 'paper01_o9_signing_profile_v1'
 OBSERVED_TAG = 'paper01_o9_observed_v1'
 ATTESTATION_TAG = 'paper01_o9_attestation_v1'
 RECORD_TAG = 'paper01_o9_record_v1'
 QUOTE_REASONS = frozenset(('IDENTITY_MISMATCH', 'READINESS_FAILURE', 'QUOTE_SIDE_EFFECT',
     'INPUT_CHANGE', 'UNEXPLAINED_SURPLUS', 'OUTPUT_MISMATCH', 'O9_ASYMMETRY'))
+SIGNING_REASONS = frozenset(('SIGNING_CHECK_FAILURE', 'PREPARATION_FAILURE'))
 STOP_REASONS = frozenset(('OVERWRITE_ATTEMPT', 'STORE_IDENTITY', 'ALLOCATION_MODEL',
     'BUDGET_REFUSAL', 'FS_ERROR', 'JOURNAL_FAILURE', 'RESERVATION_EXHAUSTED',
-    'INTEGRITY_FAILURE', 'CLOCK_FAILURE', 'TIP_AGE', 'DEADLINE_EXHAUSTED')) | QUOTE_REASONS
+    'INTEGRITY_FAILURE', 'CLOCK_FAILURE', 'TIP_AGE', 'DEADLINE_EXHAUSTED')) | QUOTE_REASONS | SIGNING_REASONS
 
 
 class Refused(ValueError):
@@ -72,3 +74,9 @@ def code_digest(module_hashes):
         or len({row[0] for row in rows}) != len(rows)):
         raise Refused('CODE_FORM')
     return digest(enc(CODE_TAG, rows))
+
+
+
+def terminal_frame(key, state, reason, ref=None, triple=None, bound_set=None):
+    return dict(type='TERMINAL', key=key, state=state, reason=reason, ref=ref,
+                triple=triple, bound_set=bound_set)

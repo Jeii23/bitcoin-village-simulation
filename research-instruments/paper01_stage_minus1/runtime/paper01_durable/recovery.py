@@ -3,12 +3,12 @@ import fcntl
 import os
 import stat
 from .common import (Refused, STOP_REASONS, OPEN_TAG, SEAL_TAG, RECOVERY_TAG,
-                     MANIFEST_TAG, QUOTE_REASONS, enc, decode, digest, integer, is_hash)
+                     MANIFEST_TAG, QUOTE_REASONS, SIGNING_REASONS, enc, decode, digest, integer, is_hash)
+from . import derive_signing
 from .clock import validate_open, ClockGuard
 from .journal import SIZES, MAX_FRAME, FAILURE_TYPES, read_all, read_frames, frame, write_all
 from .store import identity, payload_name
-from .ledger import Model, token, TERMINAL_REASONS, OUTCOME_REASONS
-from .seals import validate_seal
+from .ledger import Model, token, clock_record, signing_terminal
 
 PREFIX = ('journal', 'journal/dispatch.log', 'journal/failure.reserve',
           'private', 'sanitized', 'private/open.json')
@@ -85,13 +85,19 @@ def replay(model, body, files, last_seq, open_record):
         raw = files.get('private/open.json')
         if raw is None or digest(raw) != body['open_sha256']:
             raise Refused('INTEGRITY_FAILURE')
-        content = validate_open(decode(OPEN_TAG, raw))
+        record = decode(OPEN_TAG, raw)
+        guarded = clock_record(record)
+        content = validate_open(guarded)
+        if guarded is not record:
+            content['profile'] = record['profile']
         if (not integer(body['e_device']) or not integer(body['e_inode']) or not integer(body['block_size'], 4096)
             or type(body['attestation']) is not dict or set(body['attestation']) != set(SIZES)
             or any(not integer(body['attestation'][k], n) for k, n in SIZES.items())):
             raise Refused('INTEGRITY_FAILURE')
         model.state = 'OPEN'
-        model.guard = ClockGuard(content, None)
+        model.guard = ClockGuard(guarded, None)
+        if guarded is not record:
+            model.guard.record = content
     else:
         if model.state == 'CREATING':
             raise Refused('INTEGRITY_FAILURE')
@@ -111,11 +117,13 @@ def replay(model, body, files, last_seq, open_record):
         if (body['kind'], body['key']) in model.seals:
             raise Refused('INTEGRITY_FAILURE')
         raw = _payload(body, files, 'private/seal-%d.json' % body['seq'])
-        content = validate_seal(body['kind'], body['key'], decode(SEAL_TAG, raw))
+        content = model._seal_content(body['kind'], body['key'], decode(SEAL_TAG, raw))
     elif kind == 'INTENT':
         k = body['kind']
         if k == 'read':
             expected = model._read(body['context'], body['slot'], body['method'], body['input_hash'])
+        elif k == 'mutation':
+            expected = model._mutation(body['context'], body['slot'], body['method'], body['input_hash'])
         elif k == 'funding':
             expected = model._funding(body['key'], body['d_outcome_seq'])
         elif k == 'signing':
@@ -130,7 +138,7 @@ def replay(model, body, files, last_seq, open_record):
             expected[field] = body[field]
         if body['remaining_ns'] != open_record['anchor']['mono_ns'] + 3600000000000 - body['mono_ns']:
             raise Refused('INTEGRITY_FAILURE')
-        if model.guard.check((body['wall_ns'], body['mono_ns']), 'begin_' + k,
+        if model.guard.check((body['wall_ns'], body['mono_ns']), 'begin_signing_call' if k == 'mutation' else 'begin_' + k,
                              model._tip(body['context'], body['slot'])) is not None:
             raise Refused('INTEGRITY_FAILURE')
         _same(expected, body)
@@ -148,7 +156,10 @@ def replay(model, body, files, last_seq, open_record):
             raise Refused('INTEGRITY_FAILURE')
         intent = model.intents.get(body['attempt'])
         profiled = model.profile and intent is not None and intent['kind'] in ('read', 'funding') and intent['context'] not in ('preparation', 'validation')
-        declared = (None, None, None, None) if profiled else tuple(body[k] for k in ('state', 'output_hash', 'selected_set', 'reason'))
+        signing = intent is not None and model._signing_derived(intent)
+        if signing and body['name'] is None:
+            payload = None
+        declared = (None, None, None, None) if profiled or signing else tuple(body[k] for k in ('state', 'output_hash', 'selected_set', 'reason'))
         expected = model._outcome(body['attempt'], declared[0], payload, *declared[1:])
         content = payload if body['name'] is not None else None
         if body['name'] is None and body['size'] is not None:
@@ -167,6 +178,12 @@ def replay(model, body, files, last_seq, open_record):
                 model.pending_stop = ('FS_ERROR', 'STORE_IDENTITY', 'OVERWRITE_ATTEMPT')
             elif stop is not None:
                 model.pending_stop = (stop, 'ALLOCATION_MODEL') if body['name'] is not None else (stop,)
+        if signing and model.state == 'OPEN' and not (
+                body['name'] is None and body['size'] is not None and body['size'] <= 262144):
+            owed = derive_signing.signing_stop(intent, body['seq'], derive_signing.decision(model, intent, content))
+            if owed is not None:
+                model.pending_stop = (owed[0], 'ALLOCATION_MODEL') if body['name'] is not None else (owed[0],)
+                model.owed_quote = owed
         if intent['kind'] == 'signing_call' and (body['state'] != 'OK' or intent['index'] == 4):
             model.pending_terminal = body['seq']
     elif kind == 'TERMINAL':
@@ -185,10 +202,7 @@ def replay(model, body, files, last_seq, open_record):
                 raise Refused('INTEGRITY_FAILURE')
             if outcome['state'] == 'OK' and call['index'] != 4:
                 raise Refused('INTEGRITY_FAILURE')
-            state = 'SIGNED' if outcome['state'] == 'OK' else 'SIGNING_FAILED'
-            reason = {'OK': 'signed', 'ERROR': 'call_error', 'UNRESOLVED': 'call_unresolved'}[outcome['state']]
-            _same(dict(type='TERMINAL', key=body['key'], triple=None, bound_set=None,
-                       state=state, reason=reason, ref=body['ref']), body)
+            _same(signing_terminal(body['key'], outcome['state'], body['ref']), body)
             model.pending_terminal = None
         else:
             if model.state != 'OPEN' or pending_terminal is not None or pending_stop is not None:
@@ -224,7 +238,9 @@ def replay(model, body, files, last_seq, open_record):
         if (model.state != 'OPEN' or body['reason'] not in STOP_REASONS
             or body['last_dispatch_seq'] != last_seq['dispatch.log'] or body['evidence_sha256'] is not None):
             raise Refused('INTEGRITY_FAILURE')
-        if body['reason'] in QUOTE_REASONS:
+        if not model.signing_profile and body['reason'] in SIGNING_REASONS:
+            raise Refused('INTEGRITY_FAILURE')
+        if body['reason'] in QUOTE_REASONS | SIGNING_REASONS:
             expected = getattr(model, 'owed_quote', None)
             if body['reason'] == 'READINESS_FAILURE' and pending_stop is None:
                 detail = model._readiness_evidence(body)

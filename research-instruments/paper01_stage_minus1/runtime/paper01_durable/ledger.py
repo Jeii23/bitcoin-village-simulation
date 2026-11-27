@@ -1,21 +1,27 @@
 """C4: catalogue consumption, derived triples and caller-driven attempts."""
 from dataclasses import asdict
-from paper01_runtime.catalogue import Template, templates, DOutcome, bind_exact_d, check_identity
+from paper01_runtime import psbt
+from paper01_runtime.rpc_contract import params_for
+from paper01_runtime.catalogue import slot_for, Template, templates, DOutcome, bind_exact_d, check_identity
 from paper01_runtime.records import Registry, Refusal
 from paper01_runtime.keys import lookup, selection_key, construction_key
 from paper01_runtime.eligibility import CHECKS
 from .common import (Refused, enc, digest, integer, is_hash, snapshot, JOURNAL_TAG,
-                     SEAL_TAG, MANIFEST_TAG)
-from .seals import SLOTS, SLOT_REFS, validate_seal
+                     SEAL_TAG, MANIFEST_TAG, PROFILE, SIGNING_PROFILE, SIGNING_REASONS, closed, terminal_frame)
+from .seals import SLOTS, SLOT_REFS, preparation_manifest, validate_seal
 from .store import Store
 from .journal import frame, MAX_FRAME
 from .profile import Profile
-from . import derive
+from . import derive, derive_signing
 from paper01_runtime.inventory import QUOTE_CONTEXTS
 
 READ_METHODS = frozenset(('getnetworkinfo', 'getblockchaininfo', 'getblockhash',
     'getblock', 'getindexinfo', 'getmempoolinfo', 'listwallets', 'getwalletinfo',
     'getaddressinfo', 'listunspent', 'listlockunspent', 'gettxout', 'getrawtransaction', 'decodepsbt'))
+PREP_MUTATIONS = ('createwallet', 'getnewaddress', 'createpsbt', 'sendrawtransaction',
+                  'generatetoaddress', 'unloadwallet')
+SIGNING_TERMINAL_REASONS = {'OK': 'signed', 'ERROR': 'call_error',
+                            'UNRESOLVED': 'call_unresolved', 'INVALID': 'check_failed'}
 CALL_METHODS = ('walletprocesspsbt', 'finalizepsbt', 'decoderawtransaction', 'testmempoolaccept')
 TERMINAL_REASONS = {
     'INELIGIBLE': frozenset(CHECKS) | {'outpoint_txid', 'outpoint_vout'},
@@ -26,10 +32,21 @@ TERMINAL_REASONS = {
         'ismine', 'duplicate_observation', 'observation', 'observation_read_failed')),
     'INCOMPLETE': frozenset(('d_without_proposal', 'proposal_missing', 'proposal_failed', 'recheck_failed')),
     'ALIASED': frozenset(('aliased',)), 'SIGNED': frozenset(('signed',)),
-    'SIGNING_FAILED': frozenset(('call_error', 'call_unresolved',)),
+    'SIGNING_FAILED': frozenset(('call_error', 'call_unresolved', 'check_failed')),
 }
 OUTCOME_REASONS = {'OK': None, 'PROPOSAL': None, 'INVALID': 'proposal_invalid',
                    'FAILURE': 'rpc_error', 'ERROR': 'rpc_error', 'UNRESOLVED': 'transport_unknown'}
+
+
+def signing_terminal(slot, state, ref):
+    return terminal_frame(slot, 'SIGNED' if state == 'OK' else 'SIGNING_FAILED',
+                          SIGNING_TERMINAL_REASONS[state], ref)
+
+
+def clock_record(record):
+    if type(record) is dict and record.get('profile') == SIGNING_PROFILE:
+        return dict(record, profile=PROFILE)
+    return record
 
 
 def token(key):
@@ -120,9 +137,59 @@ class Model(Profile):
         return self.seals[(kind, key)][0].get('tip_time')
 
     def _tip(self, context, slot=None):
-        # Called only after the semantic admission gate, under the same lock.
+        if self.signing_profile and context in SLOTS[1:]:
+            context, slot = 'validation', context
         kind, key = ('validation_registry', slot) if context == 'validation' else ('context_registry', context)
         return self.seals.get((kind, key), ({}, None))[0].get('tip_time')
+
+    def _seal_content(self, kind, key, content):
+        if self.signing_profile and kind == 'preparation_config':
+            closed(content, ('effective_settings',), 'SEAL_FORM')
+            settings = content['effective_settings']
+            if key != 'preparation' or type(settings) is not dict or not settings:
+                raise Refused('SEAL_FORM')
+            return snapshot(content)
+        if self.signing_profile and kind == 'preparation_manifest':
+            seq = content.get('createpsbt_attempt') if type(content) is dict else None
+            if not integer(seq) or self.intents.get(seq, {}).get('method') != 'createpsbt':
+                raise Refused('SEAL_FORM')
+            return preparation_manifest(key, content, derive_signing.ok_result(self, seq))
+        content = validate_seal(kind, key, content)
+        if self.signing_profile and kind == 'validation_registry':
+            source = SLOT_REFS[SLOTS.index(key)]['context']
+            prior = self.seals.get(('context_registry', source), (None,))[0]
+            if prior is None or derive.canon(content) != derive.canon(
+                    dict(prior, registry=dict(prior['registry'], context='validation'))):
+                raise Refused('SEAL_FORM')
+        return content
+
+    def _mutation(self, context, slot, method, input_hash):
+        if not self.signing_profile:
+            raise Refused('PROFILE')
+        if not is_hash(input_hash):
+            raise Refused('OUTCOME_FORM')
+        if context == 'preparation' and slot is None:
+            if method not in PREP_MUTATIONS:
+                raise Refused('METHOD_CLASS')
+            self._gate(context, ('READY',))
+            if method == 'sendrawtransaction':
+                if any(i['kind'] == 'mutation' and i['method'] == method for i in self.intents.values()):
+                    raise Refused('CONSUMED')
+                parent = self.slots.get(context, (None, None))[1]
+                if self.signing_terminal.get(parent, {}).get('state') != 'SIGNED':
+                    raise Refused('CHAIN')
+                result = derive_signing.call_result(self, parent, 2)
+                params = dict(hexstring=result['hex'], maxfeerate='0.00100000', maxburnamount='0.00000000')
+                if input_hash != digest(derive.canon(params)):
+                    raise Refused('CHAIN')
+        elif context == 'validation' and slot in SLOTS[1:]:
+            self._context(context, slot)
+            if method not in ('loadwallet', 'unloadwallet'):
+                raise Refused('METHOD_CLASS')
+            self._gate(slot, ('RESTORED',) if method == 'loadwallet' else ('READY',))
+        else:
+            raise Refused('GATE')
+        return self._intent('mutation', context, slot=slot, method=method, input_hash=input_hash)
 
     def _derive(self, value, d_outcome_seq):
         t = template_value(value)
@@ -182,6 +249,10 @@ class Model(Profile):
             raise Refused('METHOD_CLASS')
         if context != 'validation' and slot is not None:
             raise Refused('SEAL_MISSING')
+        if self.signing_profile and context in ('preparation', 'validation'):
+            if context == 'validation' and slot not in SLOTS[1:]:
+                raise Refused('GATE')
+            self._gate(slot if context == 'validation' else context, ('RESTORED', 'READY'))
         self._context(context, slot)
         if not is_hash(input_hash):
             raise Refused('OUTCOME_FORM')
@@ -193,8 +264,7 @@ class Model(Profile):
         key = snapshot(template)
         ref = self._consumption(key, triple)
         if ref is not None:
-            return self._profile_funding(dict(type='TERMINAL', key=key, triple=triple, bound_set=bound,
-                        state='ALIASED', reason='aliased', ref=ref))
+            return self._profile_funding(terminal_frame(key, 'ALIASED', 'aliased', ref, triple, bound))
         if self.counters['funding'] >= 32:
             raise Refused('CAP_REACHED')
         return self._profile_funding(self._intent('funding', t.context, key=key, template=template_dict(t),
@@ -234,10 +304,8 @@ class Model(Profile):
             t, triple, bound = self._derive(key, d_outcome_seq)
             ref = self._consumption(key, triple)
             if ref is not None:
-                return dict(type='TERMINAL', key=key, triple=triple, bound_set=bound,
-                            state='ALIASED', reason='aliased', ref=ref)
-        return dict(type='TERMINAL', key=key, triple=triple, bound_set=bound,
-                    state=state, reason=reason, ref=None)
+                return terminal_frame(key, 'ALIASED', 'aliased', ref, triple, bound)
+        return terminal_frame(key, state, reason, triple=triple, bound_set=bound)
 
     def _d_ended(self, row):
         if row is None:
@@ -262,28 +330,73 @@ class Model(Profile):
     def _signing(self, slot, start):
         if slot not in SLOTS or slot in self.slots:
             raise Refused('CONSUMED')
-        kind = 'preparation_psbt' if slot == 'preparation' else 'validation_registry'
-        if (kind, slot) not in self.seals:
+        prep = slot == 'preparation'
+        kinds = ('preparation_psbt',) if prep else ('validation_registry',)
+        if prep and self.signing_profile:
+            kinds += ('preparation_manifest',)
+        if any((kind, slot) not in self.seals for kind in kinds):
             raise Refused('SEAL_MISSING')
-        if slot == 'preparation':
-            expected = self.seals[(kind, slot)][0]['normalized_psbt_sha256']
-        else:
-            ref = SLOT_REFS[SLOTS.index(slot)]
-            matches = [a for a in self.accepts.values() if self._proposal_matches(a, ref)]
-            if len(matches) != 1:
-                raise Refused('CHAIN')
-            expected = matches[0]['normalized_psbt_sha256']
-        if start != expected:
+        if self.signing_profile:
+            self._gate(slot, ('READY',))
+        sources = [self.seals[k, slot][0] for k in kinds] if prep else self._slot_accepts(slot)
+        if (not prep and len(sources) != 1 or
+                any(start != s['normalized_psbt_sha256'] for s in sources)):
             raise Refused('CHAIN')
         if self.counters['signing'] >= 4:
             raise Refused('CAP_REACHED')
-        return self._intent('signing', 'preparation' if slot == 'preparation' else 'validation',
+        return self._intent('signing', 'preparation' if prep else 'validation',
                             slot=slot, input_hash=start, counter=self.counters['signing'] + 1)
 
     def _proposal_matches(self, accept, ref):
         t = accept['key']
         return (t['state'] + '-' + t['setting'] == ref['context'] and t['intent'] == ref['intent']
                 and t['mode'] == ref['mode'] and (ref['mode'] != 'exact' or t['submitted_set'] == ref['set']))
+
+    def _slot_accepts(self, slot):
+        ref = SLOT_REFS[SLOTS.index(slot)]
+        return [a for a in self.accepts.values() if self._proposal_matches(a, ref)]
+
+    def _signing_handoff(self, slot):
+        if slot not in SLOTS:
+            return None
+        ref = SLOT_REFS[SLOTS.index(slot)]
+        accept_seq = funding_seq = None
+        if slot == 'preparation':
+            manifest = self.seals.get(('preparation_manifest', slot))
+            if manifest is None:
+                return None
+            manifest = manifest[0]
+            normalized = psbt.normalize(manifest['normalized_psbt_b64'])
+            txid = manifest['coinbase_txid']
+            value = manifest['coinbase_value_sats']
+            script = derive_signing.preparation_prevout(self, txid, value, self.slots.get(slot, (None, None))[1])
+            prevouts = [dict(txid=txid, vout=0, value_sats=value, script_hex=script)]
+            fee = manifest['expected_fee_sats']
+        else:
+            accepts = self._slot_accepts(slot)
+            if len(accepts) != 1:
+                return None
+            accept = accepts[0]
+            seq = self.keys[token(accept['key'])][1]
+            funded = derive.classify_funding(self.raw_responses[seq], seq)
+            if funded.psbt is None:
+                return None
+            normalized = psbt.normalize(funded.psbt)
+            r = self.seals['context_registry', ref['context']][0]['registry']
+            coins = {(c['txid'], c['vout']): c for c in r['outpoints']}
+            fields = ('txid', 'vout', 'value_sats', 'script_hex')
+            prevouts = [{k: coins[i.txid, i.vout][k] for k in fields} for i in normalized.parsed.tx.inputs]
+            accept_seq, funding_seq, fee = accept['seq'], accept['outcome'], funded.fee_sats
+        n, m, weight, vsize = derive_signing.BOUNDS[slot]
+        return dict(slot=slot, context='preparation' if slot == 'preparation' else 'validation',
+            wallet=slot_for(ref).wallet, accept_seq=accept_seq, funding_outcome_seq=funding_seq,
+            normalized_psbt_b64=normalized.psbt_b64, normalized_psbt_sha256=normalized.normalized_psbt_sha256,
+            unsigned_tx_sha256=normalized.normalized_unsigned_tx_sha256, prevouts=prevouts,
+            expected_fee_sats=fee, expected_inputs=n, expected_outputs=m, max_weight=weight, max_vsize=vsize)
+
+    def _signing_derived(self, intent):
+        return self.signing_profile and (intent['kind'] in ('signing_call', 'mutation') or
+            intent['kind'] == 'read' and intent['context'] in ('preparation', 'validation'))
 
     def _call(self, attempt, index, method, input_hash):
         if not integer(attempt) or not integer(index, 1):
@@ -306,19 +419,27 @@ class Model(Profile):
         return self._intent('signing_call', parent['context'], slot=parent['slot'],
                             parent=attempt, index=index, method=method, input_hash=input_hash)
 
-    def _outcome(self, attempt, state, payload, output_hash, selected_set, reason):
+    def _outcome(self, attempt, state, payload, output_hash, selected_set, reason, retained=True):
         if not integer(attempt):
             raise Refused('COMPLETED')
         intent = self.intents.get(attempt)
         if intent is None or attempt in self.outcomes or intent['kind'] == 'signing':
             raise Refused('COMPLETED')
-        if self.profile and intent['context'] in QUOTE_CONTEXTS and intent['kind'] in ('read', 'funding'):
+        signing = self._signing_derived(intent)
+        if signing or self.profile and intent['context'] in QUOTE_CONTEXTS and intent['kind'] in ('read', 'funding'):
             if any(v is not None for v in (state, output_hash, selected_set, reason)) or payload is not None and type(payload) is not bytes:
                 raise Refused('OUTCOME_FORM')
-            state, reason, output_hash, selected_set = self._derived_outcome(intent, payload if payload is not None and len(payload) <= 262144 else None)
+            kept = payload if payload is not None and len(payload) <= 262144 else None
+            if signing:
+                decision = derive_signing.decision(self, intent, kept if retained else None)
+                state, reason, output_hash = (decision[k] for k in ('state', 'reason', 'output_hash'))
+            else:
+                state, reason, output_hash, selected_set = self._derived_outcome(intent, kept)
         funding = intent['kind'] == 'funding'
         states = ('PROPOSAL', 'INVALID', 'FAILURE', 'UNRESOLVED') if funding else ('OK', 'ERROR', 'UNRESOLVED')
-        if state not in states or reason != OUTCOME_REASONS[state] or (payload is not None and type(payload) is not bytes):
+        if not (signing and state == 'INVALID') and (
+                state not in states or reason != OUTCOME_REASONS[state] or
+                payload is not None and type(payload) is not bytes):
             raise Refused('OUTCOME_FORM')
         needs_hash = state == 'PROPOSAL' or (intent['kind'] == 'signing_call' and intent['index'] in (1, 2) and state == 'OK')
         if (needs_hash and not is_hash(output_hash)) or (not needs_hash and output_hash is not None):
@@ -355,6 +476,22 @@ class Model(Profile):
 
 
 class Ledger(Model, Store):
+    def __init__(self, path, record, clock, *args, **kwargs):
+        guarded = clock_record(record)
+        self._signing_open = guarded is not record
+        super().__init__(path, guarded, clock, *args, **kwargs)
+
+    def _model_init(self):
+        if self._signing_open:
+            self.guard.record['profile'] = SIGNING_PROFILE
+        del self._signing_open
+        super()._model_init()
+
+    def _stop(self, reason, detail=None, evidence_ref=None):
+        if reason in SIGNING_REASONS and not self.signing_profile:
+            raise Refused('REASON')
+        return super()._stop(reason, detail, evidence_ref)
+
     def _apply(self, body, content=None):
         Model._apply(self, body, self.guard.record if body['type'] == 'OPEN' else content)
 
@@ -368,6 +505,13 @@ class Ledger(Model, Store):
             self._stop(error.code)
             raise
 
+    def _open_reading(self, profile=False):
+        reading = self._reading()
+        self._state()
+        if profile:
+            self._profile_required()
+        return reading
+
     def _checked(self, reading, op, tip=None):
         reason = self.guard.check(reading, op, tip)
         if reason is not None:
@@ -379,7 +523,7 @@ class Ledger(Model, Store):
         if b['type'] == 'TERMINAL':
             return self._append(b)
         seq = self.seq
-        if b['kind'] in ('read', 'funding', 'signing'):
+        if b['kind'] in ('read', 'funding', 'signing', 'mutation'):
             self._hold(seq, b['kind'] == 'signing')
         owner = b['parent'] if b['kind'] == 'signing_call' else seq
         b.update(wall_ns=reading[0], mono_ns=reading[1], remaining_ns=self.guard.remaining(reading))
@@ -387,14 +531,17 @@ class Ledger(Model, Store):
 
     def begin_read(self, context, slot, method, input_hash):
         with self.lock:
-            reading = self._reading()
-            self._state()
+            reading = self._open_reading()
             return self._begin(self._read(context, slot, method, input_hash), reading, 'begin_read')
+
+    def begin_mutation(self, context, slot, method, input_hash):
+        with self.lock:
+            reading = self._open_reading()
+            return self._begin(self._mutation(context, slot, method, input_hash), reading, 'begin_signing_call')
 
     def begin_funding(self, template, d_outcome_seq=None):
         with self.lock:
-            reading = self._reading()
-            self._state()
+            reading = self._open_reading()
             b = self._funding(template, d_outcome_seq)
             if b['type'] == 'TERMINAL':
                 t = template_value(template)
@@ -406,14 +553,12 @@ class Ledger(Model, Store):
 
     def begin_signing(self, slot, start):
         with self.lock:
-            reading = self._reading()
-            self._state()
+            reading = self._open_reading()
             return self._begin(self._signing(slot, start), reading, 'begin_signing')
 
     def begin_signing_call(self, attempt, index, method, input_hash):
         with self.lock:
-            reading = self._reading()
-            self._state()
+            reading = self._open_reading()
             return self._begin(self._call(attempt, index, method, input_hash), reading, 'begin_signing_call')
 
     def record_terminal(self, key, state, reason, d_outcome_seq=None):
@@ -423,11 +568,10 @@ class Ledger(Model, Store):
 
     def seal(self, kind, key, content):
         with self.lock:
-            reading = self._reading()
-            self._state()
+            reading = self._open_reading()
             if (kind, key) in self.seals:
                 raise Refused('CONSUMED')
-            content = validate_seal(kind, key, content)
+            content = self._seal_content(kind, key, content)
             self._checked(reading, 'seal')
             raw = enc(SEAL_TAG, content)
             name = 'private/seal-%d.json' % self.seq
@@ -438,8 +582,7 @@ class Ledger(Model, Store):
 
     def record_accept(self, key, triple, outcome, psbt_hash, observed_digest, generation, observation=None):
         with self.lock:
-            reading = self._reading()
-            self._state()
+            reading = self._open_reading()
             b = self._accept(key, triple, outcome, psbt_hash, observed_digest, generation, observation)
             self._checked(reading, 'record_accept', self._context(template_value(key).context))
             return self._append(b)
@@ -448,7 +591,7 @@ class Ledger(Model, Store):
         with self.lock:
             reading = self._reading()
             self._state(('OPEN', 'STOPPED'))
-            b = self._outcome(attempt, state, payload, output_hash, selected_set, reason)
+            b = self._outcome(attempt, state, payload, output_hash, selected_set, reason, retained=False)
             intent = self.intents[attempt]
             stop = self.guard.check(reading, 'complete', self._context(intent['context'], intent['slot']))
             owner = intent['parent'] if intent['kind'] == 'signing_call' else attempt
@@ -471,14 +614,14 @@ class Ledger(Model, Store):
             kept_raw = payload if b['name'] is not None else None
             if profiled:
                 b['state'], b['reason'], b['output_hash'], b['selected_set'] = self._derived_outcome(intent, kept_raw)
+            signing = derive_signing.decision(self, intent, kept_raw) if self._signing_derived(intent) else None
+            if signing is not None:
+                b.update({k: signing[k] for k in ('state', 'reason', 'output_hash')})
             result = self._append(b, content=kept_raw, owner=owner)
             if intent['kind'] == 'signing_call':
-                if state != 'OK' or intent['index'] == 4:
-                    ok = state == 'OK'
-                    self._append(dict(type='TERMINAL', key=intent['slot'], triple=None, bound_set=None,
-                        state='SIGNED' if ok else 'SIGNING_FAILED',
-                        reason='signed' if ok else ('call_error' if state == 'ERROR' else 'call_unresolved'),
-                        ref=result), owner=owner)
+                out_state = b['state']
+                if out_state != 'OK' or intent['index'] == 4:
+                    self._append(signing_terminal(intent['slot'], out_state, result), owner=owner)
                     self.holds.pop(owner, None)
             else:
                 self.holds.pop(owner, None)
@@ -486,7 +629,10 @@ class Ledger(Model, Store):
                 self._stop(payload_stop)
             elif self.state == 'OPEN':
                 decision = derive.funding(self, intent, kept_raw) if profiled and intent['kind'] == 'funding' else None
-                if decision is not None and decision['stop'] is not None:
+                owed = derive_signing.signing_stop(intent, result, signing) if signing is not None else None
+                if owed is not None:
+                    self._stop(*owed)
+                elif decision is not None and decision['stop'] is not None:
                     self._stop(decision['stop'], decision['check'], result)
                 elif not self._comparison_stop(result) and stop is not None:
                     self._stop(stop)
@@ -500,12 +646,11 @@ class Ledger(Model, Store):
             if type(payload) is not bytes:
                 raise Refused('PAYLOAD_FORM')
             name = 'sanitized/s-%d.json' % self.seq
-            frame(dict(type='WRITE', seq=self.seq, name=name, size=len(payload),
-                       sha256=digest(payload), purpose='sanitized'))
+            body = dict(type='WRITE', name=name, size=len(payload), sha256=digest(payload), purpose='sanitized')
+            frame(dict(body, seq=self.seq))
             if not self._payload(name, payload):
                 raise Refused('PAYLOAD_FORM')
-            return self._append(dict(type='WRITE', name=name, size=len(payload),
-                                     sha256=digest(payload), purpose='sanitized'))
+            return self._append(body)
 
     def close(self):
         with self.lock:
@@ -553,9 +698,7 @@ class Ledger(Model, Store):
 
     def gate_restore(self, context, attestation):
         with self.lock:
-            reading = self._reading()
-            self._state()
-            self._profile_required()
+            reading = self._open_reading(profile=True)
             generation, detail = self._restore(context, attestation)
             self._checked(reading, 'seal', self._tip(context))
             if detail is not None:
@@ -564,9 +707,7 @@ class Ledger(Model, Store):
 
     def recheck(self, context, attestation):
         with self.lock:
-            reading = self._reading()
-            self._state()
-            self._profile_required()
+            reading = self._open_reading(profile=True)
             generation, detail = self._recheck(context, attestation)
             self._checked(reading, 'seal', self._tip(context))
             if detail is not None:
@@ -575,9 +716,7 @@ class Ledger(Model, Store):
 
     def observe(self, context, reads):
         with self.lock:
-            reading = self._reading()
-            self._state()
-            self._profile_required()
+            reading = self._open_reading(profile=True)
             b = self._observe(context, reads)
             self._checked(reading, 'seal', self._tip(context))
             self._room(MAX_FRAME)
@@ -589,38 +728,35 @@ class Ledger(Model, Store):
 
     def gate_ready(self, context, reads, observation):
         with self.lock:
-            reading = self._reading()
-            self._state()
-            self._profile_required()
+            reading = self._open_reading(profile=True)
             generation, (detail, evidence) = self._ready(context, reads, observation)
             if detail is not None:
                 self._stop('READINESS_FAILURE', detail, evidence)
                 raise Refused('READINESS_FAILURE')
             self._checked(reading, 'seal', self._tip(context))
+            self._check_ready_age(context, reading)
+            return self._gate_frame(context, generation, 'RESTORED', 'READY', reading, reads, observation)
+
+    def _check_ready_age(self, context, reading):
+        if not (self.signing_profile and context == 'preparation'):
             if reading[0] - self._tip(context) * 1000000000 > 82800000000000:
                 self._stop('TIP_AGE')
                 raise Refused('TIP_AGE')
-            return self._gate_frame(context, generation, 'RESTORED', 'READY', reading, reads, observation)
 
     def check_eligibility(self, template, d_outcome_seq=None, observation=None, reads=None):
         with self.lock:
-            reading = self._reading()
-            self._state()
-            self._profile_required()
+            reading = self._open_reading(profile=True)
             b = self._eligibility(template, d_outcome_seq, observation, reads)
             self._checked(reading, 'seal', self._tip(template_value(template).context))
             self._room(2 * MAX_FRAME)
             seq = self._append(b)
             if b['status'] != 'ELIGIBLE':
-                self._append(dict(type='TERMINAL', key=b['key'], triple=b['triple'], bound_set=b['bound_set'],
-                    state=b['status'], reason=b['check'], ref=seq))
+                self._append(self._eligibility_terminal(b, seq))
             return seq
 
     def gate_done(self, context, observation):
         with self.lock:
-            reading = self._reading()
-            self._state()
-            self._profile_required()
+            reading = self._open_reading(profile=True)
             generation = self._done(context, observation)
             self._checked(reading, 'seal', self._tip(context))
             return self._gate_frame(context, generation, 'READY', 'DONE', reading, observation=observation)
@@ -640,6 +776,70 @@ class Ledger(Model, Store):
     def registry_of(self, context):
         with self.lock:
             return snapshot(self.seals.get(('context_registry', context), (None,))[0])
+
+    def validation_registry_of(self, slot):
+        with self.lock:
+            return snapshot(self.seals.get(('validation_registry', slot), (None,))[0]) if type(slot) is str else None
+
+    def signing_handoff(self, slot):
+        with self.lock:
+            return snapshot(self._signing_handoff(slot))
+
+    def signing_params_of(self, call_seq):
+        with self.lock:
+            intent = self.intents.get(call_seq) if integer(call_seq) else None
+            if intent is None or intent['kind'] != 'signing_call':
+                return None
+            index, parent = intent['index'], intent['parent']
+            if index == 1:
+                handoff = self._signing_handoff(intent['slot'])
+                if handoff is None:
+                    return None
+                bound = {'psbt': handoff['normalized_psbt_b64']}
+            else:
+                result = derive_signing.call_result(self, parent, 1 if index == 2 else 2)
+                if type(result) is not dict:
+                    return None
+                bound = {'psbt': result.get('psbt')} if index == 2 else {'rawtx': result.get('hex')}
+            try:
+                return snapshot(params_for(intent['method'], Registry({'outpoints': []}),
+                    intent['context'], slots=bound))
+            except Refusal:
+                return None
+
+    def slot_state(self, slot):
+        with self.lock:
+            if slot not in SLOTS:
+                return None
+            _, ref, preterminal = self.slots.get(slot, (slot, None, False))
+            attempt = None if preterminal else ref
+            terminal = self.terminals[ref] if preterminal else self.signing_terminal.get(ref)
+            status = terminal['state'] if terminal else 'IN_FLIGHT' if attempt is not None else 'UNSTARTED'
+            measured = None
+            calls = []
+            for index, method in enumerate(CALL_METHODS, 1):
+                seq = self.calls.get((attempt, index))
+                if seq is None:
+                    break
+                out = self.outcomes.get(seq, {})
+                decision = {}
+                if out and self.signing_profile:
+                    decision = derive_signing.decision(self, self.intents[seq], self.raw_responses[seq])
+                detail = decision.get('check_detail')
+                if index == 2:
+                    measured = decision.get('measured')
+                if measured is not None and out:
+                    measured.update(check_detail=detail, allowed=decision.get('allowed'))
+                calls.append(dict(index=index, method=method, intent_seq=seq, outcome_seq=out.get('seq'),
+                    state=out.get('state'), reason=out.get('reason'), output_hash=out.get('output_hash'),
+                    check_detail=detail))
+            return snapshot(dict(slot=slot, status=status, attempt=attempt, terminal=terminal,
+                                 calls=calls, derived=measured))
+
+    def signing_summary(self):
+        with self.lock:
+            return dict(signing_counter=self.counters['signing'],
+                        slots={slot: self.slot_state(slot) for slot in SLOTS})
 
     def attempt_of(self, seq):
         with self.lock:
