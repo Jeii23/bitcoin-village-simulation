@@ -68,7 +68,8 @@ class Profile:
         if any(self.gates.get(c, {}).get('to') != 'DONE' for c in QUOTE_CONTEXTS[:generation - 1]):
             raise Refused('GATE')
         r = derive.registry(self, context).record
-        if any(k not in r for k in ('tip', 'history', 'addresses', 'outpoints', 'intents', 'wallet_flags', 'mempool_size', 'effective_settings')):
+        if (any(k not in r for k in ('tip', 'history', 'addresses', 'outpoints', 'intents', 'wallet_flags', 'mempool_size', 'effective_settings'))
+            or type(r['tip']) is not dict or 'hash' not in r['tip'] or 'height' not in r['tip']):
             raise Refused('MISSING_ASSUMPTION')
         derive.attestation(raw)
         return generation, derive.attestation_detail(raw, context, generation, self.guard.record, r)
@@ -110,8 +111,9 @@ class Profile:
         return not any(i['context'] == context and i['kind'] == 'funding' and
             (s > first or s < first and (s not in self.outcomes or self.outcomes[s]['seq'] > first)) for s, i in self.intents.items())
 
-    def _reads(self, context, reads, specs, after, prefix=False, reuse=False):
-        if (type(reads) is not list or any(not integer(s) for s in reads) or not reads or reads != sorted(set(reads))
+    def _reads(self, context, reads, specs, after, prefix=False, reuse=False, ordered=False):
+        if (type(reads) is not list or any(not integer(s) for s in reads) or not reads
+            or (reads != sorted(set(reads)) if ordered else len(set(reads)) != len(reads))
             or len(reads) > len(specs) or not prefix and len(reads) != len(specs)):
             raise Refused('READS_FORM')
         r = derive.registry(self, context).record
@@ -134,7 +136,7 @@ class Profile:
     def _observe(self, context, reads):
         generation = self._gate(context, ('RESTORED', 'READY'))
         r = derive.registry(self, context).record
-        self._reads(context, reads, derive.observation_specs(r, context), self.restored[context]['seq'], prefix=True, reuse=True)
+        self._reads(context, reads, derive.observation_specs(r, context), self.restored[context]['seq'], prefix=True, reuse=True, ordered=True)
         if not self._window(context, reads[0]):
             raise Refused('STALE_STATE')
         status, detail, hashed, _ = derive.observation(self, context, reads)
@@ -181,11 +183,11 @@ class Profile:
         status, check = derive.eligibility(self, context, material, observation, reads)
         return dict(type='ELIGIBILITY', key=template, triple=triple, bound_set=bound, observation=observation, reads=reads, status=status, check=check)
 
-    def _profile_terminal(self, key, state):
-        if self.profile and type(key) is dict:
+    def _profile_terminal(self, context, state):
+        if self.profile:
             if state in ('INELIGIBLE', 'UNRESOLVED_VALIDATION'):
                 raise Refused('TERMINAL_STATE')
-            self._gate(key['state'] + '-' + key['setting'], ('READY',))
+            self._gate(context, ('READY',))
 
     def _profile_accept(self, b, observation):
         if not self.profile:
@@ -215,7 +217,7 @@ class Profile:
         return generation
 
     def outcome_of(self, attempt):
-        return snapshot(self.outcomes.get(attempt))
+        return snapshot(self.outcomes.get(attempt)) if integer(attempt) else None
 
     def unreferenced_reads(self):
         referenced = set()

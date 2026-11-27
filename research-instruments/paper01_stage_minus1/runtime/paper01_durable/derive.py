@@ -48,7 +48,10 @@ def fields(obj, spec):
 
 
 def projection(method, raw, seq):
-    obj = parse_response(raw, seq).get('result')
+    parsed = parse_response(raw, seq)
+    if 'result' not in parsed:
+        raise Refused('PROJECTION')
+    obj = parsed['result']
     simple = {
         'getnetworkinfo': {'version': int, 'networkactive': bool, 'connections': int},
         'getblockchaininfo': {'chain': str, 'blocks': int, 'headers': int, 'bestblockhash': str, 'initialblockdownload': bool},
@@ -347,7 +350,7 @@ def record(model, key):
     if not terminal:
         before = max((s for s, o in model.observations.items() if o['context'] == context and s < intent['seq']), default=None)
         if key['mode'] == 'exact':
-            elig = max((s for s, e in model.eligibilities.items() if e['key'] == key and e['observation'] == before and s < intent['seq']), default=None)
+            elig = max((s for s, e in model.eligibilities.items() if e['key'] == intent['key'] and e['observation'] == before and s < intent['seq']), default=None)
     elif b['state'] in ('INELIGIBLE', 'UNRESOLVED_VALIDATION'):
         elig = b['ref']
         before = model.eligibilities[elig]['observation']

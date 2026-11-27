@@ -202,13 +202,13 @@ class Model(Profile):
             method='walletcreatefundedpsbt', counter=self.counters['funding'] + 1))
 
     def _terminal(self, key, state, reason, d_outcome_seq):
-        self._profile_terminal(key, state)
         slot = type(key) is str
         if slot and key not in SLOTS:
             raise Refused('CATALOGUE')
         if not slot:
             t = template_value(key)
-        if d_outcome_seq is not None and (slot or t.submitted_set != 'X_D'):
+            self._profile_terminal(t.context, state)
+        if d_outcome_seq is not None and (slot or t.submitted_set != 'X_D' or state == 'INCOMPLETE' or not integer(d_outcome_seq)):
             raise Refused('BINDING')
         target, ident = (self.slots, key) if slot else (self.keys, token(key))
         if ident in target:
@@ -624,3 +624,11 @@ class Ledger(Model, Store):
             generation = self._done(context, observation)
             self._checked(reading, 'seal', self._tip(context))
             return self._gate_frame(context, generation, 'READY', 'DONE', reading, observation=observation)
+
+    def outcome_of(self, attempt):
+        with self.lock:
+            return super().outcome_of(attempt)
+
+    def unreferenced_reads(self):
+        with self.lock:
+            return super().unreferenced_reads()

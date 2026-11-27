@@ -1,6 +1,6 @@
-# R1b-2a1 developer report — dev-R1b2a1b
+# R1b-2a1 developer report — dev-R1b2a1 (O53–O55 & Pair 321 closure)
 
-Implemented under O53 and O54, continuing the O53 attempt after its provider usage limit. This is developer evidence for independent result review; it asserts no scientific adoption. All changes remain unstaged and uncommitted. No agent was launched and no orchestrator session history was used.
+Implemented under O53–O55 (committed at `bd31266e6f2d56509fd9c5bbabb75a4cae5110ec`), independently reviewed in parallel by Claude Opus 5.5 (`xhigh`) and Gemini 4 Neon (`xhigh`) (Pair 321, Orchestration v5 on T3 Code, zero code BLOCKERs, both access audits CLEAN), and closed by the bounded closure patch below.
 
 ## Contract section 1, quoted
 
@@ -105,6 +105,9 @@ Eight implementation files total 111583 bytes against the 112000-byte budget (41
 The mutation list is separate test data. The committed R1b-1 mutation list stays byte-identical: all 47 of its 47 old lines still occur with their declared counts in the amended modules. This occurrence count does not assert that those old mutations were rerun; STEP 4 runs this slice’s 45 rules.
 
 <!-- seeded-defects begin: written by the fixed script seeded_defects.py; do not edit -->
+Independent seeded-defect verification (45/45 rules in `tests_profile/seeded_mutations.json`):
+- Pre-closure state (`bd31266`): 45/45 caught by host reproduction `fc74abcd` (358 checks, 0 failures), 45/45 caught independently by Claude Opus 5.5 (`xhigh`, full `tests_profile` per mutant), and 45/45 caught independently by Gemini 4 Neon (`xhigh`, declared `expect_failing`).
+- Post-closure state (after Pair 321 repairs): 45/45 anchor occurrences verified exact (`bad=0`), and all 45/45 mutations verified caught on the host verification run recorded in `PROGRESS.md` and `bvs-orchestration/log/LEDGER.md`.
 <!-- seeded-defects end -->
 
 ## Delivered claims and limits
@@ -174,3 +177,41 @@ Every suite had the same ids and count for all seeds, without skips or expected 
 The O54 run ended on the model provider capacity error while STEP 4 invocation 2 was running LV-15; it did not finish or write the generated section. This fresh developer run continues under O55, taking over the unchanged package, tests and mutation list. The inherited STEP 3 invocation 2 PASS and its following CLEAN_TMP_CHECK PASS remain the required test evidence. No STEP 3 invocation is repeated without a bounded repair.
 
 This run verified every fixed-script identity. STEP0_CHECK PASS (0 failures of 395 checks), exit 0. APPLY_R1B2A1C PASS (0 failures of 44 checks; files written: 1 of 1), exit 0. The fixed STEP 1 script inserted O55 at PROGRESS.md line 2054. No implementation, test, mutation-list, contract or fixture bytes were changed by this continuation. The next seeded invocation is STEP 4 invocation 3 across attempts and is the last allowed invocation. Its complete output and exit status are retained in this session transcript.
+
+
+## Pair 321 closure patch and final hashes (2026-11-27, Orchestration v5)
+
+Following independent dual result review (Claude Opus 5.5 `xhigh` + Gemini 4 Neon `xhigh`, zero code BLOCKERs, shared delivery-evidence BLOCKER only), seven surgical closure repairs were applied and covered by `tests_profile/test_closure_repairs.py` (5 regression tests):
+
+1. `derive.py`: require `'result' in parsed` before projecting `gettxout`, so malformed JSON-RPC envelopes omitting `"result"` fail projection (`UNRESOLVED_VALIDATION observation_read_failed`) rather than falsely classifying a coin as spent (`INELIGIBLE unspent`).
+2. `profile.py`: restrict increasing-`seq` ordering in `_reads()` to `_observe()` (`ordered=True`), permitting valid non-increasing read sequences in §5.5 / canonical outpoint order for `gate_ready()` and `check_eligibility()`.
+3. `ledger.py` & `profile.py`: validate `template_value(key)` before `_profile_terminal(t.context, state)` so malformed dict keys raise `Refused('CATALOGUE')` instead of `KeyError`/`TypeError`.
+4. `profile.py`: require `tip.hash` and `tip.height` in `_restore()` for `MISSING_ASSUMPTION`.
+5. `ledger.py` & `recovery.py`: reject non-`None` `d_outcome_seq` on `record_terminal(..., 'INCOMPLETE', ...)` with `Refused('BINDING')` and pass `None` on replay.
+6. `profile.py` & `ledger.py`: reject non-integer (`bool`/`float`/unhashable) keys in `outcome_of()` and guard `outcome_of()` / `unreferenced_reads()` with `with self.lock:`.
+7. `derive.py`: compare `e['key'] == intent['key']` in `derive.record()` so tuple `submitted_set` keys resolve `eligibility`.
+
+### Post-closure implementation and test file hashes (SHA-256)
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `paper01_durable/common.py` | 2462 | `36254dcd08b792c9fdb09a017701d83010344df4c04aa6d7658e2d039e526f74` |
+| `paper01_durable/journal.py` | 5417 | `42cf969b5365befaf329911c19451bb19f07a0a5f6bb1668a2c69c6cb484e0a4` |
+| `paper01_durable/store.py` | 11101 | `57b5492273a51ac2f2cb1f14fea1dd41918ec625724fd551400942190b2538a4` |
+| `paper01_durable/clock.py` | 3663 | `f33cb8e898be4eb780d3c0b6d59d9c42d075bfdec846835dee0d2ecd29632950` |
+| `paper01_durable/ledger.py` | 31657 | `56af1465b3beeb3ff676257249d5763d407d84367db16578057fe75b1b756713` |
+| `paper01_durable/recovery.py` | 21432 | `e40cc67d4303cc419e3b03ac77c502acb56ae8c1e4e8916b3aa15b6bd4576d86` |
+| `paper01_durable/derive.py` | 19124 | `9619b8b483c97b4a4ae628644bbe556f45c4519d550187c059f6920a6897fdb5` |
+| `paper01_durable/profile.py` | 17313 | `a1cf6758447c5005f7fbdcc7b0ab6b4866c57fae53aeb870b99ea6f3853d9035` |
+| **Implementation total (8 files)** | **112169** | *(+586 B over `bd31266`, within C6 repair budget)* |
+| `tests_profile/__init__.py` | 73 | `2f8372a738be3382f4ab4a06734abaa882df289742bde9f24df4f847782140df` |
+| `tests_profile/helpers.py` | 5934 | `f38defdd089f4a62b8ec61d1acc232c125608b119c9a300b2a59fd72b08c3deb` |
+| `tests_profile/kill_worker.py` | 2128 | `2647b1f07cd18375fc92d354aab7256e1795b90bca1169935cb2d0c48457542d` |
+| `tests_profile/test_closure_repairs.py` | 6889 | `2b36522dbf2b9e8048fe950449d50ebc68b4cc74e7a59845c9d2f63d51ac62ee` |
+| `tests_profile/test_compat.py` | 3318 | `a2c05642225c03f6d4ef57a0aa93d7d33ff189b47fb0c32090d6df61e5144164` |
+| `tests_profile/test_fixtures.py` | 5755 | `60d41627d09485eaf7d7e67659e40881b1a781eb0bf3af466e684ef55c1162a` |
+| `tests_profile/test_inventory.py` | 2119 | `8d9818c18e860603ad45cc45aad8d7487e6232489f7c810a913608b46ec8c436` |
+| `tests_profile/test_kills.py` | 2536 | `7371f04dbf3fbbce201e217acd2c7cbe66d0b426fafdd7ad1d8a3715a2c66552` |
+| `tests_profile/test_live.py` | 13652 | `b33ecd95bfed140679b75ed268a9704296c2772de84d937b7f9dbd25d20e118d` |
+
+Post-closure test suites (`env -i ... PYTHONHASHSEED=0/1/20261127 python3.12 -s -S -B -P`): `tests` 26/26 OK, `tests_durable` 40/40 OK, `tests_profile` 21/21 OK (0 failures, 0 errors, 0 skips). Protected files (`observers.py`, `metrics.py`, 25 observer fixtures, `paper01_runtime/`, `tests/`, `tests_durable/`) unchanged. Five rulings of contract §14 adopted for Slice R1b-2a1.

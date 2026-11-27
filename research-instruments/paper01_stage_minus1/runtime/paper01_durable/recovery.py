@@ -203,7 +203,7 @@ def replay(model, body, files, last_seq, open_record):
             if body['state'] == 'ALIASED':
                 expected = model._funding(key, d)
             else:
-                expected = model._terminal(key, body['state'], body['reason'], d)
+                expected = model._terminal(key, body['state'], body['reason'], None if body['state'] == 'INCOMPLETE' else d)
             _same(expected, body)
     elif kind == 'ACCEPT':
         _same(model._accept(body['key'], body['triple'], body['outcome'], body['normalized_psbt_sha256'],
