@@ -1,12 +1,16 @@
 """C5: injected aggregate clock guard; no host clock is consulted."""
-from .common import Refused, closed, integer, is_hash, snapshot
+from .common import Refused, closed, integer, is_hash, snapshot, PROFILE
 
 HOUR = 3600000000000
 DAY = 86400000000000
 
 
 def validate_open(record):
-    closed(record, ('anchor', 'tolerance_ns', 'reserve_ns', 'expected_identity',
+    fields = dict(record) if type(record) is dict else record
+    if type(fields) is dict and 'profile' in fields:
+        if fields.pop('profile') != PROFILE:
+            raise Refused('OPEN_FORM')
+    closed(fields, ('anchor', 'tolerance_ns', 'reserve_ns', 'expected_identity',
                     'code_digest', 'fs_model'), 'OPEN_FORM')
     closed(record['anchor'], ('wall_ns', 'mono_ns'), 'OPEN_FORM')
     closed(record['reserve_ns'], ('read', 'funding', 'signing_call', 'write', 'shutdown'), 'OPEN_FORM')

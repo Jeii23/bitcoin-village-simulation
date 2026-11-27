@@ -8,7 +8,10 @@ from .common import (Refused, enc, digest, integer, is_hash, snapshot, JOURNAL_T
                      SEAL_TAG, MANIFEST_TAG)
 from .seals import SLOTS, SLOT_REFS, validate_seal
 from .store import Store
-from .journal import frame
+from .journal import frame, MAX_FRAME
+from .profile import Profile
+from . import derive
+from paper01_runtime.inventory import QUOTE_CONTEXTS
 
 READ_METHODS = frozenset(('getnetworkinfo', 'getblockchaininfo', 'getblockhash',
     'getblock', 'getindexinfo', 'getmempoolinfo', 'listwallets', 'getwalletinfo',
@@ -49,9 +52,10 @@ def template_dict(template):
     return snapshot(asdict(template))
 
 
-class Model:
+class Model(Profile):
     """Deterministic semantic rules also used to validate recovery's journal replay."""
     def _model_init(self):
+        self._profile_init()
         self.counters = {'funding': 0, 'signing': 0}
         self.seals = {}
         self.intents = {}
@@ -100,6 +104,8 @@ class Model:
             self.accepts[token(b['triple'])] = b
         if kind in ('SEAL', 'OUTCOME', 'WRITE') and b['name'] is not None:
             self.payloads[b['name']] = [b['size'], b['sha256']]
+
+        self._profile_apply(b, content)
 
     def _state(self, allowed=('OPEN',)):
         if self.state not in allowed:
@@ -179,6 +185,7 @@ class Model:
         self._context(context, slot)
         if not is_hash(input_hash):
             raise Refused('OUTCOME_FORM')
+        self._profile_read(context, method)
         return self._intent('read', context, slot=slot, method=method, input_hash=input_hash)
 
     def _funding(self, template, d_outcome_seq):
@@ -186,15 +193,16 @@ class Model:
         key = snapshot(template)
         ref = self._consumption(key, triple)
         if ref is not None:
-            return dict(type='TERMINAL', key=key, triple=triple, bound_set=bound,
-                        state='ALIASED', reason='aliased', ref=ref)
+            return self._profile_funding(dict(type='TERMINAL', key=key, triple=triple, bound_set=bound,
+                        state='ALIASED', reason='aliased', ref=ref))
         if self.counters['funding'] >= 32:
             raise Refused('CAP_REACHED')
-        return self._intent('funding', t.context, key=key, template=template_dict(t),
+        return self._profile_funding(self._intent('funding', t.context, key=key, template=template_dict(t),
             bound_set=bound, triple=triple, d_outcome_seq=d_outcome_seq,
-            method='walletcreatefundedpsbt', counter=self.counters['funding'] + 1)
+            method='walletcreatefundedpsbt', counter=self.counters['funding'] + 1))
 
     def _terminal(self, key, state, reason, d_outcome_seq):
+        self._profile_terminal(key, state)
         slot = type(key) is str
         if slot and key not in SLOTS:
             raise Refused('CATALOGUE')
@@ -238,7 +246,9 @@ class Model:
             return self.terminals[row[1]]['state'] in ('INELIGIBLE', 'UNRESOLVED_VALIDATION')
         return row[1] in self.outcomes and self.outcomes[row[1]]['state'] != 'PROPOSAL'
 
-    def _accept(self, key, triple, outcome, psbt_hash, observed_digest, generation):
+    def _accept(self, key, triple, outcome, psbt_hash, observed_digest, generation, observation=None):
+        if not integer(outcome):
+            raise Refused('ACCEPT')
         b = next((v for v in self.outcomes.values() if v['seq'] == outcome), None)
         intent = self.intents.get(b['attempt']) if b is not None else None
         if (b is None or b['state'] != 'PROPOSAL' or intent['kind'] != 'funding'
@@ -246,8 +256,8 @@ class Model:
             or psbt_hash != b['output_hash'] or token(triple) in self.accepts
             or not is_hash(observed_digest) or not integer(generation)):
             raise Refused('ACCEPT')
-        return dict(type='ACCEPT', key=key, triple=triple, outcome=outcome,
-                    normalized_psbt_sha256=psbt_hash, observed_digest=observed_digest, generation=generation)
+        return self._profile_accept(dict(type='ACCEPT', key=key, triple=triple, outcome=outcome,
+                    normalized_psbt_sha256=psbt_hash, observed_digest=observed_digest, generation=generation), observation)
 
     def _signing(self, slot, start):
         if slot not in SLOTS or slot in self.slots:
@@ -276,6 +286,8 @@ class Model:
                 and t['mode'] == ref['mode'] and (ref['mode'] != 'exact' or t['submitted_set'] == ref['set']))
 
     def _call(self, attempt, index, method, input_hash):
+        if not integer(attempt) or not integer(index, 1):
+            raise Refused('CONSUMED')
         parent = self.intents.get(attempt)
         if (parent is None or parent['kind'] != 'signing' or attempt in self.signing_terminal
             or not integer(index, 1) or index > 4):
@@ -295,9 +307,15 @@ class Model:
                             parent=attempt, index=index, method=method, input_hash=input_hash)
 
     def _outcome(self, attempt, state, payload, output_hash, selected_set, reason):
+        if not integer(attempt):
+            raise Refused('COMPLETED')
         intent = self.intents.get(attempt)
         if intent is None or attempt in self.outcomes or intent['kind'] == 'signing':
             raise Refused('COMPLETED')
+        if self.profile and intent['context'] in QUOTE_CONTEXTS and intent['kind'] in ('read', 'funding'):
+            if any(v is not None for v in (state, output_hash, selected_set, reason)) or payload is not None and type(payload) is not bytes:
+                raise Refused('OUTCOME_FORM')
+            state, reason, output_hash, selected_set = self._derived_outcome(intent, payload if payload is not None and len(payload) <= 262144 else None)
         funding = intent['kind'] == 'funding'
         states = ('PROPOSAL', 'INVALID', 'FAILURE', 'UNRESOLVED') if funding else ('OK', 'ERROR', 'UNRESOLVED')
         if state not in states or reason != OUTCOME_REASONS[state] or (payload is not None and type(payload) is not bytes):
@@ -318,6 +336,13 @@ class Model:
                     size=len(payload) if payload is not None else None,
                     sha256=digest(payload) if payload is not None else None,
                     output_hash=output_hash, selected_set=selected_set, reason=reason)
+
+    def _derived_outcome(self, intent, payload):
+        if intent['kind'] == 'read':
+            state, reason = derive.read_state(payload, intent['seq'])
+            return state, reason, None, None
+        decision = derive.funding(self, intent, payload)
+        return tuple(decision[k] for k in ('state', 'reason', 'output_hash', 'selected_set'))
 
     def in_flight(self):
         return [s for s, b in self.intents.items() if
@@ -374,7 +399,9 @@ class Ledger(Model, Store):
             if b['type'] == 'TERMINAL':
                 t = template_value(template)
                 self._checked(reading, 'begin_funding', self._context(t.context))
-                return self._append(b)
+                result = self._append(b)
+                self._comparison_stop(result)
+                return result
             return self._begin(b, reading, 'begin_funding')
 
     def begin_signing(self, slot, start):
@@ -409,15 +436,15 @@ class Ledger(Model, Store):
             return self._write_reference(dict(type='SEAL', kind=kind, key=key, name=name,
                                      size=len(raw), sha256=digest(raw)), raw, content)
 
-    def record_accept(self, key, triple, outcome, psbt_hash, observed_digest, generation):
+    def record_accept(self, key, triple, outcome, psbt_hash, observed_digest, generation, observation=None):
         with self.lock:
             reading = self._reading()
             self._state()
-            b = self._accept(key, triple, outcome, psbt_hash, observed_digest, generation)
+            b = self._accept(key, triple, outcome, psbt_hash, observed_digest, generation, observation)
             self._checked(reading, 'record_accept', self._context(template_value(key).context))
             return self._append(b)
 
-    def complete(self, attempt, state, payload=None, output_hash=None, selected_set=None, reason=None):
+    def complete(self, attempt, state=None, payload=None, output_hash=None, selected_set=None, reason=None):
         with self.lock:
             reading = self._reading()
             self._state(('OPEN', 'STOPPED'))
@@ -440,7 +467,11 @@ class Ledger(Model, Store):
                     if error.code not in ('FS_ERROR', 'STORE_IDENTITY', 'OVERWRITE_ATTEMPT'):
                         raise
                     payload_stop, b['name'] = error.code, None
-            result = self._append(b, owner=owner)
+            profiled = self.profile and intent['context'] in QUOTE_CONTEXTS and intent['kind'] in ('read', 'funding')
+            kept_raw = payload if b['name'] is not None else None
+            if profiled:
+                b['state'], b['reason'], b['output_hash'], b['selected_set'] = self._derived_outcome(intent, kept_raw)
+            result = self._append(b, content=kept_raw, owner=owner)
             if intent['kind'] == 'signing_call':
                 if state != 'OK' or intent['index'] == 4:
                     ok = state == 'OK'
@@ -451,8 +482,14 @@ class Ledger(Model, Store):
                     self.holds.pop(owner, None)
             else:
                 self.holds.pop(owner, None)
-            if payload_stop is not None or stop is not None:
-                self._stop(payload_stop if payload_stop is not None else stop)
+            if payload_stop is not None:
+                self._stop(payload_stop)
+            elif self.state == 'OPEN':
+                decision = derive.funding(self, intent, kept_raw) if profiled and intent['kind'] == 'funding' else None
+                if decision is not None and decision['stop'] is not None:
+                    self._stop(decision['stop'], decision['check'], result)
+                elif not self._comparison_stop(result) and stop is not None:
+                    self._stop(stop)
             return result
 
     def write_sanitized(self, payload):
@@ -487,3 +524,103 @@ class Ledger(Model, Store):
                 last_dispatch_seq=self.last_seq['dispatch.log'], last_failure_seq=self.last_seq['failure.reserve']))
             self.state = 'CLOSED'
             return seq
+
+    def _comparison_stop(self, seq):
+        row = self.comparisons.get(seq)
+        if self.state == 'OPEN' and row is not None and row[2] == 'structural':
+            self._stop('O9_ASYMMETRY', next(v[0] for v in row[3] if v[1] == 'structural'), seq)
+            return True
+        return False
+
+    def _gate_frame(self, context, generation, source, target, reading, reads=None, observation=None, raw=None):
+        fields = dict(type='GATE', context=context, generation=generation,
+            reads=[] if reads is None else reads, observation=observation,
+            name=None, size=None, sha256=None, wall_ns=reading[0], mono_ns=reading[1])
+        fields.update({'from': source, 'to': target})
+        self._room(MAX_FRAME)
+        if raw is not None:
+            fields.update(name='private/gate-%d.json' % self.seq, size=len(raw), sha256=digest(raw))
+            return self._write_reference(fields, raw, raw)
+        return self._append(fields)
+
+    def _identity_stop(self, context, generation, purpose, raw, detail):
+        self._room(MAX_FRAME)
+        fields = dict(type='EVIDENCE', context=context, generation=generation, purpose=purpose,
+            name='private/ev-%d.json' % self.seq, size=len(raw), sha256=digest(raw))
+        seq = self._write_reference(fields, raw, raw)
+        self._stop('IDENTITY_MISMATCH', detail, seq)
+        raise Refused('IDENTITY_MISMATCH')
+
+    def gate_restore(self, context, attestation):
+        with self.lock:
+            reading = self._reading()
+            self._state()
+            self._profile_required()
+            generation, detail = self._restore(context, attestation)
+            self._checked(reading, 'seal', self._tip(context))
+            if detail is not None:
+                return self._identity_stop(context, generation, 'restore', attestation, detail)
+            return self._gate_frame(context, generation, 'INACTIVE', 'RESTORED', reading, raw=attestation)
+
+    def recheck(self, context, attestation):
+        with self.lock:
+            reading = self._reading()
+            self._state()
+            self._profile_required()
+            generation, detail = self._recheck(context, attestation)
+            self._checked(reading, 'seal', self._tip(context))
+            if detail is not None:
+                return self._identity_stop(context, generation, 'recheck', attestation, detail)
+            return None
+
+    def observe(self, context, reads):
+        with self.lock:
+            reading = self._reading()
+            self._state()
+            self._profile_required()
+            b = self._observe(context, reads)
+            self._checked(reading, 'seal', self._tip(context))
+            self._room(MAX_FRAME)
+            seq = self._append(b)
+            if b['status'] != 'match':
+                self._stop('QUOTE_SIDE_EFFECT', 'observation_incomplete' if b['status'] == 'incomplete' else b['detail'], seq)
+                raise Refused('QUOTE_SIDE_EFFECT')
+            return seq
+
+    def gate_ready(self, context, reads, observation):
+        with self.lock:
+            reading = self._reading()
+            self._state()
+            self._profile_required()
+            generation, (detail, evidence) = self._ready(context, reads, observation)
+            if detail is not None:
+                self._stop('READINESS_FAILURE', detail, evidence)
+                raise Refused('READINESS_FAILURE')
+            self._checked(reading, 'seal', self._tip(context))
+            if reading[0] - self._tip(context) * 1000000000 > 82800000000000:
+                self._stop('TIP_AGE')
+                raise Refused('TIP_AGE')
+            return self._gate_frame(context, generation, 'RESTORED', 'READY', reading, reads, observation)
+
+    def check_eligibility(self, template, d_outcome_seq=None, observation=None, reads=None):
+        with self.lock:
+            reading = self._reading()
+            self._state()
+            self._profile_required()
+            b = self._eligibility(template, d_outcome_seq, observation, reads)
+            self._checked(reading, 'seal', self._tip(template_value(template).context))
+            self._room(2 * MAX_FRAME)
+            seq = self._append(b)
+            if b['status'] != 'ELIGIBLE':
+                self._append(dict(type='TERMINAL', key=b['key'], triple=b['triple'], bound_set=b['bound_set'],
+                    state=b['status'], reason=b['check'], ref=seq))
+            return seq
+
+    def gate_done(self, context, observation):
+        with self.lock:
+            reading = self._reading()
+            self._state()
+            self._profile_required()
+            generation = self._done(context, observation)
+            self._checked(reading, 'seal', self._tip(context))
+            return self._gate_frame(context, generation, 'READY', 'DONE', reading, observation=observation)

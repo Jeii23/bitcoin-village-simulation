@@ -1,0 +1,58 @@
+{
+ "admission": [
+  {
+   "case": "gate_restore payload with two funding holds outstanding",
+   "committed": 266760191,
+   "expect": "admitted",
+   "held": 548864,
+   "reservation": 77824,
+   "total": 267386879
+  },
+  {
+   "case": "gate_restore payload with two funding holds outstanding",
+   "committed": 266760192,
+   "expect": "admitted",
+   "held": 548864,
+   "reservation": 77824,
+   "total": 267386880
+  },
+  {
+   "case": "gate_restore payload with two funding holds outstanding",
+   "committed": 266760193,
+   "expect": "BUDGET_REFUSAL (stop)",
+   "held": 548864,
+   "reservation": 77824,
+   "total": 267386881
+  }
+ ],
+ "attestation_max": 65536,
+ "attestation_reservation": 77824,
+ "block_size": 4096,
+ "bound_262144": 270336,
+ "budget_limit": 267386880,
+ "eligibility_room_two_frames": 131152,
+ "evidence_reservation": 77824,
+ "funding_hold_budget": 274432,
+ "max_frame": 65576,
+ "room": [
+  {
+   "case": "check_eligibility with a non-eligible result (two frames)",
+   "expect": "RESERVATION_EXHAUSTED (stop), nothing written",
+   "free_room": 131151,
+   "need": 131152
+  },
+  {
+   "case": "check_eligibility with a non-eligible result (two frames)",
+   "expect": "admitted",
+   "free_room": 131152,
+   "need": 131152
+  },
+  {
+   "case": "check_eligibility with a non-eligible result (two frames)",
+   "expect": "admitted",
+   "free_room": 131153,
+   "need": 131152
+  }
+ ],
+ "two_funding_holds": 548864
+}

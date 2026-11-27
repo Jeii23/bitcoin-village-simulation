@@ -9,6 +9,10 @@ MAX_FRAME = 65576
 SIZES = {'dispatch.log': 15728640, 'failure.reserve': 1048576}
 FAILURE_TYPES = frozenset(('STOP', 'RECOVERY', 'CLOSE'))
 FIELDS = {
+    'GATE': 'context generation from to reads observation name size sha256 wall_ns mono_ns',
+    'OBSERVATION': 'context generation reads status detail observed_digest',
+    'ELIGIBILITY': 'key triple bound_set observation reads status check',
+    'EVIDENCE': 'purpose context generation name size sha256',
     'OPEN': 'open_sha256 e_device e_inode block_size attestation',
     'SEAL': 'kind key name size sha256',
     'INTENT': 'kind context slot key template bound_set triple d_outcome_seq parent index method input_hash counter wall_ns mono_ns remaining_ns',
@@ -24,6 +28,10 @@ FIELDS = {
 
 # Validate numeric forms before replay can compare values or resolve references.
 NUMERIC_FIELDS = {
+    'GATE': (('generation', 'wall_ns', 'mono_ns'), ('size', 'observation')),
+    'OBSERVATION': (('generation',), ()),
+    'ELIGIBILITY': (('observation',), ()),
+    'EVIDENCE': (('generation', 'size'), ()),
     'INTENT': (('wall_ns', 'mono_ns', 'remaining_ns'),
                ('counter', 'd_outcome_seq', 'parent', 'index')),
     'OUTCOME': (('attempt', 'wall_ns', 'mono_ns'), ('size',)),
@@ -41,11 +49,17 @@ def schema(body):
         raise Refused('INTEGRITY_FAILURE')
     kind = body.get('type')
     if type(kind) is not str or kind not in FIELDS: raise Refused('INTEGRITY_FAILURE')
-    if set(body) != set(FIELDS[kind].split()) | {'seq', 'type'}:
+    fields = set(FIELDS[kind].split()) | {'seq', 'type'}
+    extra = {'ACCEPT': 'observation', 'STOP': 'evidence_ref'}.get(kind)
+    if set(body) != fields and (extra is None or set(body) != fields | {extra}):
         raise Refused('INTEGRITY_FAILURE')
     required, nullable = NUMERIC_FIELDS.get(kind, ((), ()))
     if (any(not integer(body[field]) for field in required)
         or any(body[field] is not None and not integer(body[field]) for field in nullable)):
+        raise Refused('INTEGRITY_FAILURE')
+    if extra in body and body[extra] is not None and not integer(body[extra]):
+        raise Refused('INTEGRITY_FAILURE')
+    if kind in ('GATE', 'OBSERVATION', 'ELIGIBILITY') and (type(body['reads']) is not list or any(not integer(v) for v in body['reads'])):
         raise Refused('INTEGRITY_FAILURE')
     if kind == 'RECOVERY':
         counts = body['counts']

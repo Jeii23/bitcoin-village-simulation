@@ -25,7 +25,7 @@ def identity(info):
 def payload_name(name):
     if name in ('private/open.json', 'manifest.json'):
         return True
-    for prefix in ('private/seal-', 'private/out-', 'sanitized/s-'):
+    for prefix in ('private/seal-', 'private/out-', 'sanitized/s-', 'private/gate-', 'private/ev-'):
         if name.startswith(prefix) and name.endswith('.json'):
             seq = name[len(prefix):-5]
             return seq.isascii() and seq.isdecimal() and str(int(seq)) == seq
@@ -251,16 +251,19 @@ class Store:
         self._apply(body, content)
         return body['seq']
 
-    def _stop(self, reason):
+    def _stop(self, reason, detail=None, evidence_ref=None):
         if reason not in STOP_REASONS:
             raise Refused('REASON')
         if self.stop_reason is not None:
             return
         self.stop_reason, self.state = reason, 'STOPPED'
         try:
-            self._append({'type': 'STOP', 'reason': reason, 'detail': reason,
+            fields = {'type': 'STOP', 'reason': reason, 'detail': detail if detail is not None else reason,
                 'evidence_sha256': None, 'last_dispatch_seq': self.last_seq['dispatch.log'],
-                'last_dispatch_hash': self.hashes['dispatch.log'].hex()})
+                'last_dispatch_hash': self.hashes['dispatch.log'].hex()}
+            if 'profile' in self.guard.record:
+                fields['evidence_ref'] = evidence_ref
+            self._append(fields)
         except (OSError, Refused) as error:
             # The original stop is retained and explicitly reported if it cannot be journalled.
             self.stop_write_error = str(error)

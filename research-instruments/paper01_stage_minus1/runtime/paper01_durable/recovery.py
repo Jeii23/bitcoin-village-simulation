@@ -3,7 +3,7 @@ import fcntl
 import os
 import stat
 from .common import (Refused, STOP_REASONS, OPEN_TAG, SEAL_TAG, RECOVERY_TAG,
-                     MANIFEST_TAG, enc, decode, digest, integer, is_hash)
+                     MANIFEST_TAG, QUOTE_REASONS, enc, decode, digest, integer, is_hash)
 from .clock import validate_open, ClockGuard
 from .journal import SIZES, MAX_FRAME, FAILURE_TYPES, read_all, read_frames, frame, write_all
 from .store import identity, payload_name
@@ -35,13 +35,16 @@ def result_for(model, files, damage=None):
     def rows(values):
         return [[key, model.terminals[ref]['state'] if terminal else states[ref],
                  None if terminal else ref] for key, ref, terminal in values]
-    return dict(counters=dict(model.counters),
+    result = dict(counters=dict(model.counters),
         keys=rows([v for k, v in sorted(model.keys.items())]),
         slots=rows([v for k, v in sorted(model.slots.items())]),
         attempts=[[seq, b['kind'], states[seq]] for seq, b in sorted(model.intents.items())],
         seals=[[kind, key, data[1]] for (kind, key), data in sorted(model.seals.items())],
         orphans=sorted(name for name in files if not name.startswith('journal/') and name not in model.payloads),
         damage=damage)
+    if model.profile:
+        result.update(model._profile_result())
+    return result
 
 
 def _same(expected, body):
@@ -66,10 +69,13 @@ def replay(model, body, files, last_seq, open_record):
     kind = body['type']
     content = None
     pending_terminal = getattr(model, 'pending_terminal', None)
-    if pending_terminal is not None and kind not in ('TERMINAL', 'RECOVERY'):
+    pending_eligibility = getattr(model, 'pending_eligibility', None)
+    owed_frame = pending_terminal is not None or pending_eligibility is not None
+    failed_append = kind == 'STOP' and body['reason'] in ('JOURNAL_FAILURE', 'STORE_IDENTITY')
+    if owed_frame and kind not in ('TERMINAL', 'RECOVERY') and not failed_append:
         raise Refused('INTEGRITY_FAILURE')
     pending_stop = getattr(model, 'pending_stop', None)
-    if pending_stop is not None and kind not in ('STOP', 'TERMINAL', 'RECOVERY'):
+    if pending_stop is not None and (kind not in ('STOP', 'RECOVERY') and not (kind == 'TERMINAL' and owed_frame)):
         raise Refused('INTEGRITY_FAILURE')
     if getattr(model, 'manifest_write', None) is not None and kind not in ('CLOSE', 'RECOVERY'):
         raise Refused('INTEGRITY_FAILURE')
@@ -95,6 +101,12 @@ def replay(model, body, files, last_seq, open_record):
             raise Refused('INTEGRITY_FAILURE')
         if model.state == 'STOPPED' and kind not in ('OUTCOME', 'TERMINAL', 'WRITE', 'RECOVERY', 'CLOSE'):
             raise Refused('INTEGRITY_FAILURE')
+    if kind in ('ACCEPT', 'STOP') and (('observation' if kind == 'ACCEPT' else 'evidence_ref') in body) != model.profile:
+        raise Refused('INTEGRITY_FAILURE')
+    if kind in ('GATE', 'OBSERVATION', 'ELIGIBILITY', 'EVIDENCE'):
+        if kind in ('GATE', 'EVIDENCE') and body['name'] is not None:
+            content = _payload(body, files, 'private/%s-%d.json' % ('gate' if kind == 'GATE' else 'ev', body['seq']))
+        _same(model._new_frame(body, content), body)
     if kind == 'SEAL':
         if (body['kind'], body['key']) in model.seals:
             raise Refused('INTEGRITY_FAILURE')
@@ -131,12 +143,14 @@ def replay(model, body, files, last_seq, open_record):
                 raise Refused('INTEGRITY_FAILURE')
             # Validate form without inventing refused payload bytes.
             payload = b''
-            if body['size'] <= 262144 and model.state == 'OPEN':
-                model.pending_stop = ('FS_ERROR', 'STORE_IDENTITY', 'OVERWRITE_ATTEMPT')
+
         elif body['sha256'] is not None:
             raise Refused('INTEGRITY_FAILURE')
-        expected = model._outcome(body['attempt'], body['state'], payload, body['output_hash'],
-                                   body['selected_set'], body['reason'])
+        intent = model.intents.get(body['attempt'])
+        profiled = model.profile and intent is not None and intent['kind'] in ('read', 'funding') and intent['context'] not in ('preparation', 'validation')
+        declared = (None, None, None, None) if profiled else tuple(body[k] for k in ('state', 'output_hash', 'selected_set', 'reason'))
+        expected = model._outcome(body['attempt'], declared[0], payload, *declared[1:])
+        content = payload if body['name'] is not None else None
         if body['name'] is None and body['size'] is not None:
             expected.update(size=body['size'], sha256=body['sha256'])  # validated metadata, no stored bytes
         expected['name'] = body['name']
@@ -148,12 +162,18 @@ def replay(model, body, files, last_seq, open_record):
         intent = model.intents[body['attempt']]
         stop = model.guard.check((body['wall_ns'], body['mono_ns']), 'complete',
                                  model._tip(intent['context'], intent['slot']))
-        if stop is not None and model.state == 'OPEN':
-            model.pending_stop = (stop, 'FS_ERROR', 'STORE_IDENTITY', 'ALLOCATION_MODEL', 'OVERWRITE_ATTEMPT')
+        if model.state == 'OPEN':
+            if body['name'] is None and body['size'] is not None and body['size'] <= 262144:
+                model.pending_stop = ('FS_ERROR', 'STORE_IDENTITY', 'OVERWRITE_ATTEMPT')
+            elif stop is not None:
+                model.pending_stop = (stop, 'ALLOCATION_MODEL') if body['name'] is not None else (stop,)
         if intent['kind'] == 'signing_call' and (body['state'] != 'OK' or intent['index'] == 4):
             model.pending_terminal = body['seq']
     elif kind == 'TERMINAL':
-        if body['state'] in ('SIGNED', 'SIGNING_FAILED'):
+        if pending_eligibility is not None:
+            _same(pending_eligibility, body)
+            model.pending_eligibility = None
+        elif body['state'] in ('SIGNED', 'SIGNING_FAILED'):
             if body['ref'] != pending_terminal:
                 raise Refused('INTEGRITY_FAILURE')
             slot = model.slots.get(body['key'])
@@ -187,7 +207,7 @@ def replay(model, body, files, last_seq, open_record):
             _same(expected, body)
     elif kind == 'ACCEPT':
         _same(model._accept(body['key'], body['triple'], body['outcome'], body['normalized_psbt_sha256'],
-                            body['observed_digest'], body['generation']), body)
+                            body['observed_digest'], body['generation'], body.get('observation')), body)
     elif kind == 'WRITE':
         if body['purpose'] == 'manifest':
             raw = _payload(body, files, 'manifest.json')
@@ -199,13 +219,26 @@ def replay(model, body, files, last_seq, open_record):
         else:
             raise Refused('INTEGRITY_FAILURE')
     elif kind == 'STOP':
-        if pending_stop is not None and body['reason'] not in pending_stop:
+        if pending_stop is not None and body['reason'] not in pending_stop and not (owed_frame and failed_append):
             raise Refused('INTEGRITY_FAILURE')
-        if (model.state != 'OPEN' or body['reason'] not in STOP_REASONS or body['detail'] != body['reason']
+        if (model.state != 'OPEN' or body['reason'] not in STOP_REASONS
             or body['last_dispatch_seq'] != last_seq['dispatch.log'] or body['evidence_sha256'] is not None):
+            raise Refused('INTEGRITY_FAILURE')
+        if body['reason'] in QUOTE_REASONS:
+            expected = getattr(model, 'owed_quote', None)
+            if body['reason'] == 'READINESS_FAILURE' and pending_stop is None:
+                detail = model._readiness_evidence(body)
+                expected = ('READINESS_FAILURE', detail, body.get('evidence_ref')) if detail is not None else None
+            if expected != (body['reason'], body['detail'], body.get('evidence_ref')):
+                raise Refused('INTEGRITY_FAILURE')
+        elif body['detail'] != body['reason'] or body.get('evidence_ref') is not None:
             raise Refused('INTEGRITY_FAILURE')
         model.state = 'STOPPED'
         model.pending_stop = None
+        model.owed_quote = None
+        if owed_frame:
+            model.pending_terminal = None
+            model.pending_eligibility = None
     elif kind == 'CLOSE':
         manifest = model.payloads.get('manifest.json')
         if (model.in_flight() or manifest is None or getattr(model, 'manifest_write', None) != last_seq['dispatch.log']
@@ -221,6 +254,11 @@ def replay(model, body, files, last_seq, open_record):
             raise Refused('INTEGRITY_FAILURE')
         model.state = 'RECOVERED'
     model._apply(body, content)
+    if model.profile and model.state == 'OPEN' and kind in ('EVIDENCE', 'OBSERVATION', 'OUTCOME', 'TERMINAL'):
+        quote = model._quote_owed(body)
+        if quote is not None and (kind != 'OUTCOME' or body['name'] is not None):
+            model.pending_stop = (quote[0], 'ALLOCATION_MODEL') if kind == 'OUTCOME' and body['name'] is not None else (quote[0],)
+            model.owed_quote = quote
     return content if kind == 'OPEN' else open_record
 
 

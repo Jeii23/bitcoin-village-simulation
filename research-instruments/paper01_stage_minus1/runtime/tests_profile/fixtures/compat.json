@@ -1,0 +1,1654 @@
+{
+ "cuts": [
+  {
+   "id": "K01",
+   "identical": true,
+   "status": "OPEN_INCOMPLETE"
+  },
+  {
+   "id": "K02",
+   "identical": true,
+   "status": "OPEN_INCOMPLETE"
+  },
+  {
+   "id": "K03",
+   "identical": true,
+   "status": "OPEN_INCOMPLETE"
+  },
+  {
+   "id": "K04",
+   "identical": true,
+   "status": "OPEN_INCOMPLETE"
+  },
+  {
+   "id": "K05",
+   "identical": true,
+   "status": "OPEN_INCOMPLETE"
+  },
+  {
+   "id": "K06",
+   "identical": true,
+   "status": "OPEN_INCOMPLETE"
+  },
+  {
+   "id": "K07",
+   "identical": true,
+   "status": "OPEN_INCOMPLETE"
+  },
+  {
+   "id": "K08",
+   "identical": true,
+   "status": "OPEN_INCOMPLETE"
+  },
+  {
+   "id": "K09",
+   "identical": true,
+   "status": "OPEN_INCOMPLETE"
+  },
+  {
+   "id": "K10",
+   "identical": true,
+   "status": "OPEN_INCOMPLETE"
+  },
+  {
+   "id": "K11",
+   "identical": true,
+   "status": "OPEN_INCOMPLETE"
+  },
+  {
+   "id": "K12",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K13",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K14",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K15",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K16",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K17",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K18",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K20",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K21",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K22",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K23",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K24",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K25",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K30",
+   "identical": true,
+   "status": "RECOVERED"
+  },
+  {
+   "id": "K31",
+   "identical": true,
+   "status": "RECOVERED"
+  },
+  {
+   "id": "K32",
+   "identical": true,
+   "status": "RECOVERED"
+  },
+  {
+   "id": "K33",
+   "identical": true,
+   "status": "RECOVERED"
+  },
+  {
+   "id": "K34",
+   "identical": true,
+   "status": "RECOVERED"
+  },
+  {
+   "id": "K35",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K36",
+   "identical": true,
+   "status": "RECOVERED"
+  },
+  {
+   "id": "K37",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K38",
+   "identical": true,
+   "status": "CLOSED"
+  },
+  {
+   "id": "K39",
+   "identical": true,
+   "status": "RECOVERED"
+  },
+  {
+   "id": "K40",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K41",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K42",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K43",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K44",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K45",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K46",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K47",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K48",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K49",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K50",
+   "identical": true,
+   "status": "RECOVERED"
+  },
+  {
+   "id": "K51",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K52",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K53",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K54",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  },
+  {
+   "id": "K55",
+   "identical": true,
+   "status": "INTEGRITY_FAILURE"
+  }
+ ],
+ "e2e_final": {
+  "identical": true,
+  "status": "CLOSED"
+ },
+ "new": [
+  {
+   "amended": {
+    "damage": {
+     "file": "failure.reserve",
+     "offset": 0
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "bodies": [
+    {
+     "attestation": {
+      "dispatch.log": 15728640,
+      "failure.reserve": 1048576
+     },
+     "block_size": 4096,
+     "e_device": 2049,
+     "e_inode": 131073,
+     "open_sha256": "5c49e5be87c6e778121259ad447bc87e1b30bbbc481df63cd98e9ee50d81afb3",
+     "seq": 0,
+     "type": "OPEN"
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": null,
+     "d_outcome_seq": null,
+     "index": null,
+     "input_hash": "0eed3df934fb459f13dc2fa9ca842217275338db6fef4be81c27f1dedd380e5b",
+     "key": null,
+     "kind": "read",
+     "method": "getblockchaininfo",
+     "mono_ns": 5001000000000,
+     "parent": null,
+     "remaining_ns": 3599000000000,
+     "seq": 1,
+     "slot": null,
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000001000000000
+    },
+    {
+     "attempt": 1,
+     "mono_ns": 8550000000000,
+     "name": "private/out-2.json",
+     "output_hash": null,
+     "reason": null,
+     "selected_set": null,
+     "seq": 2,
+     "sha256": "dd2712ae3392f1f19a673b2e95f032842734752a80b2a2c72768cc72e13d0e2d",
+     "size": 34,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794003550000000000
+    },
+    {
+     "detail": "FS_ERROR",
+     "evidence_sha256": null,
+     "last_dispatch_hash": "79b6ea0b8c2b32574f07f202dbafdf80c71630f9ba73494e70ef65367a164c4b",
+     "last_dispatch_seq": 2,
+     "reason": "FS_ERROR",
+     "seq": 3,
+     "type": "STOP"
+    }
+   ],
+   "committed_status": "RECOVERED",
+   "expected_status": "INTEGRITY_FAILURE",
+   "id": "M4-FS_ERROR",
+   "pass": true,
+   "payloads": [
+    "private/open.json",
+    "private/out-2.json"
+   ],
+   "rule": "section 9 owed stop after an OUTCOME (DA10, M4)"
+  },
+  {
+   "amended": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "103448374d8ddf2d0dec725e60445d123e83fb4728517e3446a5722912544893",
+      "seq": 4,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000ca706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2231303334343833373464386464663264306465633732356536303434356431323365383366623437323835313765333434366135373232393132353434383933222c22736571223a342c2274797065223a225245434f56455259227de283e03ef1c5942729dd6bcefe5d2ca05f082458fea2273ee761d3158f3b6c7b",
+     "offset": 278
+    },
+    "result": {
+     "attempts": [
+      [
+       1,
+       "read",
+       "OK"
+      ]
+     ],
+     "counters": {
+      "funding": 0,
+      "signing": 0
+     },
+     "damage": null,
+     "keys": [],
+     "orphans": [],
+     "seals": [],
+     "slots": []
+    },
+    "result_sha256": "103448374d8ddf2d0dec725e60445d123e83fb4728517e3446a5722912544893",
+    "status": "RECOVERED"
+   },
+   "bodies": [
+    {
+     "attestation": {
+      "dispatch.log": 15728640,
+      "failure.reserve": 1048576
+     },
+     "block_size": 4096,
+     "e_device": 2049,
+     "e_inode": 131073,
+     "open_sha256": "5c49e5be87c6e778121259ad447bc87e1b30bbbc481df63cd98e9ee50d81afb3",
+     "seq": 0,
+     "type": "OPEN"
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": null,
+     "d_outcome_seq": null,
+     "index": null,
+     "input_hash": "0eed3df934fb459f13dc2fa9ca842217275338db6fef4be81c27f1dedd380e5b",
+     "key": null,
+     "kind": "read",
+     "method": "getblockchaininfo",
+     "mono_ns": 5001000000000,
+     "parent": null,
+     "remaining_ns": 3599000000000,
+     "seq": 1,
+     "slot": null,
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000001000000000
+    },
+    {
+     "attempt": 1,
+     "mono_ns": 8550000000000,
+     "name": "private/out-2.json",
+     "output_hash": null,
+     "reason": null,
+     "selected_set": null,
+     "seq": 2,
+     "sha256": "dd2712ae3392f1f19a673b2e95f032842734752a80b2a2c72768cc72e13d0e2d",
+     "size": 34,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794003550000000000
+    },
+    {
+     "detail": "DEADLINE_EXHAUSTED",
+     "evidence_sha256": null,
+     "last_dispatch_hash": "79b6ea0b8c2b32574f07f202dbafdf80c71630f9ba73494e70ef65367a164c4b",
+     "last_dispatch_seq": 2,
+     "reason": "DEADLINE_EXHAUSTED",
+     "seq": 3,
+     "type": "STOP"
+    }
+   ],
+   "committed_status": "RECOVERED",
+   "expected_status": "RECOVERED",
+   "id": "M4-DEADLINE_EXHAUSTED",
+   "pass": true,
+   "payloads": [
+    "private/open.json",
+    "private/out-2.json"
+   ],
+   "rule": "section 9 owed stop after an OUTCOME (DA10, M4)"
+  },
+  {
+   "amended": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 1
+      },
+      "result_sha256": "67cdb5dc4f862dae3aebec7614bf2c5be5bafc9d42536c65de4efbf9d0039662",
+      "seq": 14,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a317d2c22726573756c745f736861323536223a2236376364623564633466383632646165336165626563373631346266326335626535626166633964343235333663363564653465666266396430303339363632222c22736571223a31342c2274797065223a225245434f56455259227d77cf2e5e6c12af4748b7086964c8063de6d34643d2e3299672235e499047a93d",
+     "offset": 274
+    },
+    "result": {
+     "attempts": [
+      [
+       1,
+       "read",
+       "OK"
+      ],
+      [
+       4,
+       "signing",
+       "INCOMPLETE"
+      ],
+      [
+       5,
+       "signing_call",
+       "OK"
+      ],
+      [
+       7,
+       "signing_call",
+       "OK"
+      ],
+      [
+       9,
+       "signing_call",
+       "OK"
+      ],
+      [
+       11,
+       "signing_call",
+       "OK"
+      ]
+     ],
+     "counters": {
+      "funding": 0,
+      "signing": 1
+     },
+     "damage": null,
+     "keys": [],
+     "orphans": [],
+     "seals": [
+      [
+       "preparation_psbt",
+       "preparation",
+       "c06c8c7f3fb7ebfa9afb7187ca83ae2dac51d7dba10818a21f6168d5e11e265a"
+      ]
+     ],
+     "slots": [
+      [
+       "preparation",
+       "INCOMPLETE",
+       4
+      ]
+     ]
+    },
+    "result_sha256": "67cdb5dc4f862dae3aebec7614bf2c5be5bafc9d42536c65de4efbf9d0039662",
+    "status": "RECOVERED"
+   },
+   "bodies": [
+    {
+     "attestation": {
+      "dispatch.log": 15728640,
+      "failure.reserve": 1048576
+     },
+     "block_size": 4096,
+     "e_device": 2049,
+     "e_inode": 131073,
+     "open_sha256": "5c49e5be87c6e778121259ad447bc87e1b30bbbc481df63cd98e9ee50d81afb3",
+     "seq": 0,
+     "type": "OPEN"
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": null,
+     "d_outcome_seq": null,
+     "index": null,
+     "input_hash": "0eed3df934fb459f13dc2fa9ca842217275338db6fef4be81c27f1dedd380e5b",
+     "key": null,
+     "kind": "read",
+     "method": "getblockchaininfo",
+     "mono_ns": 5001000000000,
+     "parent": null,
+     "remaining_ns": 3599000000000,
+     "seq": 1,
+     "slot": null,
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000001000000000
+    },
+    {
+     "attempt": 1,
+     "mono_ns": 5002000000000,
+     "name": "private/out-2.json",
+     "output_hash": null,
+     "reason": null,
+     "selected_set": null,
+     "seq": 2,
+     "sha256": "dd2712ae3392f1f19a673b2e95f032842734752a80b2a2c72768cc72e13d0e2d",
+     "size": 34,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794000002000000000
+    },
+    {
+     "key": "preparation",
+     "kind": "preparation_psbt",
+     "name": "private/seal-3.json",
+     "seq": 3,
+     "sha256": "c06c8c7f3fb7ebfa9afb7187ca83ae2dac51d7dba10818a21f6168d5e11e265a",
+     "size": 112,
+     "type": "SEAL"
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": 1,
+     "d_outcome_seq": null,
+     "index": null,
+     "input_hash": "d99f760b1d0bc0931cc4ff5e3962746d8ca298e0c3b2b31081d5d2cc8080134b",
+     "key": null,
+     "kind": "signing",
+     "method": null,
+     "mono_ns": 5004000000000,
+     "parent": null,
+     "remaining_ns": 3596000000000,
+     "seq": 4,
+     "slot": "preparation",
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000004000000000
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": null,
+     "d_outcome_seq": null,
+     "index": 1,
+     "input_hash": "d99f760b1d0bc0931cc4ff5e3962746d8ca298e0c3b2b31081d5d2cc8080134b",
+     "key": null,
+     "kind": "signing_call",
+     "method": "walletprocesspsbt",
+     "mono_ns": 5005000000000,
+     "parent": 4,
+     "remaining_ns": 3595000000000,
+     "seq": 5,
+     "slot": "preparation",
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000005000000000
+    },
+    {
+     "attempt": 5,
+     "mono_ns": 5006000000000,
+     "name": "private/out-6.json",
+     "output_hash": "b6b42eeb30f1db6893c4ac61fe044104590fda1d17f9f9fdd40fb983af0d5e22",
+     "reason": null,
+     "selected_set": null,
+     "seq": 6,
+     "sha256": "af460f28cc1d087fa868e7352e876c27468ac6c3a2cd8e0266355085026e027e",
+     "size": 34,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794000006000000000
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": null,
+     "d_outcome_seq": null,
+     "index": 2,
+     "input_hash": "b6b42eeb30f1db6893c4ac61fe044104590fda1d17f9f9fdd40fb983af0d5e22",
+     "key": null,
+     "kind": "signing_call",
+     "method": "finalizepsbt",
+     "mono_ns": 5007000000000,
+     "parent": 4,
+     "remaining_ns": 3593000000000,
+     "seq": 7,
+     "slot": "preparation",
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000007000000000
+    },
+    {
+     "attempt": 7,
+     "mono_ns": 5008000000000,
+     "name": "private/out-8.json",
+     "output_hash": "7f98658da7809767c6a4fe11fc46b111a0e36f214f7cd39dff42ddc290256a93",
+     "reason": null,
+     "selected_set": null,
+     "seq": 8,
+     "sha256": "7cab850a4a22770e321822fff532237ad899716b9f31fdd17047cd0d5d521c94",
+     "size": 29,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794000008000000000
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": null,
+     "d_outcome_seq": null,
+     "index": 3,
+     "input_hash": "7f98658da7809767c6a4fe11fc46b111a0e36f214f7cd39dff42ddc290256a93",
+     "key": null,
+     "kind": "signing_call",
+     "method": "decoderawtransaction",
+     "mono_ns": 5009000000000,
+     "parent": 4,
+     "remaining_ns": 3591000000000,
+     "seq": 9,
+     "slot": "preparation",
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000009000000000
+    },
+    {
+     "attempt": 9,
+     "mono_ns": 5010000000000,
+     "name": "private/out-10.json",
+     "output_hash": null,
+     "reason": null,
+     "selected_set": null,
+     "seq": 10,
+     "sha256": "8907fb35fa24bbfa665c9c792921aa18df4660c84a3ba1ed9456810610afe8f0",
+     "size": 37,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794000010000000000
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": null,
+     "d_outcome_seq": null,
+     "index": 4,
+     "input_hash": "7f98658da7809767c6a4fe11fc46b111a0e36f214f7cd39dff42ddc290256a93",
+     "key": null,
+     "kind": "signing_call",
+     "method": "testmempoolaccept",
+     "mono_ns": 5011000000000,
+     "parent": 4,
+     "remaining_ns": 3589000000000,
+     "seq": 11,
+     "slot": "preparation",
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000011000000000
+    },
+    {
+     "attempt": 11,
+     "mono_ns": 5012000000000,
+     "name": "private/out-12.json",
+     "output_hash": null,
+     "reason": null,
+     "selected_set": null,
+     "seq": 12,
+     "sha256": "f1ce05b32a891668e53e8b94618dc015b045053e1bdd9f5aeef865330be8a5a6",
+     "size": 34,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794000012000000000
+    },
+    {
+     "detail": "JOURNAL_FAILURE",
+     "evidence_sha256": null,
+     "last_dispatch_hash": "59af571d93baa7274b43858c9728d2d57fba2d7528ebad808ea0317dade97460",
+     "last_dispatch_seq": 12,
+     "reason": "JOURNAL_FAILURE",
+     "seq": 13,
+     "type": "STOP"
+    }
+   ],
+   "committed_status": "INTEGRITY_FAILURE",
+   "expected_slot": [
+    "preparation",
+    "INCOMPLETE"
+   ],
+   "expected_status": "RECOVERED",
+   "id": "M5-JOURNAL_FAILURE",
+   "pass": true,
+   "payloads": [
+    "private/open.json",
+    "private/out-10.json",
+    "private/out-12.json",
+    "private/out-2.json",
+    "private/out-6.json",
+    "private/out-8.json",
+    "private/seal-3.json"
+   ],
+   "rule": "section 9 failed owed-frame append (DA11, M5)"
+  },
+  {
+   "amended": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 1
+      },
+      "result_sha256": "67cdb5dc4f862dae3aebec7614bf2c5be5bafc9d42536c65de4efbf9d0039662",
+      "seq": 14,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a317d2c22726573756c745f736861323536223a2236376364623564633466383632646165336165626563373631346266326335626535626166633964343235333663363564653465666266396430303339363632222c22736571223a31342c2274797065223a225245434f56455259227d639c4d0b59ff8309280a1ce4077379cfcfbc7dd186a91cf83dc7b9dc6cf87121",
+     "offset": 272
+    },
+    "result": {
+     "attempts": [
+      [
+       1,
+       "read",
+       "OK"
+      ],
+      [
+       4,
+       "signing",
+       "INCOMPLETE"
+      ],
+      [
+       5,
+       "signing_call",
+       "OK"
+      ],
+      [
+       7,
+       "signing_call",
+       "OK"
+      ],
+      [
+       9,
+       "signing_call",
+       "OK"
+      ],
+      [
+       11,
+       "signing_call",
+       "OK"
+      ]
+     ],
+     "counters": {
+      "funding": 0,
+      "signing": 1
+     },
+     "damage": null,
+     "keys": [],
+     "orphans": [],
+     "seals": [
+      [
+       "preparation_psbt",
+       "preparation",
+       "c06c8c7f3fb7ebfa9afb7187ca83ae2dac51d7dba10818a21f6168d5e11e265a"
+      ]
+     ],
+     "slots": [
+      [
+       "preparation",
+       "INCOMPLETE",
+       4
+      ]
+     ]
+    },
+    "result_sha256": "67cdb5dc4f862dae3aebec7614bf2c5be5bafc9d42536c65de4efbf9d0039662",
+    "status": "RECOVERED"
+   },
+   "bodies": [
+    {
+     "attestation": {
+      "dispatch.log": 15728640,
+      "failure.reserve": 1048576
+     },
+     "block_size": 4096,
+     "e_device": 2049,
+     "e_inode": 131073,
+     "open_sha256": "5c49e5be87c6e778121259ad447bc87e1b30bbbc481df63cd98e9ee50d81afb3",
+     "seq": 0,
+     "type": "OPEN"
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": null,
+     "d_outcome_seq": null,
+     "index": null,
+     "input_hash": "0eed3df934fb459f13dc2fa9ca842217275338db6fef4be81c27f1dedd380e5b",
+     "key": null,
+     "kind": "read",
+     "method": "getblockchaininfo",
+     "mono_ns": 5001000000000,
+     "parent": null,
+     "remaining_ns": 3599000000000,
+     "seq": 1,
+     "slot": null,
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000001000000000
+    },
+    {
+     "attempt": 1,
+     "mono_ns": 5002000000000,
+     "name": "private/out-2.json",
+     "output_hash": null,
+     "reason": null,
+     "selected_set": null,
+     "seq": 2,
+     "sha256": "dd2712ae3392f1f19a673b2e95f032842734752a80b2a2c72768cc72e13d0e2d",
+     "size": 34,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794000002000000000
+    },
+    {
+     "key": "preparation",
+     "kind": "preparation_psbt",
+     "name": "private/seal-3.json",
+     "seq": 3,
+     "sha256": "c06c8c7f3fb7ebfa9afb7187ca83ae2dac51d7dba10818a21f6168d5e11e265a",
+     "size": 112,
+     "type": "SEAL"
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": 1,
+     "d_outcome_seq": null,
+     "index": null,
+     "input_hash": "d99f760b1d0bc0931cc4ff5e3962746d8ca298e0c3b2b31081d5d2cc8080134b",
+     "key": null,
+     "kind": "signing",
+     "method": null,
+     "mono_ns": 5004000000000,
+     "parent": null,
+     "remaining_ns": 3596000000000,
+     "seq": 4,
+     "slot": "preparation",
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000004000000000
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": null,
+     "d_outcome_seq": null,
+     "index": 1,
+     "input_hash": "d99f760b1d0bc0931cc4ff5e3962746d8ca298e0c3b2b31081d5d2cc8080134b",
+     "key": null,
+     "kind": "signing_call",
+     "method": "walletprocesspsbt",
+     "mono_ns": 5005000000000,
+     "parent": 4,
+     "remaining_ns": 3595000000000,
+     "seq": 5,
+     "slot": "preparation",
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000005000000000
+    },
+    {
+     "attempt": 5,
+     "mono_ns": 5006000000000,
+     "name": "private/out-6.json",
+     "output_hash": "b6b42eeb30f1db6893c4ac61fe044104590fda1d17f9f9fdd40fb983af0d5e22",
+     "reason": null,
+     "selected_set": null,
+     "seq": 6,
+     "sha256": "af460f28cc1d087fa868e7352e876c27468ac6c3a2cd8e0266355085026e027e",
+     "size": 34,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794000006000000000
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": null,
+     "d_outcome_seq": null,
+     "index": 2,
+     "input_hash": "b6b42eeb30f1db6893c4ac61fe044104590fda1d17f9f9fdd40fb983af0d5e22",
+     "key": null,
+     "kind": "signing_call",
+     "method": "finalizepsbt",
+     "mono_ns": 5007000000000,
+     "parent": 4,
+     "remaining_ns": 3593000000000,
+     "seq": 7,
+     "slot": "preparation",
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000007000000000
+    },
+    {
+     "attempt": 7,
+     "mono_ns": 5008000000000,
+     "name": "private/out-8.json",
+     "output_hash": "7f98658da7809767c6a4fe11fc46b111a0e36f214f7cd39dff42ddc290256a93",
+     "reason": null,
+     "selected_set": null,
+     "seq": 8,
+     "sha256": "7cab850a4a22770e321822fff532237ad899716b9f31fdd17047cd0d5d521c94",
+     "size": 29,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794000008000000000
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": null,
+     "d_outcome_seq": null,
+     "index": 3,
+     "input_hash": "7f98658da7809767c6a4fe11fc46b111a0e36f214f7cd39dff42ddc290256a93",
+     "key": null,
+     "kind": "signing_call",
+     "method": "decoderawtransaction",
+     "mono_ns": 5009000000000,
+     "parent": 4,
+     "remaining_ns": 3591000000000,
+     "seq": 9,
+     "slot": "preparation",
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000009000000000
+    },
+    {
+     "attempt": 9,
+     "mono_ns": 5010000000000,
+     "name": "private/out-10.json",
+     "output_hash": null,
+     "reason": null,
+     "selected_set": null,
+     "seq": 10,
+     "sha256": "8907fb35fa24bbfa665c9c792921aa18df4660c84a3ba1ed9456810610afe8f0",
+     "size": 37,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794000010000000000
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": null,
+     "d_outcome_seq": null,
+     "index": 4,
+     "input_hash": "7f98658da7809767c6a4fe11fc46b111a0e36f214f7cd39dff42ddc290256a93",
+     "key": null,
+     "kind": "signing_call",
+     "method": "testmempoolaccept",
+     "mono_ns": 5011000000000,
+     "parent": 4,
+     "remaining_ns": 3589000000000,
+     "seq": 11,
+     "slot": "preparation",
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000011000000000
+    },
+    {
+     "attempt": 11,
+     "mono_ns": 5012000000000,
+     "name": "private/out-12.json",
+     "output_hash": null,
+     "reason": null,
+     "selected_set": null,
+     "seq": 12,
+     "sha256": "f1ce05b32a891668e53e8b94618dc015b045053e1bdd9f5aeef865330be8a5a6",
+     "size": 34,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794000012000000000
+    },
+    {
+     "detail": "STORE_IDENTITY",
+     "evidence_sha256": null,
+     "last_dispatch_hash": "59af571d93baa7274b43858c9728d2d57fba2d7528ebad808ea0317dade97460",
+     "last_dispatch_seq": 12,
+     "reason": "STORE_IDENTITY",
+     "seq": 13,
+     "type": "STOP"
+    }
+   ],
+   "committed_status": "INTEGRITY_FAILURE",
+   "expected_slot": [
+    "preparation",
+    "INCOMPLETE"
+   ],
+   "expected_status": "RECOVERED",
+   "id": "M5-STORE_IDENTITY",
+   "pass": true,
+   "payloads": [
+    "private/open.json",
+    "private/out-10.json",
+    "private/out-12.json",
+    "private/out-2.json",
+    "private/out-6.json",
+    "private/out-8.json",
+    "private/seal-3.json"
+   ],
+   "rule": "section 9 failed owed-frame append (DA11, M5)"
+  },
+  {
+   "amended": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 1
+      },
+      "result_sha256": "67cdb5dc4f862dae3aebec7614bf2c5be5bafc9d42536c65de4efbf9d0039662",
+      "seq": 14,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a317d2c22726573756c745f736861323536223a2236376364623564633466383632646165336165626563373631346266326335626535626166633964343235333663363564653465666266396430303339363632222c22736571223a31342c2274797065223a225245434f56455259227de80e301a5a0e81720e58dcf0a5002ea6e2d637d59528504b9c22cedad4bf1e4e",
+     "offset": 274
+    },
+    "result": {
+     "attempts": [
+      [
+       1,
+       "read",
+       "OK"
+      ],
+      [
+       4,
+       "signing",
+       "INCOMPLETE"
+      ],
+      [
+       5,
+       "signing_call",
+       "OK"
+      ],
+      [
+       7,
+       "signing_call",
+       "OK"
+      ],
+      [
+       9,
+       "signing_call",
+       "OK"
+      ],
+      [
+       11,
+       "signing_call",
+       "OK"
+      ]
+     ],
+     "counters": {
+      "funding": 0,
+      "signing": 1
+     },
+     "damage": null,
+     "keys": [],
+     "orphans": [],
+     "seals": [
+      [
+       "preparation_psbt",
+       "preparation",
+       "c06c8c7f3fb7ebfa9afb7187ca83ae2dac51d7dba10818a21f6168d5e11e265a"
+      ]
+     ],
+     "slots": [
+      [
+       "preparation",
+       "INCOMPLETE",
+       4
+      ]
+     ]
+    },
+    "result_sha256": "67cdb5dc4f862dae3aebec7614bf2c5be5bafc9d42536c65de4efbf9d0039662",
+    "status": "RECOVERED"
+   },
+   "bodies": [
+    {
+     "attestation": {
+      "dispatch.log": 15728640,
+      "failure.reserve": 1048576
+     },
+     "block_size": 4096,
+     "e_device": 2049,
+     "e_inode": 131073,
+     "open_sha256": "5c49e5be87c6e778121259ad447bc87e1b30bbbc481df63cd98e9ee50d81afb3",
+     "seq": 0,
+     "type": "OPEN"
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": null,
+     "d_outcome_seq": null,
+     "index": null,
+     "input_hash": "0eed3df934fb459f13dc2fa9ca842217275338db6fef4be81c27f1dedd380e5b",
+     "key": null,
+     "kind": "read",
+     "method": "getblockchaininfo",
+     "mono_ns": 5001000000000,
+     "parent": null,
+     "remaining_ns": 3599000000000,
+     "seq": 1,
+     "slot": null,
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000001000000000
+    },
+    {
+     "attempt": 1,
+     "mono_ns": 5002000000000,
+     "name": "private/out-2.json",
+     "output_hash": null,
+     "reason": null,
+     "selected_set": null,
+     "seq": 2,
+     "sha256": "dd2712ae3392f1f19a673b2e95f032842734752a80b2a2c72768cc72e13d0e2d",
+     "size": 34,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794000002000000000
+    },
+    {
+     "key": "preparation",
+     "kind": "preparation_psbt",
+     "name": "private/seal-3.json",
+     "seq": 3,
+     "sha256": "c06c8c7f3fb7ebfa9afb7187ca83ae2dac51d7dba10818a21f6168d5e11e265a",
+     "size": 112,
+     "type": "SEAL"
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": 1,
+     "d_outcome_seq": null,
+     "index": null,
+     "input_hash": "d99f760b1d0bc0931cc4ff5e3962746d8ca298e0c3b2b31081d5d2cc8080134b",
+     "key": null,
+     "kind": "signing",
+     "method": null,
+     "mono_ns": 5004000000000,
+     "parent": null,
+     "remaining_ns": 3596000000000,
+     "seq": 4,
+     "slot": "preparation",
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000004000000000
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": null,
+     "d_outcome_seq": null,
+     "index": 1,
+     "input_hash": "d99f760b1d0bc0931cc4ff5e3962746d8ca298e0c3b2b31081d5d2cc8080134b",
+     "key": null,
+     "kind": "signing_call",
+     "method": "walletprocesspsbt",
+     "mono_ns": 5005000000000,
+     "parent": 4,
+     "remaining_ns": 3595000000000,
+     "seq": 5,
+     "slot": "preparation",
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000005000000000
+    },
+    {
+     "attempt": 5,
+     "mono_ns": 5006000000000,
+     "name": "private/out-6.json",
+     "output_hash": "b6b42eeb30f1db6893c4ac61fe044104590fda1d17f9f9fdd40fb983af0d5e22",
+     "reason": null,
+     "selected_set": null,
+     "seq": 6,
+     "sha256": "af460f28cc1d087fa868e7352e876c27468ac6c3a2cd8e0266355085026e027e",
+     "size": 34,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794000006000000000
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": null,
+     "d_outcome_seq": null,
+     "index": 2,
+     "input_hash": "b6b42eeb30f1db6893c4ac61fe044104590fda1d17f9f9fdd40fb983af0d5e22",
+     "key": null,
+     "kind": "signing_call",
+     "method": "finalizepsbt",
+     "mono_ns": 5007000000000,
+     "parent": 4,
+     "remaining_ns": 3593000000000,
+     "seq": 7,
+     "slot": "preparation",
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000007000000000
+    },
+    {
+     "attempt": 7,
+     "mono_ns": 5008000000000,
+     "name": "private/out-8.json",
+     "output_hash": "7f98658da7809767c6a4fe11fc46b111a0e36f214f7cd39dff42ddc290256a93",
+     "reason": null,
+     "selected_set": null,
+     "seq": 8,
+     "sha256": "7cab850a4a22770e321822fff532237ad899716b9f31fdd17047cd0d5d521c94",
+     "size": 29,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794000008000000000
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": null,
+     "d_outcome_seq": null,
+     "index": 3,
+     "input_hash": "7f98658da7809767c6a4fe11fc46b111a0e36f214f7cd39dff42ddc290256a93",
+     "key": null,
+     "kind": "signing_call",
+     "method": "decoderawtransaction",
+     "mono_ns": 5009000000000,
+     "parent": 4,
+     "remaining_ns": 3591000000000,
+     "seq": 9,
+     "slot": "preparation",
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000009000000000
+    },
+    {
+     "attempt": 9,
+     "mono_ns": 5010000000000,
+     "name": "private/out-10.json",
+     "output_hash": null,
+     "reason": null,
+     "selected_set": null,
+     "seq": 10,
+     "sha256": "8907fb35fa24bbfa665c9c792921aa18df4660c84a3ba1ed9456810610afe8f0",
+     "size": 37,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794000010000000000
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": null,
+     "d_outcome_seq": null,
+     "index": 4,
+     "input_hash": "7f98658da7809767c6a4fe11fc46b111a0e36f214f7cd39dff42ddc290256a93",
+     "key": null,
+     "kind": "signing_call",
+     "method": "testmempoolaccept",
+     "mono_ns": 5011000000000,
+     "parent": 4,
+     "remaining_ns": 3589000000000,
+     "seq": 11,
+     "slot": "preparation",
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000011000000000
+    },
+    {
+     "attempt": 11,
+     "mono_ns": 8550000000000,
+     "name": "private/out-12.json",
+     "output_hash": null,
+     "reason": null,
+     "selected_set": null,
+     "seq": 12,
+     "sha256": "f1ce05b32a891668e53e8b94618dc015b045053e1bdd9f5aeef865330be8a5a6",
+     "size": 34,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794003550000000000
+    },
+    {
+     "detail": "JOURNAL_FAILURE",
+     "evidence_sha256": null,
+     "last_dispatch_hash": "aca9a8fb349ed00bcf54642ea8140ff2172c0163bc1a5bd852703eb9db1261bc",
+     "last_dispatch_seq": 12,
+     "reason": "JOURNAL_FAILURE",
+     "seq": 13,
+     "type": "STOP"
+    }
+   ],
+   "committed_status": "INTEGRITY_FAILURE",
+   "expected_slot": [
+    "preparation",
+    "INCOMPLETE"
+   ],
+   "expected_status": "RECOVERED",
+   "id": "M5-CLOCK-JOURNAL_FAILURE",
+   "pass": true,
+   "payloads": [
+    "private/open.json",
+    "private/out-10.json",
+    "private/out-12.json",
+    "private/out-2.json",
+    "private/out-6.json",
+    "private/out-8.json",
+    "private/seal-3.json"
+   ],
+   "rule": "section 9 failed owed-frame append with a clock stop also owed (DA11, M5)"
+  },
+  {
+   "amended": {
+    "damage": {
+     "file": "failure.reserve",
+     "offset": 0
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "bodies": [
+    {
+     "attestation": {
+      "dispatch.log": 15728640,
+      "failure.reserve": 1048576
+     },
+     "block_size": 4096,
+     "e_device": 2049,
+     "e_inode": 131073,
+     "open_sha256": "5c49e5be87c6e778121259ad447bc87e1b30bbbc481df63cd98e9ee50d81afb3",
+     "seq": 0,
+     "type": "OPEN"
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": null,
+     "d_outcome_seq": null,
+     "index": null,
+     "input_hash": "0eed3df934fb459f13dc2fa9ca842217275338db6fef4be81c27f1dedd380e5b",
+     "key": null,
+     "kind": "read",
+     "method": "getblockchaininfo",
+     "mono_ns": 5001000000000,
+     "parent": null,
+     "remaining_ns": 3599000000000,
+     "seq": 1,
+     "slot": null,
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000001000000000
+    },
+    {
+     "attempt": 1,
+     "mono_ns": 5002000000000,
+     "name": "private/out-2.json",
+     "output_hash": null,
+     "reason": null,
+     "selected_set": null,
+     "seq": 2,
+     "sha256": "dd2712ae3392f1f19a673b2e95f032842734752a80b2a2c72768cc72e13d0e2d",
+     "size": 34,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794000002000000000
+    },
+    {
+     "key": "preparation",
+     "kind": "preparation_psbt",
+     "name": "private/seal-3.json",
+     "seq": 3,
+     "sha256": "c06c8c7f3fb7ebfa9afb7187ca83ae2dac51d7dba10818a21f6168d5e11e265a",
+     "size": 112,
+     "type": "SEAL"
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": 1,
+     "d_outcome_seq": null,
+     "index": null,
+     "input_hash": "d99f760b1d0bc0931cc4ff5e3962746d8ca298e0c3b2b31081d5d2cc8080134b",
+     "key": null,
+     "kind": "signing",
+     "method": null,
+     "mono_ns": 5004000000000,
+     "parent": null,
+     "remaining_ns": 3596000000000,
+     "seq": 4,
+     "slot": "preparation",
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000004000000000
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": null,
+     "d_outcome_seq": null,
+     "index": 1,
+     "input_hash": "d99f760b1d0bc0931cc4ff5e3962746d8ca298e0c3b2b31081d5d2cc8080134b",
+     "key": null,
+     "kind": "signing_call",
+     "method": "walletprocesspsbt",
+     "mono_ns": 5005000000000,
+     "parent": 4,
+     "remaining_ns": 3595000000000,
+     "seq": 5,
+     "slot": "preparation",
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000005000000000
+    },
+    {
+     "attempt": 5,
+     "mono_ns": 5006000000000,
+     "name": "private/out-6.json",
+     "output_hash": "b6b42eeb30f1db6893c4ac61fe044104590fda1d17f9f9fdd40fb983af0d5e22",
+     "reason": null,
+     "selected_set": null,
+     "seq": 6,
+     "sha256": "af460f28cc1d087fa868e7352e876c27468ac6c3a2cd8e0266355085026e027e",
+     "size": 34,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794000006000000000
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": null,
+     "d_outcome_seq": null,
+     "index": 2,
+     "input_hash": "b6b42eeb30f1db6893c4ac61fe044104590fda1d17f9f9fdd40fb983af0d5e22",
+     "key": null,
+     "kind": "signing_call",
+     "method": "finalizepsbt",
+     "mono_ns": 5007000000000,
+     "parent": 4,
+     "remaining_ns": 3593000000000,
+     "seq": 7,
+     "slot": "preparation",
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000007000000000
+    },
+    {
+     "attempt": 7,
+     "mono_ns": 5008000000000,
+     "name": "private/out-8.json",
+     "output_hash": "7f98658da7809767c6a4fe11fc46b111a0e36f214f7cd39dff42ddc290256a93",
+     "reason": null,
+     "selected_set": null,
+     "seq": 8,
+     "sha256": "7cab850a4a22770e321822fff532237ad899716b9f31fdd17047cd0d5d521c94",
+     "size": 29,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794000008000000000
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": null,
+     "d_outcome_seq": null,
+     "index": 3,
+     "input_hash": "7f98658da7809767c6a4fe11fc46b111a0e36f214f7cd39dff42ddc290256a93",
+     "key": null,
+     "kind": "signing_call",
+     "method": "decoderawtransaction",
+     "mono_ns": 5009000000000,
+     "parent": 4,
+     "remaining_ns": 3591000000000,
+     "seq": 9,
+     "slot": "preparation",
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000009000000000
+    },
+    {
+     "attempt": 9,
+     "mono_ns": 5010000000000,
+     "name": "private/out-10.json",
+     "output_hash": null,
+     "reason": null,
+     "selected_set": null,
+     "seq": 10,
+     "sha256": "8907fb35fa24bbfa665c9c792921aa18df4660c84a3ba1ed9456810610afe8f0",
+     "size": 37,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794000010000000000
+    },
+    {
+     "bound_set": null,
+     "context": "preparation",
+     "counter": null,
+     "d_outcome_seq": null,
+     "index": 4,
+     "input_hash": "7f98658da7809767c6a4fe11fc46b111a0e36f214f7cd39dff42ddc290256a93",
+     "key": null,
+     "kind": "signing_call",
+     "method": "testmempoolaccept",
+     "mono_ns": 5011000000000,
+     "parent": 4,
+     "remaining_ns": 3589000000000,
+     "seq": 11,
+     "slot": "preparation",
+     "template": null,
+     "triple": null,
+     "type": "INTENT",
+     "wall_ns": 1794000011000000000
+    },
+    {
+     "attempt": 11,
+     "mono_ns": 8550000000000,
+     "name": "private/out-12.json",
+     "output_hash": null,
+     "reason": null,
+     "selected_set": null,
+     "seq": 12,
+     "sha256": "f1ce05b32a891668e53e8b94618dc015b045053e1bdd9f5aeef865330be8a5a6",
+     "size": 34,
+     "state": "OK",
+     "type": "OUTCOME",
+     "wall_ns": 1794003550000000000
+    },
+    {
+     "detail": "DEADLINE_EXHAUSTED",
+     "evidence_sha256": null,
+     "last_dispatch_hash": "aca9a8fb349ed00bcf54642ea8140ff2172c0163bc1a5bd852703eb9db1261bc",
+     "last_dispatch_seq": 12,
+     "reason": "DEADLINE_EXHAUSTED",
+     "seq": 13,
+     "type": "STOP"
+    }
+   ],
+   "committed_status": "INTEGRITY_FAILURE",
+   "expected_slot": null,
+   "expected_status": "INTEGRITY_FAILURE",
+   "id": "M5-CLOCK-DEADLINE_EXHAUSTED",
+   "pass": true,
+   "payloads": [
+    "private/open.json",
+    "private/out-10.json",
+    "private/out-12.json",
+    "private/out-2.json",
+    "private/out-6.json",
+    "private/out-8.json",
+    "private/seal-3.json"
+   ],
+   "rule": "section 9 failed owed-frame append with a clock stop also owed (DA11, M5)"
+  }
+ ],
+ "patch": [
+  {
+   "new": "    failed_append = pending_terminal is not None and kind == 'STOP' and body['reason'] in ('JOURNAL_FAILURE', 'STORE_IDENTITY')\n    if pending_terminal is not None and kind not in ('TERMINAL', 'RECOVERY') and not failed_append:\n        raise Refused('INTEGRITY_FAILURE')",
+   "old": "    if pending_terminal is not None and kind not in ('TERMINAL', 'RECOVERY'):\n        raise Refused('INTEGRITY_FAILURE')"
+  },
+  {
+   "new": "        failed = body['name'] is None and body['size'] is not None and body['size'] <= 262144\n        if stop is not None and model.state == 'OPEN' and not failed:\n            model.pending_stop = (stop, 'ALLOCATION_MODEL') if body['name'] is not None else (stop,)",
+   "old": "        if stop is not None and model.state == 'OPEN':\n            model.pending_stop = (stop, 'FS_ERROR', 'STORE_IDENTITY', 'ALLOCATION_MODEL', 'OVERWRITE_ATTEMPT')"
+  },
+  {
+   "new": "        if pending_stop is not None and body['reason'] not in pending_stop and not failed_append:\n            raise Refused('INTEGRITY_FAILURE')\n        model.pending_terminal = None",
+   "old": "        if pending_stop is not None and body['reason'] not in pending_stop:\n            raise Refused('INTEGRITY_FAILURE')"
+  }
+ ],
+ "summary": {
+  "cuts": 50,
+  "e2e_final_identical": true,
+  "identical": 50,
+  "new_pass": true
+ }
+}

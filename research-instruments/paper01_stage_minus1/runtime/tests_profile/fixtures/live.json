@@ -1,0 +1,1330 @@
+{
+ "injections": [
+  {
+   "cut": {
+    "expect_comparison": [
+     801,
+     802,
+     "structural"
+    ],
+    "expect_owed_stop": [
+     "O9_ASYMMETRY"
+    ],
+    "keep_frames": 849,
+    "last_seq": 848
+   },
+   "expect_frames": [
+    {
+     "bound_set": [
+      "u01",
+      "u02",
+      "u03",
+      "u04",
+      "u05",
+      "u06",
+      "u07",
+      "u08",
+      "u09",
+      "u10",
+      "u11",
+      "u12",
+      "u13",
+      "u14",
+      "u15",
+      "u16"
+     ],
+     "key": {
+      "intent": "I4",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S4",
+      "submitted_set": "X_D"
+     },
+     "reason": "aliased",
+     "ref": 802,
+     "seq": 848,
+     "state": "ALIASED",
+     "triple": [
+      "paper01_o9_prototype_v1",
+      "construction",
+      "0627c4065ffa3bacf296f14b610022e9a99dcd2ae7e54d9806ca9f10214c85f8"
+     ],
+     "type": "TERMINAL"
+    },
+    {
+     "detail": "outputs",
+     "evidence_ref": 848,
+     "evidence_sha256": null,
+     "last_dispatch_hash": "cb327d08d5d288aee03916bffcfebcf5975d3d4f07753db69bd3825959eec985",
+     "last_dispatch_seq": 848,
+     "reason": "O9_ASYMMETRY",
+     "seq": 849,
+     "type": "STOP"
+    }
+   ],
+   "id": "FI1",
+   "injection": "the 5.9 comparison of the S4-c10 X_D alias is injected as structural with differing [[outputs, structural]]",
+   "rule": "5.9, 9, 12: ALIASED TERMINAL whose comparison is structural: STOP O9_ASYMMETRY; cut before the STOP owes O9_ASYMMETRY",
+   "steps": "P2 steps up to the start of context S4-c10, then the steps of the row's procedure"
+  },
+  {
+   "cut": null,
+   "expect_frames": [
+    {
+     "attempt": 80,
+     "mono_ns": 5008100000000,
+     "name": "private/out-81.json",
+     "output_hash": "b0a90269b38afda2bcfd8d5ee2aa782152dcd48a00f4cf67939a95e721358294",
+     "reason": null,
+     "selected_set": null,
+     "seq": 81,
+     "sha256": "513f70fc5d7cf2cbbb45b22c6e2c3e4a9c5554d58711b40a9c591d6f6a6fb1d1",
+     "size": 450,
+     "state": "PROPOSAL",
+     "type": "OUTCOME",
+     "wall_ns": 1794000008100000000
+    },
+    {
+     "detail": "outputs",
+     "evidence_ref": 81,
+     "evidence_sha256": null,
+     "last_dispatch_hash": "716e9d619da131b16bb63affcc3da6b1b165a49d6d835cf27eba0958e888d200",
+     "last_dispatch_seq": 81,
+     "reason": "O9_ASYMMETRY",
+     "seq": 82,
+     "type": "STOP"
+    }
+   ],
+   "id": "FI2",
+   "injection": "the 5.9 comparison of the S1-c10 X_D OUTCOME is injected as structural with differing [[outputs, structural]]",
+   "rule": "5.9, 9: X_D OUTCOME PROPOSAL whose comparison is structural: STOP O9_ASYMMETRY with the OUTCOME as evidence",
+   "steps": "P2 steps up to the start of context S1-c10, then the steps of the row's procedure"
+  },
+  {
+   "cut": null,
+   "expect_frames": [
+    {
+     "attempt": 50,
+     "mono_ns": 5005100000000,
+     "name": "private/out-51.json",
+     "output_hash": null,
+     "reason": "proposal_invalid",
+     "selected_set": null,
+     "seq": 51,
+     "sha256": "3d40b0b87107341fb19371aeed7dd156fcb3ea5e76ff36cc7c333d1366827116",
+     "size": 450,
+     "state": "INVALID",
+     "type": "OUTCOME",
+     "wall_ns": 1794000005100000000
+    },
+    {
+     "detail": "input_count",
+     "evidence_ref": 51,
+     "evidence_sha256": null,
+     "last_dispatch_hash": "220ad0eea37bcd6acca39e6cd52a1f7b91ca7fbc27c0d0b0864651c0b50159e8",
+     "last_dispatch_seq": 51,
+     "reason": "INPUT_CHANGE",
+     "seq": 52,
+     "type": "STOP"
+    }
+   ],
+   "id": "FI3",
+   "injection": "the original input count given to validate_funded for the S1-c10 D response is injected as the PSBT's count + 1",
+   "rule": "5.8: original input count one higher than the PSBT's: INVALID input_count, STOP INPUT_CHANGE",
+   "steps": "P2 steps up to the start of context S1-c10, then the steps of the row's procedure"
+  }
+ ],
+ "rows": [
+  {
+   "after_step": "S0009",
+   "call": {
+    "args": {
+     "context": "S1-c10",
+     "input_hash": "66ac4c173eaeb66bfdea0e6b12cb02ed1dd3453b7c6d91e711b0ab2ca1d4a780",
+     "method": "gettxout",
+     "slot": null
+    },
+    "op": "begin_read"
+   },
+   "control_call": null,
+   "control_step": "S0010",
+   "expect": {
+    "refused": "GATE",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L01",
+   "rule": "7 begin_read: gettxout is not allowed in RESTORED",
+   "setup": []
+  },
+  {
+   "after_step": "S0009",
+   "call": {
+    "args": {
+     "attestation": "paper01_o9_attestation_v1\u0000{\"client_count\":1,\"context\":\"S1-c1\",\"datadir_lock_inode\":2200002,\"endpoint\":\"127.0.0.1:19443\",\"executable_sha256\":\"30d4fa871a5447be1f57f195c3fd021c6fa44f920693aa4650e61769326edca8\",\"generation\":2,\"net_ns_inode\":4026533002,\"pid\":4244,\"pid_ns_inode\":4026532002,\"pid_start_ticks\":900002,\"settings_sha256\":\"a6944de6686302ed2cd3f05f0b648e43706139865eadbbe218a98a7eb405f004\",\"socket_owner_uid\":1000,\"startup_ns\":7000000000}",
+     "context": "S1-c1"
+    },
+    "op": "gate_restore"
+   },
+   "control_call": null,
+   "control_step": "S0105",
+   "expect": {
+    "refused": "GATE",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L02",
+   "rule": "7 gate_restore: S1-c1 while S1-c10 is not DONE",
+   "setup": []
+  },
+  {
+   "after_step": "S0008",
+   "call": {
+    "args": {
+     "attestation": "{}",
+     "context": "S1-c10"
+    },
+    "op": "gate_restore"
+   },
+   "control_call": null,
+   "control_step": "S0009",
+   "expect": {
+    "refused": "ATTESTATION_FORM",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L03",
+   "rule": "5.6 gate_restore: attestation bytes that are not the canonical tagged encoding",
+   "setup": []
+  },
+  {
+   "after_step": "S0047",
+   "call": {
+    "args": {
+     "context": "S1-c10",
+     "reads": [
+      30,
+      28,
+      32,
+      34,
+      36,
+      38,
+      40,
+      42,
+      44,
+      46
+     ]
+    },
+    "op": "observe"
+   },
+   "control_call": null,
+   "control_step": "S0048",
+   "expect": {
+    "refused": "READS_FORM",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L04",
+   "rule": "7 observe: reads out of the 5.4 order",
+   "setup": []
+  },
+  {
+   "after_step": "S0047",
+   "call": {
+    "args": {
+     "context": "S1-c10",
+     "reads": [
+      28,
+      30,
+      32,
+      34,
+      36,
+      38,
+      40,
+      42,
+      44
+     ]
+    },
+    "op": "observe"
+   },
+   "control_call": null,
+   "control_step": "S0048",
+   "expect": {
+    "refused": "READS_FORM",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L05",
+   "rule": "7 observe: a complete-looking prefix that stops before the last address read",
+   "setup": []
+  },
+  {
+   "after_step": "S0048",
+   "call": {
+    "args": {
+     "context": "S1-c10",
+     "observation": 48,
+     "reads": [
+      12,
+      10,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+     ]
+    },
+    "op": "gate_ready"
+   },
+   "control_call": null,
+   "control_step": "S0049",
+   "expect": {
+    "refused": "READS_FORM",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L06",
+   "rule": "7 gate_ready: readiness reads out of the 5.5 order",
+   "setup": []
+  },
+  {
+   "after_step": "S0048",
+   "call": {
+    "args": {
+     "context": "S1-c10",
+     "observation": 47,
+     "reads": [
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+     ]
+    },
+    "op": "gate_ready"
+   },
+   "control_call": null,
+   "control_step": "S0049",
+   "expect": {
+    "refused": "STALE_STATE",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L07",
+   "rule": "7 gate_ready: an observation argument that is not the context's latest OBSERVATION",
+   "setup": []
+  },
+  {
+   "after_step": "S0078",
+   "call": {
+    "args": {
+     "d_outcome_seq": 51,
+     "observation": 48,
+     "reads": [
+      73,
+      75,
+      77
+     ],
+     "template": {
+      "intent": "I1",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": "X_D"
+     }
+    },
+    "op": "check_eligibility"
+   },
+   "control_call": null,
+   "control_step": "S0079",
+   "expect": {
+    "refused": "STALE_STATE",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L08",
+   "rule": "7 check_eligibility: the observation precedes the D funding OUTCOME (reads as in the admitted call)",
+   "setup": []
+  },
+  {
+   "after_step": "S0072",
+   "call": {
+    "args": {
+     "d_outcome_seq": 51,
+     "template": {
+      "intent": "I1",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": "X_D"
+     }
+    },
+    "op": "begin_funding"
+   },
+   "control_call": null,
+   "control_step": "S0080",
+   "expect": {
+    "refused": "ELIGIBILITY_DUE",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L09",
+   "rule": "7 begin_funding: X_D without an ELIGIBLE frame on the latest observation",
+   "setup": []
+  },
+  {
+   "after_step": "S0409",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "template": {
+      "intent": "I3-at",
+      "mode": "automatic",
+      "setting": "c10",
+      "state": "S3",
+      "submitted_set": null
+     }
+    },
+    "op": "begin_funding"
+   },
+   "control_call": null,
+   "control_step": "S0429",
+   "expect": {
+    "refused": "OBSERVATION_DUE",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L10",
+   "rule": "7 begin_funding: an automatic D (no eligibility needed) with no observation after the last funding OUTCOME",
+   "setup": []
+  },
+  {
+   "after_step": "S0050",
+   "call": {
+    "args": {
+     "attempt": 50,
+     "payload": "{\"jsonrpc\":\"2.0\",\"result\":{\"psbt\":\"cHNidP8BAKQCAAAAA0xJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsAwAAAAD+////TEk3awz4Ty+b1sM18QbO2ZT5W+iw6BKkFJDBCBFDiWwBAAAAAP7///9MSTdrDPhPL5vWwzXxBs7ZlPlb6LDoEqQUkMEIEUOJbAIAAAAA/v///wEQJwAAAAAAABYAFKBmR54Z9KjzPZf0+ZprIInnwzUnAAAAAAABAR96DQAAAAAAABYAFOlP+80WIY7Mg0KANuO1fVBjod3mAAEBH3oNAAAAAAAAFgAUz1W8fJrSLBuYU9rGuWZ0PydOuZQAAQEfeg0AAAAAAAAWABQ/Nt2lJUqH8Yc9WOAOLZgPtu5cwwAA\",\"fee\":0.00000350,\"changepos\":-1},\"id\":50}",
+     "state": "PROPOSAL"
+    },
+    "op": "complete"
+   },
+   "control_call": null,
+   "control_step": "S0051",
+   "expect": {
+    "refused": "OUTCOME_FORM",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L11",
+   "rule": "7 complete: a quote funding outcome with a declared state",
+   "setup": []
+  },
+  {
+   "after_step": "S0072",
+   "call": {
+    "args": {
+     "d_outcome_seq": 51,
+     "key": {
+      "intent": "I1",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": "X_D"
+     },
+     "reason": "unspent",
+     "state": "INELIGIBLE"
+    },
+    "op": "record_terminal"
+   },
+   "control_call": null,
+   "control_step": "S0079",
+   "expect": {
+    "refused": "TERMINAL_STATE",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L12",
+   "rule": "7 record_terminal: INELIGIBLE for a quote key comes only from check_eligibility",
+   "setup": []
+  },
+  {
+   "after_step": "S0072",
+   "call": {
+    "args": {
+     "generation": 1,
+     "key": {
+      "intent": "I1",
+      "mode": "automatic",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": null
+     },
+     "observation": 72,
+     "observed_digest": "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2",
+     "outcome": 51,
+     "psbt_hash": "b0a90269b38afda2bcfd8d5ee2aa782152dcd48a00f4cf67939a95e721358294",
+     "triple": [
+      "paper01_o9_prototype_v1",
+      "selection",
+      "cd6ea6d24d023cb52efac45c45f1a2f53e2c387ff9898797e29d8e25a3a3852c"
+     ]
+    },
+    "op": "record_accept"
+   },
+   "control_call": null,
+   "control_step": "S0103",
+   "expect": {
+    "refused": "COMPARISON_DUE",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L13",
+   "rule": "7 record_accept: D before its X_D key is disposed",
+   "setup": []
+  },
+  {
+   "after_step": "S0102",
+   "call": {
+    "args": {
+     "generation": 1,
+     "key": {
+      "intent": "I1",
+      "mode": "automatic",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": null
+     },
+     "observation": 72,
+     "observed_digest": "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2",
+     "outcome": 51,
+     "psbt_hash": "b0a90269b38afda2bcfd8d5ee2aa782152dcd48a00f4cf67939a95e721358294",
+     "triple": [
+      "paper01_o9_prototype_v1",
+      "selection",
+      "cd6ea6d24d023cb52efac45c45f1a2f53e2c387ff9898797e29d8e25a3a3852c"
+     ]
+    },
+    "op": "record_accept"
+   },
+   "control_call": null,
+   "control_step": "S0103",
+   "expect": {
+    "refused": "STALE_STATE",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L14",
+   "rule": "7 record_accept: an observation that is not the latest",
+   "setup": []
+  },
+  {
+   "after_step": "S0102",
+   "call": {
+    "args": {
+     "generation": 2,
+     "key": {
+      "intent": "I1",
+      "mode": "automatic",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": null
+     },
+     "observation": 102,
+     "observed_digest": "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2",
+     "outcome": 51,
+     "psbt_hash": "b0a90269b38afda2bcfd8d5ee2aa782152dcd48a00f4cf67939a95e721358294",
+     "triple": [
+      "paper01_o9_prototype_v1",
+      "selection",
+      "cd6ea6d24d023cb52efac45c45f1a2f53e2c387ff9898797e29d8e25a3a3852c"
+     ]
+    },
+    "op": "record_accept"
+   },
+   "control_call": null,
+   "control_step": "S0103",
+   "expect": {
+    "refused": "GATE",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L15",
+   "rule": "7 record_accept: a generation other than the context's",
+   "setup": []
+  },
+  {
+   "after_step": "S0102",
+   "call": {
+    "args": {
+     "generation": 1,
+     "key": {
+      "intent": "I1",
+      "mode": "automatic",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": null
+     },
+     "observation": 102,
+     "observed_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+     "outcome": 51,
+     "psbt_hash": "b0a90269b38afda2bcfd8d5ee2aa782152dcd48a00f4cf67939a95e721358294",
+     "triple": [
+      "paper01_o9_prototype_v1",
+      "selection",
+      "cd6ea6d24d023cb52efac45c45f1a2f53e2c387ff9898797e29d8e25a3a3852c"
+     ]
+    },
+    "op": "record_accept"
+   },
+   "control_call": null,
+   "control_step": "S0103",
+   "expect": {
+    "refused": "STALE_STATE",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L16",
+   "rule": "7 record_accept: observed_digest differs from the observation's digest",
+   "setup": []
+  },
+  {
+   "after_step": "S0103",
+   "call": {
+    "args": {
+     "context": "S1-c10",
+     "observation": 72
+    },
+    "op": "gate_done"
+   },
+   "control_call": null,
+   "control_step": "S0104",
+   "expect": {
+    "refused": "STALE_STATE",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L17",
+   "rule": "7 gate_done: an observation that precedes the last funding OUTCOME",
+   "setup": []
+  },
+  {
+   "after_step": "S0103",
+   "call": {
+    "args": {
+     "context": "S1-c10",
+     "observation": 102
+    },
+    "op": "gate_done"
+   },
+   "control_call": null,
+   "control_step": "S0104",
+   "expect": {
+    "refused": "IN_FLIGHT",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L18",
+   "rule": "7 gate_done: a read of the context in flight",
+   "setup": [
+    {
+     "args": {
+      "context": "S1-c10",
+      "input_hash": "82fa100f508876f8686a6dc47f69458522d1d9a43607da6944273b497101938c",
+      "method": "listunspent",
+      "slot": null
+     },
+     "expect": "admitted",
+     "op": "begin_read"
+    }
+   ]
+  },
+  {
+   "after_step": "S0847",
+   "call": {
+    "args": {
+     "d_outcome_seq": 801,
+     "observation": 847,
+     "reads": [],
+     "template": {
+      "intent": "I4",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S4",
+      "submitted_set": "X_D"
+     }
+    },
+    "op": "check_eligibility"
+   },
+   "control_call": null,
+   "control_step": "S0848",
+   "expect": {
+    "refused": "ALIAS",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L19",
+   "rule": "7 check_eligibility: an X_D whose bound triple is consumed (begin_funding writes the alias)",
+   "setup": []
+  },
+  {
+   "after_step": "S0049",
+   "call": {
+    "args": {
+     "context": "S1-c1",
+     "input_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+     "method": "getnetworkinfo",
+     "slot": null
+    },
+    "op": "begin_read"
+   },
+   "control_call": null,
+   "control_step": "S0106",
+   "expect": {
+    "refused": "GATE",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L20",
+   "rule": "7 begin_read: S1-c1 while it is INACTIVE",
+   "setup": []
+  },
+  {
+   "after_step": "S0049",
+   "call": {
+    "args": {
+     "attestation": "paper01_o9_attestation_v1\u0000{\"client_count\":1,\"context\":\"S1-c1\",\"datadir_lock_inode\":2200002,\"endpoint\":\"127.0.0.1:19443\",\"executable_sha256\":\"30d4fa871a5447be1f57f195c3fd021c6fa44f920693aa4650e61769326edca8\",\"generation\":2,\"net_ns_inode\":4026533002,\"pid\":4244,\"pid_ns_inode\":4026532002,\"pid_start_ticks\":900002,\"settings_sha256\":\"a6944de6686302ed2cd3f05f0b648e43706139865eadbbe218a98a7eb405f004\",\"socket_owner_uid\":1000,\"startup_ns\":7000000000}",
+     "context": "S1-c1"
+    },
+    "op": "recheck"
+   },
+   "control_call": {
+    "after_step": "S0049",
+    "call": {
+     "args": {
+      "attestation": "paper01_o9_attestation_v1\u0000{\"client_count\":1,\"context\":\"S1-c10\",\"datadir_lock_inode\":2200001,\"endpoint\":\"127.0.0.1:19443\",\"executable_sha256\":\"30d4fa871a5447be1f57f195c3fd021c6fa44f920693aa4650e61769326edca8\",\"generation\":1,\"net_ns_inode\":4026533001,\"pid\":4243,\"pid_ns_inode\":4026532001,\"pid_start_ticks\":900001,\"settings_sha256\":\"31ee30ee7e312d913520800b338f833285704f857335acad891224cfd434327d\",\"socket_owner_uid\":1000,\"startup_ns\":7000000000}",
+      "context": "S1-c10"
+     },
+     "op": "recheck"
+    },
+    "expect": {
+     "returns": null,
+     "written": []
+    },
+    "setup": []
+   },
+   "control_step": null,
+   "expect": {
+    "refused": "GATE",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L21",
+   "rule": "7 recheck: a context that is not RESTORED or READY",
+   "setup": []
+  },
+  {
+   "after_step": "S0050",
+   "call": {
+    "args": {
+     "attempt": true,
+     "payload": "{\"jsonrpc\":\"2.0\",\"result\":{\"psbt\":\"cHNidP8BAKQCAAAAA0xJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsAwAAAAD+////TEk3awz4Ty+b1sM18QbO2ZT5W+iw6BKkFJDBCBFDiWwBAAAAAP7///9MSTdrDPhPL5vWwzXxBs7ZlPlb6LDoEqQUkMEIEUOJbAIAAAAA/v///wEQJwAAAAAAABYAFKBmR54Z9KjzPZf0+ZprIInnwzUnAAAAAAABAR96DQAAAAAAABYAFOlP+80WIY7Mg0KANuO1fVBjod3mAAEBH3oNAAAAAAAAFgAUz1W8fJrSLBuYU9rGuWZ0PydOuZQAAQEfeg0AAAAAAAAWABQ/Nt2lJUqH8Yc9WOAOLZgPtu5cwwAA\",\"fee\":0.00000350,\"changepos\":-1},\"id\":50}"
+    },
+    "op": "complete"
+   },
+   "control_call": null,
+   "control_step": "S0051",
+   "expect": {
+    "refused": "COMPLETED",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L22",
+   "rule": "10 DA9: complete with a bool attempt (regression row: the committed code gives the same code)",
+   "setup": []
+  },
+  {
+   "after_step": "S0102",
+   "call": {
+    "args": {
+     "generation": 1,
+     "key": {
+      "intent": "I1",
+      "mode": "automatic",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": null
+     },
+     "observation": 102,
+     "observed_digest": "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2",
+     "outcome": true,
+     "psbt_hash": "b0a90269b38afda2bcfd8d5ee2aa782152dcd48a00f4cf67939a95e721358294",
+     "triple": [
+      "paper01_o9_prototype_v1",
+      "selection",
+      "cd6ea6d24d023cb52efac45c45f1a2f53e2c387ff9898797e29d8e25a3a3852c"
+     ]
+    },
+    "op": "record_accept"
+   },
+   "control_call": null,
+   "control_step": "S0103",
+   "expect": {
+    "refused": "ACCEPT",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L23",
+   "rule": "10 DA9: record_accept with a bool outcome (regression row: the committed code gives the same code)",
+   "setup": []
+  },
+  {
+   "after_step": "S0079",
+   "call": {
+    "args": {
+     "d_outcome_seq": 51.0,
+     "template": {
+      "intent": "I1",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": "X_D"
+     }
+    },
+    "op": "begin_funding"
+   },
+   "control_call": null,
+   "control_step": "S0080",
+   "expect": {
+    "refused": "BINDING",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L24",
+   "rule": "10 DA9: begin_funding with a float d_outcome_seq (regression row: the committed code gives the same code)",
+   "setup": []
+  },
+  {
+   "after_step": null,
+   "call": {
+    "args": {
+     "attestation": "paper01_o9_attestation_v1\u0000{\"client_count\":1,\"context\":\"S1-c10\",\"datadir_lock_inode\":2200001,\"endpoint\":\"127.0.0.1:19443\",\"executable_sha256\":\"30d4fa871a5447be1f57f195c3fd021c6fa44f920693aa4650e61769326edca8\",\"generation\":1,\"net_ns_inode\":4026533001,\"pid\":4243,\"pid_ns_inode\":4026532001,\"pid_start_ticks\":900001,\"settings_sha256\":\"31ee30ee7e312d913520800b338f833285704f857335acad891224cfd434327d\",\"socket_owner_uid\":1000,\"startup_ns\":7000000000}",
+     "context": "S1-c10"
+    },
+    "op": "gate_restore"
+   },
+   "control_call": {
+    "after_step": null,
+    "call": {
+     "args": {
+      "attestation": "paper01_o9_attestation_v1\u0000{\"client_count\":1,\"context\":\"S1-c10\",\"datadir_lock_inode\":2200001,\"endpoint\":\"127.0.0.1:19443\",\"executable_sha256\":\"30d4fa871a5447be1f57f195c3fd021c6fa44f920693aa4650e61769326edca8\",\"generation\":1,\"net_ns_inode\":4026533001,\"pid\":4243,\"pid_ns_inode\":4026532001,\"pid_start_ticks\":900001,\"settings_sha256\":\"31ee30ee7e312d913520800b338f833285704f857335acad891224cfd434327d\",\"socket_owner_uid\":1000,\"startup_ns\":7000000000}",
+      "context": "S1-c10"
+     },
+     "op": "gate_restore"
+    },
+    "expect": {
+     "admitted": true,
+     "frame_types": [
+      "GATE"
+     ]
+    },
+    "setup": [
+     {
+      "args": {
+       "content": {
+        "file": "private/seal-1.json"
+       },
+       "key": "S1-c10",
+       "kind": "context_registry"
+      },
+      "expect": "admitted",
+      "op": "seal"
+     }
+    ],
+    "store": "fresh profiled store (P2 open record)"
+   },
+   "control_step": null,
+   "expect": {
+    "refused": "MISSING_ASSUMPTION",
+    "written": []
+   },
+   "history": "fresh profiled store (P2 open record)",
+   "id": "L25",
+   "rule": "4, 7 gate_restore: the sealed registry lacks mempool_size",
+   "setup": [
+    {
+     "args": {
+      "content": {
+       "registry": {
+        "addresses": [
+         {
+          "address": "bcrt1qzzqa8rgqxs6hfxul3wrpku6d6nr2z4xl6yr3aj",
+          "owner": "S1",
+          "purpose": "state_receipt",
+          "script_hex": "00141081d38d003435749b9f8b861b734dd4c6a154df"
+         },
+         {
+          "address": "bcrt1qea2mcly66gkphxznmtrtjen58un5awv5hn5l9g",
+          "owner": "S1",
+          "purpose": "state_receipt",
+          "script_hex": "0014cf55bc7c9ad22c1b9853dac6b966743f274eb994"
+         },
+         {
+          "address": "bcrt1q8umdmff9f2rlrpeatrsqutvcp7mwuhxrmq4unq",
+          "owner": "S1",
+          "purpose": "state_receipt",
+          "script_hex": "00143f36dda5254a87f1873d58e00e2d980fb6ee5cc3"
+         },
+         {
+          "address": "bcrt1qa98lhngkyx8veq6zsqmw8dta2p36rh0xudv5xx",
+          "owner": "S1",
+          "purpose": "state_receipt",
+          "script_hex": "0014e94ffbcd16218ecc83428036e3b57d5063a1dde6"
+         },
+         {
+          "address": "bcrt1q5pny08se7j50x0vh7nue56eq38nuxdf8lu0tyc",
+          "owner": "external",
+          "purpose": "recipient",
+          "script_hex": "0014a066479e19f4a8f33d97f4f99a6b2089e7c33527"
+         },
+         {
+          "address": "bcrt1qearhuqyyv7zj2g4edwxfwpyt254u528n92882l",
+          "owner": "S1",
+          "purpose": "change",
+          "script_hex": "0014cf477e008467852522b96b8c97048b552bca28f3"
+         }
+        ],
+        "context": "S1-c10",
+        "effective_settings": {
+         "ancestor_count": 1000,
+         "ancestor_size": 1000,
+         "avoid_partial_spends": false,
+         "avoid_reuse": false,
+         "consolidation": 10000,
+         "descendant_count": 1000,
+         "descendant_size": 1000,
+         "discard": 1000,
+         "dust": 1000,
+         "long_term": 10000,
+         "mempool_minimum": 1000,
+         "relay": 1000
+        },
+        "history": [
+         {
+          "blockhash": "8858639d95e4bd75f1af3bccc3ba99d982e4d871c0448bfd0e7ad8de6f84e0bf",
+          "height": 1,
+          "position": 0,
+          "txid": "ee4fbbe6d74531260b87a9df1d29160ece6302969265a305e63c65932a7fdd06"
+         },
+         {
+          "blockhash": "d8cdc92653bd53ac557efba484184e607ae8b9dc7d82582b0f13a8ae8151a9e9",
+          "height": 102,
+          "position": 1,
+          "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c"
+         }
+        ],
+        "intents": [
+         {
+          "amount_sats": 10000,
+          "change_address": "bcrt1qearhuqyyv7zj2g4edwxfwpyt254u528n92882l",
+          "change_position": 0,
+          "intent_id": "I1",
+          "recipient_address": "bcrt1q5pny08se7j50x0vh7nue56eq38nuxdf8lu0tyc"
+         }
+        ],
+        "outpoints": [
+         {
+          "coinbase": false,
+          "confirmations": 1,
+          "locked": false,
+          "logical": "u1",
+          "origin_height": 102,
+          "reserved": false,
+          "safe": true,
+          "script_hex": "00141081d38d003435749b9f8b861b734dd4c6a154df",
+          "solvable": true,
+          "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+          "value_sats": 10110,
+          "vout": 0
+         },
+         {
+          "coinbase": false,
+          "confirmations": 1,
+          "locked": false,
+          "logical": "u2",
+          "origin_height": 102,
+          "reserved": false,
+          "safe": true,
+          "script_hex": "0014cf55bc7c9ad22c1b9853dac6b966743f274eb994",
+          "solvable": true,
+          "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+          "value_sats": 3450,
+          "vout": 1
+         },
+         {
+          "coinbase": false,
+          "confirmations": 1,
+          "locked": false,
+          "logical": "u3",
+          "origin_height": 102,
+          "reserved": false,
+          "safe": true,
+          "script_hex": "00143f36dda5254a87f1873d58e00e2d980fb6ee5cc3",
+          "solvable": true,
+          "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+          "value_sats": 3450,
+          "vout": 2
+         },
+         {
+          "coinbase": false,
+          "confirmations": 1,
+          "locked": false,
+          "logical": "u4",
+          "origin_height": 102,
+          "reserved": false,
+          "safe": true,
+          "script_hex": "0014e94ffbcd16218ecc83428036e3b57d5063a1dde6",
+          "solvable": true,
+          "txid": "6c89431108c19014a412e8b0e85bf994d9ce06f135c3d69b2f4ff80c6b37494c",
+          "value_sats": 3450,
+          "vout": 3
+         }
+        ],
+        "tip": {
+         "hash": "d8cdc92653bd53ac557efba484184e607ae8b9dc7d82582b0f13a8ae8151a9e9",
+         "height": 102
+        },
+        "wallet_flags": {
+         "avoid_reuse": false,
+         "descriptors": true,
+         "external_signer": false,
+         "private_keys_enabled": true
+        }
+       },
+       "tip_time": 1793999400
+      },
+      "key": "S1-c10",
+      "kind": "context_registry"
+     },
+     "expect": "admitted",
+     "op": "seal"
+    }
+   ]
+  },
+  {
+   "after_step": null,
+   "call": {
+    "args": {
+     "attestation": "paper01_o9_attestation_v1\u0000{\"client_count\":1,\"context\":\"S1-c10\",\"datadir_lock_inode\":2200001,\"endpoint\":\"127.0.0.1:19443\",\"executable_sha256\":\"30d4fa871a5447be1f57f195c3fd021c6fa44f920693aa4650e61769326edca8\",\"generation\":1,\"net_ns_inode\":4026533001,\"pid\":4243,\"pid_ns_inode\":4026532001,\"pid_start_ticks\":900001,\"settings_sha256\":\"31ee30ee7e312d913520800b338f833285704f857335acad891224cfd434327d\",\"socket_owner_uid\":1000,\"startup_ns\":7000000000}",
+     "context": "S1-c10"
+    },
+    "op": "gate_restore"
+   },
+   "control_call": {
+    "after_step": null,
+    "call": {
+     "args": {
+      "attestation": "paper01_o9_attestation_v1\u0000{\"client_count\":1,\"context\":\"S1-c10\",\"datadir_lock_inode\":2200001,\"endpoint\":\"127.0.0.1:19443\",\"executable_sha256\":\"30d4fa871a5447be1f57f195c3fd021c6fa44f920693aa4650e61769326edca8\",\"generation\":1,\"net_ns_inode\":4026533001,\"pid\":4243,\"pid_ns_inode\":4026532001,\"pid_start_ticks\":900001,\"settings_sha256\":\"31ee30ee7e312d913520800b338f833285704f857335acad891224cfd434327d\",\"socket_owner_uid\":1000,\"startup_ns\":7000000000}",
+      "context": "S1-c10"
+     },
+     "op": "gate_restore"
+    },
+    "expect": {
+     "admitted": true,
+     "frame_types": [
+      "GATE"
+     ]
+    },
+    "setup": [
+     {
+      "args": {
+       "content": {
+        "file": "private/seal-1.json"
+       },
+       "key": "S1-c10",
+       "kind": "context_registry"
+      },
+      "expect": "admitted",
+      "op": "seal"
+     }
+    ],
+    "store": "fresh profiled store (P2 open record)"
+   },
+   "control_step": null,
+   "expect": {
+    "refused": "PROFILE",
+    "written": []
+   },
+   "history": "fresh unprofiled store (P2 open record without profile)",
+   "id": "L26",
+   "rule": "3: a profiled operation on an unprofiled store",
+   "setup": [
+    {
+     "args": {
+      "content": {
+       "file": "private/seal-1.json"
+      },
+      "key": "S1-c10",
+      "kind": "context_registry"
+     },
+     "expect": "admitted",
+     "op": "seal"
+    }
+   ]
+  },
+  {
+   "after_step": "S0048",
+   "call": {
+    "args": {
+     "d_outcome_seq": null,
+     "template": {
+      "intent": "I1",
+      "mode": "automatic",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": null
+     }
+    },
+    "op": "begin_funding"
+   },
+   "control_call": null,
+   "control_step": "S0050",
+   "expect": {
+    "refused": "GATE",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L27",
+   "rule": "1 claim 1, 7 begin_funding: a funding attempt of a context in RESTORED",
+   "setup": []
+  },
+  {
+   "after_step": null,
+   "call": {
+    "args": {
+     "attestation": "paper01_o9_attestation_v1\u0000{\"client_count\":1,\"context\":\"S1-c10\",\"datadir_lock_inode\":2200001,\"endpoint\":\"127.0.0.1:19443\",\"executable_sha256\":\"30d4fa871a5447be1f57f195c3fd021c6fa44f920693aa4650e61769326edca8\",\"generation\":1,\"net_ns_inode\":4026533001,\"pid\":4243,\"pid_ns_inode\":4026532001,\"pid_start_ticks\":900001,\"settings_sha256\":\"31ee30ee7e312d913520800b338f833285704f857335acad891224cfd434327d\",\"socket_owner_uid\":1000,\"startup_ns\":7000000000}",
+     "context": "S1-c10"
+    },
+    "op": "gate_restore"
+   },
+   "control_call": {
+    "after_step": null,
+    "call": {
+     "args": {
+      "attestation": "paper01_o9_attestation_v1\u0000{\"client_count\":1,\"context\":\"S1-c10\",\"datadir_lock_inode\":2200001,\"endpoint\":\"127.0.0.1:19443\",\"executable_sha256\":\"30d4fa871a5447be1f57f195c3fd021c6fa44f920693aa4650e61769326edca8\",\"generation\":1,\"net_ns_inode\":4026533001,\"pid\":4243,\"pid_ns_inode\":4026532001,\"pid_start_ticks\":900001,\"settings_sha256\":\"31ee30ee7e312d913520800b338f833285704f857335acad891224cfd434327d\",\"socket_owner_uid\":1000,\"startup_ns\":7000000000}",
+      "context": "S1-c10"
+     },
+     "op": "gate_restore"
+    },
+    "expect": {
+     "admitted": true,
+     "frame_types": [
+      "GATE"
+     ]
+    },
+    "setup": [
+     {
+      "args": {
+       "content": {
+        "file": "private/seal-1.json"
+       },
+       "key": "S1-c10",
+       "kind": "context_registry"
+      },
+      "expect": "admitted",
+      "op": "seal"
+     }
+    ],
+    "store": "fresh profiled store (P2 open record)"
+   },
+   "control_step": null,
+   "expect": {
+    "refused": "SEAL_MISSING",
+    "written": []
+   },
+   "history": "fresh profiled store (P2 open record)",
+   "id": "L28",
+   "rule": "7 gate_restore: a quote context without its context_registry seal",
+   "setup": []
+  },
+  {
+   "after_step": "S0078",
+   "call": {
+    "args": {
+     "d_outcome_seq": 51,
+     "observation": 72,
+     "reads": [
+      73,
+      75,
+      77
+     ],
+     "template": {
+      "intent": "I9",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": "X_D"
+     }
+    },
+    "op": "check_eligibility"
+   },
+   "control_call": null,
+   "control_step": "S0079",
+   "expect": {
+    "refused": "CATALOGUE",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L29",
+   "rule": "7 check_eligibility: a template outside the catalogue (intent I9), otherwise the admitted call",
+   "setup": []
+  },
+  {
+   "after_step": "S0102",
+   "call": {
+    "args": {
+     "d_outcome_seq": 51,
+     "observation": 102,
+     "reads": [
+      103,
+      105,
+      107
+     ],
+     "template": {
+      "intent": "I1",
+      "mode": "exact",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": "X_D"
+     }
+    },
+    "op": "check_eligibility"
+   },
+   "control_call": null,
+   "control_step": "S0079",
+   "expect": {
+    "refused": "CONSUMED",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L30",
+   "rule": "7 check_eligibility: the X_D key is already consumed by its funding attempt (current observation, fresh gettxout reads)",
+   "setup": [
+    {
+     "args": {
+      "context": "S1-c10",
+      "input_hash": "5ccecb982e23d398c6bf98522d61f81ba0faaa9449caf6eb1b3a9d172e5e3349",
+      "method": "gettxout",
+      "slot": null
+     },
+     "expect": "admitted",
+     "op": "begin_read"
+    },
+    {
+     "args": {
+      "attempt": 103,
+      "payload": "{\"jsonrpc\":\"2.0\",\"result\":{\"bestblock\":\"d8cdc92653bd53ac557efba484184e607ae8b9dc7d82582b0f13a8ae8151a9e9\",\"confirmations\":1,\"value\":0.00003450,\"scriptPubKey\":{\"asm\":\"0 cf55bc7c9ad22c1b9853dac6b966743f274eb994\",\"hex\":\"0014cf55bc7c9ad22c1b9853dac6b966743f274eb994\",\"address\":\"bcrt1qea2mcly66gkphxznmtrtjen58un5awv5hn5l9g\",\"type\":\"witness_v0_keyhash\"},\"coinbase\":false},\"id\":103}"
+     },
+     "expect": "admitted",
+     "op": "complete"
+    },
+    {
+     "args": {
+      "context": "S1-c10",
+      "input_hash": "f6755912a88cbb14a1024bc37aef533b7b3d86a4c3f86dc11e3c3b03d4daff39",
+      "method": "gettxout",
+      "slot": null
+     },
+     "expect": "admitted",
+     "op": "begin_read"
+    },
+    {
+     "args": {
+      "attempt": 105,
+      "payload": "{\"jsonrpc\":\"2.0\",\"result\":{\"bestblock\":\"d8cdc92653bd53ac557efba484184e607ae8b9dc7d82582b0f13a8ae8151a9e9\",\"confirmations\":1,\"value\":0.00003450,\"scriptPubKey\":{\"asm\":\"0 3f36dda5254a87f1873d58e00e2d980fb6ee5cc3\",\"hex\":\"00143f36dda5254a87f1873d58e00e2d980fb6ee5cc3\",\"address\":\"bcrt1q8umdmff9f2rlrpeatrsqutvcp7mwuhxrmq4unq\",\"type\":\"witness_v0_keyhash\"},\"coinbase\":false},\"id\":105}"
+     },
+     "expect": "admitted",
+     "op": "complete"
+    },
+    {
+     "args": {
+      "context": "S1-c10",
+      "input_hash": "3155ee00efeb4b031c71f35fc6afceb2583f8ede388e42a453a1ed9ed5ba816e",
+      "method": "gettxout",
+      "slot": null
+     },
+     "expect": "admitted",
+     "op": "begin_read"
+    },
+    {
+     "args": {
+      "attempt": 107,
+      "payload": "{\"jsonrpc\":\"2.0\",\"result\":{\"bestblock\":\"d8cdc92653bd53ac557efba484184e607ae8b9dc7d82582b0f13a8ae8151a9e9\",\"confirmations\":1,\"value\":0.00003450,\"scriptPubKey\":{\"asm\":\"0 e94ffbcd16218ecc83428036e3b57d5063a1dde6\",\"hex\":\"0014e94ffbcd16218ecc83428036e3b57d5063a1dde6\",\"address\":\"bcrt1qa98lhngkyx8veq6zsqmw8dta2p36rh0xudv5xx\",\"type\":\"witness_v0_keyhash\"},\"coinbase\":false},\"id\":107}"
+     },
+     "expect": "admitted",
+     "op": "complete"
+    }
+   ]
+  },
+  {
+   "after_step": "S0050",
+   "call": {
+    "args": {
+     "attempt": 50.0,
+     "payload": "{\"jsonrpc\":\"2.0\",\"result\":{\"psbt\":\"cHNidP8BAKQCAAAAA0xJN2sM+E8vm9bDNfEGztmU+VvosOgSpBSQwQgRQ4lsAwAAAAD+////TEk3awz4Ty+b1sM18QbO2ZT5W+iw6BKkFJDBCBFDiWwBAAAAAP7///9MSTdrDPhPL5vWwzXxBs7ZlPlb6LDoEqQUkMEIEUOJbAIAAAAA/v///wEQJwAAAAAAABYAFKBmR54Z9KjzPZf0+ZprIInnwzUnAAAAAAABAR96DQAAAAAAABYAFOlP+80WIY7Mg0KANuO1fVBjod3mAAEBH3oNAAAAAAAAFgAUz1W8fJrSLBuYU9rGuWZ0PydOuZQAAQEfeg0AAAAAAAAWABQ/Nt2lJUqH8Yc9WOAOLZgPtu5cwwAA\",\"fee\":0.00000350,\"changepos\":-1},\"id\":50}"
+    },
+    "op": "complete"
+   },
+   "control_call": null,
+   "control_step": "S0051",
+   "expect": {
+    "refused": "COMPLETED",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L31",
+   "rule": "10 DA9: complete with a float attempt (the committed code fails in the frame encoding instead)",
+   "setup": []
+  },
+  {
+   "after_step": "S0102",
+   "call": {
+    "args": {
+     "generation": 1,
+     "key": {
+      "intent": "I1",
+      "mode": "automatic",
+      "setting": "c10",
+      "state": "S1",
+      "submitted_set": null
+     },
+     "observation": 102,
+     "observed_digest": "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2",
+     "outcome": 51.0,
+     "psbt_hash": "b0a90269b38afda2bcfd8d5ee2aa782152dcd48a00f4cf67939a95e721358294",
+     "triple": [
+      "paper01_o9_prototype_v1",
+      "selection",
+      "cd6ea6d24d023cb52efac45c45f1a2f53e2c387ff9898797e29d8e25a3a3852c"
+     ]
+    },
+    "op": "record_accept"
+   },
+   "control_call": null,
+   "control_step": "S0103",
+   "expect": {
+    "refused": "ACCEPT",
+    "written": []
+   },
+   "history": "P2",
+   "id": "L32",
+   "rule": "10 DA9: record_accept with a float outcome (the committed code fails in the frame encoding instead)",
+   "setup": []
+  }
+ ]
+}

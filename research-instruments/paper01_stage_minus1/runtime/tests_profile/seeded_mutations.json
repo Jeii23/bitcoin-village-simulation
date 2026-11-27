@@ -1,0 +1,497 @@
+[
+  {
+    "rule": "DV-1",
+    "file": "derive.py",
+    "old": "        return 'ERROR', 'rpc_error'",
+    "new": "        return 'OK', None",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_read_error_state"
+    ]
+  },
+  {
+    "rule": "DV-2",
+    "file": "derive.py",
+    "old": "    detail = next((k for k in ('utxos', 'locks', 'wallet', 'tip', 'mempool', 'addresses') if result[k] != prediction[k]), None)",
+    "new": "    detail = next((k for k in ('utxos', 'wallet', 'tip', 'mempool', 'addresses') if result[k] != prediction[k]), None)",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_histories_live"
+    ]
+  },
+  {
+    "rule": "DV-3",
+    "file": "derive.py",
+    "old": "        'getnetworkinfo': [('network_version', value.get('version') == 300300), ('network_active', value.get('networkactive') is False), ('network_connections', value.get('connections') == 0)],",
+    "new": "        'getnetworkinfo': [('network_version', value.get('version') == 300300), ('network_active', value.get('networkactive') is False), ('network_connections', True)],",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_histories_live"
+    ]
+  },
+  {
+    "rule": "DV-4",
+    "file": "derive.py",
+    "old": "            if k in ('generation', 'client_count'):",
+    "new": "            if k == 'generation':",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_histories_live"
+    ]
+  },
+  {
+    "rule": "DV-5",
+    "file": "derive.py",
+    "old": "    return 'unknown_field' if set(obj) - set(ATT_FIELDS) else None",
+    "new": "    return None",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_histories_live"
+    ]
+  },
+  {
+    "rule": "DV-6",
+    "file": "derive.py",
+    "old": "            ok = is_hash(v) and v == expected[k]",
+    "new": "            ok = is_hash(v) and (k == 'settings_sha256' or v == expected[k])",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_histories_live"
+    ]
+  },
+  {
+    "rule": "DV-7",
+    "file": "derive.py",
+    "old": "        old = attestation(restored)",
+    "new": "        old = attestation(raw)",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_histories_live"
+    ]
+  },
+  {
+    "rule": "DV-8",
+    "file": "derive.py",
+    "old": "        rows.append(dict(txid=coin['txid'], vout=coin['vout'], gettxout_present=value is not None,",
+    "new": "        rows.append(dict(txid=coin['txid'], vout=coin['vout'], gettxout_present=True,",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_histories_live"
+    ]
+  },
+  {
+    "rule": "DV-9",
+    "file": "derive.py",
+    "old": "        if error:",
+    "new": "        if False:",
+    "count": 2,
+    "occurrence": 1,
+    "expect_failing": [
+      "test_histories_live"
+    ]
+  },
+  {
+    "rule": "DV-10",
+    "file": "derive.py",
+    "old": "    if check in ('negative_excess', 'unknown_surplus'):",
+    "new": "    if check == 'negative_excess':",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_histories_live"
+    ]
+  },
+  {
+    "rule": "DV-11",
+    "file": "derive.py",
+    "old": "    if check in ('input_count', 'input_set'):",
+    "new": "    if check == 'input_count':",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_histories_live"
+    ]
+  },
+  {
+    "rule": "DV-12",
+    "file": "derive.py",
+    "old": "        return 'no_parity_evidence', differing",
+    "new": "        return 'parity', differing",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_comparisons"
+    ]
+  },
+  {
+    "rule": "DV-13",
+    "file": "derive.py",
+    "old": "        alias_of=b['ref'] if terminal and b['state'] == 'ALIASED' else None,",
+    "new": "        alias_of=None,",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_records"
+    ]
+  },
+  {
+    "rule": "LV-1",
+    "file": "profile.py",
+    "old": "                allowed |= set(derive.READY_METHODS) | {'getrawtransaction'}",
+    "new": "                allowed |= set(derive.READY_METHODS) | {'getrawtransaction', 'gettxout'}",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_live_refusals_and_controls"
+    ]
+  },
+  {
+    "rule": "LV-2",
+    "file": "profile.py",
+    "old": "        if any(self.gates.get(c, {}).get('to') != 'DONE' for c in QUOTE_CONTEXTS[:generation - 1]):",
+    "new": "        if False:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_live_refusals_and_controls"
+    ]
+  },
+  {
+    "rule": "LV-3",
+    "file": "profile.py",
+    "old": "        if not self._current(context, observation):",
+    "new": "        if False:",
+    "count": 3,
+    "occurrence": 1,
+    "expect_failing": [
+      "test_live_refusals_and_controls"
+    ]
+  },
+  {
+    "rule": "LV-4",
+    "file": "profile.py",
+    "old": "        if b['template']['mode'] == 'exact' and not any(e['key'] == b['key'] and e['observation'] == observation and e['status'] == 'ELIGIBLE' for e in self.eligibilities.values()):",
+    "new": "        if False and b['template']['mode'] == 'exact' and not any(e['key'] == b['key'] and e['observation'] == observation and e['status'] == 'ELIGIBLE' for e in self.eligibilities.values()):",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_live_refusals_and_controls"
+    ]
+  },
+  {
+    "rule": "LV-5",
+    "file": "profile.py",
+    "old": "        b['input_hash'] = digest(derive.canon(request.params))",
+    "new": "        b['input_hash'] = None",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_histories_live"
+    ]
+  },
+  {
+    "rule": "LV-6",
+    "file": "profile.py",
+    "old": "            (s > first or s < first and (s not in self.outcomes or self.outcomes[s]['seq'] > first)) for s, i in self.intents.items())",
+    "new": "            (False or s < first and (s not in self.outcomes or self.outcomes[s]['seq'] > first)) for s, i in self.intents.items())",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_negatives"
+    ]
+  },
+  {
+    "rule": "LV-7",
+    "file": "profile.py",
+    "old": "            if reuse and any(seq in o['reads'] for o in self.observations.values()):",
+    "new": "            if False and reuse and any(seq in o['reads'] for o in self.observations.values()):",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_negatives"
+    ]
+  },
+  {
+    "rule": "LV-8",
+    "file": "ledger.py",
+    "old": "            if reading[0] - self._tip(context) * 1000000000 > 82800000000000:",
+    "new": "            if reading[0] - self._tip(context) * 1000000000 > 82800000000001:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_histories_live"
+    ]
+  },
+  {
+    "rule": "LV-9",
+    "file": "profile.py",
+    "old": "        if any(s in self.in_flight() for s, i in self.intents.items() if i['context'] == context):",
+    "new": "        if False:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_live_refusals_and_controls"
+    ]
+  },
+  {
+    "rule": "LV-10",
+    "file": "profile.py",
+    "old": "        if not self._current(context, observation, True) or b['observed_digest'] != self.observations[observation]['observed_digest']:",
+    "new": "        if not self._current(context, observation, True) or False:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_live_refusals_and_controls"
+    ]
+  },
+  {
+    "rule": "LV-11",
+    "file": "profile.py",
+    "old": "            if row is None or not row[2] and row[1] not in self.outcomes:",
+    "new": "            if False:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_live_refusals_and_controls"
+    ]
+  },
+  {
+    "rule": "LV-12",
+    "file": "ledger.py",
+    "old": "            if any(v is not None for v in (state, output_hash, selected_set, reason)) or payload is not None and type(payload) is not bytes:",
+    "new": "            if False:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_live_refusals_and_controls"
+    ]
+  },
+  {
+    "rule": "LV-13",
+    "file": "profile.py",
+    "old": "            if state in ('INELIGIBLE', 'UNRESOLVED_VALIDATION'):",
+    "new": "            if state == 'UNRESOLVED_VALIDATION':",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_live_refusals_and_controls"
+    ]
+  },
+  {
+    "rule": "LV-14",
+    "file": "profile.py",
+    "old": "        if not self._current(context, observation):",
+    "new": "        if observation not in self.observations or self.observations[observation]['status'] != 'match':",
+    "count": 3,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_negatives"
+    ]
+  },
+  {
+    "rule": "LV-15",
+    "file": "profile.py",
+    "old": "        self._reads(context, reads, specs, observation)",
+    "new": "        self._reads(context, reads, specs, self.restored[context]['seq'])",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_negatives"
+    ]
+  },
+  {
+    "rule": "SP-1",
+    "file": "ledger.py",
+    "old": "        self._stop('IDENTITY_MISMATCH', detail, seq)",
+    "new": "        self._stop('IDENTITY_MISMATCH', detail, None)",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_histories_live"
+    ]
+  },
+  {
+    "rule": "SP-2",
+    "file": "store.py",
+    "old": "                self._stop('FS_ERROR')",
+    "new": "                self._stop('IDENTITY_MISMATCH' if name.startswith('private/ev-') else 'FS_ERROR')",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_histories_live"
+    ]
+  },
+  {
+    "rule": "SP-3",
+    "file": "recovery.py",
+    "old": "        if pending_stop is not None and body['reason'] not in pending_stop and not (owed_frame and failed_append):",
+    "new": "        if pending_stop is not None and body['reason'] not in pending_stop and not (owed_frame and failed_append) and 'QUOTE_SIDE_EFFECT' not in pending_stop:",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_negatives"
+    ]
+  },
+  {
+    "rule": "SP-4",
+    "file": "recovery.py",
+    "old": "            if expected != (body['reason'], body['detail'], body.get('evidence_ref')):",
+    "new": "            if expected != (body['reason'], expected[1] if expected is not None and body['reason'] == 'IDENTITY_MISMATCH' else body['detail'], body.get('evidence_ref')):",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_negatives"
+    ]
+  },
+  {
+    "rule": "SP-5",
+    "file": "recovery.py",
+    "old": "                expected = ('READINESS_FAILURE', detail, body.get('evidence_ref')) if detail is not None else None",
+    "new": "                expected = ('READINESS_FAILURE', body['detail'], body.get('evidence_ref'))",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_negatives"
+    ]
+  },
+  {
+    "rule": "SP-6",
+    "file": "recovery.py",
+    "old": "    owed_frame = pending_terminal is not None or pending_eligibility is not None",
+    "new": "    owed_frame = pending_terminal is not None",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_negatives"
+    ]
+  },
+  {
+    "rule": "SP-7",
+    "file": "recovery.py",
+    "old": "    failed_append = kind == 'STOP' and body['reason'] in ('JOURNAL_FAILURE', 'STORE_IDENTITY')",
+    "new": "    failed_append = kind == 'STOP' and body['reason'] in ('JOURNAL_FAILURE', 'STORE_IDENTITY', 'FS_ERROR')",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_negatives"
+    ]
+  },
+  {
+    "rule": "SP-8",
+    "file": "recovery.py",
+    "old": "                model.pending_stop = (stop, 'ALLOCATION_MODEL') if body['name'] is not None else (stop,)",
+    "new": "                model.pending_stop = (stop, 'ALLOCATION_MODEL')",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_negatives"
+    ]
+  },
+  {
+    "rule": "SP-9",
+    "file": "recovery.py",
+    "old": "    failed_append = kind == 'STOP' and body['reason'] in ('JOURNAL_FAILURE', 'STORE_IDENTITY')",
+    "new": "    failed_append = pending_terminal is None and kind == 'STOP' and body['reason'] in ('JOURNAL_FAILURE', 'STORE_IDENTITY')",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_v_compat"
+    ]
+  },
+  {
+    "rule": "SP-10",
+    "file": "profile.py",
+    "old": "            if state in ('INELIGIBLE', 'UNRESOLVED_VALIDATION'):",
+    "new": "            if state == 'UNRESOLVED_VALIDATION':",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_negatives"
+    ]
+  },
+  {
+    "rule": "PF-1",
+    "file": "profile.py",
+    "old": "        if not self.profile:",
+    "new": "        if False:",
+    "count": 3,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_negatives"
+    ]
+  },
+  {
+    "rule": "RC-1",
+    "file": "profile.py",
+    "old": "            referenced.add(self.stop_body.get('evidence_ref'))",
+    "new": "            referenced.add(None)",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_histories_replay"
+    ]
+  },
+  {
+    "rule": "RC-2",
+    "file": "profile.py",
+    "old": "            after_stop_dispatch=sorted(s for s, i in self.intents.items() if stopped is not None and i['kind'] in ('read', 'funding') and s < stopped['seq'] and (s not in self.outcomes or self.outcomes[s]['seq'] > stopped['seq'])),",
+    "new": "            after_stop_dispatch=sorted(s for s, i in self.intents.items() if stopped is not None and i['kind'] == 'read' and s < stopped['seq'] and (s not in self.outcomes or self.outcomes[s]['seq'] > stopped['seq'])),",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_cuts"
+    ]
+  },
+  {
+    "rule": "RC-3",
+    "file": "profile.py",
+    "old": "            gates=[[c, b['generation'], 'INVALIDATED' if stopped is not None and b['to'] in ('RESTORED', 'READY') else b['to']] for c, b in sorted(self.gates.items(), key=lambda row: row[1]['generation'])],",
+    "new": "            gates=[[c, b['generation'], b['to']] for c, b in sorted(self.gates.items(), key=lambda row: row[1]['generation'])],",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_histories_replay"
+    ]
+  },
+  {
+    "rule": "RC-4",
+    "file": "profile.py",
+    "old": "            owed_stop=sorted(self.pending_stop) if getattr(self, 'pending_stop', None) is not None else None,",
+    "new": "            owed_stop=None,",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_cuts"
+    ]
+  },
+  {
+    "rule": "DA-1",
+    "file": "ledger.py",
+    "old": "            raise Refused('COMPLETED')",
+    "new": "            raise Refused('OUTCOME_FORM' if type(attempt) is bool else 'COMPLETED')",
+    "count": 2,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_da9_numeric_refusals"
+    ]
+  },
+  {
+    "rule": "AS-1",
+    "file": "derive.py",
+    "old": "import json",
+    "new": "import json, os",
+    "count": 1,
+    "occurrence": 0,
+    "expect_failing": [
+      "test_pure_imports"
+    ]
+  }
+]

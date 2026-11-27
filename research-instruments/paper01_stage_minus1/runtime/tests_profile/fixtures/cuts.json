@@ -1,0 +1,5927 @@
+{
+ "rows": [
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 1,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "b99a70dce3bcb1ad710cb63624cfee84e20aaab178e5758b372596bf06d0967d",
+      "seq": 9,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000ca706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a312c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2262393961373064636533626362316164373130636236333632346366656538346532306161616231373865353735386233373235393662663036643039363764222c22736571223a392c2274797065223a225245434f56455259227de95bb794d708599fca04039df9707b56157a3baa89ec007d92dc2cc738d29809",
+     "offset": 0
+    },
+    "result": {
+     "after_stop_dispatch": [],
+     "attempts": [],
+     "comparisons": [],
+     "counters": {
+      "funding": 0,
+      "signing": 0
+     },
+     "damage": null,
+     "eligibility": [],
+     "fundings": [],
+     "gates": [],
+     "keys": [],
+     "observations": [],
+     "orphans": [
+      "private/gate-9.json"
+     ],
+     "owed_stop": null,
+     "profile": "paper01_o9_quote_profile_v1",
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ]
+     ],
+     "slots": [],
+     "stop": null,
+     "unreferenced_reads": []
+    },
+    "result_sha256": "b99a70dce3bcb1ad710cb63624cfee84e20aaab178e5758b372596bf06d0967d",
+    "status": "RECOVERED"
+   },
+   "id": "K01",
+   "rule": "12: attestation payload written, no GATE frame: payload orphan, context not restored",
+   "store": {
+    "base": "P2",
+    "extra_files": {
+     "private/gate-9.json": "paper01_o9_attestation_v1\u0000{\"client_count\":1,\"context\":\"S1-c10\",\"datadir_lock_inode\":2200001,\"endpoint\":\"127.0.0.1:19443\",\"executable_sha256\":\"30d4fa871a5447be1f57f195c3fd021c6fa44f920693aa4650e61769326edca8\",\"generation\":1,\"net_ns_inode\":4026533001,\"pid\":4243,\"pid_ns_inode\":4026532001,\"pid_start_ticks\":900001,\"settings_sha256\":\"31ee30ee7e312d913520800b338f833285704f857335acad891224cfd434327d\",\"socket_owner_uid\":1000,\"startup_ns\":7000000000}"
+    },
+    "journal": {
+     "dispatch.log": {
+      "end": 2223,
+      "sha256": "fcd5b191e2259c40e598f8fa4f2138bd4540567e5e1b1bf9e86c894df6b0d150"
+     },
+     "failure.reserve": {
+      "end": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "keep": 9,
+    "partial": null,
+    "payloads": {},
+    "then": []
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 1,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "79932c8cece10b77b969349498ca2c5856f9e4487e6866feb09e46096824c24b",
+      "seq": 9,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000ca706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a312c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2237393933326338636563653130623737623936393334393439386361326335383536663965343438376536383636666562303965343630393638323463323462222c22736571223a392c2274797065223a225245434f56455259227d33f72a36c23d44830131b77a3db1ac7a71457da9e5479b4e011c6498d989f03f",
+     "offset": 0
+    },
+    "result": {
+     "after_stop_dispatch": [],
+     "attempts": [],
+     "comparisons": [],
+     "counters": {
+      "funding": 0,
+      "signing": 0
+     },
+     "damage": null,
+     "eligibility": [],
+     "fundings": [],
+     "gates": [],
+     "keys": [],
+     "observations": [],
+     "orphans": [
+      "private/ev-9.json"
+     ],
+     "owed_stop": null,
+     "profile": "paper01_o9_quote_profile_v1",
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ]
+     ],
+     "slots": [],
+     "stop": null,
+     "unreferenced_reads": []
+    },
+    "result_sha256": "79932c8cece10b77b969349498ca2c5856f9e4487e6866feb09e46096824c24b",
+    "status": "RECOVERED"
+   },
+   "id": "K02",
+   "rule": "12: evidence payload written, no EVIDENCE frame: payload orphan",
+   "store": {
+    "base": "V-ID-client_count",
+    "extra_files": {
+     "private/ev-9.json": "paper01_o9_attestation_v1\u0000{\"client_count\":2,\"context\":\"S1-c10\",\"datadir_lock_inode\":2200001,\"endpoint\":\"127.0.0.1:19443\",\"executable_sha256\":\"30d4fa871a5447be1f57f195c3fd021c6fa44f920693aa4650e61769326edca8\",\"generation\":1,\"net_ns_inode\":4026533001,\"pid\":4243,\"pid_ns_inode\":4026532001,\"pid_start_ticks\":900001,\"settings_sha256\":\"31ee30ee7e312d913520800b338f833285704f857335acad891224cfd434327d\",\"socket_owner_uid\":1000,\"startup_ns\":7000000000}"
+    },
+    "journal": {
+     "dispatch.log": {
+      "end": 2223,
+      "sha256": "fcd5b191e2259c40e598f8fa4f2138bd4540567e5e1b1bf9e86c894df6b0d150"
+     },
+     "failure.reserve": {
+      "end": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "keep": 9,
+    "partial": null,
+    "payloads": {},
+    "then": []
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "635cb3e752168806aa3433d9f6f7fd99d54456c80dcf72cc410275a4955aeb00",
+      "seq": 10,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2236333563623365373532313638383036616133343333643966366637666439396435343435366338306463663732636334313032373561343935356165623030222c22736571223a31302c2274797065223a225245434f56455259227d29441ff43cf8a7d2f03050a52e1d6e55e6432cbed6bcd176d94fbc876e545f12",
+     "offset": 0
+    },
+    "result": {
+     "after_stop_dispatch": [],
+     "attempts": [],
+     "comparisons": [],
+     "counters": {
+      "funding": 0,
+      "signing": 0
+     },
+     "damage": null,
+     "eligibility": [],
+     "fundings": [],
+     "gates": [],
+     "keys": [],
+     "observations": [],
+     "orphans": [],
+     "owed_stop": [
+      "IDENTITY_MISMATCH"
+     ],
+     "profile": "paper01_o9_quote_profile_v1",
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ]
+     ],
+     "slots": [],
+     "stop": null,
+     "unreferenced_reads": []
+    },
+    "result_sha256": "635cb3e752168806aa3433d9f6f7fd99d54456c80dcf72cc410275a4955aeb00",
+    "status": "RECOVERED"
+   },
+   "id": "K03",
+   "rule": "12: after EVIDENCE, before its STOP: owed_stop IDENTITY_MISMATCH",
+   "store": {
+    "base": "V-ID-client_count",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 2480,
+      "sha256": "aafd05d9c8d60067896caa97babe954bbd3edde5e8342cf159577141baddd54e"
+     },
+     "failure.reserve": {
+      "end": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "keep": 10,
+    "partial": null,
+    "payloads": {},
+    "then": []
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "183bd93d909b0c746bc499435d8abf3fb12d7885edca4f9de65f0418edcdd240",
+      "seq": 49,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2231383362643933643930396230633734366263343939343335643861626633666231326437383835656463613466396465363566303431386564636464323430222c22736571223a34392c2274797065223a225245434f56455259227de7911926d2eb5a23b52bb84299c90c649bd46d1cf94a3459ef81990ed01cf365",
+     "offset": 0
+    },
+    "result": {
+     "after_stop_dispatch": [],
+     "attempts": [
+      [
+       10,
+       "read",
+       "OK"
+      ],
+      [
+       12,
+       "read",
+       "OK"
+      ],
+      [
+       14,
+       "read",
+       "OK"
+      ],
+      [
+       16,
+       "read",
+       "OK"
+      ],
+      [
+       18,
+       "read",
+       "OK"
+      ],
+      [
+       20,
+       "read",
+       "OK"
+      ],
+      [
+       22,
+       "read",
+       "OK"
+      ],
+      [
+       24,
+       "read",
+       "OK"
+      ],
+      [
+       26,
+       "read",
+       "OK"
+      ],
+      [
+       28,
+       "read",
+       "OK"
+      ],
+      [
+       30,
+       "read",
+       "OK"
+      ],
+      [
+       32,
+       "read",
+       "OK"
+      ],
+      [
+       34,
+       "read",
+       "OK"
+      ],
+      [
+       36,
+       "read",
+       "OK"
+      ],
+      [
+       38,
+       "read",
+       "OK"
+      ],
+      [
+       40,
+       "read",
+       "OK"
+      ],
+      [
+       42,
+       "read",
+       "OK"
+      ],
+      [
+       44,
+       "read",
+       "OK"
+      ],
+      [
+       46,
+       "read",
+       "OK"
+      ]
+     ],
+     "comparisons": [],
+     "counters": {
+      "funding": 0,
+      "signing": 0
+     },
+     "damage": null,
+     "eligibility": [],
+     "fundings": [],
+     "gates": [
+      [
+       "S1-c10",
+       1,
+       "RESTORED"
+      ]
+     ],
+     "keys": [],
+     "observations": [
+      [
+       48,
+       "S1-c10",
+       "mismatch",
+       "locks",
+       "8a78fe2dd279a227a3397988e2b36c1af6e5c23d794aad2b8c1e89f31766567e"
+      ]
+     ],
+     "orphans": [],
+     "owed_stop": [
+      "QUOTE_SIDE_EFFECT"
+     ],
+     "profile": "paper01_o9_quote_profile_v1",
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ]
+     ],
+     "slots": [],
+     "stop": null,
+     "unreferenced_reads": [
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+     ]
+    },
+    "result_sha256": "183bd93d909b0c746bc499435d8abf3fb12d7885edca4f9de65f0418edcdd240",
+    "status": "RECOVERED"
+   },
+   "id": "K04",
+   "rule": "12: after an OBSERVATION mismatch, before its STOP: owed_stop QUOTE_SIDE_EFFECT",
+   "store": {
+    "base": "V-OBS-MISMATCH",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 17704,
+      "sha256": "9ace73586efbd271f92bb54bccfa0784fa8c911f534baf84b8e242eeca30da47"
+     },
+     "failure.reserve": {
+      "end": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "keep": 49,
+    "partial": null,
+    "payloads": {},
+    "then": []
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "359ed1d26fc7fa88ad3e413d3a961c6c390a7ed493e9cb428cd78f13116c53db",
+      "seq": 35,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2233353965643164323666633766613838616433653431336433613936316336633339306137656434393365396362343238636437386631333131366335336462222c22736571223a33352c2274797065223a225245434f56455259227db5a182296d6f9d9e6722751cc9662cb505dd0936898934d0b1cf2c3d19213e4d",
+     "offset": 0
+    },
+    "result": {
+     "after_stop_dispatch": [],
+     "attempts": [
+      [
+       10,
+       "read",
+       "OK"
+      ],
+      [
+       12,
+       "read",
+       "OK"
+      ],
+      [
+       14,
+       "read",
+       "OK"
+      ],
+      [
+       16,
+       "read",
+       "OK"
+      ],
+      [
+       18,
+       "read",
+       "OK"
+      ],
+      [
+       20,
+       "read",
+       "OK"
+      ],
+      [
+       22,
+       "read",
+       "OK"
+      ],
+      [
+       24,
+       "read",
+       "OK"
+      ],
+      [
+       26,
+       "read",
+       "OK"
+      ],
+      [
+       28,
+       "read",
+       "OK"
+      ],
+      [
+       30,
+       "read",
+       "OK"
+      ],
+      [
+       32,
+       "read",
+       "UNRESOLVED"
+      ]
+     ],
+     "comparisons": [],
+     "counters": {
+      "funding": 0,
+      "signing": 0
+     },
+     "damage": null,
+     "eligibility": [],
+     "fundings": [],
+     "gates": [
+      [
+       "S1-c10",
+       1,
+       "RESTORED"
+      ]
+     ],
+     "keys": [],
+     "observations": [
+      [
+       34,
+       "S1-c10",
+       "incomplete",
+       "read_not_ok",
+       null
+      ]
+     ],
+     "orphans": [],
+     "owed_stop": [
+      "QUOTE_SIDE_EFFECT"
+     ],
+     "profile": "paper01_o9_quote_profile_v1",
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ]
+     ],
+     "slots": [],
+     "stop": null,
+     "unreferenced_reads": [
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+     ]
+    },
+    "result_sha256": "359ed1d26fc7fa88ad3e413d3a961c6c390a7ed493e9cb428cd78f13116c53db",
+    "status": "RECOVERED"
+   },
+   "id": "K05",
+   "rule": "12: after an OBSERVATION incomplete, before its STOP",
+   "store": {
+    "base": "V-OBS-INCOMPLETE",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 12103,
+      "sha256": "0484cd8b44a472e9dec0c8c27d40bfa34f4b1a9c4c22907db3a1eec8f145cc39"
+     },
+     "failure.reserve": {
+      "end": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "keep": 35,
+    "partial": null,
+    "payloads": {},
+    "then": []
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "5632e8f0e7c4a6c56e597eafeaa4acd68b41099444e2eca79a627bceec7983e7",
+      "seq": 148,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cc706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2235363332653866306537633461366335366535393765616665616134616364363862343130393934343465326563613739613632376263656563373938336537222c22736571223a3134382c2274797065223a225245434f56455259227dbb43e4a2ea7b16f049b5920dca75a4382c565002270d51a358f1283f8d74c0e8",
+     "offset": 0
+    },
+    "result": {
+     "after_stop_dispatch": [],
+     "attempts": [
+      [
+       10,
+       "read",
+       "OK"
+      ],
+      [
+       12,
+       "read",
+       "OK"
+      ],
+      [
+       14,
+       "read",
+       "OK"
+      ],
+      [
+       16,
+       "read",
+       "OK"
+      ],
+      [
+       18,
+       "read",
+       "OK"
+      ],
+      [
+       20,
+       "read",
+       "OK"
+      ],
+      [
+       22,
+       "read",
+       "OK"
+      ],
+      [
+       24,
+       "read",
+       "OK"
+      ],
+      [
+       26,
+       "read",
+       "OK"
+      ],
+      [
+       28,
+       "read",
+       "OK"
+      ],
+      [
+       30,
+       "read",
+       "OK"
+      ],
+      [
+       32,
+       "read",
+       "OK"
+      ],
+      [
+       34,
+       "read",
+       "OK"
+      ],
+      [
+       36,
+       "read",
+       "OK"
+      ],
+      [
+       38,
+       "read",
+       "OK"
+      ],
+      [
+       40,
+       "read",
+       "OK"
+      ],
+      [
+       42,
+       "read",
+       "OK"
+      ],
+      [
+       44,
+       "read",
+       "OK"
+      ],
+      [
+       46,
+       "read",
+       "OK"
+      ],
+      [
+       50,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       52,
+       "read",
+       "OK"
+      ],
+      [
+       54,
+       "read",
+       "OK"
+      ],
+      [
+       56,
+       "read",
+       "OK"
+      ],
+      [
+       58,
+       "read",
+       "OK"
+      ],
+      [
+       60,
+       "read",
+       "OK"
+      ],
+      [
+       62,
+       "read",
+       "OK"
+      ],
+      [
+       64,
+       "read",
+       "OK"
+      ],
+      [
+       66,
+       "read",
+       "OK"
+      ],
+      [
+       68,
+       "read",
+       "OK"
+      ],
+      [
+       70,
+       "read",
+       "OK"
+      ],
+      [
+       73,
+       "read",
+       "OK"
+      ],
+      [
+       75,
+       "read",
+       "OK"
+      ],
+      [
+       77,
+       "read",
+       "OK"
+      ],
+      [
+       80,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       82,
+       "read",
+       "OK"
+      ],
+      [
+       84,
+       "read",
+       "OK"
+      ],
+      [
+       86,
+       "read",
+       "OK"
+      ],
+      [
+       88,
+       "read",
+       "OK"
+      ],
+      [
+       90,
+       "read",
+       "OK"
+      ],
+      [
+       92,
+       "read",
+       "OK"
+      ],
+      [
+       94,
+       "read",
+       "OK"
+      ],
+      [
+       96,
+       "read",
+       "OK"
+      ],
+      [
+       98,
+       "read",
+       "OK"
+      ],
+      [
+       100,
+       "read",
+       "OK"
+      ],
+      [
+       106,
+       "read",
+       "OK"
+      ],
+      [
+       108,
+       "read",
+       "OK"
+      ],
+      [
+       110,
+       "read",
+       "OK"
+      ],
+      [
+       112,
+       "read",
+       "OK"
+      ],
+      [
+       114,
+       "read",
+       "OK"
+      ],
+      [
+       116,
+       "read",
+       "OK"
+      ],
+      [
+       118,
+       "read",
+       "OK"
+      ],
+      [
+       120,
+       "read",
+       "OK"
+      ],
+      [
+       122,
+       "read",
+       "OK"
+      ],
+      [
+       124,
+       "read",
+       "OK"
+      ],
+      [
+       126,
+       "read",
+       "OK"
+      ],
+      [
+       128,
+       "read",
+       "OK"
+      ],
+      [
+       130,
+       "read",
+       "OK"
+      ],
+      [
+       132,
+       "read",
+       "OK"
+      ],
+      [
+       134,
+       "read",
+       "OK"
+      ],
+      [
+       136,
+       "read",
+       "OK"
+      ],
+      [
+       138,
+       "read",
+       "OK"
+      ],
+      [
+       140,
+       "read",
+       "OK"
+      ],
+      [
+       142,
+       "read",
+       "OK"
+      ],
+      [
+       146,
+       "funding",
+       "INVALID"
+      ]
+     ],
+     "comparisons": [
+      [
+       51,
+       81,
+       "parity",
+       []
+      ]
+     ],
+     "counters": {
+      "funding": 3,
+      "signing": 0
+     },
+     "damage": null,
+     "eligibility": [
+      [
+       79,
+       {
+        "intent": "I1",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": "X_D"
+       },
+       "ELIGIBLE",
+       null
+      ]
+     ],
+     "fundings": [
+      [
+       50,
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       null,
+       [
+        72,
+        "match"
+       ]
+      ],
+      [
+       80,
+       {
+        "intent": "I1",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       null,
+       [
+        102,
+        "match"
+       ]
+      ],
+      [
+       146,
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c1",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "INVALID",
+       "OUTPUT_MISMATCH",
+       null
+      ]
+     ],
+     "gates": [
+      [
+       "S1-c10",
+       1,
+       "DONE"
+      ],
+      [
+       "S1-c1",
+       2,
+       "READY"
+      ]
+     ],
+     "keys": [
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c1",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "INVALID",
+       146
+      ],
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       50
+      ],
+      [
+       {
+        "intent": "I1",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       80
+      ]
+     ],
+     "observations": [
+      [
+       48,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ],
+      [
+       72,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ],
+      [
+       102,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ],
+      [
+       144,
+       "S1-c1",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ]
+     ],
+     "orphans": [],
+     "owed_stop": [
+      "ALLOCATION_MODEL",
+      "OUTPUT_MISMATCH"
+     ],
+     "profile": "paper01_o9_quote_profile_v1",
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ]
+     ],
+     "slots": [],
+     "stop": null,
+     "unreferenced_reads": []
+    },
+    "result_sha256": "5632e8f0e7c4a6c56e597eafeaa4acd68b41099444e2eca79a627bceec7983e7",
+    "status": "RECOVERED"
+   },
+   "id": "K06",
+   "rule": "12: after a funding OUTCOME with a decision stop, before the STOP: owed_stop ALLOCATION_MODEL or OUTPUT_MISMATCH",
+   "store": {
+    "base": "V-DEC-recipient",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 56887,
+      "sha256": "360c2aa0f855ddc360581534508c0179a6cab7f2e9eeaaafca3105ccd427ec7c"
+     },
+     "failure.reserve": {
+      "end": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "keep": 148,
+    "partial": null,
+    "payloads": {},
+    "then": []
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "5b15cfec383660360434ab5248f2e4651cbd00a9a08ba09b2c7ee6dcb3a99a35",
+      "seq": 52,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2235623135636665633338333636303336303433346162353234386632653436353163626430306139613038626130396232633765653664636233613939613335222c22736571223a35322c2274797065223a225245434f56455259227df49c38dad1fd11b7df00798de69cf6262baf8ba897d4eef9c503f912fbfc57f1",
+     "offset": 0
+    },
+    "result": {
+     "after_stop_dispatch": [],
+     "attempts": [
+      [
+       10,
+       "read",
+       "OK"
+      ],
+      [
+       12,
+       "read",
+       "OK"
+      ],
+      [
+       14,
+       "read",
+       "OK"
+      ],
+      [
+       16,
+       "read",
+       "OK"
+      ],
+      [
+       18,
+       "read",
+       "OK"
+      ],
+      [
+       20,
+       "read",
+       "OK"
+      ],
+      [
+       22,
+       "read",
+       "OK"
+      ],
+      [
+       24,
+       "read",
+       "OK"
+      ],
+      [
+       26,
+       "read",
+       "OK"
+      ],
+      [
+       28,
+       "read",
+       "OK"
+      ],
+      [
+       30,
+       "read",
+       "OK"
+      ],
+      [
+       32,
+       "read",
+       "OK"
+      ],
+      [
+       34,
+       "read",
+       "OK"
+      ],
+      [
+       36,
+       "read",
+       "OK"
+      ],
+      [
+       38,
+       "read",
+       "OK"
+      ],
+      [
+       40,
+       "read",
+       "OK"
+      ],
+      [
+       42,
+       "read",
+       "OK"
+      ],
+      [
+       44,
+       "read",
+       "OK"
+      ],
+      [
+       46,
+       "read",
+       "OK"
+      ],
+      [
+       50,
+       "funding",
+       "UNRESOLVED"
+      ]
+     ],
+     "comparisons": [],
+     "counters": {
+      "funding": 1,
+      "signing": 0
+     },
+     "damage": null,
+     "eligibility": [],
+     "fundings": [
+      [
+       50,
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "UNRESOLVED",
+       null,
+       null
+      ]
+     ],
+     "gates": [
+      [
+       "S1-c10",
+       1,
+       "READY"
+      ]
+     ],
+     "keys": [
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "UNRESOLVED",
+       50
+      ]
+     ],
+     "observations": [
+      [
+       48,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ]
+     ],
+     "orphans": [],
+     "owed_stop": [
+      "FS_ERROR",
+      "OVERWRITE_ATTEMPT",
+      "STORE_IDENTITY"
+     ],
+     "profile": "paper01_o9_quote_profile_v1",
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ]
+     ],
+     "slots": [],
+     "stop": null,
+     "unreferenced_reads": []
+    },
+    "result_sha256": "5b15cfec383660360434ab5248f2e4651cbd00a9a08ba09b2c7ee6dcb3a99a35",
+    "status": "RECOVERED"
+   },
+   "id": "K07",
+   "rule": "9: after an OUTCOME whose payload write failed, before the STOP: owed_stop FS_ERROR, OVERWRITE_ATTEMPT or STORE_IDENTITY",
+   "store": {
+    "base": "V-PAYLOAD-FAIL",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 19051,
+      "sha256": "607e24d96ec4aebf3d343a8ecdfc7d87db9083faf15c9460af124b17bfc0c0f9"
+     },
+     "failure.reserve": {
+      "end": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "keep": 52,
+    "partial": null,
+    "payloads": {},
+    "then": []
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "9a624a7d988ce263120f45881678b89bade7eca40f323d0e6d28d84d01bd3ece",
+      "seq": 49,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2239613632346137643938386365323633313230663435383831363738623839626164653765636134306633323364306536643238643834643031626433656365222c22736571223a34392c2274797065223a225245434f56455259227df279cbfb9f21e64119bea04a5dee54b90377238db1b42b987781ce40e8b73568",
+     "offset": 0
+    },
+    "result": {
+     "after_stop_dispatch": [],
+     "attempts": [
+      [
+       10,
+       "read",
+       "OK"
+      ],
+      [
+       12,
+       "read",
+       "OK"
+      ],
+      [
+       14,
+       "read",
+       "OK"
+      ],
+      [
+       16,
+       "read",
+       "OK"
+      ],
+      [
+       18,
+       "read",
+       "OK"
+      ],
+      [
+       20,
+       "read",
+       "OK"
+      ],
+      [
+       22,
+       "read",
+       "OK"
+      ],
+      [
+       24,
+       "read",
+       "OK"
+      ],
+      [
+       26,
+       "read",
+       "OK"
+      ],
+      [
+       28,
+       "read",
+       "OK"
+      ],
+      [
+       30,
+       "read",
+       "OK"
+      ],
+      [
+       32,
+       "read",
+       "OK"
+      ],
+      [
+       34,
+       "read",
+       "OK"
+      ],
+      [
+       36,
+       "read",
+       "OK"
+      ],
+      [
+       38,
+       "read",
+       "OK"
+      ],
+      [
+       40,
+       "read",
+       "OK"
+      ],
+      [
+       42,
+       "read",
+       "OK"
+      ],
+      [
+       44,
+       "read",
+       "OK"
+      ],
+      [
+       46,
+       "read",
+       "OK"
+      ]
+     ],
+     "comparisons": [],
+     "counters": {
+      "funding": 0,
+      "signing": 0
+     },
+     "damage": null,
+     "eligibility": [],
+     "fundings": [],
+     "gates": [
+      [
+       "S1-c10",
+       1,
+       "RESTORED"
+      ]
+     ],
+     "keys": [],
+     "observations": [
+      [
+       48,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ]
+     ],
+     "orphans": [],
+     "owed_stop": null,
+     "profile": "paper01_o9_quote_profile_v1",
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ]
+     ],
+     "slots": [],
+     "stop": null,
+     "unreferenced_reads": [
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+     ]
+    },
+    "result_sha256": "9a624a7d988ce263120f45881678b89bade7eca40f323d0e6d28d84d01bd3ece",
+    "status": "RECOVERED"
+   },
+   "id": "K08",
+   "rule": "12: readiness reads and observation done, killed before gate_ready: RESTORED, nothing owed",
+   "store": {
+    "base": "V-READINESS",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 17697,
+      "sha256": "96f00b604c97ba2d87a9e648ec986cf9b68d942aec205eb12c8434d045b7be40"
+     },
+     "failure.reserve": {
+      "end": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "keep": 49,
+    "partial": null,
+    "payloads": {},
+    "then": []
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "ce70e7b24814726cf473551a34821438eb5ad08838d6fe178daa4777588fddaf",
+      "seq": 149,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cc706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2263653730653762323438313437323663663437333535316133343832313433386562356164303838333864366665313738646161343737373538386664646166222c22736571223a3134392c2274797065223a225245434f56455259227d11d2385241abe6f3265881a2f55e76fa599966509146709e742abf9e2e88e98f",
+     "offset": 298
+    },
+    "result": {
+     "after_stop_dispatch": [],
+     "attempts": [
+      [
+       10,
+       "read",
+       "OK"
+      ],
+      [
+       12,
+       "read",
+       "OK"
+      ],
+      [
+       14,
+       "read",
+       "OK"
+      ],
+      [
+       16,
+       "read",
+       "OK"
+      ],
+      [
+       18,
+       "read",
+       "OK"
+      ],
+      [
+       20,
+       "read",
+       "OK"
+      ],
+      [
+       22,
+       "read",
+       "OK"
+      ],
+      [
+       24,
+       "read",
+       "OK"
+      ],
+      [
+       26,
+       "read",
+       "OK"
+      ],
+      [
+       28,
+       "read",
+       "OK"
+      ],
+      [
+       30,
+       "read",
+       "OK"
+      ],
+      [
+       32,
+       "read",
+       "OK"
+      ],
+      [
+       34,
+       "read",
+       "OK"
+      ],
+      [
+       36,
+       "read",
+       "OK"
+      ],
+      [
+       38,
+       "read",
+       "OK"
+      ],
+      [
+       40,
+       "read",
+       "OK"
+      ],
+      [
+       42,
+       "read",
+       "OK"
+      ],
+      [
+       44,
+       "read",
+       "OK"
+      ],
+      [
+       46,
+       "read",
+       "OK"
+      ],
+      [
+       50,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       52,
+       "read",
+       "OK"
+      ],
+      [
+       54,
+       "read",
+       "OK"
+      ],
+      [
+       56,
+       "read",
+       "OK"
+      ],
+      [
+       58,
+       "read",
+       "OK"
+      ],
+      [
+       60,
+       "read",
+       "OK"
+      ],
+      [
+       62,
+       "read",
+       "OK"
+      ],
+      [
+       64,
+       "read",
+       "OK"
+      ],
+      [
+       66,
+       "read",
+       "OK"
+      ],
+      [
+       68,
+       "read",
+       "OK"
+      ],
+      [
+       70,
+       "read",
+       "OK"
+      ],
+      [
+       73,
+       "read",
+       "OK"
+      ],
+      [
+       75,
+       "read",
+       "OK"
+      ],
+      [
+       77,
+       "read",
+       "OK"
+      ],
+      [
+       80,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       82,
+       "read",
+       "OK"
+      ],
+      [
+       84,
+       "read",
+       "OK"
+      ],
+      [
+       86,
+       "read",
+       "OK"
+      ],
+      [
+       88,
+       "read",
+       "OK"
+      ],
+      [
+       90,
+       "read",
+       "OK"
+      ],
+      [
+       92,
+       "read",
+       "OK"
+      ],
+      [
+       94,
+       "read",
+       "OK"
+      ],
+      [
+       96,
+       "read",
+       "OK"
+      ],
+      [
+       98,
+       "read",
+       "OK"
+      ],
+      [
+       100,
+       "read",
+       "OK"
+      ],
+      [
+       106,
+       "read",
+       "OK"
+      ],
+      [
+       108,
+       "read",
+       "OK"
+      ],
+      [
+       110,
+       "read",
+       "OK"
+      ],
+      [
+       112,
+       "read",
+       "OK"
+      ],
+      [
+       114,
+       "read",
+       "OK"
+      ],
+      [
+       116,
+       "read",
+       "OK"
+      ],
+      [
+       118,
+       "read",
+       "OK"
+      ],
+      [
+       120,
+       "read",
+       "OK"
+      ],
+      [
+       122,
+       "read",
+       "OK"
+      ],
+      [
+       124,
+       "read",
+       "OK"
+      ],
+      [
+       126,
+       "read",
+       "OK"
+      ],
+      [
+       128,
+       "read",
+       "OK"
+      ],
+      [
+       130,
+       "read",
+       "OK"
+      ],
+      [
+       132,
+       "read",
+       "OK"
+      ],
+      [
+       134,
+       "read",
+       "OK"
+      ],
+      [
+       136,
+       "read",
+       "OK"
+      ],
+      [
+       138,
+       "read",
+       "OK"
+      ],
+      [
+       140,
+       "read",
+       "OK"
+      ],
+      [
+       142,
+       "read",
+       "OK"
+      ],
+      [
+       146,
+       "funding",
+       "INVALID"
+      ]
+     ],
+     "comparisons": [
+      [
+       51,
+       81,
+       "parity",
+       []
+      ]
+     ],
+     "counters": {
+      "funding": 3,
+      "signing": 0
+     },
+     "damage": null,
+     "eligibility": [
+      [
+       79,
+       {
+        "intent": "I1",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": "X_D"
+       },
+       "ELIGIBLE",
+       null
+      ]
+     ],
+     "fundings": [
+      [
+       50,
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       null,
+       [
+        72,
+        "match"
+       ]
+      ],
+      [
+       80,
+       {
+        "intent": "I1",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       null,
+       [
+        102,
+        "match"
+       ]
+      ],
+      [
+       146,
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c1",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "INVALID",
+       "OUTPUT_MISMATCH",
+       null
+      ]
+     ],
+     "gates": [
+      [
+       "S1-c10",
+       1,
+       "DONE"
+      ],
+      [
+       "S1-c1",
+       2,
+       "INVALIDATED"
+      ]
+     ],
+     "keys": [
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c1",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "INVALID",
+       146
+      ],
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       50
+      ],
+      [
+       {
+        "intent": "I1",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       80
+      ]
+     ],
+     "observations": [
+      [
+       48,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ],
+      [
+       72,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ],
+      [
+       102,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ],
+      [
+       144,
+       "S1-c1",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ]
+     ],
+     "orphans": [],
+     "owed_stop": null,
+     "profile": "paper01_o9_quote_profile_v1",
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ]
+     ],
+     "slots": [],
+     "stop": [
+      "ALLOCATION_MODEL",
+      "ALLOCATION_MODEL",
+      null
+     ],
+     "unreferenced_reads": []
+    },
+    "result_sha256": "ce70e7b24814726cf473551a34821438eb5ad08838d6fe178daa4777588fddaf",
+    "status": "RECOVERED"
+   },
+   "id": "K09",
+   "rule": "9: ALLOCATION_MODEL is legal in place of the owed decision stop when the payload is stored",
+   "store": {
+    "base": "V-DEC-recipient",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 56887,
+      "sha256": "360c2aa0f855ddc360581534508c0179a6cab7f2e9eeaaafca3105ccd427ec7c"
+     },
+     "failure.reserve": {
+      "end": 298,
+      "sha256": "f0225a3bea73202a6d7ccad3410f3a8745c53c9b784065679f233f26be0edf91"
+     }
+    },
+    "keep": 148,
+    "partial": null,
+    "payloads": {},
+    "then": [
+     {
+      "body": {
+       "detail": "ALLOCATION_MODEL",
+       "evidence_ref": null,
+       "evidence_sha256": null,
+       "last_dispatch_hash": "c8e3403509a8f42e58606312c4d1e5da2114c7fe6c6a5b36f4918c0f2da3d19b",
+       "last_dispatch_seq": 147,
+       "reason": "ALLOCATION_MODEL",
+       "seq": 148,
+       "type": "STOP"
+      },
+      "file": "failure.reserve"
+     }
+    ]
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "a6429602e2eff4348d937671a574de76cfdf83b854243f70d65c557aaadef335",
+      "seq": 80,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2261363432393630326532656666343334386439333736373161353734646537366366646638336238353432343366373064363563353537616161646566333335222c22736571223a38302c2274797065223a225245434f56455259227d3301c59f39d90e0308725cdb9da7017f34325b12d777d475d5bc6dec540ae35a",
+     "offset": 0
+    },
+    "result": {
+     "after_stop_dispatch": [],
+     "attempts": [
+      [
+       10,
+       "read",
+       "OK"
+      ],
+      [
+       12,
+       "read",
+       "OK"
+      ],
+      [
+       14,
+       "read",
+       "OK"
+      ],
+      [
+       16,
+       "read",
+       "OK"
+      ],
+      [
+       18,
+       "read",
+       "OK"
+      ],
+      [
+       20,
+       "read",
+       "OK"
+      ],
+      [
+       22,
+       "read",
+       "OK"
+      ],
+      [
+       24,
+       "read",
+       "OK"
+      ],
+      [
+       26,
+       "read",
+       "OK"
+      ],
+      [
+       28,
+       "read",
+       "OK"
+      ],
+      [
+       30,
+       "read",
+       "OK"
+      ],
+      [
+       32,
+       "read",
+       "OK"
+      ],
+      [
+       34,
+       "read",
+       "OK"
+      ],
+      [
+       36,
+       "read",
+       "OK"
+      ],
+      [
+       38,
+       "read",
+       "OK"
+      ],
+      [
+       40,
+       "read",
+       "OK"
+      ],
+      [
+       42,
+       "read",
+       "OK"
+      ],
+      [
+       44,
+       "read",
+       "OK"
+      ],
+      [
+       46,
+       "read",
+       "OK"
+      ],
+      [
+       50,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       52,
+       "read",
+       "OK"
+      ],
+      [
+       54,
+       "read",
+       "OK"
+      ],
+      [
+       56,
+       "read",
+       "OK"
+      ],
+      [
+       58,
+       "read",
+       "OK"
+      ],
+      [
+       60,
+       "read",
+       "OK"
+      ],
+      [
+       62,
+       "read",
+       "OK"
+      ],
+      [
+       64,
+       "read",
+       "OK"
+      ],
+      [
+       66,
+       "read",
+       "OK"
+      ],
+      [
+       68,
+       "read",
+       "OK"
+      ],
+      [
+       70,
+       "read",
+       "OK"
+      ],
+      [
+       73,
+       "read",
+       "OK"
+      ],
+      [
+       75,
+       "read",
+       "OK"
+      ],
+      [
+       77,
+       "read",
+       "OK"
+      ]
+     ],
+     "comparisons": [],
+     "counters": {
+      "funding": 1,
+      "signing": 0
+     },
+     "damage": null,
+     "eligibility": [
+      [
+       79,
+       {
+        "intent": "I1",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": "X_D"
+       },
+       "INELIGIBLE",
+       "unspent"
+      ]
+     ],
+     "fundings": [
+      [
+       50,
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       null,
+       [
+        72,
+        "match"
+       ]
+      ]
+     ],
+     "gates": [
+      [
+       "S1-c10",
+       1,
+       "READY"
+      ]
+     ],
+     "keys": [
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       50
+      ]
+     ],
+     "observations": [
+      [
+       48,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ],
+      [
+       72,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ]
+     ],
+     "orphans": [],
+     "owed_stop": null,
+     "profile": "paper01_o9_quote_profile_v1",
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ]
+     ],
+     "slots": [],
+     "stop": null,
+     "unreferenced_reads": []
+    },
+    "result_sha256": "a6429602e2eff4348d937671a574de76cfdf83b854243f70d65c557aaadef335",
+    "status": "RECOVERED"
+   },
+   "id": "K10",
+   "rule": "12: after an INELIGIBLE ELIGIBILITY, before its TERMINAL: key unconsumed, eligibility row kept",
+   "store": {
+    "base": "V-ELIG-INELIGIBLE",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 29947,
+      "sha256": "4de411266b61aa4605e6915b39c8de93cc51270b7dfde7f98d593c33fd22c729"
+     },
+     "failure.reserve": {
+      "end": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "keep": 80,
+    "partial": null,
+    "payloads": {},
+    "then": []
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "06abe682c9f35d9e5e346a639d610c61b82ff7492f58fb722966589176a4dc7a",
+      "seq": 10,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2230366162653638326339663335643965356533343661363339643631306336316238326666373439326635386662373232393636353839313736613464633761222c22736571223a31302c2274797065223a225245434f56455259227d4090a17af7c059fd481ed0bf1445a72a27e24cf71ced1d993ef57b5e245c435a",
+     "offset": 0
+    },
+    "result": {
+     "after_stop_dispatch": [],
+     "attempts": [],
+     "comparisons": [],
+     "counters": {
+      "funding": 0,
+      "signing": 0
+     },
+     "damage": null,
+     "eligibility": [],
+     "fundings": [],
+     "gates": [
+      [
+       "S1-c10",
+       1,
+       "RESTORED"
+      ]
+     ],
+     "keys": [],
+     "observations": [],
+     "orphans": [],
+     "owed_stop": null,
+     "profile": "paper01_o9_quote_profile_v1",
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ]
+     ],
+     "slots": [],
+     "stop": null,
+     "unreferenced_reads": []
+    },
+    "result_sha256": "06abe682c9f35d9e5e346a639d610c61b82ff7492f58fb722966589176a4dc7a",
+    "status": "RECOVERED"
+   },
+   "id": "K11",
+   "rule": "12: after a GATE to RESTORED: its state",
+   "store": {
+    "base": "P2",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 2576,
+      "sha256": "6fa975f1b1d00ba828f7ce9ae4019969ee300e215b61ae86360fa5a0bd4506e5"
+     },
+     "failure.reserve": {
+      "end": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "keep": 10,
+    "partial": null,
+    "payloads": {},
+    "then": []
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "dfd071cc6fa5d4b287c71ed1fa03582ca22752b0779f4a2b491a1e6aa6c4be61",
+      "seq": 50,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2264666430373163633666613564346232383763373165643166613033353832636132323735326230373739663461326234393161316536616136633462653631222c22736571223a35302c2274797065223a225245434f56455259227dd239db3b4b63b6921f80241fb213cd42cda60e454e4edb8e52eb717ddc49125a",
+     "offset": 0
+    },
+    "result": {
+     "after_stop_dispatch": [],
+     "attempts": [
+      [
+       10,
+       "read",
+       "OK"
+      ],
+      [
+       12,
+       "read",
+       "OK"
+      ],
+      [
+       14,
+       "read",
+       "OK"
+      ],
+      [
+       16,
+       "read",
+       "OK"
+      ],
+      [
+       18,
+       "read",
+       "OK"
+      ],
+      [
+       20,
+       "read",
+       "OK"
+      ],
+      [
+       22,
+       "read",
+       "OK"
+      ],
+      [
+       24,
+       "read",
+       "OK"
+      ],
+      [
+       26,
+       "read",
+       "OK"
+      ],
+      [
+       28,
+       "read",
+       "OK"
+      ],
+      [
+       30,
+       "read",
+       "OK"
+      ],
+      [
+       32,
+       "read",
+       "OK"
+      ],
+      [
+       34,
+       "read",
+       "OK"
+      ],
+      [
+       36,
+       "read",
+       "OK"
+      ],
+      [
+       38,
+       "read",
+       "OK"
+      ],
+      [
+       40,
+       "read",
+       "OK"
+      ],
+      [
+       42,
+       "read",
+       "OK"
+      ],
+      [
+       44,
+       "read",
+       "OK"
+      ],
+      [
+       46,
+       "read",
+       "OK"
+      ]
+     ],
+     "comparisons": [],
+     "counters": {
+      "funding": 0,
+      "signing": 0
+     },
+     "damage": null,
+     "eligibility": [],
+     "fundings": [],
+     "gates": [
+      [
+       "S1-c10",
+       1,
+       "READY"
+      ]
+     ],
+     "keys": [],
+     "observations": [
+      [
+       48,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ]
+     ],
+     "orphans": [],
+     "owed_stop": null,
+     "profile": "paper01_o9_quote_profile_v1",
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ]
+     ],
+     "slots": [],
+     "stop": null,
+     "unreferenced_reads": []
+    },
+    "result_sha256": "dfd071cc6fa5d4b287c71ed1fa03582ca22752b0779f4a2b491a1e6aa6c4be61",
+    "status": "RECOVERED"
+   },
+   "id": "K12",
+   "rule": "12: after a GATE to READY: its state",
+   "store": {
+    "base": "P2",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 17994,
+      "sha256": "260047ec9736cd840d24a5c25af9815748f7d25e6f450915058a085b3cb0a17c"
+     },
+     "failure.reserve": {
+      "end": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "keep": 50,
+    "partial": null,
+    "payloads": {},
+    "then": []
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "fe11c48913a5b9698bde1d74ce7b2e3bdac13d7d9762f68cc8222840bd9b03ef",
+      "seq": 105,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cc706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2266653131633438393133613562393639386264653164373463653762326533626461633133643764393736326636386363383232323834306264396230336566222c22736571223a3130352c2274797065223a225245434f56455259227d740db99b6c96f46db408f8e279803f19f784fe8f9cde2fab024d303a67d115ea",
+     "offset": 0
+    },
+    "result": {
+     "after_stop_dispatch": [],
+     "attempts": [
+      [
+       10,
+       "read",
+       "OK"
+      ],
+      [
+       12,
+       "read",
+       "OK"
+      ],
+      [
+       14,
+       "read",
+       "OK"
+      ],
+      [
+       16,
+       "read",
+       "OK"
+      ],
+      [
+       18,
+       "read",
+       "OK"
+      ],
+      [
+       20,
+       "read",
+       "OK"
+      ],
+      [
+       22,
+       "read",
+       "OK"
+      ],
+      [
+       24,
+       "read",
+       "OK"
+      ],
+      [
+       26,
+       "read",
+       "OK"
+      ],
+      [
+       28,
+       "read",
+       "OK"
+      ],
+      [
+       30,
+       "read",
+       "OK"
+      ],
+      [
+       32,
+       "read",
+       "OK"
+      ],
+      [
+       34,
+       "read",
+       "OK"
+      ],
+      [
+       36,
+       "read",
+       "OK"
+      ],
+      [
+       38,
+       "read",
+       "OK"
+      ],
+      [
+       40,
+       "read",
+       "OK"
+      ],
+      [
+       42,
+       "read",
+       "OK"
+      ],
+      [
+       44,
+       "read",
+       "OK"
+      ],
+      [
+       46,
+       "read",
+       "OK"
+      ],
+      [
+       50,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       52,
+       "read",
+       "OK"
+      ],
+      [
+       54,
+       "read",
+       "OK"
+      ],
+      [
+       56,
+       "read",
+       "OK"
+      ],
+      [
+       58,
+       "read",
+       "OK"
+      ],
+      [
+       60,
+       "read",
+       "OK"
+      ],
+      [
+       62,
+       "read",
+       "OK"
+      ],
+      [
+       64,
+       "read",
+       "OK"
+      ],
+      [
+       66,
+       "read",
+       "OK"
+      ],
+      [
+       68,
+       "read",
+       "OK"
+      ],
+      [
+       70,
+       "read",
+       "OK"
+      ],
+      [
+       73,
+       "read",
+       "OK"
+      ],
+      [
+       75,
+       "read",
+       "OK"
+      ],
+      [
+       77,
+       "read",
+       "OK"
+      ],
+      [
+       80,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       82,
+       "read",
+       "OK"
+      ],
+      [
+       84,
+       "read",
+       "OK"
+      ],
+      [
+       86,
+       "read",
+       "OK"
+      ],
+      [
+       88,
+       "read",
+       "OK"
+      ],
+      [
+       90,
+       "read",
+       "OK"
+      ],
+      [
+       92,
+       "read",
+       "OK"
+      ],
+      [
+       94,
+       "read",
+       "OK"
+      ],
+      [
+       96,
+       "read",
+       "OK"
+      ],
+      [
+       98,
+       "read",
+       "OK"
+      ],
+      [
+       100,
+       "read",
+       "OK"
+      ]
+     ],
+     "comparisons": [
+      [
+       51,
+       81,
+       "parity",
+       []
+      ]
+     ],
+     "counters": {
+      "funding": 2,
+      "signing": 0
+     },
+     "damage": null,
+     "eligibility": [
+      [
+       79,
+       {
+        "intent": "I1",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": "X_D"
+       },
+       "ELIGIBLE",
+       null
+      ]
+     ],
+     "fundings": [
+      [
+       50,
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       null,
+       [
+        72,
+        "match"
+       ]
+      ],
+      [
+       80,
+       {
+        "intent": "I1",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       null,
+       [
+        102,
+        "match"
+       ]
+      ]
+     ],
+     "gates": [
+      [
+       "S1-c10",
+       1,
+       "DONE"
+      ]
+     ],
+     "keys": [
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       50
+      ],
+      [
+       {
+        "intent": "I1",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": "X_D"
+       },
+       "PROPOSAL",
+       80
+      ]
+     ],
+     "observations": [
+      [
+       48,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ],
+      [
+       72,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ],
+      [
+       102,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ]
+     ],
+     "orphans": [],
+     "owed_stop": null,
+     "profile": "paper01_o9_quote_profile_v1",
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ]
+     ],
+     "slots": [],
+     "stop": null,
+     "unreferenced_reads": []
+    },
+    "result_sha256": "fe11c48913a5b9698bde1d74ce7b2e3bdac13d7d9762f68cc8222840bd9b03ef",
+    "status": "RECOVERED"
+   },
+   "id": "K13",
+   "rule": "12: after a GATE to DONE: its state",
+   "store": {
+    "base": "P2",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 39965,
+      "sha256": "f328854f81575321a4820e1958b49aa122c378c3c5bd364b6d249f69f6b1e306"
+     },
+     "failure.reserve": {
+      "end": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "keep": 105,
+    "partial": null,
+    "payloads": {},
+    "then": []
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 2223
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K14",
+   "rule": "12: killed inside a GATE frame (first 20 bytes written): INTEGRITY_FAILURE at its offset",
+   "store": {
+    "base": "P2",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 2243,
+      "sha256": "b2a1763276cdc36b5b664c90b623ea653b3f2a475829d9cc4f2a0ec79549ca01"
+     },
+     "failure.reserve": {
+      "end": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "keep": 10,
+    "partial": {
+     "bytes": 20
+    },
+    "payloads": {},
+    "then": []
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 17414
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K15",
+   "rule": "12: killed inside a OBSERVATION frame (first 20 bytes written): INTEGRITY_FAILURE at its offset",
+   "store": {
+    "base": "P2",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 17434,
+      "sha256": "5c8c4534fb4828b2580d4e997fa908738de3ebe0be89f7d81d71ed81dd50b9a1"
+     },
+     "failure.reserve": {
+      "end": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "keep": 49,
+    "partial": {
+     "bytes": 20
+    },
+    "payloads": {},
+    "then": []
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 29543
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K16",
+   "rule": "12: killed inside a ELIGIBILITY frame (first 20 bytes written): INTEGRITY_FAILURE at its offset",
+   "store": {
+    "base": "P2",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 29563,
+      "sha256": "9019867a3714c871fa710a255ff8b26bfd4b341433894ba801901267e1642f67"
+     },
+     "failure.reserve": {
+      "end": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "keep": 80,
+    "partial": {
+     "bytes": 20
+    },
+    "payloads": {},
+    "then": []
+   }
+  },
+  {
+   "expect": {
+    "damage": {
+     "file": "dispatch.log",
+     "offset": 2223
+    },
+    "status": "INTEGRITY_FAILURE"
+   },
+   "id": "K17",
+   "rule": "12: killed inside an EVIDENCE frame",
+   "store": {
+    "base": "V-ID-client_count",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 2243,
+      "sha256": "aa9fb59d0ca9d666b6e47a4db19633b3380a40a7e230802f9fd38bb85ada3a28"
+     },
+     "failure.reserve": {
+      "end": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "keep": 10,
+    "partial": {
+     "bytes": 20
+    },
+    "payloads": {},
+    "then": []
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 1,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "fdce6f93eaed4b64feb32f52bc1db5fa1608faa38afc19340dadd1d39ed4ffe2",
+      "seq": 52,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a312c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2266646365366639336561656434623634666562333266353262633164623566613136303866616133386166633139333430646164643164333965643466666532222c22736571223a35322c2274797065223a225245434f56455259227deaa6b8d9289d4aa3db32598e7460a6175218cf551645938e9f4f68f8b00c347c",
+     "offset": 290
+    },
+    "result": {
+     "after_stop_dispatch": [
+      50
+     ],
+     "attempts": [
+      [
+       10,
+       "read",
+       "OK"
+      ],
+      [
+       12,
+       "read",
+       "OK"
+      ],
+      [
+       14,
+       "read",
+       "OK"
+      ],
+      [
+       16,
+       "read",
+       "OK"
+      ],
+      [
+       18,
+       "read",
+       "OK"
+      ],
+      [
+       20,
+       "read",
+       "OK"
+      ],
+      [
+       22,
+       "read",
+       "OK"
+      ],
+      [
+       24,
+       "read",
+       "OK"
+      ],
+      [
+       26,
+       "read",
+       "OK"
+      ],
+      [
+       28,
+       "read",
+       "OK"
+      ],
+      [
+       30,
+       "read",
+       "OK"
+      ],
+      [
+       32,
+       "read",
+       "OK"
+      ],
+      [
+       34,
+       "read",
+       "OK"
+      ],
+      [
+       36,
+       "read",
+       "OK"
+      ],
+      [
+       38,
+       "read",
+       "OK"
+      ],
+      [
+       40,
+       "read",
+       "OK"
+      ],
+      [
+       42,
+       "read",
+       "OK"
+      ],
+      [
+       44,
+       "read",
+       "OK"
+      ],
+      [
+       46,
+       "read",
+       "OK"
+      ],
+      [
+       50,
+       "funding",
+       "DERIVED_UNRESOLVED"
+      ]
+     ],
+     "comparisons": [],
+     "counters": {
+      "funding": 1,
+      "signing": 0
+     },
+     "damage": null,
+     "eligibility": [],
+     "fundings": [
+      [
+       50,
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "DERIVED_UNRESOLVED",
+       null,
+       null
+      ]
+     ],
+     "gates": [
+      [
+       "S1-c10",
+       1,
+       "INVALIDATED"
+      ]
+     ],
+     "keys": [
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "DERIVED_UNRESOLVED",
+       50
+      ]
+     ],
+     "observations": [
+      [
+       48,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ]
+     ],
+     "orphans": [],
+     "owed_stop": null,
+     "profile": "paper01_o9_quote_profile_v1",
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ]
+     ],
+     "slots": [],
+     "stop": [
+      "CLOCK_FAILURE",
+      "CLOCK_FAILURE",
+      null
+     ],
+     "unreferenced_reads": []
+    },
+    "result_sha256": "fdce6f93eaed4b64feb32f52bc1db5fa1608faa38afc19340dadd1d39ed4ffe2",
+    "status": "RECOVERED"
+   },
+   "id": "K18",
+   "rule": "12: funding INTENT admitted, STOP by another operation, no OUTCOME: DERIVED_UNRESOLVED, after_stop_dispatch",
+   "store": {
+    "base": "V-AFTER-STOP",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 18707,
+      "sha256": "57ebd8778882494abd2b226a5a95e2f0b86229d2ef963722da54f7802804dc22"
+     },
+     "failure.reserve": {
+      "end": 290,
+      "sha256": "5c52e67acaa47b39d5e4e61b1da35786f9450a616d001dbd066a6a698a528fc7"
+     }
+    },
+    "keep": 52,
+    "partial": null,
+    "payloads": {},
+    "then": []
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 1,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "fdb236ebff449a946c75af78d90bace14cb21aeba47ffc2fb64084ade9c13f37",
+      "seq": 69,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a312c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2266646232333665626666343439613934366337356166373864393062616365313463623231616562613437666663326662363430383461646539633133663337222c22736571223a36392c2274797065223a225245434f56455259227d57ab1d498c4463c68f8675220a93bc4c3968ae36053d73bb205b3d9d226e5f15",
+     "offset": 0
+    },
+    "result": {
+     "after_stop_dispatch": [],
+     "attempts": [
+      [
+       10,
+       "read",
+       "OK"
+      ],
+      [
+       12,
+       "read",
+       "OK"
+      ],
+      [
+       14,
+       "read",
+       "OK"
+      ],
+      [
+       16,
+       "read",
+       "OK"
+      ],
+      [
+       18,
+       "read",
+       "OK"
+      ],
+      [
+       20,
+       "read",
+       "OK"
+      ],
+      [
+       22,
+       "read",
+       "OK"
+      ],
+      [
+       24,
+       "read",
+       "OK"
+      ],
+      [
+       26,
+       "read",
+       "OK"
+      ],
+      [
+       28,
+       "read",
+       "OK"
+      ],
+      [
+       30,
+       "read",
+       "OK"
+      ],
+      [
+       32,
+       "read",
+       "OK"
+      ],
+      [
+       34,
+       "read",
+       "OK"
+      ],
+      [
+       36,
+       "read",
+       "OK"
+      ],
+      [
+       38,
+       "read",
+       "OK"
+      ],
+      [
+       40,
+       "read",
+       "OK"
+      ],
+      [
+       42,
+       "read",
+       "OK"
+      ],
+      [
+       44,
+       "read",
+       "OK"
+      ],
+      [
+       46,
+       "read",
+       "OK"
+      ],
+      [
+       50,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       52,
+       "read",
+       "OK"
+      ],
+      [
+       54,
+       "read",
+       "OK"
+      ],
+      [
+       56,
+       "read",
+       "OK"
+      ],
+      [
+       58,
+       "read",
+       "OK"
+      ],
+      [
+       60,
+       "read",
+       "OK"
+      ],
+      [
+       62,
+       "read",
+       "OK"
+      ],
+      [
+       64,
+       "read",
+       "OK"
+      ],
+      [
+       66,
+       "read",
+       "OK"
+      ],
+      [
+       68,
+       "read",
+       "DERIVED_UNRESOLVED"
+      ]
+     ],
+     "comparisons": [],
+     "counters": {
+      "funding": 1,
+      "signing": 0
+     },
+     "damage": null,
+     "eligibility": [],
+     "fundings": [
+      [
+       50,
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       null,
+       null
+      ]
+     ],
+     "gates": [
+      [
+       "S1-c10",
+       1,
+       "READY"
+      ]
+     ],
+     "keys": [
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       50
+      ]
+     ],
+     "observations": [
+      [
+       48,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ]
+     ],
+     "orphans": [],
+     "owed_stop": null,
+     "profile": "paper01_o9_quote_profile_v1",
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ]
+     ],
+     "slots": [],
+     "stop": null,
+     "unreferenced_reads": [
+      52,
+      54,
+      56,
+      58,
+      60,
+      62,
+      64,
+      66
+     ]
+    },
+    "result_sha256": "fdb236ebff449a946c75af78d90bace14cb21aeba47ffc2fb64084ade9c13f37",
+    "status": "RECOVERED"
+   },
+   "id": "K19",
+   "rule": "12: killed in the middle of an observation (after a read INTENT): attempt DERIVED_UNRESOLVED, no OBSERVATION",
+   "store": {
+    "base": "P2",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 25816,
+      "sha256": "53b39996fb0732c7f5935f9dfbae457012fb79d45d00fc61f06307e5c4b3a939"
+     },
+     "failure.reserve": {
+      "end": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "keep": 69,
+    "partial": null,
+    "payloads": {},
+    "then": []
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "3ce627e54736f02524a99dfafb82587119e6e630f6e7a2033fe14dceb776b13f",
+      "seq": 52,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2233636536323765353437333666303235323461393964666166623832353837313139653665363330663665376132303333666531346463656237373662313366222c22736571223a35322c2274797065223a225245434f56455259227d961531858489588abeabaced3bfc87e6f3f06b3f95f90e2192227148a3eba639",
+     "offset": 0
+    },
+    "result": {
+     "after_stop_dispatch": [],
+     "attempts": [
+      [
+       10,
+       "read",
+       "OK"
+      ],
+      [
+       12,
+       "read",
+       "OK"
+      ],
+      [
+       14,
+       "read",
+       "OK"
+      ],
+      [
+       16,
+       "read",
+       "OK"
+      ],
+      [
+       18,
+       "read",
+       "OK"
+      ],
+      [
+       20,
+       "read",
+       "OK"
+      ],
+      [
+       22,
+       "read",
+       "OK"
+      ],
+      [
+       24,
+       "read",
+       "OK"
+      ],
+      [
+       26,
+       "read",
+       "OK"
+      ],
+      [
+       28,
+       "read",
+       "OK"
+      ],
+      [
+       30,
+       "read",
+       "OK"
+      ],
+      [
+       32,
+       "read",
+       "OK"
+      ],
+      [
+       34,
+       "read",
+       "OK"
+      ],
+      [
+       36,
+       "read",
+       "OK"
+      ],
+      [
+       38,
+       "read",
+       "OK"
+      ],
+      [
+       40,
+       "read",
+       "OK"
+      ],
+      [
+       42,
+       "read",
+       "OK"
+      ],
+      [
+       44,
+       "read",
+       "OK"
+      ],
+      [
+       46,
+       "read",
+       "OK"
+      ],
+      [
+       50,
+       "funding",
+       "PROPOSAL"
+      ]
+     ],
+     "comparisons": [],
+     "counters": {
+      "funding": 1,
+      "signing": 0
+     },
+     "damage": null,
+     "eligibility": [],
+     "fundings": [
+      [
+       50,
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       null,
+       null
+      ]
+     ],
+     "gates": [
+      [
+       "S1-c10",
+       1,
+       "READY"
+      ]
+     ],
+     "keys": [
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       50
+      ]
+     ],
+     "observations": [
+      [
+       48,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ]
+     ],
+     "orphans": [],
+     "owed_stop": null,
+     "profile": "paper01_o9_quote_profile_v1",
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ]
+     ],
+     "slots": [],
+     "stop": null,
+     "unreferenced_reads": []
+    },
+    "result_sha256": "3ce627e54736f02524a99dfafb82587119e6e630f6e7a2033fe14dceb776b13f",
+    "status": "RECOVERED"
+   },
+   "id": "K20",
+   "rule": "12: after a funding OUTCOME PROPOSAL (nothing owed): post_observation unavailable",
+   "store": {
+    "base": "P2",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 19125,
+      "sha256": "dc3bd6ca9945ccc9b24ecbf475f91c75bee506aa48b0e4c04074af20a3bf9c2c"
+     },
+     "failure.reserve": {
+      "end": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "keep": 52,
+    "partial": null,
+    "payloads": {},
+    "then": []
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "0dbe6b2d3b9f49bcfae13fc09c1bcc10cf13d5f2981a63803ed629c4a68eddc7",
+      "seq": 52,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2230646265366232643362396634396263666165313366633039633162636331306366313364356632393831613633383033656436323963346136386564646337222c22736571223a35322c2274797065223a225245434f56455259227d1d1ae3738c0c1187d503287bdfb58930fb9f30a7ea7b802cf8b5848960da7355",
+     "offset": 0
+    },
+    "result": {
+     "after_stop_dispatch": [],
+     "attempts": [
+      [
+       10,
+       "read",
+       "OK"
+      ],
+      [
+       12,
+       "read",
+       "OK"
+      ],
+      [
+       14,
+       "read",
+       "OK"
+      ],
+      [
+       16,
+       "read",
+       "OK"
+      ],
+      [
+       18,
+       "read",
+       "OK"
+      ],
+      [
+       20,
+       "read",
+       "OK"
+      ],
+      [
+       22,
+       "read",
+       "OK"
+      ],
+      [
+       24,
+       "read",
+       "OK"
+      ],
+      [
+       26,
+       "read",
+       "OK"
+      ],
+      [
+       28,
+       "read",
+       "OK"
+      ],
+      [
+       30,
+       "read",
+       "OK"
+      ],
+      [
+       32,
+       "read",
+       "OK"
+      ],
+      [
+       34,
+       "read",
+       "OK"
+      ],
+      [
+       36,
+       "read",
+       "OK"
+      ],
+      [
+       38,
+       "read",
+       "OK"
+      ],
+      [
+       40,
+       "read",
+       "OK"
+      ],
+      [
+       42,
+       "read",
+       "OK"
+      ],
+      [
+       44,
+       "read",
+       "OK"
+      ],
+      [
+       46,
+       "read",
+       "OK"
+      ],
+      [
+       50,
+       "funding",
+       "UNRESOLVED"
+      ]
+     ],
+     "comparisons": [],
+     "counters": {
+      "funding": 1,
+      "signing": 0
+     },
+     "damage": null,
+     "eligibility": [],
+     "fundings": [
+      [
+       50,
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "UNRESOLVED",
+       null,
+       null
+      ]
+     ],
+     "gates": [
+      [
+       "S1-c10",
+       1,
+       "READY"
+      ]
+     ],
+     "keys": [
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "UNRESOLVED",
+       50
+      ]
+     ],
+     "observations": [
+      [
+       48,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ]
+     ],
+     "orphans": [],
+     "owed_stop": [
+      "CLOCK_FAILURE"
+     ],
+     "profile": "paper01_o9_quote_profile_v1",
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ]
+     ],
+     "slots": [],
+     "stop": null,
+     "unreferenced_reads": []
+    },
+    "result_sha256": "0dbe6b2d3b9f49bcfae13fc09c1bcc10cf13d5f2981a63803ed629c4a68eddc7",
+    "status": "RECOVERED"
+   },
+   "id": "K21",
+   "rule": "9: after an OUTCOME without a stored payload whose clock fails, before the STOP: owed_stop the clock reason only",
+   "store": {
+    "base": "V-NOPAYLOAD-CLOCK",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 18990,
+      "sha256": "d198d5925e158bfda7db9a6466b1987dd781e85adddd54142161e5994785277f"
+     },
+     "failure.reserve": {
+      "end": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "keep": 52,
+    "partial": null,
+    "payloads": {},
+    "then": []
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "5b15cfec383660360434ab5248f2e4651cbd00a9a08ba09b2c7ee6dcb3a99a35",
+      "seq": 52,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2235623135636665633338333636303336303433346162353234386632653436353163626430306139613038626130396232633765653664636233613939613335222c22736571223a35322c2274797065223a225245434f56455259227df49c38dad1fd11b7df00798de69cf6262baf8ba897d4eef9c503f912fbfc57f1",
+     "offset": 0
+    },
+    "result": {
+     "after_stop_dispatch": [],
+     "attempts": [
+      [
+       10,
+       "read",
+       "OK"
+      ],
+      [
+       12,
+       "read",
+       "OK"
+      ],
+      [
+       14,
+       "read",
+       "OK"
+      ],
+      [
+       16,
+       "read",
+       "OK"
+      ],
+      [
+       18,
+       "read",
+       "OK"
+      ],
+      [
+       20,
+       "read",
+       "OK"
+      ],
+      [
+       22,
+       "read",
+       "OK"
+      ],
+      [
+       24,
+       "read",
+       "OK"
+      ],
+      [
+       26,
+       "read",
+       "OK"
+      ],
+      [
+       28,
+       "read",
+       "OK"
+      ],
+      [
+       30,
+       "read",
+       "OK"
+      ],
+      [
+       32,
+       "read",
+       "OK"
+      ],
+      [
+       34,
+       "read",
+       "OK"
+      ],
+      [
+       36,
+       "read",
+       "OK"
+      ],
+      [
+       38,
+       "read",
+       "OK"
+      ],
+      [
+       40,
+       "read",
+       "OK"
+      ],
+      [
+       42,
+       "read",
+       "OK"
+      ],
+      [
+       44,
+       "read",
+       "OK"
+      ],
+      [
+       46,
+       "read",
+       "OK"
+      ],
+      [
+       50,
+       "funding",
+       "UNRESOLVED"
+      ]
+     ],
+     "comparisons": [],
+     "counters": {
+      "funding": 1,
+      "signing": 0
+     },
+     "damage": null,
+     "eligibility": [],
+     "fundings": [
+      [
+       50,
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "UNRESOLVED",
+       null,
+       null
+      ]
+     ],
+     "gates": [
+      [
+       "S1-c10",
+       1,
+       "READY"
+      ]
+     ],
+     "keys": [
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "UNRESOLVED",
+       50
+      ]
+     ],
+     "observations": [
+      [
+       48,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ]
+     ],
+     "orphans": [],
+     "owed_stop": [
+      "FS_ERROR",
+      "OVERWRITE_ATTEMPT",
+      "STORE_IDENTITY"
+     ],
+     "profile": "paper01_o9_quote_profile_v1",
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ]
+     ],
+     "slots": [],
+     "stop": null,
+     "unreferenced_reads": []
+    },
+    "result_sha256": "5b15cfec383660360434ab5248f2e4651cbd00a9a08ba09b2c7ee6dcb3a99a35",
+    "status": "RECOVERED"
+   },
+   "id": "K22",
+   "rule": "9: after an OUTCOME whose payload write failed and whose clock fails, before the STOP: the payload failure reasons",
+   "store": {
+    "base": "V-PAYLOAD-FAIL-CLOCK",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 19051,
+      "sha256": "a0124a640706c42cdb247a49390d1626fee67d8cd7bb0d69e7450413089f3f45"
+     },
+     "failure.reserve": {
+      "end": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "keep": 52,
+    "partial": null,
+    "payloads": {},
+    "then": []
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "3fbe9d0db7affa0b699dd9d2a145b4134c27f10e318434177670bc403759ea53",
+      "seq": 81,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2233666265396430646237616666613062363939646439643261313435623431333463323766313065333138343334313737363730626334303337353965613533222c22736571223a38312c2274797065223a225245434f56455259227d7d55bf3c3039d7749674ff6703b8498fffba4af75d2df6a2694a5574b309b70d",
+     "offset": 294
+    },
+    "result": {
+     "after_stop_dispatch": [],
+     "attempts": [
+      [
+       10,
+       "read",
+       "OK"
+      ],
+      [
+       12,
+       "read",
+       "OK"
+      ],
+      [
+       14,
+       "read",
+       "OK"
+      ],
+      [
+       16,
+       "read",
+       "OK"
+      ],
+      [
+       18,
+       "read",
+       "OK"
+      ],
+      [
+       20,
+       "read",
+       "OK"
+      ],
+      [
+       22,
+       "read",
+       "OK"
+      ],
+      [
+       24,
+       "read",
+       "OK"
+      ],
+      [
+       26,
+       "read",
+       "OK"
+      ],
+      [
+       28,
+       "read",
+       "OK"
+      ],
+      [
+       30,
+       "read",
+       "OK"
+      ],
+      [
+       32,
+       "read",
+       "OK"
+      ],
+      [
+       34,
+       "read",
+       "OK"
+      ],
+      [
+       36,
+       "read",
+       "OK"
+      ],
+      [
+       38,
+       "read",
+       "OK"
+      ],
+      [
+       40,
+       "read",
+       "OK"
+      ],
+      [
+       42,
+       "read",
+       "OK"
+      ],
+      [
+       44,
+       "read",
+       "OK"
+      ],
+      [
+       46,
+       "read",
+       "OK"
+      ],
+      [
+       50,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       52,
+       "read",
+       "OK"
+      ],
+      [
+       54,
+       "read",
+       "OK"
+      ],
+      [
+       56,
+       "read",
+       "OK"
+      ],
+      [
+       58,
+       "read",
+       "OK"
+      ],
+      [
+       60,
+       "read",
+       "OK"
+      ],
+      [
+       62,
+       "read",
+       "OK"
+      ],
+      [
+       64,
+       "read",
+       "OK"
+      ],
+      [
+       66,
+       "read",
+       "OK"
+      ],
+      [
+       68,
+       "read",
+       "OK"
+      ],
+      [
+       70,
+       "read",
+       "OK"
+      ],
+      [
+       73,
+       "read",
+       "OK"
+      ],
+      [
+       75,
+       "read",
+       "OK"
+      ],
+      [
+       77,
+       "read",
+       "OK"
+      ]
+     ],
+     "comparisons": [],
+     "counters": {
+      "funding": 1,
+      "signing": 0
+     },
+     "damage": null,
+     "eligibility": [
+      [
+       79,
+       {
+        "intent": "I1",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": "X_D"
+       },
+       "INELIGIBLE",
+       "unspent"
+      ]
+     ],
+     "fundings": [
+      [
+       50,
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       null,
+       [
+        72,
+        "match"
+       ]
+      ]
+     ],
+     "gates": [
+      [
+       "S1-c10",
+       1,
+       "INVALIDATED"
+      ]
+     ],
+     "keys": [
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       50
+      ]
+     ],
+     "observations": [
+      [
+       48,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ],
+      [
+       72,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ]
+     ],
+     "orphans": [],
+     "owed_stop": null,
+     "profile": "paper01_o9_quote_profile_v1",
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ]
+     ],
+     "slots": [],
+     "stop": [
+      "JOURNAL_FAILURE",
+      "JOURNAL_FAILURE",
+      null
+     ],
+     "unreferenced_reads": []
+    },
+    "result_sha256": "3fbe9d0db7affa0b699dd9d2a145b4134c27f10e318434177670bc403759ea53",
+    "status": "RECOVERED"
+   },
+   "id": "K23",
+   "rule": "9: the TERMINAL owed by an INELIGIBLE ELIGIBILITY fails to append, STOP JOURNAL_FAILURE: key unconsumed, eligibility row kept",
+   "store": {
+    "base": "V-ELIG-INELIGIBLE",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 29947,
+      "sha256": "4de411266b61aa4605e6915b39c8de93cc51270b7dfde7f98d593c33fd22c729"
+     },
+     "failure.reserve": {
+      "end": 294,
+      "sha256": "4f011ab540126dc4e683daf2b308d667dbc78326fc6a64f6ca94b96f7db10572"
+     }
+    },
+    "keep": 80,
+    "partial": null,
+    "payloads": {},
+    "then": [
+     {
+      "body": {
+       "detail": "JOURNAL_FAILURE",
+       "evidence_ref": null,
+       "evidence_sha256": null,
+       "last_dispatch_hash": "3523ed37450ffa94b90179ea947b13680a3ef953e90e81adcbcc3a7d7d772b2d",
+       "last_dispatch_seq": 79,
+       "reason": "JOURNAL_FAILURE",
+       "seq": 80,
+       "type": "STOP"
+      },
+      "file": "failure.reserve"
+     }
+    ]
+   }
+  },
+  {
+   "expect": {
+    "appended": {
+     "body": {
+      "counts": {
+       "attempts_unresolved": 0,
+       "orphans": 0,
+       "signing_incomplete": 0
+      },
+      "result_sha256": "160d0a84420067e9df5f52393d0a84be9a487f54aa29fbb0eaf9680f48758ce8",
+      "seq": 81,
+      "type": "RECOVERY"
+     },
+     "file": "failure.reserve",
+     "hex": "50394a31000000cb706170657230315f6f395f6a6f75726e616c5f7631007b22636f756e7473223a7b22617474656d7074735f756e7265736f6c766564223a302c226f727068616e73223a302c227369676e696e675f696e636f6d706c657465223a307d2c22726573756c745f736861323536223a2231363064306138343432303036376539646635663532333933643061383462653961343837663534616132396662623065616639363830663438373538636538222c22736571223a38312c2274797065223a225245434f56455259227dafe66f170d19e1f95109a24dc9a6c20e9f3d35c571985f5339e05b41e90798aa",
+     "offset": 292
+    },
+    "result": {
+     "after_stop_dispatch": [],
+     "attempts": [
+      [
+       10,
+       "read",
+       "OK"
+      ],
+      [
+       12,
+       "read",
+       "OK"
+      ],
+      [
+       14,
+       "read",
+       "OK"
+      ],
+      [
+       16,
+       "read",
+       "OK"
+      ],
+      [
+       18,
+       "read",
+       "OK"
+      ],
+      [
+       20,
+       "read",
+       "OK"
+      ],
+      [
+       22,
+       "read",
+       "OK"
+      ],
+      [
+       24,
+       "read",
+       "OK"
+      ],
+      [
+       26,
+       "read",
+       "OK"
+      ],
+      [
+       28,
+       "read",
+       "OK"
+      ],
+      [
+       30,
+       "read",
+       "OK"
+      ],
+      [
+       32,
+       "read",
+       "OK"
+      ],
+      [
+       34,
+       "read",
+       "OK"
+      ],
+      [
+       36,
+       "read",
+       "OK"
+      ],
+      [
+       38,
+       "read",
+       "OK"
+      ],
+      [
+       40,
+       "read",
+       "OK"
+      ],
+      [
+       42,
+       "read",
+       "OK"
+      ],
+      [
+       44,
+       "read",
+       "OK"
+      ],
+      [
+       46,
+       "read",
+       "OK"
+      ],
+      [
+       50,
+       "funding",
+       "PROPOSAL"
+      ],
+      [
+       52,
+       "read",
+       "OK"
+      ],
+      [
+       54,
+       "read",
+       "OK"
+      ],
+      [
+       56,
+       "read",
+       "OK"
+      ],
+      [
+       58,
+       "read",
+       "OK"
+      ],
+      [
+       60,
+       "read",
+       "OK"
+      ],
+      [
+       62,
+       "read",
+       "OK"
+      ],
+      [
+       64,
+       "read",
+       "OK"
+      ],
+      [
+       66,
+       "read",
+       "OK"
+      ],
+      [
+       68,
+       "read",
+       "OK"
+      ],
+      [
+       70,
+       "read",
+       "OK"
+      ],
+      [
+       73,
+       "read",
+       "OK"
+      ],
+      [
+       75,
+       "read",
+       "OK"
+      ],
+      [
+       77,
+       "read",
+       "OK"
+      ]
+     ],
+     "comparisons": [],
+     "counters": {
+      "funding": 1,
+      "signing": 0
+     },
+     "damage": null,
+     "eligibility": [
+      [
+       79,
+       {
+        "intent": "I1",
+        "mode": "exact",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": "X_D"
+       },
+       "INELIGIBLE",
+       "unspent"
+      ]
+     ],
+     "fundings": [
+      [
+       50,
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       null,
+       [
+        72,
+        "match"
+       ]
+      ]
+     ],
+     "gates": [
+      [
+       "S1-c10",
+       1,
+       "INVALIDATED"
+      ]
+     ],
+     "keys": [
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "PROPOSAL",
+       50
+      ]
+     ],
+     "observations": [
+      [
+       48,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ],
+      [
+       72,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ]
+     ],
+     "orphans": [],
+     "owed_stop": null,
+     "profile": "paper01_o9_quote_profile_v1",
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ]
+     ],
+     "slots": [],
+     "stop": [
+      "STORE_IDENTITY",
+      "STORE_IDENTITY",
+      null
+     ],
+     "unreferenced_reads": []
+    },
+    "result_sha256": "160d0a84420067e9df5f52393d0a84be9a487f54aa29fbb0eaf9680f48758ce8",
+    "status": "RECOVERED"
+   },
+   "id": "K24",
+   "rule": "9: the TERMINAL owed by an INELIGIBLE ELIGIBILITY fails to append, STOP STORE_IDENTITY: key unconsumed, eligibility row kept",
+   "store": {
+    "base": "V-ELIG-INELIGIBLE",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 29947,
+      "sha256": "4de411266b61aa4605e6915b39c8de93cc51270b7dfde7f98d593c33fd22c729"
+     },
+     "failure.reserve": {
+      "end": 292,
+      "sha256": "487a9f2641df33a50772d2e29bf9f7c5cadd8678e9542d929d5b3815d31bc661"
+     }
+    },
+    "keep": 80,
+    "partial": null,
+    "payloads": {},
+    "then": [
+     {
+      "body": {
+       "detail": "STORE_IDENTITY",
+       "evidence_ref": null,
+       "evidence_sha256": null,
+       "last_dispatch_hash": "3523ed37450ffa94b90179ea947b13680a3ef953e90e81adcbcc3a7d7d772b2d",
+       "last_dispatch_seq": 79,
+       "reason": "STORE_IDENTITY",
+       "seq": 80,
+       "type": "STOP"
+      },
+      "file": "failure.reserve"
+     }
+    ]
+   }
+  },
+  {
+   "expect": {
+    "appended": null,
+    "result": {
+     "after_stop_dispatch": [],
+     "attempts": [],
+     "comparisons": [],
+     "counters": {
+      "funding": 0,
+      "signing": 0
+     },
+     "damage": null,
+     "eligibility": [],
+     "fundings": [],
+     "gates": [],
+     "keys": [],
+     "observations": [],
+     "orphans": [],
+     "owed_stop": [
+      "IDENTITY_MISMATCH"
+     ],
+     "profile": "paper01_o9_quote_profile_v1",
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ]
+     ],
+     "slots": [],
+     "stop": null,
+     "unreferenced_reads": []
+    },
+    "result_sha256": "635cb3e752168806aa3433d9f6f7fd99d54456c80dcf72cc410275a4955aeb00",
+    "status": "RECOVERED"
+   },
+   "id": "K25",
+   "rule": "R1b-1 9 with section 9: repeat recovery of the K03 store after its RECOVERY: same result, owed_stop kept, nothing appended",
+   "store": {
+    "base": "V-ID-client_count",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 2480,
+      "sha256": "aafd05d9c8d60067896caa97babe954bbd3edde5e8342cf159577141baddd54e"
+     },
+     "failure.reserve": {
+      "end": 243,
+      "sha256": "38729d97ab1c6c9f946be4ef254d5f825321dd5aea0f700b5933a6d19211e7ba"
+     }
+    },
+    "keep": 10,
+    "partial": null,
+    "payloads": {},
+    "then": [
+     {
+      "body": {
+       "counts": {
+        "attempts_unresolved": 0,
+        "orphans": 0,
+        "signing_incomplete": 0
+       },
+       "result_sha256": "635cb3e752168806aa3433d9f6f7fd99d54456c80dcf72cc410275a4955aeb00",
+       "seq": 10,
+       "type": "RECOVERY"
+      },
+      "file": "failure.reserve"
+     }
+    ]
+   }
+  },
+  {
+   "expect": {
+    "appended": null,
+    "result": {
+     "after_stop_dispatch": [
+      50
+     ],
+     "attempts": [
+      [
+       10,
+       "read",
+       "OK"
+      ],
+      [
+       12,
+       "read",
+       "OK"
+      ],
+      [
+       14,
+       "read",
+       "OK"
+      ],
+      [
+       16,
+       "read",
+       "OK"
+      ],
+      [
+       18,
+       "read",
+       "OK"
+      ],
+      [
+       20,
+       "read",
+       "OK"
+      ],
+      [
+       22,
+       "read",
+       "OK"
+      ],
+      [
+       24,
+       "read",
+       "OK"
+      ],
+      [
+       26,
+       "read",
+       "OK"
+      ],
+      [
+       28,
+       "read",
+       "OK"
+      ],
+      [
+       30,
+       "read",
+       "OK"
+      ],
+      [
+       32,
+       "read",
+       "OK"
+      ],
+      [
+       34,
+       "read",
+       "OK"
+      ],
+      [
+       36,
+       "read",
+       "OK"
+      ],
+      [
+       38,
+       "read",
+       "OK"
+      ],
+      [
+       40,
+       "read",
+       "OK"
+      ],
+      [
+       42,
+       "read",
+       "OK"
+      ],
+      [
+       44,
+       "read",
+       "OK"
+      ],
+      [
+       46,
+       "read",
+       "OK"
+      ],
+      [
+       50,
+       "funding",
+       "DERIVED_UNRESOLVED"
+      ]
+     ],
+     "comparisons": [],
+     "counters": {
+      "funding": 1,
+      "signing": 0
+     },
+     "damage": null,
+     "eligibility": [],
+     "fundings": [
+      [
+       50,
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "DERIVED_UNRESOLVED",
+       null,
+       null
+      ]
+     ],
+     "gates": [
+      [
+       "S1-c10",
+       1,
+       "INVALIDATED"
+      ]
+     ],
+     "keys": [
+      [
+       {
+        "intent": "I1",
+        "mode": "automatic",
+        "setting": "c10",
+        "state": "S1",
+        "submitted_set": null
+       },
+       "DERIVED_UNRESOLVED",
+       50
+      ]
+     ],
+     "observations": [
+      [
+       48,
+       "S1-c10",
+       "match",
+       null,
+       "f686fcc3462757d7bfcd248a796d85d6e8cf85feb1b61023c4fc5311983e2fb2"
+      ]
+     ],
+     "orphans": [],
+     "owed_stop": null,
+     "profile": "paper01_o9_quote_profile_v1",
+     "seals": [
+      [
+       "context_registry",
+       "S1-c1",
+       "e3657f9b6f21c626c4b32001a39ea594de518bbcff6deb24d548d00df9efd16a"
+      ],
+      [
+       "context_registry",
+       "S1-c10",
+       "dc79a9de2fdc5804bb8e526994714b907bf5465862a997a44c856e3ea2e3cdba"
+      ],
+      [
+       "context_registry",
+       "S2-c1",
+       "160c7994fd095751b7448f1e52210506295ea760ece021061feb02bb03e3ac50"
+      ],
+      [
+       "context_registry",
+       "S2-c10",
+       "0ec3c87447034f3f6e1ccff6abc681349bd9b167c37f78d06417c81f0242f23a"
+      ],
+      [
+       "context_registry",
+       "S3-c1",
+       "9a2cc2665e3277728859c7b88d3ce0602952ce57ce8490bbee468eb346090c70"
+      ],
+      [
+       "context_registry",
+       "S3-c10",
+       "e990589ca189dd0cb9ca1ebc151eaf06557146edb6ebb9e9260fc0437cfd54cd"
+      ],
+      [
+       "context_registry",
+       "S4-c1",
+       "34a064778e52beab8c3a2fea745446e16633f7a3a2b44b5fb2a2cf18c18f595f"
+      ],
+      [
+       "context_registry",
+       "S4-c10",
+       "19e2c56a5fadb2f035225aec52a936cbbed0a008613310098a233d450aaa2a5c"
+      ]
+     ],
+     "slots": [],
+     "stop": [
+      "CLOCK_FAILURE",
+      "CLOCK_FAILURE",
+      null
+     ],
+     "unreferenced_reads": []
+    },
+    "result_sha256": "fdce6f93eaed4b64feb32f52bc1db5fa1608faa38afc19340dadd1d39ed4ffe2",
+    "status": "RECOVERED"
+   },
+   "id": "K26",
+   "rule": "R1b-1 9 with section 11: repeat recovery of the K18 store after its RECOVERY: same result, nothing appended",
+   "store": {
+    "base": "V-AFTER-STOP",
+    "extra_files": {},
+    "journal": {
+     "dispatch.log": {
+      "end": 18707,
+      "sha256": "57ebd8778882494abd2b226a5a95e2f0b86229d2ef963722da54f7802804dc22"
+     },
+     "failure.reserve": {
+      "end": 533,
+      "sha256": "5c1f9f6a5a5b8b693616630c71c6130af980bd759e3c11290c029819fb6637ac"
+     }
+    },
+    "keep": 52,
+    "partial": null,
+    "payloads": {},
+    "then": [
+     {
+      "body": {
+       "counts": {
+        "attempts_unresolved": 1,
+        "orphans": 0,
+        "signing_incomplete": 0
+       },
+       "result_sha256": "fdce6f93eaed4b64feb32f52bc1db5fa1608faa38afc19340dadd1d39ed4ffe2",
+       "seq": 52,
+       "type": "RECOVERY"
+      },
+      "file": "failure.reserve"
+     }
+    ]
+   }
+  }
+ ]
+}
