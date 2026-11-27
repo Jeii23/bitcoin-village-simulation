@@ -19,7 +19,7 @@ class Profile:
         self.eligibilities = {}
         self.evidences = {}
         self.raw_responses = {}
-        self.comparisons = {}
+        self._comparisons = {}
         self.stop_body = None
 
     def _profile_apply(self, b, content):
@@ -48,7 +48,7 @@ class Profile:
         if self.profile and (kind == 'TERMINAL' and b['state'] == 'ALIASED' or kind == 'OUTCOME' and self.intents[b['attempt']]['kind'] == 'funding'):
             row = derive.comparison_for(self, b)
             if row is not None:
-                self.comparisons[b['seq']] = row
+                self._comparisons[b['seq']] = row
 
     def _profile_required(self):
         if not self.profile:
@@ -229,13 +229,15 @@ class Profile:
             referenced.add(self.stop_body.get('evidence_ref'))
         return sorted(s for s, i in self.intents.items() if i['kind'] == 'read' and s in self.outcomes and s not in referenced)
 
-    def _profile_result(self):
+    def _profile_result(self, live=False):
         fundings = []
         for s, i in sorted(self.intents.items()):
             if i['kind'] != 'funding' or i['context'] not in QUOTE_CONTEXTS:
                 continue
             o = self.outcomes.get(s)
-            decision = derive.funding(self, i, self.raw_responses.get(s)) if o is not None else None
+            decision = None
+            if o is not None and (not live or o['state'] == 'INVALID'):
+                decision = derive.funding(self, i, self.raw_responses.get(s))
             post = next(([n, b['status']] for n, b in sorted(self.observations.items()) if b['context'] == i['context'] and o is not None and b['reads'][0] > o['seq']), None)
             fundings.append([s, i['key'], o['state'] if o else 'DERIVED_UNRESOLVED', decision['stop'] if decision else None, post])
         stopped = self.stop_body
@@ -243,7 +245,7 @@ class Profile:
             gates=[[c, b['generation'], 'INVALIDATED' if stopped is not None and b['to'] in ('RESTORED', 'READY') else b['to']] for c, b in sorted(self.gates.items(), key=lambda row: row[1]['generation'])],
             observations=[[s, b['context'], b['status'], b['detail'], b['observed_digest']] for s, b in sorted(self.observations.items())],
             eligibility=[[s, b['key'], b['status'], b['check']] for s, b in sorted(self.eligibilities.items())],
-            fundings=fundings, comparisons=[v for s, v in sorted(self.comparisons.items())],
+            fundings=fundings, comparisons=[v for s, v in sorted(self._comparisons.items())],
             stop=None if stopped is None else [stopped['reason'], stopped['detail'], stopped['evidence_ref']],
             owed_stop=sorted(self.pending_stop) if getattr(self, 'pending_stop', None) is not None else None,
             after_stop_dispatch=sorted(s for s, i in self.intents.items() if stopped is not None and i['kind'] in ('read', 'funding') and s < stopped['seq'] and (s not in self.outcomes or self.outcomes[s]['seq'] > stopped['seq'])),
@@ -317,7 +319,7 @@ class Profile:
                 decision = derive.funding(self, i, self.raw_responses.get(i['seq']))
                 if decision['stop']:
                     return decision['stop'], decision['check'], b['seq']
-        row = self.comparisons.get(b['seq'])
+        row = self._comparisons.get(b['seq'])
         if row is not None and row[2] == 'structural':
             return 'O9_ASYMMETRY', next(v[0] for v in row[3] if v[1] == 'structural'), b['seq']
         return None

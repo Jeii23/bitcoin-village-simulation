@@ -526,7 +526,7 @@ class Ledger(Model, Store):
             return seq
 
     def _comparison_stop(self, seq):
-        row = self.comparisons.get(seq)
+        row = self._comparisons.get(seq)
         if self.state == 'OPEN' and row is not None and row[2] == 'structural':
             self._stop('O9_ASYMMETRY', next(v[0] for v in row[3] if v[1] == 'structural'), seq)
             return True
@@ -632,3 +632,113 @@ class Ledger(Model, Store):
     def unreferenced_reads(self):
         with self.lock:
             return super().unreferenced_reads()
+
+    def is_profiled(self):
+        with self.lock:
+            return bool(self.profile)
+
+    def registry_of(self, context):
+        with self.lock:
+            return snapshot(self.seals.get(('context_registry', context), (None,))[0])
+
+    def attempt_of(self, seq):
+        with self.lock:
+            if not integer(seq):
+                return None
+            if seq in self.intents:
+                return dict(type='INTENT', body=snapshot(self.intents[seq]))
+            if seq in self.terminals:
+                return dict(type='TERMINAL', body=snapshot(self.terminals[seq]))
+            return None
+
+    def read_status_of(self, seq):
+        with self.lock:
+            if (not integer(seq) or seq not in self.outcomes
+                or self.intents[seq]['kind'] != 'read'):
+                return None
+            _, error = derive.projected(self, seq)
+            return dict(state=self.outcomes[seq]['state'], projection_ok=error is None, error=error)
+
+    def raw_error_of(self, attempt):
+        with self.lock:
+            if (not integer(attempt) or attempt not in self.outcomes
+                or self.intents[attempt]['kind'] != 'funding'):
+                return None
+            raw = self.raw_responses.get(attempt)
+            try:
+                response = derive.parse_response(raw, attempt)
+            except Refusal:
+                return None
+            error = response.get('error')
+            if (response.get('result') is None and type(error) is dict
+                and type(error.get('code')) is derive.IntegerToken
+                and error['code'].as_tuple().exponent == 0 and type(error.get('message')) is str):
+                return snapshot(dict(code=int(error['code']), message=error['message']))
+            return None
+
+    def observation_of(self, seq):
+        with self.lock:
+            return snapshot(self.observations.get(seq)) if integer(seq) else None
+
+    def eligibility_of(self, seq):
+        with self.lock:
+            return snapshot(self.eligibilities.get(seq)) if integer(seq) else None
+
+    def gate_state(self, context):
+        with self.lock:
+            gate = self.gates.get(context, {})
+            state = gate.get('to', 'INACTIVE')
+            if self.state == 'STOPPED' and state in ('RESTORED', 'READY'):
+                state = 'INVALIDATED'
+            return dict(state=state, generation=gate.get('generation'))
+
+    def comparisons(self):
+        with self.lock:
+            return snapshot([row for _, row in sorted(self._comparisons.items())])
+
+    def _disposition(self, key):
+        row = self.keys.get(token(key))
+        if row is None:
+            return None
+        _, seq, terminal = row
+        body = self.terminals[seq] if terminal else self.outcomes.get(seq)
+        if body is None:
+            return None
+        binding = body if terminal else self.intents[seq]
+        return dict(disposition='terminal' if terminal else 'outcome', ref=body['seq'],
+            state=body['state'], reason=body['reason'], triple=binding['triple'],
+            bound_set=binding['bound_set'], output_hash=body.get('output_hash'),
+            selected_set=body.get('selected_set'),
+            alias_of=body['ref'] if body['state'] == 'ALIASED' else None)
+
+    def disposition_of(self, key):
+        with self.lock:
+            return snapshot(self._disposition(key))
+
+    def record_of(self, key):
+        with self.lock:
+            if self._disposition(key) is None:
+                raise Refused('RECORD_MISSING')
+            return derive.record(self, key)
+
+    def funding_params_of(self, attempt_seq):
+        with self.lock:
+            intent = self.intents.get(attempt_seq) if integer(attempt_seq) else None
+            if intent is None or intent['kind'] != 'funding':
+                return None
+            return snapshot(derive.funding_request(self, intent)[1].params)
+
+    def live_snapshot(self):
+        with self.lock:
+            result = self._profile_result(live=True)
+            result.pop('profile')
+            unwritten = self.state == 'STOPPED' and self.stop_body is None
+            result.update(state=self.state, stop_reason=self.stop_reason, stop_unwritten=unwritten,
+                owed_stop=[self.stop_reason] if unwritten else None,
+                accepts=[[b.get(k) for k in ('key', 'triple', 'outcome', 'normalized_psbt_sha256',
+                    'observed_digest', 'generation', 'observation')] for _, b in sorted(self.accepts.items())])
+            for gate in result['gates']:
+                gate[2] = self.gate_state(gate[0])['state']
+            if unwritten:
+                result['after_stop_dispatch'] = 'unknown'
+            return snapshot(result)
